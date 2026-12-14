@@ -1,0 +1,14 @@
+CACHE MANIFEST
+# 2.20.7-ios9  2026-12-13
+# 改动任何文件后，请修改这一行的版本号，iOS 9 才会重新下载缓存
+
+CACHE:
+index.html
+emoji-img.js
+manifest.webmanifest
+icon.svg
+icon-192.png
+icon-512.png
+
+NETWORK:
+*
