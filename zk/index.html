@@ -11,8 +11,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="数学公式">
 <meta name="format-detection" content="telephone=no">
-<meta name="description" content="数学公式学习平台 2.21.6：分步解析、公式闪卡、互动测验、错题复习、家长学习报告，支持离线使用。">
-<title>数学公式学习平台 2.21.6 · 小学到高中</title>
+<meta name="description" content="数学公式学习平台 2.21.7：分步解析、公式闪卡、互动测验、错题复习、家长学习报告，支持离线使用。">
+<title>数学公式学习平台 2.21.7 · 小学到高中</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -134,7 +134,7 @@ h3{margin:14px 2px 8px;font-size:15px;color:var(--mut);font-weight:600}
 .opt{display:block;width:100%;text-align:left;padding:12px 14px;margin-top:9px;
   border:1px solid var(--line);border-radius:13px;background:var(--bg);color:var(--ink);
   transition:all .2s}
-.opt:hover{border-color:var(--pri)}
+@media (hover:hover){.opt:hover{border-color:var(--pri)}}
 .opt.ok{border-color:var(--ok);background:rgba(22,163,74,.14);animation:okp .3s}
 .opt.bad{border-color:var(--bad);background:rgba(220,38,38,.12)}
 @keyframes okp{0%{transform:scale(.97)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
@@ -503,7 +503,7 @@ input[type=search]{background:var(--glass);backdrop-filter:var(--glass-blur);-we
     <div id="ls"></div>
     <div class="off-foot">
       <button id="ins" style="display:none">安装到桌面</button>
-      <div class="offline-tip">离线可用 · 进度存本机 · v2.21.6</div>
+      <div class="offline-tip">离线可用 · 进度存本机 · v2.21.7</div>
     </div>
   </section>
   <section class="detail" id="dt"></section>
