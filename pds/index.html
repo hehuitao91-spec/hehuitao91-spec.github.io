@@ -321,7 +321,7 @@ h3{margin:14px 2px 8px;font-size:15px;color:var(--mut);font-weight:600}
 .opt{display:block;width:100%;text-align:left;padding:12px 14px;margin-top:9px;
   border:1px solid var(--line);border-radius:13px;background:var(--bg);color:var(--ink);
   transition:all .2s}
-.opt:hover{border-color:var(--pri)}
+@media (hover:hover){.opt:hover{border-color:var(--pri)}}
 .opt.ok{border-color:var(--ok);background:rgba(22,163,74,.14);animation:okp .3s}
 .opt.bad{border-color:var(--bad);background:rgba(220,38,38,.12)}
 @keyframes okp{0%{transform:scale(.97)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
