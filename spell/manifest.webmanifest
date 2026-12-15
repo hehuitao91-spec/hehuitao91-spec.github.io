@@ -1,0 +1,16 @@
+{
+  "name": "拼词大冒险",
+  "short_name": "拼词大冒险",
+  "description": "拼出单词打退怪物的英语拼词游戏，按年级单元闯关，离线可玩",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#10283f",
+  "theme_color": "#1d4e89",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
