@@ -1,7 +1,7 @@
-/* 单词跑酷 离线缓存 v7：核心预缓存 + 导航缓存优先 + 后台更新。
+/* 单词跑酷 离线缓存 v8：核心预缓存 + 导航缓存优先 + 后台更新。
    只清理 word-run- 前缀的旧缓存，绝不清同站其他平台的缓存；
    永不缓存、永不返回带重定向的响应（Safari 导航会报错）。 */
-const VER = "word-run-v7", CORE = ["./", "words.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
+const VER = "word-run-v8", CORE = ["./", "words.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VER).then(c => c.addAll(CORE)).catch(() => {}).then(() => self.skipWaiting()));
 });

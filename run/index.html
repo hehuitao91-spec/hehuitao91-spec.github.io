@@ -13,7 +13,8 @@
 html,body{margin:0;height:100%}
 body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#b9dcf2;color:var(--ink)}
 button{font-family:inherit;border:none;cursor:pointer;color:inherit}
-button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+button:focus{outline:none}
+body.kb button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
 #app{max-width:min(920px,100%);height:100dvh;margin:0 auto;background:var(--sky);position:relative;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0 40px rgba(0,0,0,.2)}
 .screen{display:none;flex:1;min-height:0;flex-direction:column}
 .screen.on{display:flex}
@@ -322,7 +323,7 @@ function layoutGate(){
 function buildGate(){
   const g=$("gate");g.innerHTML="";
   G.opts.forEach((w,i)=>{const b=document.createElement("button");b.className="gc";
-    if(G.rev)b.classList.add("rev");b.innerHTML=G.rev?'<span class="z" style="font-size:21px;text-align:center;flex:none">'+disp(w[0])+"</span>":(w[2]?'<span class="em">'+w[2]+"</span>":"")+'<span class="z">'+zh1(w)+"</span>";
+    if(G.rev)b.classList.add("rev");b.innerHTML=G.rev?'<span class="z" style="font-size:21px;text-align:center;flex:none">'+disp(w[0])+"</span>":'<span class="z">'+zh1(w)+"</span>";
     b.onclick=()=>pickLane(i);g.appendChild(b);});
   layoutGate();
 }
@@ -356,10 +357,10 @@ function nextWord(){
   if(G.rev){const sc=w=>Math.abs(w[0].length-e[0].length)-(w[0][0]===e[0][0]?2:0)+Math.random();near.sort((a,b)=>sc(a)-sc(b));far.sort((a,b)=>sc(a)-sc(b));far=far.slice(0,60);}
   near.concat(far).forEach(w=>{if(opts.length>=G.n-1||w[0]===e[0])return;const z=zh1(w);if(seen.has(z)||z.includes(zh1(e))||zh1(e).includes(z)||(w[2]&&seenE.has(w[2])))return;seen.add(z);if(w[2])seenE.add(w[2]);opts.push(w);});
   const ci=Math.floor(Math.random()*G.n);opts.splice(ci,0,e);G.opts=opts;G.ci=ci;
-  if(G.rev){$("pw").textContent=(e[2]?e[2]+" ":"")+zh1(e);$("pph").textContent="选出对应的英文单词";$("sayBtn").style.visibility=S.speakZh?"":"hidden";$("tip").textContent="👆 点正确的英文；再点一下就直接冲";}
+  if(G.rev){$("pw").textContent=zh1(e);$("pph").textContent="选出对应的英文单词";$("sayBtn").style.visibility=S.speakZh?"":"hidden";$("tip").textContent="👆 点正确的英文；再点一下就直接冲";}
   else{$("pw").textContent=disp(e[0]);$("pph").textContent=e[3]||"";$("sayBtn").style.visibility="";$("tip").textContent="👆 点正确的意思；再点一下就直接冲";}
   G.signState="approach";G.signT=0;G.hurdleP=-1;
-  buildGate();[...$("gate").children].forEach((c,k)=>c.classList.toggle("sel",k===G.lane));
+  buildGate();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
   $("gate").style.display="";
   const sayAtStart=!G.rev||S.speakZh;
   if(sayAtStart&&G.i===0)speak(e[0]);
@@ -723,7 +724,7 @@ function draw(ts){
   if(G.e&&(G.phase==="run"||G.phase==="pass"||G.phase==="miss")){
     const sg=signGeom(size);
     const txt=G.rev?zh1(G.e):disp(G.e[0]);
-    const sub=G.rev?((G.e[2]||"")+" 选英文"):(G.e[3]||"");
+    const sub=G.rev?"选英文":(G.e[3]||"");
     drawWordSign(c,sg.x,L.y(G.laneVis)+size*.45,size,th,txt,sub,sg);
   }
   if((dashing||(hurdling&&G.styleT>0))&&!RM){[2,1].forEach(k=>{c.save();c.globalAlpha=k===2?.13:.24;c.translate(rx-k*size*.42,ry+dy+bob);c.rotate(rot);
@@ -759,14 +760,14 @@ function drawHero(ts){
   const hdx=hx-rx,hp=(!RM&&hdx<104&&hdx>-46)?(104-hdx)/150:-1;
   const hAlpha=hx<rx-34?Math.max(0,1-(rx-34-hx)/70):1;
   const hScale=hx<rx?.72+.28*Math.max(0,(hx-(rx-104))/104):1;
-  drawWordSign(c,hx,ry+size*.42,size*.62,th,"apple","苹果",{maxW:108,alpha:hAlpha,scale:hScale});
+  drawWordSign(c,hx,ry+size*.42,size*.62,th,"apple","/ˈæpl/",{maxW:108,alpha:hAlpha,scale:hScale});
   const hdy=hp>=0?-Math.sin(Math.PI*hp)*size*.78:0;
   const airK=Math.max(.5,1+hdy/(size*1.5));
   c.fillStyle="rgba(0,0,0,"+(.18*airK)+")";c.beginPath();c.ellipse(rx,ry+size*.42,size*.34*airK,4*airK,0,0,7);c.fill();
   const sk=skinOf();c.save();c.translate(rx,ry+hdy+(RM||hp>=0?0:Math.sin(ts/90)*2.4));
   drawRunner(c,size*1.1,ts,hp>=0?{mode:"hurdle",jp:hp}:{mode:RM?"idle":"run"},sk.id);
   c.restore();
-  const ems=["🍎","🐶","🚗"],gw=Math.min(104,w*.3);
+  const ems=["🐶","🚗","🌳"],gw=Math.min(104,w*.3);
   for(let i=0;i<3;i++){const gy=top+lh*(i+.5),gh=Math.min(30,lh-4);
     c.fillStyle="#fff";c.strokeStyle="#6aa9d8";c.lineWidth=2.5;c.beginPath();c.roundRect(w-gw-12,gy-gh/2,gw,gh,9);c.fill();c.stroke();
     c.font=Math.min(19,gh-6)+"px serif";c.textAlign="center";c.textBaseline="middle";c.fillText(ems[i],w-gw/2-12,gy+1);}
@@ -800,7 +801,8 @@ $("quit").onclick=()=>{$("ovPause").classList.remove("on");$("ovSpell").classLis
 $("dashBtn").onclick=dash;
 $("sayBtn").onclick=()=>{if(G&&G.e)speak(G.e[0]);};
 $("muteBtn").onclick=()=>{S.muted=!S.muted;save();$("muteBtn").textContent=S.muted?"🔇":"🔊";$("muteBtn").setAttribute("aria-label",S.muted?"取消静音":"静音");if(S.muted)stopSpeak();};
-document.addEventListener("keydown",e=>{if(!G)return;
+document.addEventListener("pointerdown",()=>document.body.classList.remove("kb"),true);
+document.addEventListener("keydown",e=>{if(e.key==="Tab")document.body.classList.add("kb");if(!G)return;
   if(e.key==="Escape"){if(G.paused&&G.pausedByBtn)$("resume").click();else if(!G.over)$("pauseBtn").click();return;}
   if(G.phase==="spell"&&/^[a-z]$/i.test(e.key)){const t=[...$("tiles").children].find(b=>!b.classList.contains("used")&&b.textContent===e.key.toLowerCase());if(t)tapTile(e.key.toLowerCase(),t);return;}
   if(G.phase!=="run")return;
