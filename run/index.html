@@ -106,6 +106,56 @@ button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
 @media (min-width:700px){.homebody{max-width:680px;width:100%;margin:0 auto}#heroCv{height:120px}.hero .sign{font-size:46px}.gc{font-size:20px}.gc .em{font-size:32px}#pw{font-size:44px}}
 @media (max-height:920px){.hero{padding:8px 16px 0}.hero .sign{font-size:30px;padding:3px 20px}.hero p{margin:4px 0 0;font-size:13px}#heroCv{height:62px;margin-top:6px}.homebody{gap:8px;padding:6px 16px 14px}.stat{padding:5px}.stat b{font-size:17px}.big{padding:10px 16px;font-size:18px}.chip{padding:8px 12px}.lbl{margin:0 2px -2px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ===== 手机/平板适配复查（v7） ===== */
+#app{max-width:min(1024px,100%);padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.settings{display:flex;flex-direction:column;gap:12px}
+.set{display:flex;flex-direction:column;gap:8px}
+.ov{padding:calc(18px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left))}
+@media (min-width:700px){.gc{font-size:22px}.gc .em{font-size:36px}}
+@media (min-width:700px) and (max-height:920px){#heroCv{height:76px}}
+@media (min-height:1000px){.homebody{flex:1;justify-content:space-evenly}#heroCv{height:140px}}
+/* 矮屏手机竖屏：主页一屏放下 */
+@media (max-height:700px){
+ .hero{padding:6px 16px 0}.hero .sign{font-size:24px;padding:2px 18px;border-width:3px}
+ .hero p{margin:3px 0 0;font-size:12px}#heroCv{height:30px;margin-top:4px}
+ .homebody{gap:5px;padding:5px 14px 8px}
+ .stats{gap:6px}.stat{padding:5px 4px}.stat b{display:inline;font-size:16px}.stat span{margin-left:4px;font-size:12px}
+ .big{padding:8px 14px;font-size:17px;border-radius:16px;min-height:48px}.big small{font-size:12px}
+ #goBtn>span:first-child{font-size:26px!important}
+ .settings{gap:5px}.set{gap:3px}.lbl{font-size:12px;margin:0 2px}
+ .row{gap:6px}.chip{padding:7px 10px;font-size:14px;min-height:44px}
+ #gradeRow .chip{flex:1 1 21%;text-align:center}
+ #bookRow .chip,#spellRow .chip{flex:1;text-align:center}
+ #qRow .chip{flex:1 1 42%;text-align:center}
+}
+@media (max-height:660px) and (max-width:500px){.hero p{display:none}.hero .sign{font-size:22px}}
+/* 手机横屏：主页左右分栏、战斗压缩上下栏、弹窗双列 */
+@media (max-height:500px){
+ #scrHome.on{flex-direction:row}
+ #scrHome .hero{width:32%;flex:none;display:flex;flex-direction:column;justify-content:center;padding:8px 6px 8px 14px}
+ #scrHome .hero .sign{font-size:26px}
+ #scrHome #heroCv{height:104px;width:100%}
+ .homebody{flex:1;min-width:0;overflow-y:auto;justify-content:flex-start}
+ .stats{display:none}
+ .chip{white-space:nowrap;font-size:13px;padding:7px 8px}
+ .settings{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px}
+ .set-grade{grid-column:1/-1}
+ #gradeRow .chip{flex:1 1 12%}
+ #hud{padding:3px 12px}#lives{font-size:16px;min-width:60px}
+ #prompt{padding:2px 12px}#pw{font-size:27px}#pph{font-size:11px}
+ #prompt button{width:44px;height:44px;font-size:18px}
+ #playBtns{padding:4px 12px calc(6px + env(safe-area-inset-bottom))}
+ #playBtns button{padding:7px;font-size:15px;min-height:44px}
+ #tip{font-size:12px;right:124px;bottom:calc(6px + env(safe-area-inset-bottom))}
+ #dashBtn{min-height:44px;padding:6px 14px;font-size:16px;bottom:calc(6px + env(safe-area-inset-bottom))}
+ .panel{padding:10px 16px}.panel h2{font-size:21px}
+ .panel .stars{font-size:36px;min-height:44px}
+ .res{margin:8px 0}.shopitem{padding:4px 10px;margin:4px 0}.shopitem .e{font-size:26px}
+ #skList{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+ .cardbig .em{font-size:44px}.cardbig .w{font-size:30px}.cardbig .zh{font-size:20px;margin:4px 0 8px}
+ .tile{width:44px;height:48px;font-size:24px}.slot{height:44px;font-size:22px}
+}
 </style>
 </head>
 <body>
@@ -116,10 +166,12 @@ button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
    <div class="stats"><div class="stat"><b id="stCoin">🪙 0</b><span>金币</span></div><div class="stat"><b id="stStar">⭐ 0</b><span>星星</span></div><div class="stat"><b id="stMast">📘 0</b><span>熟练单词</span></div></div>
    <button class="big b-orange" id="goBtn"><span style="font-size:34px">🏁</span><span>开跑<small id="goSub"></small></span></button>
    <div class="row"><button class="big b-blue" id="lvBtn" style="flex:1;font-size:17px;padding:12px 14px">📋 选关</button><button class="big b-green" id="skinBtn" style="flex:1;font-size:17px;padding:12px 14px">👟 换角色</button></div>
-   <div class="lbl">年级</div><div class="row" id="gradeRow"></div>
-   <div class="lbl">册别</div><div class="row" id="bookRow"></div>
-   <div class="lbl">题型</div><div class="row" id="qRow"></div>
-   <div class="lbl">拼写挑战</div><div class="row" id="spellRow"></div>
+   <div class="settings">
+    <div class="set set-grade"><div class="lbl">年级</div><div class="row" id="gradeRow"></div></div>
+    <div class="set"><div class="lbl">册别</div><div class="row" id="bookRow"></div></div>
+    <div class="set"><div class="lbl">题型</div><div class="row" id="qRow"></div></div>
+    <div class="set"><div class="lbl">拼写挑战</div><div class="row" id="spellRow"></div></div>
+   </div>
   </div>
  </section>
  <section class="screen" id="scrLv">
@@ -258,14 +310,14 @@ let CW=0,CH=0,DPR=1;
 const lanesN=()=>S.grade>=7?4:3;
 function fit(){const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2.3,window.devicePixelRatio||1);
   if(w!==CW||h!==CH||d!==DPR){CW=w;CH=h;DPR=d;cv.width=Math.max(1,w*d);cv.height=Math.max(1,h*d);layoutGate();}}
-const lay=()=>{const n=G?G.n:3,top=44,bot=6,h=(CH-top-bot)/n;return{h,top,y:i=>top+h*(i+.5)};};
+const lay=()=>{const n=G?G.n:3,top=CH<320?30:44,bot=6,h=(CH-top-bot)/n;return{h,top,y:i=>top+h*(i+.5)};};
 const runnerX=()=>Math.max(54,CW*.17);
 function cardW(){return Math.min(CW*.5,340);}
-const gateEndX=()=>CW-cardW()+18; /* 选项卡最终停靠的左边缘 */
+const gateEndX=()=>CW-cardW()-10; /* 选项卡最终停靠的左边缘 */
 const signFinalX=()=> (runnerX()+gateEndX())/2; /* 单词立牌停在角色与选项卡之间 */
 function layoutGate(){
   if(!G)return;const L=lay(),w=cardW();
-  [...$("gate").children].forEach((c,i)=>{c.style.width=w+"px";const gh=Math.max(52,Math.min(L.h-10,88));c.style.height=gh+"px";c.style.top=(L.y(i)-gh/2)+"px";});
+  [...$("gate").children].forEach((c,i)=>{c.style.width=w+"px";const gh=Math.max(44,Math.min(L.h-8,CH>700?104:88));c.style.height=gh+"px";c.style.top=(L.y(i)-gh/2)+"px";});
 }
 function buildGate(){
   const g=$("gate");g.innerHTML="";
@@ -389,7 +441,7 @@ function frame(ts){
     if(G.hurdleP>=0){G.hurdleP+=dt/G.hurdleDur;if(G.hurdleP>=1){G.hurdleP=-1;
       if(!RM)parts.push({x:rx-14,y:lay().y(G.laneVis)+34,vx:-60,vy:-30,g:-20,t:0,life:.45,r:5,c:"rgba(255,255,255,.9)"});}}}
   /* 门的位置：从右边滑向小人 */
-  const w=cardW(),x0=CW+6,x1=gateEndX(),p=G.phase==="run"?Math.min(1,G.gp):1;
+  const w=cardW(),x0=CW+6,x1=gateEndX(),p=G.phase==="run"?Math.min(1,G.gp/.45):1;
   const gx=x0+(x1-x0)*(G.phase==="run"?p:1);
   $("gate").style.transform="translateX("+gx+"px)";
   draw(ts);
@@ -606,12 +658,12 @@ function drawScene(c,W,H,top,n,scr,th,ts){
 function drawWordSign(c,x,groundY,size,th,text,sub,opt){
   opt=opt||{};const scale=opt.scale||1,alpha=opt.alpha==null?1:opt.alpha,rot=opt.rot||0;
   const maxW=opt.maxW||240;
-  let fs=Math.max(16,Math.min(42,size*.46));
+  let fs=Math.max(16,Math.min(52,size*.46));
   c.font="900 "+fs+"px -apple-system,'PingFang SC','Microsoft YaHei',sans-serif";
   let tw=c.measureText(text).width;
   const bw=Math.max(Math.min(104,size*2.3),Math.min(maxW,tw+40));
   if(tw>bw-20){fs=Math.max(15,fs*(bw-20)/tw);c.font="900 "+fs+"px -apple-system,'PingFang SC','Microsoft YaHei',sans-serif";tw=c.measureText(text).width;}
-  const bh=Math.max(36,Math.min(84,size*.88)),topY=groundY-bh-Math.max(14,size*.22);
+  const bh=Math.max(36,Math.min(104,size*.88)),topY=groundY-bh-Math.max(14,size*.22);
   c.save();c.globalAlpha=alpha;
   c.fillStyle="rgba(0,0,0,.16)";c.beginPath();c.ellipse(x,groundY+3,bw*.42*scale,4.5,0,0,7);c.fill();
   c.translate(x,groundY);c.scale(scale,scale);c.rotate(rot);c.translate(-x,-groundY);
@@ -646,7 +698,7 @@ function signGeom(size){
     return{x:fx+Math.sin(t*26)*6*Math.exp(-t*2.6)+(rx-130-fx)*p*p,scale:1-.35*p,
       alpha:1-p*.85,rot:Math.sin(t*22)*.09*Math.exp(-t*2.2),maxW};
   }
-  const p=G.phase==="run"?Math.min(1,G.gp):1;
+  const p=G.phase==="run"?Math.min(1,G.gp/.45):1;
   const startX=Math.min(CW-maxW/2-6,fx+CW*.4);
   return{x:startX+(fx-startX)*p,scale:.82+.18*p,alpha:1,rot:0,maxW};
 }
@@ -655,7 +707,7 @@ function draw(ts){
   const L=lay(),th=THEMES[G.theme||0];
   drawScene(c,CW,CH,L.top,G.n,scroll,th,ts);
   if(G.phase==="run"){c.strokeStyle="rgba(255,255,255,.45)";c.lineWidth=2;for(let k=0;k<6;k++){const y=L.top+((k*53+7)%(CH-L.top-10)),x=((k*97-scroll*1.6)%CW+CW)%CW;c.beginPath();c.moveTo(x,y);c.lineTo(x+28,y);c.stroke();}}
-  const sk=skinOf(),ry=L.y(G.laneVis),rx=runnerX(),size=Math.max(52,Math.min(92,L.h*.62));
+  const sk=skinOf(),ry=L.y(G.laneVis),rx=runnerX(),size=Math.max(52,Math.min(CH>700?118:92,L.h*.62));
   const hurt=G.anim>0&&G.anim0==="stumble",winJump=(G.anim>0&&G.anim0==="jump")||(G.over&&G.won);
   let dy=0,rot=0,bob=G.phase==="run"&&G.hurdleP<0?Math.sin(ts/90)*3:0;
   const hurdling=G.hurdleP>=0;
