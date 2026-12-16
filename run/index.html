@@ -356,10 +356,12 @@ function nextWord(){
   let near=shuffle(G.L.words.slice()),far=shuffle(G.pool.slice());
   if(G.rev){const sc=w=>Math.abs(w[0].length-e[0].length)-(w[0][0]===e[0][0]?2:0)+Math.random();near.sort((a,b)=>sc(a)-sc(b));far.sort((a,b)=>sc(a)-sc(b));far=far.slice(0,60);}
   near.concat(far).forEach(w=>{if(opts.length>=G.n-1||w[0]===e[0])return;const z=zh1(w);if(seen.has(z)||z.includes(zh1(e))||zh1(e).includes(z)||(w[2]&&seenE.has(w[2])))return;seen.add(z);if(w[2])seenE.add(w[2]);opts.push(w);});
-  const ci=Math.floor(Math.random()*G.n);opts.splice(ci,0,e);G.opts=opts;G.ci=ci;
-  /* 默认跑道一定是错误答案：不选择就站在随机一条错道上，绝不蒙对；只有主动选到正确跑道才算对 */
-  const wrongLanes=[];for(let i=0;i<G.n;i++)if(i!==ci)wrongLanes.push(i);
-  G.lane=wrongLanes[Math.floor(Math.random()*wrongLanes.length)];
+  /* 人物不跳道：保持当前跑道不动，把答案重排——当前道一定是错误答案，
+     正确选项随机放到其他跑道；不选择绝不蒙对，只有主动换道选对才算对。
+     第一题人物在中间道，同理当前道为错道。换道动画只在玩家主动选择时发生。 */
+  if(!(G.lane>=0&&G.lane<G.n))G.lane=Math.floor(G.n/2);
+  const ciLanes=[];for(let i=0;i<G.n;i++)if(i!==G.lane)ciLanes.push(i);
+  const ci=ciLanes[Math.floor(Math.random()*ciLanes.length)];opts.splice(ci,0,e);G.opts=opts;G.ci=ci;
   if(G.rev){$("pw").textContent=zh1(e);$("pph").textContent="选出对应的英文单词";$("sayBtn").style.visibility=S.speakZh?"":"hidden";$("tip").textContent="👆 点正确的英文；再点一下就直接冲";}
   else{$("pw").textContent=disp(e[0]);$("pph").textContent=e[3]||"";$("sayBtn").style.visibility="";$("tip").textContent="👆 点正确的意思；再点一下就直接冲";}
   G.signState="approach";G.signT=0;G.hurdleP=-1;
@@ -371,7 +373,8 @@ function nextWord(){
   updateHud();
 }
 function resolve(){
-  if(G.picked&&G.lane===G.ci)good();else{if(!G.picked&&G.lane===G.ci)G.lane=(G.ci+1)%G.n;bad();}
+  /* 当前道出题时已排成错道，不选择时 G.lane!==G.ci 恒成立，直接判错，人物不跳道 */
+  if(G.picked&&G.lane===G.ci)good();else bad();
 }
 function floatText(txt,left,top){const f=document.createElement("div");f.className="float";f.textContent=txt;f.style.left=left||"14%";f.style.top=top||"30%";$("stage").appendChild(f);setTimeout(()=>f.remove(),1000);}
 function good(){
