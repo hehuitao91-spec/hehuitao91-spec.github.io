@@ -357,6 +357,9 @@ function nextWord(){
   if(G.rev){const sc=w=>Math.abs(w[0].length-e[0].length)-(w[0][0]===e[0][0]?2:0)+Math.random();near.sort((a,b)=>sc(a)-sc(b));far.sort((a,b)=>sc(a)-sc(b));far=far.slice(0,60);}
   near.concat(far).forEach(w=>{if(opts.length>=G.n-1||w[0]===e[0])return;const z=zh1(w);if(seen.has(z)||z.includes(zh1(e))||zh1(e).includes(z)||(w[2]&&seenE.has(w[2])))return;seen.add(z);if(w[2])seenE.add(w[2]);opts.push(w);});
   const ci=Math.floor(Math.random()*G.n);opts.splice(ci,0,e);G.opts=opts;G.ci=ci;
+  /* 默认跑道一定是错误答案：不选择就站在随机一条错道上，绝不蒙对；只有主动选到正确跑道才算对 */
+  const wrongLanes=[];for(let i=0;i<G.n;i++)if(i!==ci)wrongLanes.push(i);
+  G.lane=wrongLanes[Math.floor(Math.random()*wrongLanes.length)];
   if(G.rev){$("pw").textContent=zh1(e);$("pph").textContent="选出对应的英文单词";$("sayBtn").style.visibility=S.speakZh?"":"hidden";$("tip").textContent="👆 点正确的英文；再点一下就直接冲";}
   else{$("pw").textContent=disp(e[0]);$("pph").textContent=e[3]||"";$("sayBtn").style.visibility="";$("tip").textContent="👆 点正确的意思；再点一下就直接冲";}
   G.signState="approach";G.signT=0;G.hurdleP=-1;
@@ -368,7 +371,7 @@ function nextWord(){
   updateHud();
 }
 function resolve(){
-  if(G.picked&&G.lane===G.ci)good();else{if(!G.picked)G.lane=(G.ci+1)%G.n;bad();}
+  if(G.picked&&G.lane===G.ci)good();else{if(!G.picked&&G.lane===G.ci)G.lane=(G.ci+1)%G.n;bad();}
 }
 function floatText(txt,left,top){const f=document.createElement("div");f.className="float";f.textContent=txt;f.style.left=left||"14%";f.style.top=top||"30%";$("stage").appendChild(f);setTimeout(()=>f.remove(),1000);}
 function good(){
