@@ -1,0 +1,26 @@
+{
+  "name": "快乐英语 pds版 iOS 9.3 旧设备版",
+  "short_name": "快乐英语9.3",
+  "description": "外研版小学、仁爱版初中、北师大版高中词库，闪卡、拼读、口语、句型、语法、阅读听力与默写练习，支持离线使用。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#1e4f9e",
+  "icons": [
+    {
+      "src": "../happy-pds/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../happy-pds/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
