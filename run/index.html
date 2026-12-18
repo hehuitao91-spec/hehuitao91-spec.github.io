@@ -157,6 +157,26 @@ body.kb button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
  .cardbig .em{font-size:44px}.cardbig .w{font-size:30px}.cardbig .zh{font-size:20px;margin:4px 0 8px}
  .tile{width:44px;height:48px;font-size:24px}.slot{height:44px;font-size:22px}
 }
+
+/* 横屏主页防裁切 */
+#scrHome>*{flex:none}
+.homebody>*{flex:none}
+#goBtn{min-height:64px}
+@media (orientation:landscape) and (max-height:860px){
+ .hero{padding:6px 16px 0}.hero .sign{font-size:26px;padding:2px 20px;border-width:3px}
+ .hero p{margin:2px 0 0;font-size:12px}#heroCv{height:52px;margin-top:4px}
+ .homebody{padding:6px 16px 10px;gap:7px}
+ .stat{padding:4px}.stat b{font-size:16px}
+ .big{padding:8px 16px;font-size:17px}.big small{font-size:12px}
+ #goBtn{min-height:58px}
+ .chip{padding:6px 10px;min-height:40px;font-size:14px}
+ .lbl{font-size:12px;margin:0 2px}
+}
+@media (max-height:500px){
+ .homebody{padding-top:10px}
+ #goBtn{min-height:62px}
+ .big{padding:8px 14px}
+}
 </style>
 </head>
 <body>
