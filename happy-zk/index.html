@@ -2651,7 +2651,8 @@ function moBack() {
         WC.qs = [];
     else if (MO.sec === 'exams' && EXM.i >= 0) { exmBack(); return; }
     else if (MO.sec === 'arcade' && typeof ARC !== 'undefined' && ARC.view !== 'lobby') { arcStop(); ARC.view = 'lobby'; }
-    else if (MO.sec === 'theatre' && typeof TH !== 'undefined' && TH.view !== 'list') { thStop(); TH.view = 'list'; }
+    else if (MO.sec === 'theatre' && typeof TH !== 'undefined' && TH.view === 'cat') { thStop(); TH.view = 'list'; }
+    else if (MO.sec === 'theatre' && typeof TH !== 'undefined' && TH.view !== 'list') { thStop(); TH.view = 'cat'; }
     else
         MO.sec = '';
     playTok++;
@@ -11163,11 +11164,31 @@ function arcAdvFinish(){
 .th-result{text-align:center;padding:10px 0}
 .th-result .th-bigstars{font-size:52px;letter-spacing:8px;color:#e8a04c;line-height:1.3}
 .th-result .th-bigstars .off{color:var(--line2)}
+
+.th-catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:10px}
+.th-catcard{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:22px;padding:16px;
+  text-align:left;cursor:pointer;font:inherit;min-height:132px;box-sizing:border-box;position:relative;overflow:hidden;width:100%}
+.th-catcard:before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:var(--th-ac,#f2c14e)}
+.th-catcard .th-ic{font-size:34px;line-height:1.2}
+.th-catcard b{display:block;font-size:18px;margin:5px 0 2px}
+.th-catcard small{color:var(--sub);display:block;line-height:1.5}
+.th-catprog{margin-top:9px;font-size:13.5px;color:var(--sub);display:flex;gap:10px;flex-wrap:wrap}
+.th-catprog b{display:inline;font-size:14px;color:var(--ink);margin:0}
+.th-bar{height:8px;border-radius:99px;background:var(--line);margin-top:7px;overflow:hidden}
+.th-bar i{display:block;height:100%;border-radius:99px;background:var(--th-ac,#f2c14e)}
+.th-act{display:flex;align-items:center;gap:10px;margin:16px 2px 2px;color:var(--pri);font-weight:800;font-size:15px}
+.th-act:after{content:"";flex:1;height:1px;background:var(--line)}
+.th-acttag{display:inline-block;background:var(--pri-soft);color:var(--pri);border-radius:999px;
+  padding:1px 10px;font-size:12.5px;font-weight:800;margin-left:6px;vertical-align:2px}
 @media (max-width:560px){
   .th-actors{padding:30px 22px 4px}
   .th-bubble{margin:4px 22px 14px}
   .th-bubble .th-en{font-size:18px}
-  .th-grid{grid-template-columns:repeat(auto-fill,minmax(138px,1fr))}
+  .th-grid{grid-template-columns:1fr 1fr}
+  .th-catgrid{grid-template-columns:1fr 1fr}
+  .th-catcard{padding:13px;min-height:128px}
+  .th-catcard b{font-size:16px}
+  .th-card{padding:12px;min-height:112px}
   .th-hero{flex-direction:column;text-align:center}
   .th-stats{justify-content:center}
 }
@@ -11184,160 +11205,554 @@ body[data-anim="off"] .th-actor .arm-wave,body[data-anim="off"] .th-actor .wing{
 </style>
 <script>
 /* ===== 场景对话剧场：原创老师+鹦鹉，场景表演→chant→小测 ===== */
-var TH = { view:'list', id:'', line:0, playing:false, tok:0, timer:0, showZh:true,
+var TH = { view:'list', cat:'', id:'', line:0, playing:false, tok:0, timer:0, showZh:true,
   chantI:-1, chantPlaying:false, chantRate:0, quiz:[], qi:0, qAns:null, qRight:0, built:[], builtIdx:[], beatTimer:0, result:null };
-var THEATRE = [
-{id:'greet',t:'打招呼交朋友',sub:'新朋友见面怎么聊',ic:'👋',bg:'out',sky:'#bfe3ff',sky2:'#eaf7ff',gnd:'#a5dba0',gnd2:'#7cc47c',ac:'#f2c14e',
- words:[['friend','朋友'],['name','名字'],['class','班级'],['music','音乐'],['football','足球'],['happy','开心的']],
- lines:[['A','Hi, Xiaowa! A new friend is here.','嗨，小哇！一位新朋友来了。'],
- ['B',"Hello! What's your name?",'你好！你叫什么名字？'],
- ['A',"My name is Lele. I'm in Class Six.",'我叫乐乐，我在六班。'],
- ['B','Class Six? Great! Do you like music?','六班？太好了！你喜欢音乐吗？'],
- ['A','Yes, and I like football too.','是的，我也喜欢足球。'],
- ['B','Music and football? You are a happy friend!','音乐和足球？你真是个快乐的朋友！']],
- chant:[["Hello, hello, what's your name?",'你好，你好，你叫什么名字？'],
- ['Lele, Lele, that is my name.','乐乐，乐乐，那就是我的名字。'],
- ['Music, football, friends are fun.','音乐、足球，朋友真有趣。'],
- ['Happy, happy, everyone!','大家都开开心心！']]},
-{id:'school',t:'学校的一天',sub:'作业、图书馆和借东西',ic:'🏫',bg:'city',sky:'#cfe8ff',sky2:'#f2f9ff',gnd:'#c9d6c5',gnd2:'#a8bda3',ac:'#3e7cb1',
- words:[['homework','家庭作业'],['library','图书馆'],['lesson','课'],['question','问题'],['ruler','尺子'],['careful','小心的']],
- lines:[['A','Good morning! Is your homework ready?','早上好！你的作业准备好了吗？'],
- ['B','Almost! I left it in the library.','快好了！我把它落在图书馆了。'],
- ['A','Oh no. Our first lesson starts soon.','哦不，我们第一节课马上开始了。'],
- ['B','I have a question. Can I go and get it?','我有个问题。我能去把它拿回来吗？'],
- ['A','Yes, but be careful in the hall.','可以，但在走廊里要小心。'],
- ['B','Thanks! I also need my ruler.','谢谢！我还需要我的尺子。']],
- chant:[['Homework, homework, where are you?','作业，作业，你在哪里？'],
- ['In the library, waiting for you!','在图书馆里等着你！'],
- ['Lesson, question, ruler too.','课、问题，还有尺子。'],
- ['Be careful, and hurry through!','小心一点，快点去吧！']]},
-{id:'food',t:'食物点餐',sub:'看菜单、点吃的喝的',ic:'🍔',bg:'in',sky:'#ffe8c9',sky2:'#fff6e8',gnd:'#e8c39a',gnd2:'#d9a878',ac:'#e4572e',
- words:[['hungry','饿的'],['menu','菜单'],['chicken','鸡肉'],['juice','果汁'],['delicious','美味的'],['bill','账单']],
- lines:[['A',"I'm hungry. Let's look at the menu.",'我饿了，我们看看菜单吧。'],
- ['B','I want chicken and rice, please.','我想要鸡肉和米饭。'],
- ['A','Would you like some juice?','你想喝点果汁吗？'],
- ['B','Yes, orange juice. It is delicious.','好的，橙汁。它很好喝。'],
- ['A','Can we have the bill later?','我们可以稍后再结账吗？'],
- ['B',"Sure. First, let's enjoy lunch!",'当然。先享受午餐吧！']],
- chant:[['Hungry, hungry, look at the menu.','饿了，饿了，看看菜单。'],
- ['Chicken and rice, juice for you.','鸡肉米饭，还有你的果汁。'],
- ['Delicious, delicious, yum yum yum!','美味，美味，真好吃！'],
- ['Bill later — lunch is fun!','账单稍后——午餐真快乐！']]},
-{id:'zoo',t:'去动物园',sub:'大象、长颈鹿和熊猫',ic:'🦒',bg:'out',sky:'#c9f0d8',sky2:'#f0fff4',gnd:'#9ed69a',gnd2:'#6fb56b',ac:'#2fa86b',
- words:[['elephant','大象'],['giraffe','长颈鹿'],['monkey','猴子'],['panda','熊猫'],['bamboo','竹子'],['photo','照片']],
- lines:[['A','Look! The elephant is very big.','看！大象非常大。'],
- ['B','And the giraffe is taller than me!','长颈鹿比我还高！'],
- ['A','The monkey is funny. It is jumping.','猴子很有趣，它正在跳。'],
- ['B','The panda is eating bamboo.','熊猫正在吃竹子。'],
- ['A',"Please don't feed the animals.",'请不要喂动物。'],
- ['B','OK. I will take a photo instead.','好的，我改成拍照片。']],
- chant:[['Elephant big, giraffe tall.','大象大，长颈鹿高。'],
- ['Monkey jumps, panda eats bamboo.','猴子跳，熊猫吃竹子。'],
- ['Photo, photo, one, two, three!','拍照，拍照，一、二、三！'],
- ['Zoo day is fun for you and me!','动物园之日，你我都快乐！']]},
-{id:'weather',t:'天气与穿衣',sub:'晴天雨天带什么',ic:'🌦️',bg:'out',sky:'#bcd9f7',sky2:'#eef6ff',gnd:'#a9cfa4',gnd2:'#83b57e',ac:'#4a90d9',
- words:[['weather','天气'],['sunny','晴朗的'],['rainy','下雨的'],['umbrella','雨伞'],['coat','外套'],['warm','暖和的']],
- lines:[['A',"What's the weather like today?",'今天天气怎么样？'],
- ['B','It is sunny now, but it may be rainy later.','现在是晴天，但稍后可能下雨。'],
- ['A','Then take an umbrella with you.','那就带一把伞吧。'],
- ['B','Should I wear a coat too?','我还要穿外套吗？'],
- ['A','Yes. A coat will keep you warm.','要的，外套能让你暖和。'],
- ['B','Sunny, rainy, coat and umbrella. Got it!','晴天、雨天、外套和伞。记住了！']],
- chant:[['Sunny, sunny, what a day!','晴天，晴天，好天气！'],
- ['Rainy, rainy, clouds are grey.','雨天，雨天，云是灰的。'],
- ['Umbrella up, coat on tight.','撑起伞，穿好外套。'],
- ['Warm and dry, we feel all right!','暖和又干爽，感觉真好！']]},
-{id:'family',t:'家庭周末',sub:'野餐和一起玩',ic:'🧺',bg:'out',sky:'#ffe3ec',sky2:'#fff5f8',gnd:'#b5e0a8',gnd2:'#8cc97f',ac:'#c2255c',
- words:[['family','家庭'],['weekend','周末'],['picnic','野餐'],['garden','花园'],['cook','做饭'],['together','一起']],
- lines:[['A','What will your family do this weekend?','你家这周末打算做什么？'],
- ['B','We will have a picnic in the garden.','我们要在花园里野餐。'],
- ['A','Who will cook the food?','谁来做食物呢？'],
- ['B','Mum will cook, and Dad will take photos.','妈妈做饭，爸爸拍照。'],
- ['A','That sounds great. Can I join you?','听起来很棒。我能加入吗？'],
- ['B','Of course! We can play together.','当然可以！我们可以一起玩。']],
- chant:[['Weekend, weekend, family time!','周末，周末，家庭时光！'],
- ['Picnic in the garden, food is fine.','花园野餐，食物真香。'],
- ['Mum can cook, Dad takes a photo.','妈妈做饭，爸爸拍照。'],
- ['Together, together, here we go!','一起，一起，出发啦！']]},
-{id:'sport',t:'运动与健康',sub:'累了怎么办',ic:'⚽',bg:'out',sky:'#d3f2ff',sky2:'#f2fcff',gnd:'#8fd694',gnd2:'#63b96e',ac:'#15803d',
- words:[['tired','累的'],['water','水'],['exercise','运动'],['healthy','健康的'],['strong','强壮的'],['sleep','睡觉']],
- lines:[['A','You look tired today.','你今天看起来很累。'],
- ['B','I played football for two hours.','我踢了两个小时足球。'],
- ['A','Drink some water and rest.','喝点水，休息一下。'],
- ['B','Exercise is healthy, right?','运动对健康有益，对吗？'],
- ['A','Yes, but sleep early and stay strong.','对，但要早点睡，保持强壮。'],
- ['B','Water, rest and sleep. I feel better now.','水、休息和睡觉。我现在好多了。']],
- chant:[['Run and jump, exercise every day.','跑一跑，跳一跳，天天运动。'],
- ['Drink some water, feel OK.','喝点水，感觉不错。'],
- ['Healthy, strong, sleep at night.','健康强壮，晚上睡觉。'],
- ['Tired no more, we feel bright!','不再疲倦，精神焕发！']]},
-{id:'shop',t:'购物问价',sub:'多少钱、试一试',ic:'🛒',bg:'city',sky:'#e6ddff',sky2:'#f7f3ff',gnd:'#d8d2e8',gnd2:'#bdb3d9',ac:'#6d28d9',
- words:[['shirt','衬衫'],['price','价格'],['expensive','贵的'],['cheap','便宜的'],['size','尺码'],['try','试']],
- lines:[['A','Excuse me, how much is this shirt?','打扰一下，这件衬衫多少钱？'],
- ['B','The price is eighty yuan.','价格是八十元。'],
- ['A',"That's a little expensive.",'有点贵。'],
- ['B','This blue one is cheap and nice.','这件蓝色的便宜又好看。'],
- ['A','What size is it?','它是什么尺码？'],
- ['B','Medium. You can try it on.','中码。你可以试穿一下。']],
- chant:[['Shirt, shirt, how much is it?','衬衫，衬衫，多少钱？'],
- ['Price high? No, cheap is it!','价格高？不，它很便宜！'],
- ['Size medium, try it on.','中码，试穿一下。'],
- ['Expensive no — this one is fun!','不要贵的——这件正好！']]},
-{id:'directions',t:'问路出行',sub:'直走、左转、看地图',ic:'🗺️',bg:'city',sky:'#cfe8ff',sky2:'#f2f9ff',gnd:'#cfd8dc',gnd2:'#aebec4',ac:'#0369a1',
- words:[['museum','博物馆'],['straight','直的'],['left','左边'],['bus','公交车'],['station','车站'],['map','地图']],
- lines:[['A','Excuse me, where is the museum?','打扰一下，博物馆在哪里？'],
- ['B','Go straight and turn left.','直走，然后左转。'],
- ['A','Is it near the bus station?','它在公交车站附近吗？'],
- ['B','Yes. It is next to the station.','是的，就在车站旁边。'],
- ['A','Let me check the map.','让我看一下地图。'],
- ['B','Good idea. The museum is here.','好主意，博物馆就在这里。']],
- chant:[['Straight, straight, then turn left.','直走，直走，然后左转。'],
- ['Bus station, museum next.','公交车站，博物馆就在旁边。'],
- ['Map in hand, we know the way.','地图在手，我们认识路。'],
- ['Here we are — hooray, hooray!','我们到了——太棒啦！']]},
-{id:'plan',t:'时间与计划',sub:'先做作业再玩',ic:'⏰',bg:'in',sky:'#fff0d6',sky2:'#fffaf0',gnd:'#ecd9b8',gnd2:'#dcbf92',ac:'#e85d04',
- words:[['plan','计划'],['tomorrow','明天'],['morning','早上'],['homework','家庭作业'],['clock','时钟'],['finish','完成']],
- lines:[['A',"What's your plan for tomorrow?",'你明天的计划是什么？'],
- ['B','I will get up early in the morning.','我早上会早起。'],
- ['A','What time will you start homework?','你几点开始做作业？'],
- ['B','At nine. Look at the clock!','九点。看时钟！'],
- ['A','Finish homework first, then play.','先完成作业，然后再玩。'],
- ['B','Good plan. I will finish it on time.','好计划，我会按时完成的。']],
- chant:[['Plan, plan, plan for tomorrow.','计划，计划，明天的计划。'],
- ['Morning early, no more sorrow.','早上早起，不再发愁。'],
- ['Clock says nine, homework time.','时钟指向九点，作业时间到。'],
- ['Finish first, then play fine!','先完成，再开心地玩！']]},
-{id:'dream',t:'爱好与梦想',sub:'将来想做什么',ic:'🌟',bg:'out',sky:'#e3e0ff',sky2:'#f6f4ff',gnd:'#b8dcb0',gnd2:'#93c48a',ac:'#7c5cd6',
- words:[['dream','梦想'],['doctor','医生'],['future','将来'],['music','音乐'],['draw','画画'],['practice','练习']],
- lines:[['A','What is your dream, Xiaowa?','小哇，你的梦想是什么？'],
- ['B','I want to be a doctor in the future.','我将来想当一名医生。'],
- ['A','I love music and I can draw well.','我喜欢音乐，画画也很好。'],
- ['B','Do you practice every day?','你每天都练习吗？'],
- ['A','Yes. Practice makes me better.','是的，练习让我进步。'],
- ['B',"Let's work for our dreams together!",'让我们一起为梦想努力吧！']],
- chant:[['Dream, dream, dream big and bright.','梦想，梦想，梦想远大明亮。'],
- ['Doctor, music, draw with light.','医生、音乐、用光画画。'],
- ['Practice, practice, every day.','练习，练习，每一天。'],
- ['Future dreams are on the way!','未来的梦想正在路上！']]},
-{id:'doctor',t:'看病与帮忙',sub:'头痛发烧怎么办',ic:'🏥',bg:'in',sky:'#dff5f0',sky2:'#f4fffc',gnd:'#c4e3da',gnd2:'#9fcabd',ac:'#0f766e',
- words:[['sick','生病的'],['headache','头痛'],['fever','发烧'],['medicine','药'],['rest','休息'],['help','帮助']],
- lines:[['A',"You look sick. What's wrong?",'你看起来不舒服。怎么了？'],
- ['B','I have a headache and a fever.','我头痛，还发烧。'],
- ['A','You should take some medicine.','你应该吃点药。'],
- ['B','Do I need to rest at home?','我需要在家休息吗？'],
- ['A','Yes. Drink water and rest well.','是的，喝水，好好休息。'],
- ['B','Thank you for your help, Doctor Lele.','谢谢你的帮助，乐乐医生。']],
- chant:[['Headache, fever, feeling sick.','头痛、发烧，感觉不舒服。'],
- ['Medicine, water, rest is quick.','吃药、喝水，休息来得快。'],
- ['Help, help, friends are near.','帮助，帮助，朋友在身边。'],
- ['Feel better soon, my dear!','祝你早日康复，亲爱的！']]}
+var THEATRE_CATS = [
+{id:'daily',t:'日常交际',sub:'打招呼、介绍、天气和计划',ic:'💬',ac:'#f2c14e'},
+{id:'school',t:'学校学习',sub:'课堂、图书馆、作业考试',ic:'🏫',ac:'#3e7cb1'},
+{id:'foodshop',t:'吃喝购物',sub:'点餐、超市、买衣服、做饭',ic:'🍔',ac:'#e4572e'},
+{id:'travel',t:'出行游玩',sub:'问路、公交地铁、动物园、旅行',ic:'🗺️',ac:'#0369a1'},
+{id:'health',t:'健康运动',sub:'比赛、看病、好习惯、安全',ic:'⚽',ac:'#15803d'},
+{id:'family',t:'家庭梦想',sub:'周末、家务、爱好、职业梦想',ic:'🌟',ac:'#7c5cd6'}];
+var THEATRE_PART1 = [
+{id:'greet',cat:'daily',t:'打招呼交朋友',sub:'新同学有点紧张，一句你好打开话匣子',ic:'👋',bg:'out',sky:'#bfe7ff',sky2:'#e8f7ff',gnd:'#8ed081',gnd2:'#5da854',ac:'#2b8a3e',
+words:[['hello','你好'],['friend','朋友'],['name','名字'],['nice','美好的；友善的'],['meet','遇见；结识'],['new','新的'],['welcome','欢迎'],['together','一起']],
+lines:[
+['A','Hello! I am Lele. Are you new here?','你好！我是阿乐。你是新来的吗？'],
+['B','Hello, Lele. Yes, I am Xiaowa, and this is my first day.','你好，阿乐。是的，我是小哇，今天是我第一天来。'],
+['A','Welcome to our class, Xiaowa. It is nice to meet you.','欢迎来到我们班，小哇。很高兴认识你。'],
+['B','Nice to meet you too, but I do not know anyone here.','我也很高兴认识你，可我在这里谁都不认识。'],
+['A','Do not worry. My name is easy, and now you know one friend.','别担心。我的名字很好记，而且你现在已经认识一个朋友了。'],
+['B','One friend is good, but what if I forget your name?','有一个朋友很好，可我要是忘了你的名字怎么办？'],
+['A','Then say hello and ask me again. I will not fly away.','那就打个招呼再问我一次。我不会飞走的。'],
+['B','Ha! Parrots can fly, but I will stay and play with you.','哈！鹦鹉会飞，不过我会留下来和你一起玩。'],
+['A','Great! We can read and play together after class.','太好了！下课后我们可以一起读书、一起玩。'],
+['B','Can we also eat lunch together? I brought two apples.','我们也能一起吃午饭吗？我带了两个苹果。'],
+['A','Of course. A new friend and an apple make a nice day.','当然可以。一个新朋友加一个苹果，就是美好的一天。'],
+['B','Then hello again, friend. Today is not scary at all!','那再说一次你好吧，朋友。今天一点都不可怕！']],
+chant:[['Hello, hello, what is your name?','你好，你好，你叫什么名字？'],['Nice to meet you, let us play a game.','很高兴认识你，让我们玩个游戏。'],['Welcome, welcome, you are new.','欢迎，欢迎，你是新来的。'],['A friend like me is here for you.','像我这样的朋友就在你身边。'],['Together, together, laugh and play.','一起，一起，笑着玩耍。'],['Hello, friend, have a nice day!','你好，朋友，祝你有美好的一天！']],
+reply:['What is your name?','你叫什么名字？','My name is Xiaowa. Nice to meet you.',['I am fine, thank you.','It is sunny today.','I like apples very much.']],
+fill:['It is nice to ___ you.','meet',['hello','welcome','together'],'很高兴认识你。']},
+
+{id:'introduce-family',cat:'daily',t:'介绍家人和朋友',sub:'一张全家福，认错人闹出小笑话',ic:'👨‍👩‍👧‍👦',bg:'in',sky:'#ffe8cc',sky2:'#fff4e0',gnd:'#e6c39a',gnd2:'#c79a63',ac:'#e8590c',
+words:[['father','父亲；爸爸'],['mother','母亲；妈妈'],['brother','兄弟；哥哥；弟弟'],['sister','姐妹；姐姐；妹妹'],['friend','朋友'],['photo','照片'],['funny','有趣的；好笑的'],['kind','友善的；体贴的']],
+lines:[
+['A','Xiaowa, is this a photo of your family?','小哇，这是你家人的照片吗？'],
+['B','Yes. This tall man is my father, and he is a cook.','是的。这个高个子男人是我爸爸，他是一名厨师。'],
+['A','And the woman with the big smile is your mother, right?','那个笑得很灿烂的女士是你妈妈，对吗？'],
+['B','Right. My mother is kind, but she cannot cook like my father.','对。我妈妈很体贴，不过她做饭不如我爸爸。'],
+['A','Who is the boy with the funny hat? Your brother?','戴着好笑帽子的男孩是谁？是你哥哥吗？'],
+['B','No, that is my sister! She loves funny hats.','不，那是我姐姐！她喜欢好笑的帽子。'],
+['A','Sorry! Then where is your brother in the photo?','对不起！那你哥哥在照片的哪里？'],
+['B','He is behind my father. You can only see one eye.','他在我爸爸身后。你只能看到他一只眼睛。'],
+['A','Ha! And who is the girl next to your sister?','哈！你姐姐旁边的女孩又是谁？'],
+['B','She is my best friend. She is almost family now.','她是我最好的朋友。她现在几乎就是家人了。'],
+['A','Your family looks happy, and your friend looks kind too.','你的家人看起来很开心，你的朋友看起来也很友善。'],
+['B','Next time, come to dinner. My father will cook for you.','下次来吃晚饭吧。我爸爸会给你做饭。']],
+chant:[['Father, mother, brother, sister too,','爸爸、妈妈、哥哥、姐姐都在，'],['In this photo, I smile at you.','在这张照片里，我对你微笑。'],['My friend is kind and funny too,','我的朋友既友善又有趣，'],['She makes me laugh the whole day through.','她让我一整天都笑个不停。'],['Family and friends, side by side,','家人和朋友，肩并着肩，'],['Love is something we cannot hide.','爱是藏不住的东西。']],
+reply:['Who is the woman in the photo?','照片里的女士是谁？','She is my mother.',['She is in the library.','It is a funny hat.','I like this photo.']],
+fill:['This is a ___ of my family.','photo',['father','sister','friend'],'这是我家人的一张照片。']},
+
+{id:'weather',cat:'daily',t:'谈天气与穿衣',sub:'早上晴天下午下雨，伞还被风吹翻了',ic:'🌦️',bg:'city',sky:'#a5d8ff',sky2:'#e7f5ff',gnd:'#adb5bd',gnd2:'#868e96',ac:'#1971c2',
+words:[['weather','天气'],['sunny','晴朗的'],['rainy','下雨的'],['windy','有风的'],['cold','寒冷的'],['warm','温暖的'],['coat','外套；大衣'],['umbrella','雨伞']],
+lines:[
+['A','What is the weather like today, Xiaowa?','小哇，今天天气怎么样？'],
+['B','It is sunny and warm. I do not need a coat.','今天晴朗又温暖。我不需要外套。'],
+['A','Look at those black clouds. It may rain this afternoon.','看那些乌云。今天下午可能会下雨。'],
+['B','Really? The sun is so big. I will leave my umbrella at home.','真的吗？太阳这么大。我要把伞留在家里。'],
+['A','Take the umbrella, just in case. Weather can change fast.','带上伞吧，以防万一。天气变化很快的。'],
+['B','All right, but I still will not wear a coat.','好吧，不过我还是不穿外套。'],
+['A','Oh no, it is rainy and windy now. Open your umbrella!','哦不，现在下雨又刮风。打开你的伞！'],
+['B','Help! The wind turned my umbrella into a bowl!','救命！风把我的伞吹成了一个碗！'],
+['A','Stand behind me. My coat is big and warm.','站到我身后来。我的外套又大又暖和。'],
+['B','Thank you. You were right about the weather.','谢谢你。你对天气的判断是对的。'],
+['A','Next time, check the sky before you go out.','下次出门前，先看看天空。'],
+['B','And always listen to a friend with a big coat!','还要永远听穿大外套的朋友的话！']],
+chant:[['Sunny, sunny, warm and bright,','晴天，晴天，温暖又明亮，'],['Rainy, rainy, clouds take flight.','雨天，雨天，乌云飞过来。'],['Windy, windy, hold on tight,','刮风，刮风，抓紧一点，'],['My umbrella wants to fly like a kite!','我的伞想像风筝一样飞！'],['Cold outside? Wear your coat.','外面冷吗？穿上你的外套。'],['Check the weather, that is my note!','查看天气，这就是我的提醒！']],
+reply:['What is the weather like today?','今天天气怎么样？','It is sunny and warm.',['I wear a coat every day.','My umbrella is blue.','I go to school by bus.']],
+fill:['It is rainy. Take your ___.','umbrella',['weather','coat','sunny'],'下雨了。带上你的伞。']},
+
+{id:'day-plan',cat:'daily',t:'时间与一天计划',sub:'计划排得太满，差点忘了吃早饭',ic:'🕐',bg:'in',sky:'#d3f9d8',sky2:'#ebfbee',gnd:'#e6c39a',gnd2:'#c79a63',ac:'#2f9e44',
+words:[['plan','计划'],['time','时间'],['morning','早晨；上午'],['afternoon','下午'],['evening','傍晚；晚上'],['tomorrow','明天'],['breakfast','早餐'],['play','玩；玩耍']],
+lines:[
+['A','Xiaowa, do you have a plan for tomorrow?','小哇，你明天有计划吗？'],
+['B','Yes! In the morning, I will read, write and run.','有！上午我要读书、写字，还要跑步。'],
+['A','What time will you have breakfast?','你什么时间吃早餐？'],
+['B','Breakfast? Oh no, I forgot breakfast in my plan!','早餐？哦不，我的计划里忘了早餐！'],
+['A','A good plan starts with food, not running.','一个好计划应该从吃饭开始，而不是跑步。'],
+['B','You are right. Breakfast first, then reading in the morning.','你说得对。先吃早餐，然后上午读书。'],
+['A','And what about the afternoon?','那下午呢？'],
+['B','In the afternoon, I will do my homework and play football.','下午我会做作业，然后踢足球。'],
+['A','Homework before play. That is a smart plan.','先作业后玩耍。这是个聪明的计划。'],
+['B','In the evening, I will read a story and go to bed early.','晚上我会读一个故事，然后早点睡觉。'],
+['A','Now your day has time for study, play and rest.','现在你的一天有学习、玩耍和休息的时间了。'],
+['B','Tomorrow will be busy, but my stomach will be happy!','明天会很忙，但我的肚子会很开心！']],
+chant:[['Morning, morning, breakfast time,','早晨，早晨，早餐时间到，'],['Eat some bread and feel fine.','吃点面包，感觉很好。'],['Afternoon is time to play,','下午是玩耍的时间，'],['After homework, hip hooray!','做完作业，万岁！'],['Evening comes, read and rest,','傍晚来了，读书休息，'],['A good plan tomorrow is best!','明天有个好计划最好！']],
+reply:['What is your plan for tomorrow?','你明天的计划是什么？','I will read in the morning and play in the afternoon.',['It is seven o\'clock now.','I had bread for breakfast.','Tomorrow is Sunday.']],
+fill:['We will play football in the ___.','afternoon',['breakfast','plan','tomorrow'],'我们下午会踢足球。']},
+
+{id:'school',cat:'school',t:'学校的一天',sub:'课程表看反了，差点走错教室',ic:'🏫',bg:'city',sky:'#ffe3e3',sky2:'#fff5f5',gnd:'#ced4da',gnd2:'#adb5bd',ac:'#e03131',
+words:[['school','学校'],['teacher','老师'],['class','班级；课'],['lesson','一节课'],['subject','科目'],['English','英语'],['music','音乐'],['library','图书馆']],
+lines:[
+['A','Good morning, Xiaowa. Are you ready for school?','早上好，小哇。你准备好去学校了吗？'],
+['B','Yes! Our first lesson is music today. I love singing.','准备好了！我们今天第一节课是音乐。我喜欢唱歌。'],
+['A','Wait, look at the timetable again. English is first.','等一下，再看看课程表。第一节是英语。'],
+['B','Oh no, I read it from the bottom. Silly me!','哦不，我从下面往上看了。我真傻！'],
+['A','It happens. Our English teacher is waiting in the classroom.','没关系。我们的英语老师正在教室里等着。'],
+['B','English is my favourite subject, but music is fun too.','英语是我最喜欢的科目，不过音乐也很有趣。'],
+['A','After English, we have a music lesson with our class.','英语课后，我们全班有一节音乐课。'],
+['B','Great! At lunch, can we go to the library?','太好了！午饭时我们能去图书馆吗？'],
+['A','Yes, but do not take your homework to the library again.','可以，但别再把作业带到图书馆去了。'],
+['B','Last time I left it there, and our teacher was not happy.','上次我把作业落在那里，老师很不高兴。'],
+['A','This time, put it in your bag before lunch.','这次午饭前把作业放进书包。'],
+['B','Good idea. A busy school day needs a good plan!','好主意。忙碌的学校生活需要一个好计划！']],
+chant:[['School, school, here we go,','学校，学校，我们出发啦，'],['English first, now I know.','先上英语，现在我知道了。'],['Music lesson, sing out loud,','音乐课，大声唱，'],['Our class is happy and proud.','我们班开心又自豪。'],['Library books and a teacher kind,','图书馆的书和友善的老师，'],['A school day is fun for the mind!','在学校的一天让头脑快乐！']],
+reply:['What is your favourite subject?','你最喜欢的科目是什么？','English is my favourite subject.',['Our teacher is in the classroom.','The library is near our school.','I go to school at seven.']],
+fill:['Our first ___ is English today.','lesson',['library','teacher','music'],'我们今天第一节课是英语。']},
+
+{id:'library',cat:'school',t:'图书馆借书',sub:'借书卡不见了，原来夹在书里',ic:'📚',bg:'in',sky:'#e5dbff',sky2:'#f3f0ff',gnd:'#d0bfff',gnd2:'#b197fc',ac:'#6741d9',
+words:[['library','图书馆'],['book','书'],['borrow','借（入）'],['read','读；阅读'],['quiet','安静的'],['card','卡片'],['return','归还；返回'],['dictionary','词典']],
+lines:[
+['A','Shh, Xiaowa. We must be quiet in the library.','嘘，小哇。我们在图书馆里必须安静。'],
+['B','Sorry. I want to borrow a book about animals.','对不起。我想借一本关于动物的书。'],
+['A','Here is a good book. Do you have your library card?','这儿有一本好书。你带借书卡了吗？'],
+['B','My card? Oh no, I cannot find it in my bag.','我的卡？哦不，我在书包里找不到它。'],
+['A','Think. When did you use it last time?','想一想。你上次用它是什么时候？'],
+['B','I used it to borrow a dictionary last week.','上周我用它借了一本词典。'],
+['A','Did you return the dictionary to the library?','你把词典还给图书馆了吗？'],
+['B','Yes, this morning. Wait, maybe my card is inside it!','是的，今天早上还的。等一下，也许我的卡夹在里面！'],
+['A','Let us ask the teacher at the desk. Quietly, please.','我们去问问服务台的老师吧。请小声一点。'],
+['B','Look! My card is in the dictionary. What a surprise!','看！我的卡在词典里。真是个惊喜！'],
+['A','Now you can borrow your animal book and read it at home.','现在你可以借你的动物书，回家读了。'],
+['B','And I will keep my card in my bag, not in a book!','而且我会把卡放在书包里，不夹在书里！']],
+chant:[['Library, library, quiet please,','图书馆，图书馆，请安静，'],['Borrow a book with care and ease.','小心又轻松地借一本书。'],['Read about animals, read about trees,','读关于动物的，读关于树的，'],['A dictionary helps words like these.','词典能帮我理解这样的词。'],['Return the book, keep your card,','把书还回去，保管好你的卡，'],['Reading every day is not hard!','每天读书并不难！']],
+reply:['Can I borrow this book?','我能借这本书吗？','Yes, please show me your library card.',['The book is about animals.','I read books every evening.','The library is very quiet.']],
+fill:['Please be ___ in the library.','quiet',['borrow','return','read'],'请在图书馆里保持安静。']},
+
+{id:'classroom-ask',cat:'school',t:'课堂上提问',sub:'听不懂别怕，举手问清楚',ic:'🙋',bg:'in',sky:'#fff3bf',sky2:'#fff9db',gnd:'#ffe8a3',gnd2:'#f2c94c',ac:'#f08c00',
+words:[['understand','理解；懂'],['sentence','句子'],['slowly','慢慢地'],['listen','听'],['write','写'],['hand','手'],['lesson','一节课'],['blackboard','黑板']],
+lines:[
+['A','Today we will learn a new sentence. Look at the blackboard.','今天我们要学一个新句子。看黑板。'],
+['B','Sorry, Lele. I do not understand this sentence.','对不起，阿乐。我不懂这个句子。'],
+['A','Good question, Xiaowa. Always put up your hand and ask.','问得好，小哇。要举手提问。'],
+['B','Can you read it slowly, please?','你能慢慢地读一遍吗？'],
+['A','Of course. Listen carefully: I can swim like a fish.','当然。仔细听：我能像鱼一样游泳。'],
+['B','Like a fish? But I am a parrot. I can fly like a bird!','像鱼一样？可我是鹦鹉。我能像鸟一样飞！'],
+['A','Ha! Now you understand. Like means in the same way.','哈！现在你懂了。like 的意思是“像……一样”。'],
+['B','Can I write my own sentence in my notebook?','我能在笔记本上写我自己的句子吗？'],
+['A','Yes. Write slowly and check every word.','可以。慢慢写，检查每个单词。'],
+['B','Look: I can sing like a star. Is that right?','看：我能像明星一样唱歌。对吗？'],
+['A','Perfect! Asking questions helps you learn in every lesson.','太棒了！提问能帮助你在每节课上学习。'],
+['B','Next time I do not understand, my hand will go up fast!','下次我不懂的时候，我的手会举得很快！']],
+chant:[['Listen, listen, look and see,','听一听，听一听，看一看，'],['A sentence on the blackboard for me.','黑板上有一个给我的句子。'],['Slowly, slowly, write it down,','慢慢地，慢慢地，把它写下来，'],['Put your hand up, do not frown.','举起你的手，不要皱眉。'],['Understand it, lesson done,','理解它，这节课就完成了，'],['Asking questions is number one!','提问是最重要的！']],
+reply:['Do you understand this sentence?','你懂这个句子吗？','Not yet. Can you read it slowly, please?',['I write in my notebook every day.','The blackboard is very big.','Our lesson starts at eight.']],
+fill:['Please read the sentence ___.','slowly',['hand','lesson','blackboard'],'请慢慢地读这个句子。']},
+
+{id:'homework-exam',cat:'school',t:'作业与考试',sub:'考试前别慌，检查一遍少出错',ic:'✏️',bg:'in',sky:'#d0ebff',sky2:'#e7f5ff',gnd:'#a5d8ff',gnd2:'#74c0fc',ac:'#1864ab',
+words:[['careful','仔细的；小心的'],['study','学习'],['review','复习'],['mistake','错误'],['correct','正确的'],['paper','试卷；纸'],['time','时间'],['practice','练习']],
+lines:[
+['A','Xiaowa, we have an English test tomorrow. Are you ready?','小哇，我们明天有英语考试。你准备好了吗？'],
+['B','Not really. I did my homework fast and made a mistake.','还没。我作业做得太快，犯了一个错误。'],
+['A','Let us review your homework together tonight.','今晚我们一起复习你的作业吧。'],
+['B','Good idea. I need more practice with new words.','好主意。我需要多练习新单词。'],
+['A','Study a little every day, not all in one night.','每天学一点，不要全挤在一个晚上。'],
+['B','But what if I write a wrong answer on the paper?','可我要是把错误答案写在试卷上怎么办？'],
+['A','Be careful, and check your paper before you finish.','仔细一点，交卷前检查你的试卷。'],
+['B','Check every question? That takes a lot of time.','检查每一道题？那要花很多时间。'],
+['A','Five minutes of checking can fix a silly mistake.','花五分钟检查能改掉一个粗心的错误。'],
+['B','You are right. Fast is not always correct.','你说得对。快并不总是对的。'],
+['A','Now practice these words, then rest early tonight.','现在练习这些单词，然后今晚早点休息。'],
+['B','Tomorrow I will be careful, calm and ready!','明天我会仔细、冷静、准备充分！']],
+chant:[['Study, study, every day,','学习，学习，每一天，'],['Review your words in a happy way.','用快乐的方式复习单词。'],['Practice, practice, take your time,','练习，练习，不着急，'],['Check your paper line by line.','一行一行检查你的试卷。'],['A mistake is not the end,','犯错误不是终点，'],['Be careful, correct it, my friend!','仔细一点，改正它，我的朋友！']],
+reply:['How can I do well in the test?','我怎样才能考好？','Study every day and check your paper carefully.',['The test is tomorrow morning.','I like English very much.','My paper is on the desk.']],
+fill:['Be ___ and check your paper.','careful',['correct','paper','time'],'仔细一点，检查你的试卷。']}
 ];
+
+/* 核心词对齐统计（两版词库 /tmp/words-pds.json 与 /tmp/words-zk.json 都有的词）：
+   greet 8/8, introduce-family 8/8, weather 8/8, day-plan 8/8,
+   school 8/8, library 8/8, classroom-ask 8/8, homework-exam 8/8 */
+var THEATRE_PART2 = [
+{id:'restaurant',cat:'foodshop',t:'餐厅点餐',sub:'看菜单点餐，辣面小插曲',ic:'🍜',bg:'in',sky:'#ffe8c9',sky2:'#fff6e8',gnd:'#e8c39a',gnd2:'#d9a878',ac:'#e4572e',
+ words:[['hungry','饿的'],['menu','菜单'],['waiter','服务员'],['soup','汤'],['spicy','辣的'],['noodles','面条'],['delicious','美味的'],['bill','账单']],
+ lines:[
+  ['A','Xiaowa, I am so hungry. My stomach is singing a song.','小哇，我好饿。我的肚子都在唱歌了。'],
+  ['B','Then let\'s read the menu first, Lele. No song, just food.','那我们先看菜单吧，阿乐。别唱歌了，先吃饭。'],
+  ['A','I want tomato soup. What about you?','我想喝番茄汤。你呢？'],
+  ['B','Chicken noodles for me, please. Not spicy — I am a bird, not a dragon.','我要鸡肉面。不要辣的——我是只鸟，不是喷火龙。'],
+  ['A','Waiter, could we have tomato soup, chicken noodles and two glasses of juice, please?','服务员，请给我们来一份番茄汤、一碗鸡肉面和两杯果汁好吗？'],
+  ['B','Wait, Lele. My noodles look very red. Are they spicy?','等一下，阿乐。我的面看起来很红。是辣的吗？'],
+  ['A','Taste a little first, and be careful — my soup is very hot too.','先尝一小口，小心点——我的汤也很烫。'],
+  ['B','Oops! They are spicy! My beak is on fire!','哎呀！是辣的！我的喙都要着火了！'],
+  ['A','Drink some water, Xiaowa. Waiter, could you change these noodles, please?','喝点水，小哇。服务员，能帮我们换一碗面吗？'],
+  ['B','Thank you! The new noodles are here, and they smell great.','谢谢！新面条来了，闻起来很香。'],
+  ['A','Eat slowly now. How do they taste?','现在慢慢吃。味道怎么样？'],
+  ['B','Delicious! My stomach stopped singing. Could we have the bill, please?','真好吃！我的肚子不唱歌了。请把账单拿来好吗？']],
+ chant:[
+  ['I\'m hungry, read the menu,','我饿了，看菜单，'],
+  ['Soup and noodles, hot and new.','汤和面条，热乎乎。'],
+  ['Not too spicy, please, please, please,','不要太辣，拜托拜托，'],
+  ['Delicious food puts me at ease.','美味的食物让我好舒服。'],
+  ['Waiter, waiter, bring the bill,','服务员，服务员，拿账单来，'],
+  ['Happy stomach, quiet and still.','肚子开心了，安安静静。']],
+ reply:['What would you like to eat?','你想吃什么？','I\'d like chicken noodles, please.',['I go to school by bus.','It is sunny today.','My favourite colour is blue.']],
+ fill:['Could we have the ___, please? We want to pay now.','bill',['menu','soup','noodles'],'请把___拿来好吗？我们想现在结账。']},
+{id:'supermarket',cat:'foodshop',t:'超市购物',sub:'买面包牛奶，袋子有点重',ic:'🛒',bg:'in',sky:'#dff3e4',sky2:'#f4fff6',gnd:'#cfe3d0',gnd2:'#a9c8ae',ac:'#2e9e5b',
+ words:[['supermarket','超市'],['fresh','新鲜的'],['vegetable','蔬菜'],['bread','面包'],['milk','牛奶'],['price','价格'],['heavy','重的'],['buy','买']],
+ lines:[
+  ['A','Xiaowa, we need to buy food at the supermarket today.','小哇，我们今天要去超市买食物。'],
+  ['B','I have our list. Bread, milk and fresh vegetables, right?','我带着清单。面包、牛奶和新鲜蔬菜，对吗？'],
+  ['A','Yes. Let\'s find the bread first. It is near the door.','对。先找面包吧，就在门边。'],
+  ['B','I see it! This bread smells good, and the price is low.','我看见了！这面包闻起来很香，价格也不贵。'],
+  ['A','Great. Now get two bottles of milk, please.','太好了。现在拿两瓶牛奶吧。'],
+  ['B','Oh no, the milk is heavy. My wings are too small!','哎呀，牛奶好重。我的翅膀太小了！'],
+  ['A','Don\'t worry. I will carry the milk, and you take the vegetables.','别担心。我来拿牛奶，你拿蔬菜。'],
+  ['B','These vegetables look fresh. Are the carrots cheap today?','这些蔬菜看起来很新鲜。胡萝卜今天便宜吗？'],
+  ['A','Yes, they are. Put six carrots in the bag, please.','是的。请把六根胡萝卜放进袋子里。'],
+  ['B','Wait! We forgot the eggs. They are on the list too.','等一下！我们忘了鸡蛋。清单上也有鸡蛋。'],
+  ['A','Good catch, Xiaowa. Let\'s buy the eggs, then pay over there.','多亏你提醒，小哇。买了鸡蛋，我们就去那边结账。'],
+  ['B','Perfect. Shopping done, and my wings are still happy!','太好了。购物完成，我的翅膀还很开心！']],
+ chant:[
+  ['Fresh vegetables, bread and milk,','新鲜蔬菜、面包和牛奶，'],
+  ['Buy them all, quick, quick, quick!','全都买下，快快快！'],
+  ['Check the price, is it low?','看看价格，便宜吗？'],
+  ['Heavy bags? Take it slow.','袋子太重？慢慢来。'],
+  ['Supermarket, here we go!','超市，我们出发啦！']],
+ reply:['How much is the bread?','这面包多少钱？','It is ten yuan.',['I like playing football.','She is my sister.','We get up at seven.']],
+ fill:['We need a bottle of ___ for breakfast.','milk',['bread','vegetable','supermarket'],'我们早餐需要一瓶___。']},
+{id:'clothes',cat:'foodshop',t:'买衣服问价',sub:'试衬衫，尺码和价格',ic:'👕',bg:'in',sky:'#ffe3ec',sky2:'#fff5f8',gnd:'#e8c9d8',gnd2:'#d3a6bf',ac:'#c2255c',
+ words:[['shirt','衬衫'],['colour','颜色'],['size','尺码'],['small','小的'],['fit','合身'],['price','价格'],['cheap','便宜的'],['long','长的']],
+ lines:[
+  ['A','Xiaowa, I need a new shirt for school photos tomorrow.','小哇，明天学校拍照，我需要一件新衬衫。'],
+  ['B','This blue shirt looks nice. Do you like the colour?','这件蓝衬衫看起来不错。你喜欢这个颜色吗？'],
+  ['A','Yes, blue is my favourite. Can I try it on, please?','喜欢，蓝色是我最喜欢的。我能试穿一下吗？'],
+  ['B','Sure. The changing room is over there, next to the jackets.','当然。试衣间在那边，就在夹克旁边。'],
+  ['A','Hmm, this shirt is too small. I cannot move my arms!','嗯，这件衬衫太小了。我的胳膊都动不了了！'],
+  ['B','You look like a penguin, Lele. Try a bigger size.','你看起来像只企鹅，阿乐。试试大一号的尺码吧。'],
+  ['A','This one fits well. How much is it?','这件很合身。多少钱？'],
+  ['B','The price is ninety yuan. It is not very cheap.','价格是九十元。不太便宜。'],
+  ['A','Oh no. I only have eighty yuan with me.','哎呀。我只带了八十元。'],
+  ['B','Wait, this shirt in the same colour is only seventy yuan.','等一下，这件同颜色的衬衫只要七十元。'],
+  ['A','Great. The sleeves are a little long, but it fits well. I will take it.','太好了。袖子有点长，但很合身。我就买这件。'],
+  ['B','Perfect! Tomorrow you can smile, not waddle like a penguin.','太棒了！明天你可以微笑拍照，不用像企鹅一样摇摆了。']],
+ chant:[
+  ['Blue shirt, nice colour,','蓝衬衫，颜色真好看，'],
+  ['Try the size, try another.','试试尺码，再试一件。'],
+  ['Too small? It doesn\'t fit.','太小了？不合身。'],
+  ['Bigger, better, this is it!','大一点，好多了，就是它！'],
+  ['Cheap and cool, take it home!','又便宜又帅，带回家！']],
+ reply:['What size do you wear?','你穿什么尺码？','I wear a medium.',['I go swimming on Sundays.','The library is near our school.','I had noodles for lunch.']],
+ fill:['This ___ is too small, so I need a bigger size.','shirt',['colour','size','price'],'这件___太小了，所以我需要大一号的尺码。']},
+{id:'cooking-home',cat:'foodshop',t:'在家做饭帮忙',sub:'一起煮汤，小心鸡蛋',ic:'🍲',bg:'in',sky:'#fff0d6',sky2:'#fffaf0',gnd:'#ecd9b8',gnd2:'#dcbf92',ac:'#e8590c',
+ words:[['kitchen','厨房'],['cook','做饭'],['wash','洗'],['carrot','胡萝卜'],['egg','鸡蛋'],['soup','汤'],['careful','小心的'],['delicious','美味的']],
+ lines:[
+  ['A','Xiaowa, let\'s cook vegetable soup in the kitchen tonight.','小哇，今晚我们在厨房煮蔬菜汤吧。'],
+  ['B','Great! Can I help? I am a very good cook.','太好了！我能帮忙吗？我可是个很棒的厨师。'],
+  ['A','Of course. First, wash the carrots and tomatoes, please.','当然。先洗胡萝卜和西红柿吧。'],
+  ['B','Washed! Now can I cut the carrots with this big knife?','洗好了！现在我能用这把大刀切胡萝卜吗？'],
+  ['A','No, that knife is too big for you. Please be careful.','不行，那把刀对你来说太大了。请小心一点。'],
+  ['B','Okay. I will put the eggs in the bowl. One, two... oops!','好吧。我把鸡蛋放进碗里。一个，两个……哎呀！'],
+  ['A','Did an egg fall on the floor?','鸡蛋掉到地上了吗？'],
+  ['B','Only a little. The floor wanted breakfast too.','只掉了一点点。地板也想吃早餐。'],
+  ['A','Ha! Let\'s clean it up, then add the carrots to the soup.','哈哈！我们先擦干净，再把胡萝卜放进汤里。'],
+  ['B','The soup smells good. Is it ready to taste?','汤闻起来很香。可以尝了吗？'],
+  ['A','Almost. Blow on it first, because it is very hot.','快好了。先吹一吹，因为它很烫。'],
+  ['B','Mmm, delicious! We are the best cooks in this kitchen.','嗯，真好吃！我们是这个厨房里最棒的厨师。']],
+ chant:[
+  ['Wash the carrots, wash, wash, wash,','洗胡萝卜，洗洗洗，'],
+  ['Eggs in the bowl, splash, splash, splash!','鸡蛋进碗里，溅溅溅！'],
+  ['Cook the soup, hot and bright,','煮汤啦，热乎乎亮晶晶，'],
+  ['Be careful, taste it right.','小心一点，尝得刚刚好。'],
+  ['Delicious dinner, what a night!','美味的晚餐，多棒的夜晚！']],
+ reply:['Can you help me in the kitchen?','你能在厨房帮我吗？','Sure, I can wash the vegetables.',['I am twelve years old.','The bus is coming.','My bag is red.']],
+ fill:['First, wash the ___ and tomatoes.','carrot',['egg','soup','kitchen'],'先洗___和西红柿。']},
+{id:'directions',cat:'travel',t:'问路出行',sub:'地图拿反了怎么办',ic:'🗺️',bg:'city',sky:'#cfe8ff',sky2:'#f2f9ff',gnd:'#cfd8dc',gnd2:'#aebec4',ac:'#0369a1',
+ words:[['museum','博物馆'],['map','地图'],['straight','直地'],['left','左'],['bridge','桥'],['near','近的'],['cross','穿过'],['right','右']],
+ lines:[
+  ['A','Xiaowa, we are lost. Where is the museum?','小哇，我们迷路了。博物馆在哪里？'],
+  ['B','Don\'t worry, Lele. I have a map in my bag.','别担心，阿乐。我包里有一张地图。'],
+  ['A','Great. Which way should we go first?','太好了。我们先往哪边走？'],
+  ['B','Go straight along this street, then turn left.','沿这条街直走，然后左转。'],
+  ['A','Wait, your map is upside down. Left is really right!','等一下，你的地图拿反了。左边其实是右边！'],
+  ['B','Oops! No wonder the river looked like the sky.','哎呀！怪不得河流看起来像天空。'],
+  ['A','Let\'s turn the map around. Now go straight again.','我们把地图转过来。现在再直走。'],
+  ['B','Then cross the bridge and turn right at the park.','然后过桥，在公园那里右转。'],
+  ['A','Is the museum near the park?','博物馆在公园附近吗？'],
+  ['B','Yes, it is next to the library. We are almost there.','是的，就在图书馆旁边。我们快到了。'],
+  ['A','Look, I can see the museum now. Thank you, Xiaowa!','看，我现在能看见博物馆了。谢谢你，小哇！'],
+  ['B','You\'re welcome. Next time, I will hold the map the right way up.','不客气。下次我会把地图拿正的。']],
+ chant:[
+  ['Go straight, turn left,','直走，左转，'],
+  ['Cross the bridge, do your best.','过桥去，加油加油。'],
+  ['Turn right, the museum is near,','右转，博物馆就在附近，'],
+  ['Map in hand, we are here!','地图在手，我们到啦！']],
+ reply:['Excuse me, where is the library?','打扰一下，图书馆在哪里？','Go straight and turn left.',['I like reading storybooks.','It is half past three.','My shoes are new.']],
+ fill:['Go ___ along this street, then turn left.','straight',['left','right','near'],'沿这条街___走，然后左转。']},
+{id:'bus-metro',cat:'travel',t:'坐公交和地铁',sub:'卡里没钱，换乘去博物馆',ic:'🚌',bg:'city',sky:'#d6eaff',sky2:'#f0f7ff',gnd:'#c3d2e0',gnd2:'#9fb6cc',ac:'#1971c2',
+ words:[['bus','公交车'],['subway','地铁'],['ticket','票'],['card','卡'],['stand','站'],['sit','坐'],['change','换乘'],['arrive','到达']],
+ lines:[
+  ['A','Xiaowa, the bus is coming. Do you have your card?','小哇，公交车来了。你带卡了吗？'],
+  ['B','Yes, it is in my bag. Are we going to the museum today?','带了，在我包里。我们今天去博物馆吗？'],
+  ['A','Yes. First we take the bus, then we change to the subway.','是的。我们先坐公交车，然后换乘地铁。'],
+  ['B','Oh no, my card has no money on it!','哎呀，我的卡里没钱了！'],
+  ['A','Don\'t worry, we can buy a ticket from the driver.','别担心，我们可以向司机买票。'],
+  ['B','Thank you, driver. Where can we sit?','谢谢司机。我们能坐在哪里？'],
+  ['A','The bus is full, so we have to stand near the door.','公交车满了，所以我们得站在门边。'],
+  ['B','Standing is fine. I stand on one leg every day!','站着没问题。我每天都单脚站着！'],
+  ['A','Ha! Look, this is our stop. Time to change to the subway.','哈哈！看，这是我们的站。该换乘地铁了。'],
+  ['B','The subway is fast. Will we arrive on time?','地铁很快。我们能准时到达吗？'],
+  ['A','Yes, we will arrive at the museum in ten minutes.','能，我们十分钟后就到博物馆。'],
+  ['B','Great! Bus, subway, museum — what a trip!','太好了！公交、地铁、博物馆——多棒的一次出行！']],
+ chant:[
+  ['Bus, bus, here we go,','公交车，公交车，我们出发，'],
+  ['Card or ticket, don\'t be slow.','刷卡或买票，别磨蹭。'],
+  ['Stand up tall, hold on tight,','站直扶好，抓紧啦，'],
+  ['Change to the subway, left and right.','换乘地铁，左左右右。'],
+  ['Arrive on time, what a ride!','准时到达，多棒的旅程！']],
+ reply:['How do you go to school?','你怎么去学校？','I go to school by bus.',['I have English at nine.','My favourite animal is a panda.','She is reading a book.']],
+ fill:['We need to ___ to the subway at the next stop.','change',['stand','sit','arrive'],'我们需要在下一站___乘地铁。']},
+{id:'zoo',cat:'travel',t:'去动物园',sub:'猴子抢走了帽子',ic:'🦒',bg:'out',sky:'#c9f0d8',sky2:'#f0fff4',gnd:'#9ed69a',gnd2:'#6fb56b',ac:'#2fa86b',
+ words:[['elephant','大象'],['giraffe','长颈鹿'],['panda','熊猫'],['monkey','猴子'],['photo','照片'],['camera','相机'],['cute','可爱的'],['climb','爬']],
+ lines:[
+  ['A','Xiaowa, we are at the zoo. What do you want to see first?','小哇，我们到动物园了。你想先看什么？'],
+  ['B','The elephant! It is big, and its ears look like fans.','大象！它很大，耳朵看起来像扇子。'],
+  ['A','Look, the giraffe is eating leaves from the tall tree.','看，长颈鹿正在吃高树上的叶子。'],
+  ['B','Its neck is so long. It can see tomorrow!','它的脖子好长。它都能看见明天了！'],
+  ['A','Ha! Now let\'s visit the panda. Please be quiet.','哈哈！现在我们去看熊猫吧。请安静一点。'],
+  ['B','The panda is sleeping. It looks so cute.','熊猫在睡觉。它看起来好可爱。'],
+  ['A','Take a photo with your camera, but don\'t wake it up.','用你的相机拍张照片，但别把它吵醒。'],
+  ['B','Oh no, a monkey took my hat! Come back!','哎呀，一只猴子拿走了我的帽子！快回来！'],
+  ['A','Don\'t chase it. The monkey is climbing the tree with your hat.','别追它。猴子正戴着你的帽子爬树呢。'],
+  ['B','Look, it put the hat on. Now it wants a photo too!','看，它把帽子戴上了。现在它也想拍照！'],
+  ['A','Quick, take a photo of the monkey in your hat.','快，给戴着你帽子的猴子拍张照片。'],
+  ['B','Got it! Best zoo photo ever. The monkey can keep the hat... for today.','拍到了！这是最棒的动物园照片。猴子可以留着帽子……就今天一天。']],
+ chant:[
+  ['Elephant big, giraffe tall,','大象大，长颈鹿高，'],
+  ['Panda cute, I love them all.','熊猫可爱，我全都喜欢。'],
+  ['Monkey, monkey, climb the tree,','猴子猴子，爬上树，'],
+  ['Take a photo, one, two, three!','拍张照片，一、二、三！'],
+  ['Camera ready, smile with me!','相机准备好，跟我一起笑！']],
+ reply:['What is your favourite animal?','你最喜欢的动物是什么？','My favourite animal is the panda.',['I eat rice for dinner.','The zoo opens at nine.','He is my brother.']],
+ fill:['The ___ has a very long neck.','giraffe',['elephant','panda','monkey'],'___的脖子非常长。']},
+{id:'trip-plan',cat:'travel',t:'周末旅行计划',sub:'下雨天改计划，客厅搭帐篷',ic:'⛺',bg:'out',sky:'#ffe9c7',sky2:'#fff7e8',gnd:'#b5e0a8',gnd2:'#84c473',ac:'#e67700',
+ words:[['weekend','周末'],['trip','旅行'],['plan','计划'],['mountain','山'],['weather','天气'],['rainy','下雨的'],['picnic','野餐'],['tent','帐篷']],
+ lines:[
+  ['A','Xiaowa, let\'s plan a trip for this weekend.','小哇，我们来计划一下这个周末的旅行吧。'],
+  ['B','Great! I want to climb a mountain and have a picnic.','太好了！我想爬山，还想野餐。'],
+  ['A','We can sleep in a tent and look at the stars.','我们可以睡在帐篷里看星星。'],
+  ['B','I will pack sandwiches, fruit and my camera.','我来打包三明治、水果和我的相机。'],
+  ['A','Wait, look at the weather. Saturday will be rainy.','等一下，看看天气。星期六会下雨。'],
+  ['B','Oh no! A wet tent is no fun at all.','哎呀！湿帐篷一点都不好玩。'],
+  ['A','Don\'t worry. We can change our plan.','别担心。我们可以改计划。'],
+  ['B','How about a picnic by the lake on Sunday? It will be sunny.','星期天去湖边野餐怎么样？那天是晴天。'],
+  ['A','Perfect. And on Saturday, we can visit the museum.','太完美了。星期六我们还可以去参观博物馆。'],
+  ['B','Can we still sleep in the tent in the living room?','我们还能在客厅里睡帐篷吗？'],
+  ['A','Of course! A rainy-day tent is the best kind.','当然！雨天帐篷是最棒的。'],
+  ['B','Weekend saved. Mountain next time, picnic this time!','周末有救了。下次爬山，这次野餐！']],
+ chant:[
+  ['Weekend trip, make a plan,','周末旅行，做个计划，'],
+  ['Mountain, picnic, tent — yes, we can!','爬山、野餐、帐篷——我们能行！'],
+  ['Rainy weather? Change the day,','下雨天？换个日子，'],
+  ['Sunny picnic, hip, hip, hooray!','晴天野餐，万岁万岁！'],
+  ['Weekend trip, on our way!','周末旅行，我们出发啦！']],
+ reply:['What are you going to do this weekend?','你这个周末打算做什么？','We are going to have a picnic by the lake.',['I went to bed at nine last night.','My pencil is in my bag.','She likes dancing.']],
+ fill:['We can sleep in a ___ and look at the stars.','tent',['mountain','picnic','trip'],'我们可以睡在___里看星星。']}
+];
+// 核心词对齐统计（pds 与 zk 两版词库都有的词数 / 每场 8 词）：
+// restaurant 餐厅点餐：8/8（hungry, menu, waiter, soup, spicy, noodles, delicious, bill 全部两版都有）
+// supermarket 超市购物：8/8（supermarket, fresh, vegetable, bread, milk, price, heavy, buy 全部两版都有）
+// clothes 买衣服问价：8/8（shirt, colour, size, small, fit, price, cheap, long 全部两版都有）
+// cooking-home 在家做饭帮忙：8/8（kitchen, cook, wash, carrot, egg, soup, careful, delicious 全部两版都有）
+// directions 问路出行：8/8（museum, map, straight, left, bridge, near, cross, right 全部两版都有）
+// bus-metro 坐公交和地铁：8/8（bus, subway, ticket, card, stand, sit, change, arrive 全部两版都有）
+// zoo 去动物园：8/8（elephant, giraffe, panda, monkey, photo, camera, cute, climb 全部两版都有）
+// trip-plan 周末旅行计划：8/8（weekend, trip, plan, mountain, weather, rainy, picnic, tent 全部两版都有）
+// 快乐英语「场景对话剧场」扩容数据 part3：健康运动 4 场 + 家庭梦想 4 场（原创）
+var THEATRE_PART3 = [
+{id:'sport-match',cat:'health',t:'运动与比赛',sub:'传球配合，赢下比赛',ic:'⚽',bg:'out',sky:'#d3f2ff',sky2:'#f2fcff',gnd:'#8fd694',gnd2:'#63b96e',ac:'#15803d',
+ words:[['match','比赛'],['team','队伍'],['player','队员'],['coach','教练'],['score','得分；进球'],['kick','踢'],['win','赢'],['tired','累的']],
+ lines:[['A','Xiaowa, our football match starts at four. Are you ready?','小哇，我们的足球比赛四点开始。你准备好了吗？'],
+ ['B','Ready! I am the fastest player on the team.','准备好了！我是队里跑得最快的队员。'],
+ ['A','Fast is good, but remember what our coach said.','快是好事，但要记住教练说的话。'],
+ ['B','"Pass the ball, do not kick it to the moon!"','“传球，别把球踢到月亮上去！”'],
+ ['A','Oh no, the other team scored first. We are losing.','哦不，对方先进球了。我们落后了。'],
+ ['B','Do not worry. Watch me — I will score now!','别担心。看我的——我现在就进球！'],
+ ['A','Careful, Xiaowa! Two players are coming to you.','小心，小哇！两名队员朝你冲过来了。'],
+ ['B','I passed the ball to you. Kick it, Lele, kick!','我把球传给你了。踢呀，阿乐，快踢！'],
+ ['A','Goal! We win the match, two to one!','进球了！我们赢下了比赛，二比一！'],
+ ['B','My wings are tired, but my heart is happy.','我的翅膀累了，但我的心里很高兴。'],
+ ['A','Good teamwork, Xiaowa. Our coach will be proud of us.','配合得好，小哇。教练会为我们骄傲的。'],
+ ['B','Next time, I will bring two bottles of water — one for me, one for the moon!','下次我要带两瓶水——一瓶给我，一瓶给月亮！']],
+ chant:[['Match day, match day, here we go!','比赛日，比赛日，出发啦！'],
+ ['Kick the ball and score a goal!','踢球射门，进个球！'],
+ ['Coach says pass, team says fight,','教练说传球，队伍说加油，'],
+ ['Win or lose, we play it right!','赢也好输也好，我们认真踢！']],
+ reply:['How did Xiaowa help the team win?','小哇是怎样帮助队伍获胜的？','He passed the ball to Lele at the right time.',['He ate two sandwiches at lunch.','The match started at four o\'clock.','He likes singing in the shower.']],
+ fill:['Our team needs one more goal to ___ the match.','win',['score','kick','tired'],'赢下比赛']},
+{id:'doctor',cat:'health',t:'看病与帮忙',sub:'生病了去看医生',ic:'🏥',bg:'in',sky:'#dff5f0',sky2:'#f4fffc',gnd:'#c4e3da',gnd2:'#9fcabd',ac:'#0f766e',
+ words:[['sick','生病的'],['headache','头痛'],['fever','发烧'],['cough','咳嗽'],['medicine','药'],['rest','休息'],['hospital','医院'],['doctor','医生']],
+ lines:[['A','Xiaowa, you look sick today. What is wrong?','小哇，你今天看起来不舒服。怎么了？'],
+ ['B','I have a headache and a bad cough. Cough, cough!','我头痛，还咳得很厉害。咳，咳！'],
+ ['A','Let me check. Oh, you have a fever too.','让我看看。哦，你还发烧了。'],
+ ['B','No wonder I feel like a hot potato.','难怪我觉得自己像个烫土豆。'],
+ ['A','We should go to the hospital and see a doctor.','我们应该去医院看医生。'],
+ ['B','Will the doctor give me bitter medicine?','医生会给我开苦药吗？'],
+ ['A','Maybe a little. But medicine helps you get better.','也许有一点。但药能帮你好起来。'],
+ ['B','Can I take it with honey? Honey makes everything sweet.','我能配着蜂蜜吃吗？蜂蜜能让一切变甜。'],
+ ['A','The doctor said: take the medicine, drink water, and rest at home.','医生说：吃药、喝水、在家休息。'],
+ ['B','Rest? But today is football day!','休息？可今天是踢球日啊！'],
+ ['A','Rest today, play next week. Your body needs a holiday too.','今天休息，下周再玩。你的身体也需要放个假。'],
+ ['B','OK, Doctor Lele. I will rest — and dream about scoring goals.','好吧，阿乐医生。我会休息的——顺便梦见进球。']],
+ chant:[['Headache, fever, cough, cough, cough,','头痛、发烧、咳咳咳，'],
+ ['Feeling sick is really tough.','生病真难受。'],
+ ['Medicine, water, rest in bed,','吃药、喝水、躺床休息，'],
+ ['Tomorrow I will jump instead!','明天我就能蹦蹦跳跳啦！']],
+ reply:['What did the doctor tell Xiaowa to do?','医生让小哇做什么？','Take the medicine, drink water and rest at home.',['Play football for two hours.','Eat three ice creams every day.','Sing a song for the nurse.']],
+ fill:['Xiaowa has a fever, so he should take some ___ and rest.','medicine',['headache','cough','hospital'],'药']},
+{id:'healthy-habits',cat:'health',t:'健康好习惯',sub:'吃好睡好，天天运动',ic:'🥦',bg:'in',sky:'#e6f7df',sky2:'#f6fff2',gnd:'#d8e8c4',gnd2:'#b5cc97',ac:'#4d9b2f',
+ words:[['healthy','健康的'],['habit','习惯'],['exercise','运动'],['vegetable','蔬菜'],['fruit','水果'],['breakfast','早餐'],['brush','刷（牙）'],['sleep','睡觉']],
+ lines:[['A','Xiaowa, what is your secret to staying healthy?','小哇，你保持健康的秘诀是什么？'],
+ ['B','Good habits! I eat a big breakfast every morning.','好习惯！我每天早上吃丰盛的早餐。'],
+ ['A','And do you eat vegetables and fruit?','那你吃蔬菜和水果吗？'],
+ ['B','Yes! An apple a day keeps the doctor away.','吃！一天一个苹果，医生远离我。'],
+ ['A','But last night you played games until midnight.','可昨晚你玩游戏玩到半夜。'],
+ ['B','Oops. I forgot to sleep early.','哎呀。我忘了早点睡觉。'],
+ ['A','Sleep is important too. And brush your teeth before bed.','睡觉也很重要。睡前还要刷牙。'],
+ ['B','I did brush them — with my eyes half closed!','我刷了——眼睛半闭着刷的！'],
+ ['A','Let us make a healthy plan: exercise after school, sleep at nine.','我们定个健康计划吧：放学后运动，九点睡觉。'],
+ ['B','And no phone in bed. Deal?','床上不玩手机。成交？'],
+ ['A','Deal. Small habits make a strong body.','成交。小习惯造就强壮的身体。'],
+ ['B','Then tomorrow I will run faster than the wind!','那明天我会跑得比风还快！']],
+ chant:[['Early to bed and early to rise,','早睡早起，'],
+ ['Exercise makes you strong and wise.','运动让你强壮又聪明。'],
+ ['Fruit and vegetable, breakfast too,','水果蔬菜加早餐，'],
+ ['Brush your teeth — a healthy habit for you!','刷刷牙——这是你的健康好习惯！']],
+ reply:['Why was Xiaowa sleepy this morning?','小哇今天早上为什么犯困？','Because he played games until midnight.',['Because he ate an apple for breakfast.','Because the wind was too strong.','Because he brushed his teeth.']],
+ fill:['Before bed, remember to ___ your teeth.','brush',['sleep','exercise','breakfast'],'刷牙']},
+{id:'safety-help',cat:'health',t:'安全与求助',sub:'安全第一，乐于助人',ic:'🦺',bg:'city',sky:'#ffe9c9',sky2:'#fff7e8',gnd:'#d9d3c3',gnd2:'#bdb49e',ac:'#d97706',
+ words:[['safety','安全'],['danger','危险'],['careful','小心的'],['helmet','头盔'],['traffic','交通'],['accident','事故'],['rule','规则'],['protect','保护']],
+ lines:[['A','Xiaowa, stop! The traffic light is red.','小哇，停下！交通灯是红灯。'],
+ ['B','Oops, I was looking at a butterfly.','哎呀，我刚才在看一只蝴蝶。'],
+ ['A','Crossing the road needs care. Safety first, always.','过马路要小心。永远安全第一。'],
+ ['B','Sorry, Lele. Red light, stop. Green light, go.','对不起，阿乐。红灯停，绿灯行。'],
+ ['A','Look, that boy is riding a bike without a helmet.','看，那个男孩骑车没戴头盔。'],
+ ['B','That is dangerous. A helmet can protect his head.','那很危险。头盔能保护他的头。'],
+ ['A','Right. One small accident can hurt a lot.','对。一次小事故就能让人伤得很重。'],
+ ['B','Let us tell him kindly: "Excuse me, please be careful!"','我们好心提醒他吧：“打扰一下，请小心！”'],
+ ['A','Good job. He put his helmet on and said thanks.','做得好。他戴上了头盔，还说了谢谢。'],
+ ['B','Following the rules keeps everyone safe.','遵守规则能让大家都安全。'],
+ ['A','And if someone is in danger, call for help at once.','如果有人遇到危险，要立刻求助。'],
+ ['B','Safety hero Xiaowa, at your service!','安全小英雄小哇，随时为您服务！']],
+ chant:[['Safety first, careful and slow,','安全第一，小心慢行，'],
+ ['Red light stop and green light go.','红灯停，绿灯行。'],
+ ['Helmet on, protect your head,','戴上头盔，保护头部，'],
+ ['Follow the rule, nothing to dread!','遵守规则，什么都不怕！']],
+ reply:['What should you do when the traffic light is red?','交通灯是红灯时应该怎么做？','Stop and wait for the green light.',['Run across the road quickly.','Look at the butterflies in the sky.','Take off your helmet and sing.']],
+ fill:['Watch out! There is ___ on the busy road.','danger',['safety','traffic','accident'],'危险']},
+{id:'family-weekend',cat:'family',t:'家庭周末',sub:'野餐计划赶上下雨天',ic:'🧺',bg:'out',sky:'#ffe3ec',sky2:'#fff5f8',gnd:'#b5e0a8',gnd2:'#8cc97f',ac:'#c2255c',
+ words:[['weekend','周末'],['picnic','野餐'],['garden','花园'],['cook','做饭'],['together','一起'],['photo','照片'],['camera','照相机'],['visit','拜访；看望']],
+ lines:[['A','What is your plan for this weekend, Xiaowa?','小哇，你这周末有什么计划？'],
+ ['B','My family will have a picnic in the garden.','我家要在花园里野餐。'],
+ ['A','Sounds lovely. Who will cook the food?','听起来真不错。谁来做吃的呢？'],
+ ['B','Mum will cook sandwiches, and Dad will bring his camera.','妈妈做三明治，爸爸带照相机。'],
+ ['A','Wait — dark clouds! Will it rain on your picnic?','等一下——乌云来了！野餐会不会淋雨？'],
+ ['B','Oh no! The sandwiches will get wet.','哦不！三明治会淋湿的。'],
+ ['A','Do not worry. We can visit Grandma instead. Her house is warm and dry.','别担心。我们可以改去看奶奶。她家又暖和又干燥。'],
+ ['B','Great idea! Grandma makes the best dumplings in the world.','好主意！奶奶包的饺子是全世界最好吃的。'],
+ ['A','Look, the sun is out again. Picnic in Grandma\'s garden!','看，太阳又出来了。在奶奶的花园里野餐！'],
+ ['B','Let us take a photo together. Say cheese!','我们一起拍张照片吧。说“茄子”！'],
+ ['A','Cheese! What a happy weekend.','茄子！多么快乐的周末。'],
+ ['B','Rain or shine, family time is the best time.','不管下雨还是晴天，家庭时光都是最好的时光。']],
+ chant:[['Weekend, weekend, family day,','周末，周末，家庭日，'],
+ ['Picnic in the garden, hip hooray!','花园野餐，太棒啦！'],
+ ['Cook together, photo time,','一起做饭，拍照时间，'],
+ ['Visit Grandma, feeling fine!','去看奶奶，心情真好！']],
+ reply:['What did the family do when it looked like rain?','看起来要下雨时，一家人做了什么？','They visited Grandma and had the picnic in her garden.',['They bought a new camera at the shop.','They cooked sandwiches for the whole school.','They slept all day at home.']],
+ fill:['Dad brought his ___ to take photos of the picnic.','camera',['garden','weekend','picnic'],'照相机']},
+{id:'housework',cat:'family',t:'做家务',sub:'把房间从“动物园”变整洁',ic:'🧹',bg:'in',sky:'#fff0d6',sky2:'#fffaf0',gnd:'#ecd9b8',gnd2:'#dcbf92',ac:'#e85d04',
+ words:[['clean','打扫；干净的'],['tidy','整洁的'],['wash','洗'],['dirty','脏的'],['kitchen','厨房'],['dish','盘子；碗碟'],['rubbish','垃圾'],['recycle','回收利用']],
+ lines:[['A','Xiaowa, your room looks like a small zoo today.','小哇，你的房间今天像个小动物园。'],
+ ['B','Haha! Toys here, books there, socks everywhere.','哈哈！玩具在这儿，书在那儿，袜子到处都是。'],
+ ['A','Let us clean it together. A tidy room, a happy mind.','我们一起打扫吧。房间整洁，心情愉快。'],
+ ['B','OK! I will wash the dirty dishes in the kitchen first.','好！我先去厨房洗脏盘子。'],
+ ['A','Wait, do not throw that bottle in the rubbish.','等一下，别把那个瓶子扔进垃圾桶。'],
+ ['B','Why not? It is empty.','为什么不行？它是空的。'],
+ ['A','We can recycle plastic bottles. It helps the Earth.','塑料瓶可以回收利用。这对地球有好处。'],
+ ['B','Oh! Paper here, bottles there. I am a recycling hero.','哦！纸放这边，瓶子放那边。我是回收小英雄。'],
+ ['A','Look at the kitchen now. Clean and tidy!','看现在的厨房。干净又整洁！'],
+ ['B','And my room too. Even my socks are in a line.','我的房间也是。连袜子都排成一排了。'],
+ ['A','Doing housework is not hard when we share it.','分担家务时，做家务并不难。'],
+ ['B','Next time, I will clean before it becomes a zoo again!','下次我要在它变成动物园之前就打扫！']],
+ chant:[['Clean, clean, tidy and bright,','打扫，打扫，整洁明亮，'],
+ ['Wash every dish, do it right.','洗好每个盘子，认真做。'],
+ ['Rubbish out, recycle too,','垃圾倒掉，还要回收，'],
+ ['A clean home is good for you!','干净的家对你好！']],
+ reply:['Why should Xiaowa not throw the bottle in the rubbish?','小哇为什么不该把瓶子扔进垃圾桶？','Because plastic bottles can be recycled.',['Because the bottle is full of juice.','Because the kitchen is too tidy.','Because his socks are in a line.']],
+ fill:['We should ___ plastic bottles instead of throwing them away.','recycle',['wash','clean','tidy'],'回收利用']},
+{id:'hobbies',cat:'family',t:'爱好与才艺',sub:'为学校才艺秀做准备',ic:'🎨',bg:'in',sky:'#f3e8ff',sky2:'#faf5ff',gnd:'#e2d4f5',gnd2:'#c4aee8',ac:'#7c3aed',
+ words:[['hobby','爱好'],['collect','收集'],['painting','绘画'],['piano','钢琴'],['guitar','吉他'],['sing','唱歌'],['dance','跳舞'],['draw','画画']],
+ lines:[['A','Xiaowa, what is your favourite hobby?','小哇，你最喜欢的爱好是什么？'],
+ ['B','I love to sing and dance. Music makes me fly!','我喜欢唱歌和跳舞。音乐让我飞起来！'],
+ ['A','I like painting. I draw pictures of birds and trees.','我喜欢绘画。我画鸟和树的画。'],
+ ['B','Birds like me? Then I am your best model!','像我这样的鸟？那我就是你最好的模特！'],
+ ['A','Look, the school talent show is next Friday.','看，学校才艺秀在下周五。'],
+ ['B','I want to play the guitar, but I only know two songs.','我想弹吉他，可我只会两首歌。'],
+ ['A','Two songs are enough. And I can play the piano with you.','两首歌就够了。我还可以和你一起弹钢琴。'],
+ ['B','Piano and guitar together? That will sound amazing!','钢琴和吉他合奏？那一定好听极了！'],
+ ['A','By the way, do you collect anything?','对了，你收集什么东西吗？'],
+ ['B','Yes! I collect colourful stones from the river.','收集！我收集河边的彩色石头。'],
+ ['A','Then bring one for luck. We will shine on stage.','那带一块来讨个好运。我们会在舞台上闪闪发光。'],
+ ['B','Sing, dance, draw, play — hobbies make life colourful!','唱歌、跳舞、画画、演奏——爱好让生活多姿多彩！']],
+ chant:[['Hobby, hobby, one, two, three,','爱好，爱好，一二三，'],
+ ['Painting and drawing, wild and free.','画画涂鸦，自由自在。'],
+ ['Collect a stone, sing with me,','收集一块石头，跟我一起唱，'],
+ ['Dance and play — hobbies make us happy!','跳舞演奏——爱好让我们快乐！']],
+ reply:['What will Xiaowa and Lele do at the talent show?','小哇和阿乐在才艺秀上要做什么？','Xiaowa will play the guitar and Lele will play the piano.',['They will collect stones by the river.','They will draw pictures of the school.','They will dance with the birds.']],
+ fill:['Lele loves painting and can ___ beautiful pictures.','draw',['sing','dance','collect'],'画']},
+{id:'dream-job',cat:'family',t:'梦想与职业',sub:'飞行员与科学家的梦想',ic:'🌟',bg:'out',sky:'#e3e0ff',sky2:'#f6f4ff',gnd:'#b8dcb0',gnd2:'#93c48a',ac:'#7c5cd6',
+ words:[['wish','愿望'],['future','将来'],['doctor','医生'],['teacher','老师'],['pilot','飞行员'],['scientist','科学家'],['practice','练习'],['brave','勇敢的']],
+ lines:[['A','Xiaowa, what is your wish for the future?','小哇，你对未来有什么愿望？'],
+ ['B','I want to be a pilot and fly over the sea!','我想当飞行员，飞过大海！'],
+ ['A','A pilot must be brave and careful.','飞行员必须勇敢又细心。'],
+ ['B','I am brave. Well, except when I see a big spider.','我很勇敢。嗯，除了看见大蜘蛛的时候。'],
+ ['A','My dream is different. I want to be a scientist.','我的梦想不一样。我想当科学家。'],
+ ['B','Will you build a robot that does homework?','你会造一个能写作业的机器人吗？'],
+ ['A','Haha, no. I want to help sick people, like a doctor.','哈哈，不会。我想像医生一样帮助病人。'],
+ ['B','Then practice hard. Maths and science every day!','那就努力练习。每天学数学和科学！'],
+ ['A','And you, future pilot, English is important too.','还有你，未来的飞行员，英语也很重要。'],
+ ['B','I know. Pilots talk to the world in English.','我知道。飞行员用英语和世界对话。'],
+ ['A','Whatever we become — teacher, doctor or pilot — let us work hard.','不管我们将来成为老师、医生还是飞行员，都要努力。'],
+ ['B','Agreed! Small steps today, big dreams tomorrow.','同意！今天迈小步，明天圆大梦。']],
+ chant:[['Wish upon a star so bright,','对着明亮的星星许愿，'],
+ ['Future dreams are in my sight.','未来的梦想就在眼前。'],
+ ['Brave and strong, practice each day,','勇敢坚强，每天练习，'],
+ ['Pilot, doctor — I will find my way!','飞行员、医生——我会找到自己的路！']],
+ reply:['Why does Xiaowa need to learn English well?','小哇为什么需要学好英语？','Because pilots talk to the world in English.',['Because spiders are afraid of English.','Because robots do homework in English.','Because stars only shine in English.']],
+ fill:['Xiaowa\'s ___ is to fly over the sea one day.','wish',['future','pilot','doctor'],'愿望']}
+];
+// 核心词两版词库（pds/zk）对齐数（每场 8 词）：
+// sport-match 8/8，doctor 8/8，healthy-habits 8/8，safety-help 8/8，
+// family-weekend 8/8，housework 8/8，hobbies 8/8，dream-job 8/8
+var THEATRE = THEATRE_PART1.concat(THEATRE_PART2).concat(THEATRE_PART3);
+var TH_OLD_MAP = {greet:'greet',school:'school',food:'restaurant',zoo:'zoo',weather:'weather',
+ family:'family-weekend',sport:'sport-match',shop:'clothes',directions:'directions',
+ plan:'day-plan',dream:'hobbies',doctor:'doctor'};
+function thCat(id){ return THEATRE_CATS.filter(function(c){return c.id===id;})[0] || THEATRE_CATS[0]; }
+function thCatScenes(id){ return THEATRE.filter(function(s){return s.cat===id;}); }
 function thRec(){ S.theatre = S.theatre || {};
   if(!S.theatre.stars) S.theatre.stars={};
   if(!S.theatre.done) S.theatre.done={};
   if(!S.theatre.chant) S.theatre.chant={};
   if(S.theatre.plays===undefined) S.theatre.plays=0;
   if(S.theatre.last===undefined) S.theatre.last='';
+  if(!S.theatre.v2){ /* 旧版 12 场记录迁移到分类别 24 场，只跑一次 */
+    Object.keys(TH_OLD_MAP).forEach(function(oldId){ var nid=TH_OLD_MAP[oldId];
+      if(oldId===nid) return;
+      if(S.theatre.stars[oldId]) S.theatre.stars[nid]=Math.max(S.theatre.stars[nid]||0,S.theatre.stars[oldId]);
+      if(S.theatre.done[oldId]) S.theatre.done[nid]=1;
+      if(S.theatre.chant[oldId]&&!S.theatre.chant[nid]) S.theatre.chant[nid]=S.theatre.chant[oldId];
+      delete S.theatre.stars[oldId]; delete S.theatre.done[oldId]; delete S.theatre.chant[oldId]; });
+    if(TH_OLD_MAP[S.theatre.last]) S.theatre.last=TH_OLD_MAP[S.theatre.last];
+    S.theatre.v2=1; try{ save(); }catch(e){} }
   return S.theatre; }
 function thScene(id){ return THEATRE.filter(function(s){return s.id===id;})[0] || THEATRE[0]; }
 function thOpen(){ thRec(); TH.view='list'; TH.playing=false; TH.chantPlaying=false; }
@@ -11408,41 +11823,55 @@ function vTheatre(){ thRec();
   if(TH.view==='chant') return thChantHtml();
   if(TH.view==='quiz') return thQuizHtml();
   if(TH.view==='result') return thResultHtml();
+  if(TH.view==='cat') return thCatHtml();
   var rec=thRec(), total=0, done=0;
   THEATRE.forEach(function(s){ total+=rec.stars[s.id]||0; if(rec.done[s.id]) done++; });
   var next=THEATRE.filter(function(s){return !rec.done[s.id];})[0]||THEATRE[0];
-  var contId=(rec.last&&thScene(rec.last))?rec.last:next.id;
+  var contId=(rec.last&&THEATRE.some(function(s){return s.id===rec.last;}))?rec.last:next.id;
   var h='<div class="card th-hero"><div class="th-mini">'+thParrotSVG(112)+'</div><div>'
    +'<h2 style="margin:0">🎭 场景对话剧场</h2>'
-   +'<div class="muted" style="margin-top:4px;line-height:1.6">阿乐老师和鹦鹉小哇演给你看：先看表演听懂整句，再打着节拍跟读，最后小测拿星星。</div>'
+   +'<div class="muted" style="margin-top:4px;line-height:1.6">6 大类别、24 场戏，每场三幕 12 句对话。阿乐老师和鹦鹉小哇演给你看，再打着节拍跟读，最后小测拿星星。</div>'
    +'<div class="th-stats"><span class="th-stat">⭐ 总星星 <b>'+total+'</b> / '+(THEATRE.length*3)+'</span>'
    +'<span class="th-stat">🎬 已完成 <b>'+done+'</b> / '+THEATRE.length+' 场</span></div>'
    +'<div class="row" style="margin-top:10px"><button class="btn" onclick="thEnter(\''+contId+'\')">▶ '+(done?'继续上次：':'开始第一场：')+esc(thScene(contId).t)+'</button></div>'
    +'</div></div>';
-  h+='<div class="sec"><div class="sec-t">选一场戏</div><div class="sec-sub">每场约 3 分钟 · 看表演 → 节奏跟读 → 小测</div></div><div class="th-grid">';
-  h+=THEATRE.map(function(s){ return '<button type="button" class="th-card" style="--th-ac:'+s.ac+'" onclick="thEnter(\''+s.id+'\')">'
+  h+='<div class="sec"><div class="sec-t">选一个类别</div><div class="sec-sub">每类 4 场戏 · 每场约 5 分钟</div></div><div class="th-catgrid">';
+  h+=THEATRE_CATS.map(function(c){ var scs=thCatScenes(c.id), cd=0, cs=0;
+    scs.forEach(function(s){ if(rec.done[s.id]) cd++; cs+=rec.stars[s.id]||0; });
+    return '<button type="button" class="th-catcard" style="--th-ac:'+c.ac+'" onclick="thEnterCat(\''+c.id+'\')">'
+     +'<span class="th-ic" aria-hidden="true">'+c.ic+'</span><b>'+esc(c.t)+'</b><small>'+esc(c.sub)+'</small>'
+     +'<span class="th-catprog"><span>完成 <b>'+cd+' / '+scs.length+'</b> 场</span><span>⭐ <b>'+cs+'</b> / '+(scs.length*3)+'</span></span>'
+     +'<span class="th-bar"><i style="width:'+Math.round(cd/scs.length*100)+'%"></i></span></button>'; }).join('');
+  return h+'</div>'; }
+function thEnterCat(id){ thStop(); TH.cat=id; TH.view='cat'; render(); window.scrollTo(0,0); }
+function thBackCat(){ thStop(); TH.view='cat'; render(); window.scrollTo(0,0); }
+function thCatHtml(){ var c=thCat(TH.cat), rec=thRec(), scs=thCatScenes(c.id);
+  var h='<button class="back" onclick="thStop();TH.view=\'list\';render()">◀ 全部类别</button>'
+   +'<div class="sec" style="margin-top:6px"><div class="sec-t">'+c.ic+' '+esc(c.t)+'</div>'
+   +'<div class="sec-sub">4 场戏 · 每场三幕 12 句对话 · 看表演 → 节奏跟读 → 小测</div></div><div class="th-grid">';
+  h+=scs.map(function(s){ return '<button type="button" class="th-card" style="--th-ac:'+s.ac+'" onclick="thEnter(\''+s.id+'\')">'
     +'<span class="th-ic" aria-hidden="true">'+s.ic+'</span><b>'+esc(s.t)+'</b><small>'+esc(s.sub)+'</small>'
     +thStarsHtml(rec.stars[s.id]||0)+'</button>'; }).join('');
   return h+'</div>'; }
-function thEnter(id){ thStop(); TH.id=id; TH.view='stage'; TH.line=0; TH.showZh=true; TH.result=null;
+function thEnter(id){ thStop(); TH.id=id; TH.cat=thScene(id).cat; TH.view='stage'; TH.line=0; TH.showZh=true; TH.result=null;
   var rec=thRec(); rec.last=id; save(); render(); window.scrollTo(0,0); }
 function thStageHtml(){ var sc=thScene(TH.id), l=sc.lines[TH.line];
-  var h='<button class="back" onclick="thStop();TH.view=\'list\';render()">◀ 全部场景</button>'
+  var h='<button class="back" onclick="thBackCat()">◀ 本类场景</button>'
    +'<div class="sec" style="margin-top:6px"><div class="sec-t">'+sc.ic+' '+esc(sc.t)+'</div>'
-   +'<div class="sec-sub">先听懂整场戏，黄色核心词可以点着听</div></div>'+thSteps('stage');
+   +'<div class="sec-sub">三幕小戏 · 先听懂整场，黄色核心词可以点着听</div></div>'+thSteps('stage');
   h+='<div class="th-stage" style="--th-sky:'+sc.sky+';--th-sky2:'+sc.sky2+';--th-ground:'+sc.gnd+';--th-ground2:'+sc.gnd2+'">'
    +thBackdrop(sc)+'<div class="th-valance"></div><div class="th-curtain l"></div><div class="th-curtain r"></div>'
    +'<div class="th-actors">'
    +'<div class="th-actor '+(l[0]==='A'?'speaking':'idle')+'" id="th-actor-a">'+thTeacherSVG(148)+'<span class="th-name">阿乐老师</span></div>'
    +'<div class="th-actor '+(l[0]==='B'?'speaking':'idle')+'" id="th-actor-b">'+thParrotSVG(126)+'<span class="th-name">鹦鹉小哇</span></div>'
    +'</div>'
-   +'<div class="th-bubble" id="th-bubble"><div class="th-who">'+(l[0]==='A'?'阿乐老师':'鹦鹉小哇')+' · 第 '+(TH.line+1)+' / '+sc.lines.length+' 句</div>'
+   +'<div class="th-bubble" id="th-bubble"><div class="th-who">'+(l[0]==='A'?'阿乐老师':'鹦鹉小哇')+' · 第 '+(TH.line+1)+' / '+sc.lines.length+' 句<span class="th-acttag">'+['第一幕','第二幕','第三幕'][Math.floor(TH.line/4)]+'</span></div>'
    +'<div class="th-en">'+thMarkWords(sc,l[1])+'</div>'
    +'<div class="th-zh'+(TH.showZh?'':' hide')+'">'+esc(l[2])+'</div></div></div>';
   h+='<div class="th-controls">'
    +'<button class="btn" id="th-play" onclick="thPlayToggle()">'+(TH.playing?'⏸ 暂停':'▶ 连播整场')+'</button>'
-   +'<button class="btn alt" onclick="thLineStep(-1)" '+(TH.line<=0?'disabled':'')+'>◀ 上一句</button>'
-   +'<button class="btn alt" onclick="thLineStep(1)" '+(TH.line>=sc.lines.length-1?'disabled':'')+'>下一句 ▶</button>'
+   +'<button class="btn alt" id="th-prev" onclick="thLineStep(-1)" '+(TH.line<=0?'disabled':'')+'>◀ 上一句</button>'
+   +'<button class="btn alt" id="th-next" onclick="thLineStep(1)" '+(TH.line>=sc.lines.length-1?'disabled':'')+'>下一句 ▶</button>'
    +'<button class="btn alt" onclick="thSayLine(TH.line)">🔊 听这句</button>'
    +'<button class="btn alt" onclick="TH.showZh=!TH.showZh;render()">'+(TH.showZh?'🙈 遮住中文':'👀 显示中文')+'</button>'
    +'<button class="btn" onclick="thStep(\'chant\')">下一步：节奏跟读 ▶</button></div>';
@@ -11450,7 +11879,8 @@ function thStageHtml(){ var sc=thScene(TH.id), l=sc.lines[TH.line];
    +sc.words.map(function(w){ return '<button type="button" class="th-wchip" onclick="say(\''+w[0]+'\')"><b>'+esc(w[0])+'</b><small>'+esc(w[1])+'</small></button>'; }).join('')
    +'</div></div>';
   h+='<div class="th-lines">'+sc.lines.map(function(x,i){
-    return '<div role="button" tabindex="0" class="th-line'+(i===TH.line?' on':'')+'" id="th-line-'+i+'" onclick="thLineGo('+i+',true)">'
+    return (i%4===0?'<div class="th-act">'+['第一幕 · 开场','第二幕 · 展开','第三幕 · 收尾'][i/4]+'</div>':'')
+     +'<div role="button" tabindex="0" class="th-line'+(i===TH.line?' on':'')+'" id="th-line-'+i+'" onclick="thLineGo('+i+',true)">'
      +'<span class="th-av">'+(x[0]==='A'?'乐':'哇')+'</span><span><span class="th-len">'+thMarkWords(sc,x[1])+'</span><br>'
      +'<span class="th-lzh'+(TH.showZh?'':' hide')+'">'+esc(x[2])+'</span></span></div>'; }).join('')+'</div>';
   return h; }
@@ -11458,10 +11888,12 @@ function thPaintLine(){ var sc=thScene(TH.id), l=sc.lines[TH.line];
   var a=document.getElementById('th-actor-a'), b=document.getElementById('th-actor-b'), bub=document.getElementById('th-bubble');
   if(a) a.className='th-actor '+(l[0]==='A'?'speaking':'idle');
   if(b) b.className='th-actor '+(l[0]==='B'?'speaking':'idle');
-  if(bub) bub.innerHTML='<div class="th-who">'+(l[0]==='A'?'阿乐老师':'鹦鹉小哇')+' · 第 '+(TH.line+1)+' / '+sc.lines.length+' 句</div>'
+  if(bub) bub.innerHTML='<div class="th-who">'+(l[0]==='A'?'阿乐老师':'鹦鹉小哇')+' · 第 '+(TH.line+1)+' / '+sc.lines.length+' 句<span class="th-acttag">'+['第一幕','第二幕','第三幕'][Math.floor(TH.line/4)]+'</span></div>'
     +'<div class="th-en">'+thMarkWords(sc,l[1])+'</div><div class="th-zh'+(TH.showZh?'':' hide')+'">'+esc(l[2])+'</div>';
   sc.lines.forEach(function(x,i){ var e=document.getElementById('th-line-'+i); if(e) e.classList.toggle('on',i===TH.line); });
-  var p=document.getElementById('th-play'); if(p) p.textContent=TH.playing?'⏸ 暂停':'▶ 连播整场'; }
+  var p=document.getElementById('th-play'); if(p) p.textContent=TH.playing?'⏸ 暂停':'▶ 连播整场';
+  var pv=document.getElementById('th-prev'), nx=document.getElementById('th-next');
+  if(pv) pv.disabled=TH.line<=0; if(nx) nx.disabled=TH.line>=sc.lines.length-1; }
 function thSpeak(text,pitch,rate,cb){ var tok=TH.tok, done=false, t0=Date.now();
   var minMs=Math.max(1100,Math.min(4000,text.split(/\s+/).length*320/(rate||S.rate||.9)));
   var finish=function(){ if(done||tok!==TH.tok) return;
@@ -11489,7 +11921,7 @@ function thPlayStep(){ if(!TH.playing) return; var sc=thScene(TH.id);
       toast('🎉 表演看完了，去打节拍跟读吧'); return; }
     TH.line++; TH.timer=setTimeout(thPlayStep,420); }); }
 function thChantHtml(){ var sc=thScene(TH.id), rec=thRec(), self=rec.chant[sc.id];
-  var h='<button class="back" onclick="thStop();TH.view=\'list\';render()">◀ 全部场景</button>'
+  var h='<button class="back" onclick="thBackCat()">◀ 本类场景</button>'
    +'<div class="sec" style="margin-top:6px"><div class="sec-t">🎵 节奏跟读 · '+esc(sc.t)+'</div>'
    +'<div class="sec-sub">跟着节拍点大声念，念顺了再加速</div></div>'+thSteps('chant');
   h+='<div class="th-stage" style="--th-sky:'+sc.sky+';--th-sky2:'+sc.sky2+';--th-ground:'+sc.gnd+';--th-ground2:'+sc.gnd2+';min-height:210px">'
@@ -11530,7 +11962,7 @@ function thBuildQuiz(sc){ var idx=THEATRE.indexOf(sc), voice=thHasVoice(), qs=[]
   qs.push({type:'word',word:w1[0],say:w1[0],voice:voice,
     q:voice?'听一听，这个词是什么意思？':'看一看，这个词是什么意思？',
     prompt:voice?'':w1[0],o:p1.o,a:p1.a,e:w1[0]+' 是「'+w1[1]+'」。'});
-  var ln=sc.lines[(idx+1)%sc.lines.length];
+  var ln=sc.lines[(idx+5)%sc.lines.length];
   var p2=thPickOpts(ln[2],sc.lines.map(function(l){return l[2];}));
   qs.push({type:'sent',word:'',say:ln[1],voice:voice,
     q:voice?'听一听，这句话是什么意思？':'看一看，这句话是什么意思？',
@@ -11548,17 +11980,26 @@ function thBuildQuiz(sc){ var idx=THEATRE.indexOf(sc), voice=thHasVoice(), qs=[]
   var po=thPickOpts(ol,[wrong1.join(' '),wrong2.join(' '),ol],3);
   qs.push({type:'order',word:'',say:ol,voice:voice,q:'把词块排成正确的句子',prompt:'',chunks:sh(chunks),
     answerText:ol,o:po.o,a:po.a,e:'正确顺序：'+ol});
+  var rp=sc.reply, p5=thPickOpts(rp[2],[rp[2]].concat(rp[3]));
+  qs.push({type:'reply',word:'',say:rp[0],voice:voice,
+    q:'选一句最合适的回答',prompt:rp[0]+'\n'+rp[1],o:p5.o,a:p5.a,
+    e:rp[0]+' —— '+rp[2]});
+  var fl=sc.fill, p6=thPickOpts(fl[1],[fl[1]].concat(fl[2]));
+  var flZh=(sc.words.filter(function(w){return w[0]===fl[1];})[0]||[])[1]||'';
+  qs.push({type:'fill',word:fl[1],say:fl[0].replace('___',fl[1]),voice:voice,
+    q:'选词补全句子（'+fl[3]+'）',prompt:fl[0],o:p6.o,a:p6.a,
+    e:fl[0].replace('___',fl[1])+(flZh?' —— '+fl[1]+' 是「'+flZh+'」。':'')});
   return qs; }
 function thQuizStart(){ TH.quiz=thBuildQuiz(thScene(TH.id)); TH.qi=0; TH.qAns=null; TH.qRight=0; TH.built=[]; TH.builtIdx=[]; }
 function thQuizHtml(){ var sc=thScene(TH.id);
   if(!TH.quiz.length) thQuizStart();
   var q=TH.quiz[TH.qi];
-  var h='<button class="back" onclick="thStop();TH.view=\'list\';render()">◀ 全部场景</button>'
+  var h='<button class="back" onclick="thBackCat()">◀ 本类场景</button>'
    +'<div class="sec" style="margin-top:6px"><div class="sec-t">🏆 小测 · '+esc(sc.t)+'</div>'
    +'<div class="sec-sub">第 '+(TH.qi+1)+' / '+TH.quiz.length+' 题 · 已答对 '+TH.qRight+' 题</div></div>'+thSteps('quiz');
   h+='<div class="card"><div class="th-q">'+esc(q.q)+'</div>';
   if(q.type!=='order'){
-    if(q.prompt) h+='<div style="font-size:24px;font-weight:800;line-height:1.5;margin:8px 0">'+esc(q.prompt)+'</div>';
+    if(q.prompt) h+='<div style="font-size:24px;font-weight:800;line-height:1.5;margin:8px 0">'+esc(q.prompt).replace(/\n/g,'<br><span style="font-size:16px;color:var(--sub)">')+(q.prompt.indexOf('\n')>=0?'</span>':'')+'</div>';
     h+='<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" onclick="say('+esc(JSON.stringify(q.say))+')">🔊 '+(q.voice?'听一听':'听发音')+'</button>'
       +(q.voice?'':'<span class="muted">此设备没有英文语音，改成看题作答</span>')+'</div>';
     h+='<div class="th-opts">'+q.o.map(function(o,i){
@@ -11601,12 +12042,12 @@ function thOrderCheck(){ var sc=thScene(TH.id), q=TH.quiz[TH.qi];
 function thQuizNext(){ thStop();
   if(TH.qi<TH.quiz.length-1){ TH.qi++; TH.qAns=null; TH.built=[]; TH.builtIdx=[]; render(); window.scrollTo(0,0); return; }
   var sc=thScene(TH.id), rec=thRec();
-  var stars=TH.qRight>=4?3:(TH.qRight===3?2:1);
+  var stars=TH.qRight>=5?3:(TH.qRight>=3?2:1);
   if(stars>(rec.stars[sc.id]||0)) rec.stars[sc.id]=stars;
   rec.done[sc.id]=1; rec.plays++; rec.last=sc.id; save(); bump('t');
   TH.result={stars:stars,right:TH.qRight,total:TH.quiz.length};
   TH.view='result'; fx('win'); render(); window.scrollTo(0,0); }
-function thResultHtml(){ var sc=thScene(TH.id), r=TH.result||{stars:1,right:0,total:4};
+function thResultHtml(){ var sc=thScene(TH.id), r=TH.result||{stars:1,right:0,total:6};
   var idx=THEATRE.indexOf(sc), next=THEATRE[idx+1];
   return '<div class="card th-result"><div style="width:120px;margin:0 auto">'+thParrotSVG(112)+'</div>'
    +'<h2 style="margin:6px 0">🎉 「'+esc(sc.t)+'」演完啦</h2>'
@@ -11616,7 +12057,8 @@ function thResultHtml(){ var sc=thScene(TH.id), r=TH.result||{stars:1,right:0,to
    +'<div class="row c" style="gap:8px;flex-wrap:wrap">'
    +'<button class="btn alt" onclick="thEnter(\''+sc.id+'\')">再演一遍</button>'
    +(next?'<button class="btn" onclick="thEnter(\''+next.id+'\')">下一场：'+esc(next.t)+' ▶</button>':'')
-   +'<button class="btn alt" onclick="TH.view=\'list\';render()">全部场景</button></div></div>'; }
+   +'<button class="btn alt" onclick="thBackCat()">本类场景</button>'
+   +'<button class="btn alt" onclick="TH.view=\'list\';render()">全部类别</button></div></div>'; }
 /* 日常口语页顶部剧场入口横幅（不占主页入口） */
 (function(){ var origTalk=vTalk;
   vTalk=function(){ return '<button type="button" class="th-banner" onclick="thGo()">'
