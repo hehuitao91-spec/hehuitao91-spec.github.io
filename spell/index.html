@@ -239,6 +239,24 @@ button:focus-visible{outline:3px solid #ffd94d;outline-offset:2px}
 @media (max-width:520px){#mBoard{--k:.95}}
 #banner span,#mBanner span{font-size:clamp(24px,8vw,42px);max-width:92%;text-align:center;letter-spacing:1px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+/* 横屏主页防裁切 */
+#scrHome>*{flex:none}
+.home-body>*{flex:none}
+@media (orientation:landscape) and (max-height:860px){
+ #homeCanvas{height:20vh;max-height:150px}
+ .game-title{margin-top:-42px;padding:2px 22px 5px}
+ .game-title h1{font-size:32px}.game-title p{font-size:13px;margin-top:2px}
+ .home-body{padding-top:8px}
+ .stat{padding:5px}.chip{min-height:40px;padding:6px 10px}
+ .diff{min-height:46px;padding:6px 4px}
+ .bigbtn{padding:10px 16px;min-height:52px}
+}
+@media (max-height:500px){
+ #homeCanvas{height:84px}
+ .game-title{margin-top:-34px}
+ .game-title h1{font-size:26px}
+}
 </style>
 </head>
 <body>
