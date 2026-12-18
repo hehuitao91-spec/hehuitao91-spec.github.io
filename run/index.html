@@ -177,6 +177,11 @@ body.kb button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
  #goBtn{min-height:62px}
  .big{padding:8px 14px}
 }
+
+/* 题型区 2x2 等宽对齐 */
+#qRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+#qRow .chip{min-width:0;text-align:center;white-space:normal}
+@media (max-height:500px){#qRow{gap:6px}#qRow .chip{font-size:12.5px;padding:7px 4px}.settings{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.set{min-width:0}#scrHome .homebody{flex:1 1 auto;min-width:0;max-width:none}}
 </style>
 </head>
 <body>
