@@ -1334,7 +1334,7 @@ function vHome() {
     var lastName = { home: '首页', words: '单词闪卡', phonics: '自然拼读', talk: '日常口语', pat: '万能句型', test: '测试试卷', more: '玩学乐园' }[last] || '单词闪卡';
     var contLabel = (function () { var p = S.pos || {}; var g = GN[p.g] || ''; var u = (UNITS[p.g] && UNITS[p.g].by[p.unit]) ? p.unit : ''; return '单词闪卡' + (g ? ' · ' + g : '') + (u ? ' · ' + u : ''); })();
     var entry = function (ic, t, sub, onclick) { return "<button class=\"entry\" onclick=\"".concat(onclick, "\"><span class=\"eic\">").concat(ic, "</span><span class=\"etx\"><b>").concat(t, "</b><small>").concat(sub, "</small></span><span class=\"earr\">\u203A</span></button>"); };
-    return "<div class=\"hero\"><div class=\"hero-hi\">\u4F60\u597D\uFF0C".concat(esc(curP().name), "\uFF01\uD83D\uDC4B</div><div class=\"hero-stats\"><div><b>").concat(d.w || 0, "</b><span>\u4ECA\u65E5\u5355\u8BCD</span></div><div><b>").concat(d.t || 0, "</b><span>\u4ECA\u65E5\u6D4B\u8BD5</span></div><div><b>").concat(kn, "/").concat(tot, "</b><span>\u603B\u638C\u63E1</span></div></div><button class=\"hero-cta\" onclick=\"contGo()\">\u25B6 \u7EE7\u7EED\u5B66\u4E60\uFF1A").concat(contLabel, "</button></div>\n  ").concat(vPlan(), "\n  <div class=\"sec\"><div class=\"sec-t\">\u5F00\u59CB\u5B66\u4E60</div><div class=\"sec-sub\">\u6BCF\u5929\u4E00\u70B9\uFF0C\u5FAA\u5E8F\u6E10\u8FDB</div></div>\n  <div class=\"elist\">\n   ").concat(entry('🃏', '单词闪卡', '3–12 年级 · 音标 · 发音 · 例句', "go('words')"), "    ").concat(entry('🔡', '单词三遍', '一个词打对 3 次算过 · 已过关 ' + wdxTotal + ' 个', "MO.sec='wdx';WX.vol='';wdBuild();go('more')"), "    ").concat(entry('🔤', '自然拼读', '字母 · 字母组合 · 拼读规则', "go('phonics')"), "\n   ").concat(entry('💬', '日常口语', '购物 · 交通 · 就医 · 面试等 80 个场景', "go('talk')"), "\n   ").concat(entry('🧩', '万能句型', '主谓宾方地时 · 从入门到精通', "go('pat')"), "\n  </div>\n  <div class=\"sec\"><div class=\"sec-t\">\u68C0\u6D4B\u4E0E\u590D\u4E60</div><div class=\"sec-sub\">\u505A\u9898\u67E5\u6F0F\uFF0C\u9519\u9898\u518D\u7EC3</div></div>\n  <div class=\"elist\">\n   ").concat(entry('📝', '测试试卷', '每学年 5 套专项 + 10 套综合卷', "go('test')"), "\n   ").concat(entry('📕', '错题复习', '错题本 · 按遗忘曲线复习', "go('test');startReview()"), "\n  </div>\n  <div class=\"sec\"><div class=\"sec-t\">\u62D3\u5C55</div><div class=\"sec-sub\">全部功能都在玩学乐园里</div></div>\n  <div class=\"elist\">\n   ").concat(entry('🎮', '玩学乐园', '游戏 · 阅读 · 听力 · 语法 · 故事歌谣', "go('more',1)"), "\n  </div>\n  <div class=\"card prog-card\"><h2>\uD83D\uDCC8 \u5B66\u4E60\u8FDB\u5EA6</h2>").concat(bars, "</div>").concat(mechHomeHtml(kn), "\n  <div class=\"card\"><h2>\uD83D\uDCDA \u63A8\u8350\u5B66\u4E60\u8DEF\u7EBF</h2><div class=\"route\"><span class=\"route-n\">1</span><span>\u5148\u5B66\u300C\u81EA\u7136\u62FC\u8BFB\u300D\uFF0C\u638C\u63E1\u5B57\u6BCD\u53D1\u97F3\u548C\u62FC\u8BFB\u89C4\u5219</span></div><div class=\"route\"><span class=\"route-n\">2</span><span>\u6BCF\u5929\u7528\u300C\u5355\u8BCD\u95EA\u5361\u300D\u5B66 10 \u4E2A\u8BCD\uFF0C\u6807\u8BB0\u8BA4\u8BC6 / \u4E0D\u8BA4\u8BC6</span></div><div class=\"route\"><span class=\"route-n\">3</span><span>\u7528\u300C\u65E5\u5E38\u53E3\u8BED\u300D\u8DDF\u8BFB\u5BF9\u8BDD\uFF0C\u6A21\u4EFF\u8BED\u97F3\u8BED\u8C03</span></div><div class=\"route\"><span class=\"route-n\">4</span><span>\u5B66\u300C\u4E07\u80FD\u53E5\u578B\u300D\uFF0C\u4ECE\u4E3B\u8C13\u5BBE\u9010\u6B65\u5230\u590D\u5408\u53E5</span></div><div class=\"route\"><span class=\"route-n\">5</span><span>\u6BCF\u5B66\u5B8C\u4E00\u4E2A\u5E74\u7EA7\uFF0C\u505A\u6D4B\u8BD5\u68C0\u67E5\u638C\u63E1\u60C5\u51B5</span></div></div>\n  <div class=\"foot-note\">\uD83D\uDCA1 \u79BB\u7EBF\u4F7F\u7528\uFF1A\u6253\u5F00\u8FC7\u4E00\u6B21\u540E\u4F1A\u81EA\u52A8\u7F13\u5B58\u6574\u7AD9\uFF0C\u65AD\u7F51\u4E5F\u80FD\u6253\u5F00\uFF1B\u5728\u8BBE\u7F6E\u91CC\u70B9\u300C\u5B89\u88C5\u5230\u684C\u9762\u300D\u53EF\u50CF App \u4E00\u6837\u542F\u52A8\u3002\u53D1\u97F3\u4F7F\u7528\u8BBE\u5907\u81EA\u5E26\u7684\u82F1\u8BED\u8BED\u97F3\uFF0C\u5982\u542C\u4E0D\u5230\u58F0\u97F3\uFF0C\u8BF7\u5728\u7CFB\u7EDF\u8BBE\u7F6E\u4E2D\u4E0B\u8F7D\u82F1\u8BED\uFF08\u7F8E/\u82F1\uFF09\u8BED\u97F3\u5305\u3002</div>");
+    return "<div class=\"hero\"><div class=\"hero-hi\">\u4F60\u597D\uFF0C".concat(esc(curP().name), "\uFF01\uD83D\uDC4B</div><div class=\"hero-stats\"><div><b>").concat(d.w || 0, "</b><span>\u4ECA\u65E5\u5355\u8BCD</span></div><div><b>").concat(d.t || 0, "</b><span>\u4ECA\u65E5\u6D4B\u8BD5</span></div><div><b>").concat(kn, "/").concat(tot, "</b><span>\u603B\u638C\u63E1</span></div></div><button class=\"hero-cta\" onclick=\"contGo()\">\u25B6 \u7EE7\u7EED\u5B66\u4E60\uFF1A").concat(contLabel, "</button></div>\n  ").concat(vPlan(), "\n  <div class=\"sec\"><div class=\"sec-t\">\u5F00\u59CB\u5B66\u4E60</div><div class=\"sec-sub\">\u6BCF\u5929\u4E00\u70B9\uFF0C\u5FAA\u5E8F\u6E10\u8FDB</div></div>\n  <div class=\"elist\">\n   ").concat(entry('🃏', '单词闪卡', '3–12 年级 · 音标 · 发音 · 例句', "go('words')"), "    ").concat(entry('🏰', '单词游戏厅', '单词塔防 · 闯关大冒险', "MO.sec='arcade';arcOpen();go('more')"), "    ").concat(entry('🔡', '单词三遍', '一个词打对 3 次算过 · 已过关 ' + wdxTotal + ' 个', "MO.sec='wdx';WX.vol='';wdBuild();go('more')"), "    ").concat(entry('🔤', '自然拼读', '字母 · 字母组合 · 拼读规则', "go('phonics')"), "\n   ").concat(entry('💬', '日常口语', '购物 · 交通 · 就医 · 面试等 80 个场景', "go('talk')"), "\n   ").concat(entry('🧩', '万能句型', '主谓宾方地时 · 从入门到精通', "go('pat')"), "\n  </div>\n  <div class=\"sec\"><div class=\"sec-t\">\u68C0\u6D4B\u4E0E\u590D\u4E60</div><div class=\"sec-sub\">\u505A\u9898\u67E5\u6F0F\uFF0C\u9519\u9898\u518D\u7EC3</div></div>\n  <div class=\"elist\">\n   ").concat(entry('📝', '测试试卷', '每学年 5 套专项 + 10 套综合卷', "go('test')"), "\n   ").concat(entry('📕', '错题复习', '错题本 · 按遗忘曲线复习', "go('test');startReview()"), "\n  </div>\n  <div class=\"sec\"><div class=\"sec-t\">\u62D3\u5C55</div><div class=\"sec-sub\">全部功能都在玩学乐园里</div></div>\n  <div class=\"elist\">\n   ").concat(entry('🎮', '玩学乐园', '游戏 · 阅读 · 听力 · 语法 · 故事歌谣', "go('more',1)"), "\n  </div>\n  <div class=\"card prog-card\"><h2>\uD83D\uDCC8 \u5B66\u4E60\u8FDB\u5EA6</h2>").concat(bars, "</div>").concat(mechHomeHtml(kn), "\n  <div class=\"card\"><h2>\uD83D\uDCDA \u63A8\u8350\u5B66\u4E60\u8DEF\u7EBF</h2><div class=\"route\"><span class=\"route-n\">1</span><span>\u5148\u5B66\u300C\u81EA\u7136\u62FC\u8BFB\u300D\uFF0C\u638C\u63E1\u5B57\u6BCD\u53D1\u97F3\u548C\u62FC\u8BFB\u89C4\u5219</span></div><div class=\"route\"><span class=\"route-n\">2</span><span>\u6BCF\u5929\u7528\u300C\u5355\u8BCD\u95EA\u5361\u300D\u5B66 10 \u4E2A\u8BCD\uFF0C\u6807\u8BB0\u8BA4\u8BC6 / \u4E0D\u8BA4\u8BC6</span></div><div class=\"route\"><span class=\"route-n\">3</span><span>\u7528\u300C\u65E5\u5E38\u53E3\u8BED\u300D\u8DDF\u8BFB\u5BF9\u8BDD\uFF0C\u6A21\u4EFF\u8BED\u97F3\u8BED\u8C03</span></div><div class=\"route\"><span class=\"route-n\">4</span><span>\u5B66\u300C\u4E07\u80FD\u53E5\u578B\u300D\uFF0C\u4ECE\u4E3B\u8C13\u5BBE\u9010\u6B65\u5230\u590D\u5408\u53E5</span></div><div class=\"route\"><span class=\"route-n\">5</span><span>\u6BCF\u5B66\u5B8C\u4E00\u4E2A\u5E74\u7EA7\uFF0C\u505A\u6D4B\u8BD5\u68C0\u67E5\u638C\u63E1\u60C5\u51B5</span></div></div>\n  <div class=\"foot-note\">\uD83D\uDCA1 \u79BB\u7EBF\u4F7F\u7528\uFF1A\u6253\u5F00\u8FC7\u4E00\u6B21\u540E\u4F1A\u81EA\u52A8\u7F13\u5B58\u6574\u7AD9\uFF0C\u65AD\u7F51\u4E5F\u80FD\u6253\u5F00\uFF1B\u5728\u8BBE\u7F6E\u91CC\u70B9\u300C\u5B89\u88C5\u5230\u684C\u9762\u300D\u53EF\u50CF App \u4E00\u6837\u542F\u52A8\u3002\u53D1\u97F3\u4F7F\u7528\u8BBE\u5907\u81EA\u5E26\u7684\u82F1\u8BED\u8BED\u97F3\uFF0C\u5982\u542C\u4E0D\u5230\u58F0\u97F3\uFF0C\u8BF7\u5728\u7CFB\u7EDF\u8BBE\u7F6E\u4E2D\u4E0B\u8F7D\u82F1\u8BED\uFF08\u7F8E/\u82F1\uFF09\u8BED\u97F3\u5305\u3002</div>");
 }
 /* ---- 单词闪卡 ---- */
 var FC = { g: 3, mode: 'all', list: [], i: 0, grp: 0, unit: '', vol: 'a' };
@@ -2633,6 +2633,7 @@ function moBack() {
     else if (MO.sec === 'cards' && WC.qs.length)
         WC.qs = [];
     else if (MO.sec === 'exams' && EXM.i >= 0) { exmBack(); return; }
+    else if (MO.sec === 'arcade' && typeof ARC !== 'undefined' && ARC.view !== 'lobby') { arcStop(); ARC.view = 'lobby'; }
     else
         MO.sec = '';
     playTok++;
@@ -2644,11 +2645,11 @@ function moBack() {
 }
 function vMore() {
     if (!MO.sec)
-        return "<div class=\"sec\" style=\"margin-top:6px\"><div class=\"sec-t\">游戏</div><div class=\"sec-sub\">边玩边学</div></div><div class=\"elist\">\n   <button class=\"entry\" onclick=\"MO.sec='game';GM.t='';render()\"><span class=\"eic\">\uD83C\uDFAE</span><span class=\"etx\"><b>\u5355\u8BCD\u6E38\u620F</b><small>\u8FDE\u8FDE\u770B \u00B7 \u62FC\u8BCD \u00B7 \u542C\u97F3\u627E\u56FE \u00B7 \u6392\u5E8F\u7ADE\u901F \u00B7 \u60C5\u666F\u95EE\u7B54</small></span><span class=\"earr\">\u203A</span></button>\n   <button class=\"entry\" onclick=\"MO.sec='wdx';WX.vol='';wdBuild();render()\"><span class=\"eic\">\uD83D\uDD21</span><span class=\"etx\"><b>\u5355\u8BCD\u4E09\u904D</b><small>\u4E00\u4E2A\u8BCD\u7D2F\u8BA1\u6253\u5BF9 3 \u6B21\u624D\u7B97\u8FC7</small></span><span class=\"earr\">\u203A</span></button>\n  </div><div class=\"sec\"><div class=\"sec-t\">听说读</div><div class=\"sec-sub\">练听力、阅读和发音</div></div><div class=\"elist\">\n   <button class=\"entry\" onclick=\"MO.sec='read';TX.id=-1;render()\"><span class=\"eic\">\uD83D\uDCD6</span><span class=\"etx\"><b>\u9605\u8BFB\u77ED\u6587</b><small>60 \u7BC7\u5206\u7EA7\u9605\u8BFB \u00B7 \u7406\u89E3\u5C0F\u6D4B</small></span><span class=\"earr\">\u203A</span></button>\n   <button class=\"entry\" onclick=\"MO.sec='listen';LS.i=-1;render()\"><span class=\"eic\">\uD83C\uDFA7</span><span class=\"etx\"><b>\u542C\u529B\u77ED\u5BF9\u8BDD</b><small>68 \u6BB5\u542C\u529B \u00B7 \u542C\u540E\u9009\u7B54\u6848</small></span><span class=\"earr\">\u203A</span></button>\n   <button class=\"entry\" onclick=\"MO.sec='song';TX.id=-1;render()\"><span class=\"eic\">\uD83C\uDFB5</span><span class=\"etx\"><b>\u6B4C\u8C23\u4E0E\u6545\u4E8B</b><small>23 \u7BC7 \u00B7 \u6B4C\u8C23 \u00B7 \u6545\u4E8B \u00B7 \u5BD3\u8A00</small></span><span class=\"earr\">\u203A</span></button>\n   <button class=\"entry\" onclick=\"MO.sec='dict';render()\"><span class=\"eic\">\uD83D\uDCFB</span><span class=\"etx\"><b>\u542C\u5199\u6A21\u5F0F</b><small>\u542C\u53D1\u97F3 \u00B7 \u62FC\u5355\u8BCD \u00B7 \u53EF\u8C03\u8BED\u901F</small></span><span class=\"earr\">\u203A</span></button>\n   <button class=\"entry\" onclick=\"MO.sec='phonx';PHX.mode='words';PHX.i=-1;render()\"><span class=\"eic\">🔡</span><span class=\"etx\"><b>拼读解码</b><small>30 词 · 10 篇解码短文 · 听音辨词 20 组</small></span><span class=\"earr\">›</span></button>\n   <button class=\"entry\" onclick=\"MO.sec='cards';WC.mode='browse';render()\"><span class=\"eic\">🗂️</span><span class=\"etx\"><b>词义搭配卡</b><small>150 组 · 同义/反义/词族/搭配</small></span><span class=\"earr\">›</span></button>\n  </div><div class=\"sec\"><div class=\"sec-t\">语法写作</div><div class=\"sec-sub\">查语法、练写作</div></div><div class=\"elist\">\n   <button class=\"entry\" onclick=\"MO.sec='kit';render()\"><span class=\"eic\">\uD83D\uDCDA</span><span class=\"etx\"><b>\u8BED\u6CD5\u5B9D\u5178</b><small>\u8BED\u6CD5\u7CBE\u8BB2 \u00B7 \u65F6\u6001 \u00B7 \u4ECB\u8BCD \u00B7 \u9AD8\u9891\u52A8\u8BCD \u00B7 \u6613\u6DF7\u8BCD</small></span><span class=\"earr\">\u203A</span></button>\n   <button class=\"entry\" onclick=\"MO.sec='gram';GL.i=-1;render()\"><span class=\"eic\">\uD83D\uDCD0</span><span class=\"etx\"><b>\u8BED\u6CD5\u5C0F\u8BB2\u89E3</b><small>19 \u4E2A\u6838\u5FC3\u8BED\u6CD5\u70B9</small></span><span class=\"earr\">\u203A</span></button>\n   <button class=\"entry\" onclick=\"MO.sec='wf';WF.mode='learn';WF.i=-1;render()\"><span class=\"eic\">🔤</span><span class=\"etx\"><b>词形变化</b><small>8 节讲解 · 200 道练习</small></span><span class=\"earr\">›</span></button>\n   <button class=\"entry\" onclick=\"MO.sec='trans';TR.qs=[];render()\"><span class=\"eic\">🔀</span><span class=\"etx\"><b>句型转换</b><small>100 题 · 同义/否定/疑问/被动/从句</small></span><span class=\"earr\">›</span></button>\n   <button class=\"entry\" onclick=\"MO.sec='write';WR.i=-1;render()\"><span class=\"eic\">\u270D\uFE0F</span><span class=\"etx\"><b>\u5199\u4F5C\u6A21\u677F</b><small>45 \u4E2A\u9898\u76EE \u00B7 \u53E5\u578B \u00B7 \u8303\u6587 \u00B7 \u81EA\u5DF1\u5199</small></span><span class=\"earr\">\u203A</span></button>\n   <button class=\"entry\" onclick=\"MO.sec='pw';PW.i=-1;render()\"><span class=\"eic\">🖼️</span><span class=\"etx\"><b>看图写话</b><small>25 题 · 看图填句子 · 参考答案</small></span><span class=\"earr\">›</span></button>\n   <button class=\"entry\" onclick=\"MO.sec='exs';EXD.vol='';exBuild();render()\"><span class=\"eic\">\u2328\uFE0F</span><span class=\"etx\"><b>\u4F8B\u53E5\u9ED8\u5199</b><small>\u5C0F\u5B66\u5355\u8BCD \u00B7 \u7167\u4F8B\u53E5\u4E00\u53E5\u4E00\u53E5\u6253\u5BF9</small></span><span class=\"earr\">\u203A</span></button>\n  </div><div class=\"sec\"><div class=\"sec-t\">考试</div><div class=\"sec-sub\">完形和模拟卷，考前练一练</div></div><div class=\"elist\">\n   <button class=\"entry\" onclick=\"MO.sec='cloze';CLZ.i=-1;render()\"><span class=\"eic\">🧩</span><span class=\"etx\"><b>完形填空</b><small>30 篇 · 小学 / 初中 / 高中 · 每篇 5 空</small></span><span class=\"earr\">›</span></button>\n   <button class=\"entry\" onclick=\"MO.sec='exams';exmReset();render()\"><span class=\"eic\">📝</span><span class=\"etx\"><b>综合模拟卷</b><small>小升初 2 套 · 中考 2 套 · 听力+完形+阅读+写作</small></span><span class=\"earr\">›</span></button>\n  </div>";
+        return "<div class=\"sec\" style=\"margin-top:6px\"><div class=\"sec-t\">游戏</div><div class=\"sec-sub\">边玩边学</div></div><div class=\"elist\">\n   <button class=\"entry\" onclick=\"MO.sec='game';GM.t='';render()\"><span class=\"eic\">\uD83C\uDFAE</span><span class=\"etx\"><b>\u5355\u8BCD\u6E38\u620F</b><small>\u8FDE\u8FDE\u770B \u00B7 \u62FC\u8BCD \u00B7 \u542C\u97F3\u627E\u56FE \u00B7 \u6392\u5E8F\u7ADE\u901F \u00B7 \u60C5\u666F\u95EE\u7B54</small></span><span class=\"earr\">\u203A</span></button>\n   <button class=\"entry\" onclick=\"MO.sec='arcade';arcOpen();render()\"><span class=\"eic\">🏰</span><span class=\"etx\"><b>单词游戏厅</b><small>单词塔防 · 闯关大冒险 · 按年级单元出词</small></span><span class=\"earr\">›</span></button>\n   <button class=\"entry\" onclick=\"MO.sec='wdx';WX.vol='';wdBuild();render()\"><span class=\"eic\">\uD83D\uDD21</span><span class=\"etx\"><b>\u5355\u8BCD\u4E09\u904D</b><small>\u4E00\u4E2A\u8BCD\u7D2F\u8BA1\u6253\u5BF9 3 \u6B21\u624D\u7B97\u8FC7</small></span><span class=\"earr\">\u203A</span></button>\n  </div><div class=\"sec\"><div class=\"sec-t\">听说读</div><div class=\"sec-sub\">练听力、阅读和发音</div></div><div class=\"elist\">\n   <button class=\"entry\" onclick=\"MO.sec='read';TX.id=-1;render()\"><span class=\"eic\">\uD83D\uDCD6</span><span class=\"etx\"><b>\u9605\u8BFB\u77ED\u6587</b><small>60 \u7BC7\u5206\u7EA7\u9605\u8BFB \u00B7 \u7406\u89E3\u5C0F\u6D4B</small></span><span class=\"earr\">\u203A</span></button>\n   <button class=\"entry\" onclick=\"MO.sec='listen';LS.i=-1;render()\"><span class=\"eic\">\uD83C\uDFA7</span><span class=\"etx\"><b>\u542C\u529B\u77ED\u5BF9\u8BDD</b><small>68 \u6BB5\u542C\u529B \u00B7 \u542C\u540E\u9009\u7B54\u6848</small></span><span class=\"earr\">\u203A</span></button>\n   <button class=\"entry\" onclick=\"MO.sec='song';TX.id=-1;render()\"><span class=\"eic\">\uD83C\uDFB5</span><span class=\"etx\"><b>\u6B4C\u8C23\u4E0E\u6545\u4E8B</b><small>23 \u7BC7 \u00B7 \u6B4C\u8C23 \u00B7 \u6545\u4E8B \u00B7 \u5BD3\u8A00</small></span><span class=\"earr\">\u203A</span></button>\n   <button class=\"entry\" onclick=\"MO.sec='dict';render()\"><span class=\"eic\">\uD83D\uDCFB</span><span class=\"etx\"><b>\u542C\u5199\u6A21\u5F0F</b><small>\u542C\u53D1\u97F3 \u00B7 \u62FC\u5355\u8BCD \u00B7 \u53EF\u8C03\u8BED\u901F</small></span><span class=\"earr\">\u203A</span></button>\n   <button class=\"entry\" onclick=\"MO.sec='phonx';PHX.mode='words';PHX.i=-1;render()\"><span class=\"eic\">🔡</span><span class=\"etx\"><b>拼读解码</b><small>30 词 · 10 篇解码短文 · 听音辨词 20 组</small></span><span class=\"earr\">›</span></button>\n   <button class=\"entry\" onclick=\"MO.sec='cards';WC.mode='browse';render()\"><span class=\"eic\">🗂️</span><span class=\"etx\"><b>词义搭配卡</b><small>150 组 · 同义/反义/词族/搭配</small></span><span class=\"earr\">›</span></button>\n  </div><div class=\"sec\"><div class=\"sec-t\">语法写作</div><div class=\"sec-sub\">查语法、练写作</div></div><div class=\"elist\">\n   <button class=\"entry\" onclick=\"MO.sec='kit';render()\"><span class=\"eic\">\uD83D\uDCDA</span><span class=\"etx\"><b>\u8BED\u6CD5\u5B9D\u5178</b><small>\u8BED\u6CD5\u7CBE\u8BB2 \u00B7 \u65F6\u6001 \u00B7 \u4ECB\u8BCD \u00B7 \u9AD8\u9891\u52A8\u8BCD \u00B7 \u6613\u6DF7\u8BCD</small></span><span class=\"earr\">\u203A</span></button>\n   <button class=\"entry\" onclick=\"MO.sec='gram';GL.i=-1;render()\"><span class=\"eic\">\uD83D\uDCD0</span><span class=\"etx\"><b>\u8BED\u6CD5\u5C0F\u8BB2\u89E3</b><small>19 \u4E2A\u6838\u5FC3\u8BED\u6CD5\u70B9</small></span><span class=\"earr\">\u203A</span></button>\n   <button class=\"entry\" onclick=\"MO.sec='wf';WF.mode='learn';WF.i=-1;render()\"><span class=\"eic\">🔤</span><span class=\"etx\"><b>词形变化</b><small>8 节讲解 · 200 道练习</small></span><span class=\"earr\">›</span></button>\n   <button class=\"entry\" onclick=\"MO.sec='trans';TR.qs=[];render()\"><span class=\"eic\">🔀</span><span class=\"etx\"><b>句型转换</b><small>100 题 · 同义/否定/疑问/被动/从句</small></span><span class=\"earr\">›</span></button>\n   <button class=\"entry\" onclick=\"MO.sec='write';WR.i=-1;render()\"><span class=\"eic\">\u270D\uFE0F</span><span class=\"etx\"><b>\u5199\u4F5C\u6A21\u677F</b><small>45 \u4E2A\u9898\u76EE \u00B7 \u53E5\u578B \u00B7 \u8303\u6587 \u00B7 \u81EA\u5DF1\u5199</small></span><span class=\"earr\">\u203A</span></button>\n   <button class=\"entry\" onclick=\"MO.sec='pw';PW.i=-1;render()\"><span class=\"eic\">🖼️</span><span class=\"etx\"><b>看图写话</b><small>25 题 · 看图填句子 · 参考答案</small></span><span class=\"earr\">›</span></button>\n   <button class=\"entry\" onclick=\"MO.sec='exs';EXD.vol='';exBuild();render()\"><span class=\"eic\">\u2328\uFE0F</span><span class=\"etx\"><b>\u4F8B\u53E5\u9ED8\u5199</b><small>\u5C0F\u5B66\u5355\u8BCD \u00B7 \u7167\u4F8B\u53E5\u4E00\u53E5\u4E00\u53E5\u6253\u5BF9</small></span><span class=\"earr\">\u203A</span></button>\n  </div><div class=\"sec\"><div class=\"sec-t\">考试</div><div class=\"sec-sub\">完形和模拟卷，考前练一练</div></div><div class=\"elist\">\n   <button class=\"entry\" onclick=\"MO.sec='cloze';CLZ.i=-1;render()\"><span class=\"eic\">🧩</span><span class=\"etx\"><b>完形填空</b><small>30 篇 · 小学 / 初中 / 高中 · 每篇 5 空</small></span><span class=\"earr\">›</span></button>\n   <button class=\"entry\" onclick=\"MO.sec='exams';exmReset();render()\"><span class=\"eic\">📝</span><span class=\"etx\"><b>综合模拟卷</b><small>小升初 2 套 · 中考 2 套 · 听力+完形+阅读+写作</small></span><span class=\"earr\">›</span></button>\n  </div>";
     if ((MO.sec === 'kit' || MO.sec === 'dict') && Q)
         return vQuiz();
     var back = "<button class=\"back\" onclick=\"moBack()\">\u25C0 \u8FD4\u56DE</button>";
-    var f = { game: vGame, read: function () { return vTexts('read'); }, song: function () { return vTexts('song'); }, listen: vListen, gram: vGram, kit: vKit, write: vWrite, dict: vDict, exs: vExs, wdx: vWdx, cloze: vCloze, wf: vWF, pw: vPW, phonx: vPhonX, trans: vTrans, cards: vCards, exams: vExams }[MO.sec];
+    var f = { game: vGame, read: function () { return vTexts('read'); }, song: function () { return vTexts('song'); }, listen: vListen, gram: vGram, kit: vKit, write: vWrite, dict: vDict, exs: vExs, wdx: vWdx, cloze: vCloze, wf: vWF, pw: vPW, phonx: vPhonX, trans: vTrans, cards: vCards, exams: vExams, arcade: vArcade }[MO.sec];
     return back + f();
 }
 /* ---- 例句默写（小学单词） ---- */
@@ -9906,6 +9907,1140 @@ document.addEventListener('focusout', function () { return setTimeout(kbNav, 60)
   markAll();
   setTimeout(markAll, 300);
 })(window, document);
+</script>
+<style>
+/* ===== 单词塔防（游戏厅） ===== */
+.arc-hero{position:relative;overflow:hidden;border-radius:24px;border:1px solid var(--line);
+  background:var(--pri-soft);padding:20px 18px 16px;margin:10px 0;text-align:center}
+.arc-hero .arc-castle{font-size:64px;line-height:1.1;display:block}
+.arc-hero .arc-mons{font-size:30px;letter-spacing:8px;display:block;margin-top:2px}
+.arc-hero h3{margin:8px 0 4px;font-size:24px;color:var(--pri-txt)}
+.arc-hero p{margin:0;color:var(--sub);font-size:14px;line-height:1.6}
+.arc-best{margin-top:10px;font-size:14px;color:var(--pri-txt);font-weight:700}
+.arc-start{display:block;width:100%;min-height:60px;margin:12px 0;border:0;border-radius:999px;
+  background:var(--pri-btn);color:#fff;font-family:inherit;font-size:21px;font-weight:800;cursor:pointer;
+  box-shadow:0 6px 18px rgba(0,0,0,.18);transition:transform .12s}
+.arc-start:active{transform:scale(.97)}
+.arc-how{margin:10px 0;padding:12px 16px;border:1px solid var(--line);border-radius:18px;background:var(--card);
+  font-size:14px;line-height:1.9;color:var(--ink)}
+.arc-hud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0;font-weight:700;font-size:15px}
+.arc-hud .pill{background:var(--pri-soft);color:var(--pri-txt);border-radius:999px;padding:6px 12px;min-height:32px;display:inline-flex;align-items:center;gap:4px}
+.arc-hud .sp{flex:1}
+.arc-hud .pill.pop{animation:arcPop .3s ease}
+@keyframes arcPop{40%{transform:scale(1.18)}}
+.arc-btn{min-height:44px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font-family:inherit;font-weight:700;padding:8px 16px;cursor:pointer;font-size:15px;transition:transform .12s}
+.arc-btn:active{transform:scale(.95)}
+.arc-prompt{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin:8px 0;font-size:17px;font-weight:700;min-height:52px}
+.arc-prompt .arc-replay{min-width:44px;min-height:44px;border-radius:999px;border:0;background:var(--pri-btn);color:#fff;font-size:19px;cursor:pointer;transition:transform .12s}
+.arc-prompt .arc-replay:active{transform:scale(.9)}
+#arc-cv{width:100%;height:min(460px,56vh);min-height:340px;display:block;border-radius:20px;
+  border:1px solid var(--line);touch-action:manipulation;box-shadow:0 8px 24px rgba(20,40,80,.15)}
+.arc-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.arc-opt{min-height:60px;border-radius:18px;border:2px solid var(--line2);background:var(--card);color:var(--ink);
+  font-family:inherit;font-size:20px;font-weight:800;cursor:pointer;padding:10px;
+  box-shadow:0 3px 0 var(--line2);transition:transform .1s,background .15s,border-color .15s}
+.arc-opt:active{transform:translateY(2px) scale(.98);box-shadow:0 1px 0 var(--line2)}
+.arc-opt:disabled{opacity:.45;cursor:default}
+.arc-opt.good{border-color:var(--ok);background:var(--ok-soft);animation:arcPop .35s ease}
+.arc-opt.bad{border-color:var(--bad);background:var(--bad-soft);animation:arcShake .35s ease}
+@keyframes arcShake{20%{transform:translateX(-5px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}
+.arc-result{text-align:center;padding:8px 0}
+.arc-result .arc-trophy{font-size:56px;display:block;animation:arcBounce 1s ease infinite alternate}
+@keyframes arcBounce{from{transform:translateY(0) scale(1)}to{transform:translateY(-10px) scale(1.06)}}
+.arc-result .arc-stars{font-size:34px;letter-spacing:6px;margin:4px 0}
+.arc-result .big{font-size:46px;font-weight:800;color:var(--pri-txt)}
+.arc-wronglist{text-align:left;margin:12px 0}
+.arc-wronglist .row{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--line)}
+.arc-wronglist .row b{font-size:18px}
+.arc-note{color:var(--sub);font-size:14px;line-height:1.6}
+.arc-modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+@media(max-width:560px){.arc-modes{grid-template-columns:1fr}}
+.arc-mode{text-align:left;border:1px solid var(--line);border-radius:22px;padding:16px;background:var(--card);
+  cursor:pointer;font-family:inherit;color:var(--ink);min-height:44px;box-shadow:0 4px 14px rgba(20,40,80,.08);
+  transition:transform .12s}
+.arc-mode:active{transform:scale(.98)}
+.arc-mode .arc-ic{font-size:40px;line-height:1.15;display:block}
+.arc-mode b{font-size:20px;display:block;margin:6px 0 4px;color:var(--pri-txt)}
+.arc-mode small{color:var(--sub);font-size:13px;line-height:1.55;display:block}
+.arc-map{position:relative;border-radius:24px;border:1px solid var(--line);overflow:hidden;margin:10px 0;
+  background:var(--pri-soft);box-shadow:0 8px 24px rgba(20,40,80,.12)}
+.arc-map .arc-deco{position:absolute;font-size:34px;opacity:.9;pointer-events:none;line-height:1}
+.arc-node{position:absolute;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;
+  border:4px solid #fff;background:var(--pri-btn);color:#fff;font-family:inherit;font-size:24px;font-weight:800;
+  cursor:pointer;box-shadow:0 5px 14px rgba(20,40,80,.3);transition:transform .12s;z-index:2}
+.arc-node:active{transform:scale(.93)}
+.arc-node.done{background:#3f9d63}
+.arc-node.locked{background:#9aa7ba;cursor:default;opacity:.75}
+.arc-node.boss{background:#b03a3a;font-size:30px}
+.arc-node.cur{animation:arcNodePulse 1.1s ease infinite}
+@keyframes arcNodePulse{0%,100%{box-shadow:0 5px 14px rgba(20,40,80,.3),0 0 0 0 rgba(232,161,58,.65)}
+  55%{box-shadow:0 5px 14px rgba(20,40,80,.3),0 0 0 15px rgba(232,161,58,0)}}
+.arc-node .arc-flag{position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:24px;
+  animation:arcBounce .7s ease infinite alternate}
+.arc-nlabel{position:absolute;transform:translateX(-50%);text-align:center;font-size:13px;font-weight:700;
+  color:var(--pri-txt);z-index:2;pointer-events:none;text-shadow:0 1px 0 rgba(255,255,255,.7);white-space:nowrap}
+.arc-nstars{position:absolute;transform:translateX(-50%);font-size:15px;z-index:2;pointer-events:none;
+  letter-spacing:2px;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.arc-prog{height:16px;border-radius:999px;background:var(--pri-soft);border:1px solid var(--line);
+  overflow:hidden;margin:8px 0}
+.arc-prog i{display:block;height:100%;background:var(--pri-btn);border-radius:999px;transition:width .4s ease}
+.arc-qcard{text-align:center;border:1px solid var(--line);border-radius:22px;background:var(--card);
+  padding:22px 16px;margin:10px 0;box-shadow:0 6px 18px rgba(20,40,80,.08)}
+.arc-qcard .arc-qbig{font-size:44px;font-weight:800;line-height:1.25}
+.arc-qcard .arc-qemo{font-size:84px;line-height:1.2;display:block}
+.arc-qcard .arc-qsub{color:var(--sub);font-size:15px;margin-top:6px}
+.arc-revenge{display:inline-block;background:#b03a3a;color:#fff;border-radius:999px;
+  padding:4px 14px;font-weight:800;font-size:15px;margin-bottom:8px;animation:arcPop .4s ease}
+
+</style>
+<script>
+/* ===== 单词塔防：按年级单元出词（旧成绩字段保留兼容） ===== */
+var ARC = { view:'lobby', g:0, unit:'', td:null, raf:0, ro:null };
+function arcRec(){ S.arcade = S.arcade || {};
+  S.arcade.td = S.arcade.td || {best:0,plays:0,wins:0};
+  S.arcade.hunt = S.arcade.hunt || {best:0,plays:0,wins:0}; /* 兼容旧记录，不再使用 */
+  if(S.arcade.mute===undefined) S.arcade.mute=false;
+  S.arcade.adv = S.arcade.adv || {stars:{},plays:0,wins:0,best:0};
+  S.arcade.td.bestByDiff = S.arcade.td.bestByDiff || {};
+  return S.arcade; }
+function arcOpen(){ if(!ARC.g){ ARC.g = (typeof FC!=='undefined' && FC.g) || (S.pos && S.pos.g) || 3;
+    ARC.unit = (typeof FC!=='undefined' && FC.g===ARC.g && FC.unit) || ''; }
+  if(ARC.view!=='td') ARC.view='lobby'; }
+function arcStop(){ if(ARC.raf) cancelAnimationFrame(ARC.raf); ARC.raf=0;
+  if(ARC.ro){ try{ARC.ro.disconnect();}catch(e){} ARC.ro=null; }
+  if(ARC.td) ARC.td.running=false; }
+function arcSay(m){ if(window.__announce) window.__announce(m); }
+function arcUnits(g){ return (typeof UNITS!=='undefined' && UNITS[g]) ? UNITS[g].names : []; }
+function arcPool(g, unit){
+  var base = (unit && UNITS[g] && UNITS[g].by[unit]) ? UNITS[g].by[unit].slice() : (WORDS[g]||[]).slice();
+  var seen={}, pool=[];
+  function push(w,src){ if(!w||!w.w||!w.c) return; var k=w.w.toLowerCase();
+    if(seen[k]) return; seen[k]=1; pool.push({w:w.w,p:w.p||'',c:w.c,emo:w.emo||'',g:w.g||g,src:src}); }
+  base.forEach(function(w){ push(w,'unit'); });
+  try{ dueList().forEach(function(d){ var m=ALLW.find(function(x){return x.w===d.a;});
+    if(m) push(m,'wrong'); }); }catch(e){}
+  try{ weakWords().slice(0,8).forEach(function(w){ push(w,'weak'); }); }catch(e){}
+  if(pool.length<10){ (WORDS[g]||[]).forEach(function(w){ if(pool.length<24) push(w,'grade'); }); }
+  return pool;
+}
+function arcDistractors(word, pool, g, n){
+  var cand = pool.filter(function(x){ return x.w.toLowerCase()!==word.w.toLowerCase(); });
+  if(cand.length< n+2){ cand = cand.concat((WORDS[g]||[]).filter(function(x){
+    return x.w.toLowerCase()!==word.w.toLowerCase() &&
+      !cand.some(function(y){return y.w===x.w;}); })); }
+  cand = sh(cand);
+  if(g>=7){ cand.sort(function(a,b){
+    var sa=(a.w[0]===word.w[0]?0:2)+Math.abs(a.w.length-word.w.length);
+    var sb=(b.w[0]===word.w[0]?0:2)+Math.abs(b.w.length-word.w.length);
+    return sa-sb; }); }
+  var out=[], seen={}; seen[word.w.toLowerCase()]=1;
+  for(var i=0;i<cand.length && out.length<n;i++){ var k=cand[i].w.toLowerCase();
+    if(!seen[k]){ seen[k]=1; out.push(cand[i].w); } }
+  return out;
+}
+function arcMarkWrong(word, opts){
+  try{ note(word.w,false); }catch(e){}
+  try{ addWrong({q:'「'+word.c+'」的英文是？', o:[word.w].concat(opts||[]), a:0,
+    e:word.p?('音标 '+word.p):'', src:'单词塔防'}); }catch(e){}
+}
+function arcMarkRight(word){
+  try{ note(word.w,true); }catch(e){}
+  try{ var d=dueList().find(function(x){ return x.a===word.w; });
+    if(d) revGrade({wid:d.id}, true); }catch(e){}
+}
+function arcFinish(score, right, total, maxCombo, wrongWords, win){
+  var rec=arcRec().td, diff=(ARC.td&&ARC.td.diff)||arcDiff();
+  rec.plays++; if(win) rec.wins++;
+  if(score>rec.best) rec.best=score;
+  if(score>(rec.bestByDiff[diff.id]||0)) rec.bestByDiff[diff.id]=score;
+  save();
+  try{ bump('t',1); }catch(e){}
+  try{ if(typeof mechBadges==='function' && typeof mechSyncBadges==='function'){
+    var kn=ALLW.filter(function(w){ return S.known[wk(w)]; }).length;
+    var fresh=mechSyncBadges(S, mechBadges(mechStatsFromS(S,kn)));
+    if(fresh && fresh.length && typeof toast==='function') toast('🏅 获得新徽章：'+fresh[0].e+' '+fresh[0].n);
+  } }catch(e){}
+  ARC.result={mode:'td',score:score,right:right,total:total,maxCombo:maxCombo,
+    wrong:wrongWords,win:win,best:rec.bestByDiff[diff.id]||rec.best,diffName:diff.n};
+  ARC.view='result'; arcStop(); render(); window.scrollTo(0,0);
+  arcSay('游戏结束，得分'+score+'，答对'+right+'题');
+}
+function arcWrongListHtml(list){
+  if(!list.length) return '<p class="arc-note">🎉 没有错词，太棒了！</p>';
+  return '<div class="arc-wronglist"><b>错词回顾（已进错题本，点喇叭听发音）</b>'+
+    list.map(function(w){ return '<div class="row"><button class="arc-btn" aria-label="朗读 '+esc(w.w)+
+      '" onclick="say(\''+esc(w.w).replace(/'/g,"\\'")+'\')">🔊</button><b lang="en">'+esc(w.w)+
+      '</b><span class="muted">'+esc(w.p||'')+'</span><span>'+esc(w.c)+'</span></div>'; }).join('')+'</div>';
+}
+/* ---------- 音效（WebAudio 合成，可静音） ---------- */
+var arcAC=null;
+function arcTone(f0,f1,dur,type,vol,delay){
+  if(arcRec().mute) return;
+  try{
+    if(!arcAC) arcAC=new (window.AudioContext||window.webkitAudioContext)();
+    if(arcAC.state==='suspended') arcAC.resume();
+    var t0=arcAC.currentTime+(delay||0), o=arcAC.createOscillator(), g=arcAC.createGain();
+    o.type=type||'sine'; o.frequency.setValueAtTime(f0,t0);
+    o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t0+dur);
+    g.gain.setValueAtTime(vol||0.12,t0);
+    g.gain.exponentialRampToValueAtTime(0.001,t0+dur);
+    o.connect(g); g.connect(arcAC.destination); o.start(t0); o.stop(t0+dur+0.02);
+  }catch(e){}
+}
+function arcSfx(k,combo){
+  if(k==='shoot') arcTone(700,180,0.16,'square',0.05);
+  else if(k==='hit'){ arcTone(320,60,0.22,'triangle',0.16); arcTone(900+((combo||0)%8)*90,1400,0.12,'sine',0.07,0.03); }
+  else if(k==='bad') arcTone(200,110,0.25,'sawtooth',0.07);
+  else if(k==='leak'){ arcTone(120,45,0.45,'triangle',0.2); arcTone(90,40,0.5,'square',0.08,0.05); }
+  else if(k==='wave'){ arcTone(392,392,0.16,'triangle',0.12); arcTone(523,523,0.22,'triangle',0.12,0.14); }
+  else if(k==='boss'){ arcTone(98,65,0.8,'sawtooth',0.14); arcTone(147,98,0.8,'square',0.08,0.08); }
+  else if(k==='win'){ [523,659,784,1047].forEach(function(f,i){ arcTone(f,f,0.28,'triangle',0.13,i*0.16); }); }
+  else if(k==='lose'){ [392,330,262].forEach(function(f,i){ arcTone(f,f*0.94,0.34,'triangle',0.11,i*0.22); }); }
+}
+function arcToggleMute(){ var r=arcRec(); r.mute=!r.mute; save(); render();
+  arcSay(r.mute?'已静音':'已开启音效'); }
+var ARC_DIFFS=[
+ {id:'easy',n:'😊 简单',speed:0.7,spawn:1.3,bossHp:3,score:1,desc:'怪物走得慢'},
+ {id:'normal',n:'⚔️ 普通',speed:1,spawn:1,bossHp:3,score:1.5,desc:'正常速度'},
+ {id:'hard',n:'🔥 困难',speed:1.4,spawn:0.82,bossHp:4,score:2.2,desc:'怪物跑得快'},
+ {id:'hell',n:'👹 地狱',speed:1.8,spawn:0.68,bossHp:5,score:3,desc:'怪物飞奔'}];
+function arcDiff(){
+  var r=arcRec();
+  if(!r.diff) r.diff = ARC.g<=5 ? 'easy' : 'normal';
+  return ARC_DIFFS.find(function(d){return d.id===r.diff;})||ARC_DIFFS[1];
+}
+function arcSetDiff(id){ arcRec().diff=id; save(); render();
+  arcSay('难度已设为'+arcDiff().n); }
+/* ---------- 大厅 ---------- */
+function arcChipsHtml(){
+  var units=arcUnits(ARC.g);
+  if(ARC.unit && units.indexOf(ARC.unit)<0) ARC.unit='';
+  var gChips=Object.keys(GN).map(function(g){ return '<button class="chip'+(ARC.g==g?' on':'')+
+    '" onclick="ARC.g='+g+';ARC.unit=\'\';render()">'+GN[g]+'</button>'; }).join('');
+  var uChips='<button class="chip'+(!ARC.unit?' on':'')+'" onclick="ARC.unit=\'\';render()">全年级</button>'+
+    units.map(function(u){ return '<button class="chip'+(ARC.unit===u?' on':'')+
+      '" onclick="ARC.unit=\''+esc(u).replace(/'/g,"\\'")+'\';render()">'+esc(u)+'</button>'; }).join('');
+  return '<div class="sel-label">年级</div><div class="chips">'+gChips+'</div>'+
+    (units.length?'<div class="sel-label">单元</div><div class="chips">'+uChips+'</div>':'');
+}
+function vArcade(){
+  if(ARC.view==='td') return arcTdHtml();
+  if(ARC.view==='map') return arcMapHtml();
+  if(ARC.view==='adv') return arcAdvHtml();
+  if(ARC.view==='result' && ARC.result){
+    var r=ARC.result, acc=r.total?Math.round(r.right/r.total*100):0;
+    var stars=r.win?(acc>=90?'⭐⭐⭐':acc>=70?'⭐⭐':'⭐'):'';
+    if(r.mode==='adv') stars='⭐'.repeat(r.stars||0)+'☆'.repeat(3-(r.stars||0));
+    var btns;
+    if(r.mode==='adv'){
+      btns='<button class="btn" onclick="arcAdvStart('+r.level+')">再打一次</button>'+
+        (r.next>=0?'<button class="btn" onclick="arcAdvStart('+r.next+')">下一关 ▶</button>':'')+
+        '<button class="btn alt" onclick="ARC.view=\'map\';render()">回地图</button>';
+    } else {
+      btns='<button class="btn" onclick="arcTdStart()">再来一局</button>'+
+        '<button class="btn alt" onclick="ARC.view=\'lobby\';render()">回游戏厅</button>';
+    }
+    return '<div class="card arc-result"><span class="arc-trophy">'+(r.win?'🏆':'💪')+'</span>'+
+      (stars?'<div class="arc-stars" aria-label="星级评价">'+stars+'</div>':'')+
+      '<div class="big">'+r.score+' 分</div>'+
+      '<p>'+(r.mode==='adv'?('闯关大冒险 · '+esc(r.title)):('单词塔防 · '+esc(r.diffName||'')))+
+      ' · 答对 '+r.right+'/'+r.total+'（'+acc+'%）· 最高连击 '+r.maxCombo+' · 历史最佳 '+r.best+'</p>'+
+      (r.mode==='adv'&&!r.win?'<p class="arc-note">正确率达到 80% 才能通关解锁下一关，再试一次吧！</p>':'')+
+      arcWrongListHtml(r.wrong)+
+      '<div class="row c" style="gap:10px;flex-wrap:wrap">'+btns+'</div></div>';
+  }
+  arcOpen();
+  var rec=arcRec();
+  var advStars=Object.keys(rec.adv.stars).reduce(function(a,k){return a+rec.adv.stars[k];},0);
+  return '<div class="sec" style="margin-top:6px"><div class="sec-t">🏰 单词游戏厅</div>'+
+    '<div class="sec-sub">按年级单元出词，混入到期复习词和错题，答错自动进错题本</div></div>'+
+    arcChipsHtml()+
+    '<div class="arc-modes">'+
+    '<div class="arc-mode"><span class="arc-ic" aria-hidden="true">🏰👾</span>'+
+    '<b>单词塔防</b><small>怪物举着中文或发音冲向城堡，选对英文开炮击退，守住城堡打败 Boss。键盘 1–4 也能选。</small>'+
+    '<div class="sel-label" style="margin-top:10px">难度（怪物速度 / 得分倍率）</div>'+
+    '<div class="chips" style="flex-wrap:wrap" role="group" aria-label="塔防难度">'+
+    ARC_DIFFS.map(function(d){ return '<button class="chip'+(arcDiff().id===d.id?' on':'')+
+      '" onclick="arcSetDiff(\''+d.id+'\')" aria-label="'+d.n+'，'+d.desc+'，得分 '+d.score+' 倍">'+
+      d.n+' ×'+d.score+'</button>'; }).join('')+'</div>'+
+    '<small>'+arcDiff().desc+' · 本档最佳 '+(rec.td.bestByDiff[arcDiff().id]||0)+' 分</small>'+
+    '<button class="arc-start" style="margin:10px 0 0" onclick="arcTdStart()">⚔️ 开始守城</button>'+
+    '<span class="arc-best">总最佳 '+rec.td.best+' 分 · 通关 '+rec.td.wins+' 次</span></div>'+
+    '<button class="arc-mode" onclick="ARC.view=\'map\';render();window.scrollTo(0,0)"><span class="arc-ic" aria-hidden="true">🗺️🧭</span>'+
+    '<b>闯关大冒险</b><small>沿冒险地图逐关闯：每关 10 题混合题型，正确率 80% 解锁下一关，错题怪会来复仇，单元末尾有 Boss 关。</small>'+
+    '<span class="arc-best">已得 '+advStars+' ⭐ · 通关 '+rec.adv.wins+' 关</span></button></div>'+
+    '<div class="arc-how">🎯 两个模式共用年级/单元选择和学习记录，答错进错题本、答对推进复习<br>'+
+    '<button class="arc-btn" onclick="arcToggleMute()">'+(rec.mute?'🔇 音效已关，点开':'🔊 音效已开，点关')+'</button></div>';
+}
+/* ---------- 单词塔防：逻辑 ---------- */
+function arcTdStart(){
+  arcOpen(); arcStop();
+  var pool=arcPool(ARC.g, ARC.unit);
+  var total=Math.min(18, Math.max(8, pool.length));
+  var queue=sh(pool).slice(0,total);
+  ARC.td={ diff:arcDiff(), pool:pool, queue:queue, spawned:0, monsters:[], shots:[], parts:[], texts:[],
+    lives:5, maxLives:5, score:0, combo:0, maxCombo:0, right:0, answered:0, wrong:[], wrongSeen:{},
+    wave:0, spawnT:0.4, running:true, paused:false, bossSpawned:false, boss:null,
+    opts:[], optFor:0, over:false, banner:'', bannerT:0, shake:0, redFlash:0,
+    lock:0, recoil:0, theme:-1, bg:null, bgW:0, bgH:0, clouds:[], time:0,
+    endT:0, win:false, frames:0, frameMs:0 };
+  for(var i=0;i<5;i++) ARC.td.clouds.push({x:Math.random(),y:0.04+Math.random()*0.14,
+    s:0.6+Math.random()*0.9,v:0.004+Math.random()*0.006});
+  ARC.view='td'; render(); window.scrollTo(0,0);
+  setTimeout(arcTdMount,0);
+}
+function arcTdHtml(){
+  return '<div class="arc-hud"><span class="pill" id="arc-lives-pill">❤️❤️❤️❤️❤️</span>'+
+    '<span class="pill" id="arc-score-pill">⭐ <span id="arc-score">0</span></span>'+
+    '<span class="pill" id="arc-combo-pill">🔥 连击 <span id="arc-combo">0</span></span>'+
+    '<span class="pill" id="arc-wave">第 1 波</span>'+
+    '<span class="pill">'+arcDiff().n+'</span><span class="sp"></span>'+
+    '<button class="arc-btn" id="arc-pause" onclick="arcTdPause()">⏸ 暂停</button>'+
+    '<button class="arc-btn" onclick="arcQuit()">退出</button></div>'+
+    '<div class="arc-prompt"><button class="arc-replay" aria-label="重听当前单词发音" onclick="arcTdReplay()">🔊</button>'+
+    '<span id="arc-prompt-txt">怪物来了，选对英文单词开炮！</span></div>'+
+    '<canvas id="arc-cv" aria-label="单词塔防战场"></canvas>'+
+    '<div class="arc-opts" id="arc-opts" role="group" aria-label="英文选项"></div>'+
+    '<p class="arc-note">点选底部英文单词攻击金圈怪物（键盘 1–4）；选错怪物加速，冲进城堡扣生命，Boss 扣 2 点。</p>';
+}
+function arcQuit(){ arcStop(); ARC.view='lobby'; render(); window.scrollTo(0,0); }
+function arcTdPause(){ var t=ARC.td; if(!t||t.over) return; t.paused=!t.paused;
+  var b=document.getElementById('arc-pause'); if(b) b.textContent=t.paused?'▶ 继续':'⏸ 暂停';
+  arcSay(t.paused?'已暂停':'继续游戏'); }
+function arcTdReplay(){ var m=arcTdTarget(); if(m) say(m.word.w); }
+function arcTdTarget(){ var t=ARC.td; if(!t) return null;
+  var alive=t.monsters.filter(function(m){return m.hp>0;});
+  if(!alive.length) return null;
+  return alive.sort(function(a,b){return a.x-b.x;})[0]; }
+function arcMutate(w){
+  var s=w.split(''), ops=[];
+  for(var i=0;i<s.length-1;i++){ var a=s.slice(); var tmp=a[i];a[i]=a[i+1];a[i+1]=tmp;
+    if(a.join('')!==w) ops.push(a.join('')); }
+  var vowels='aeiou';
+  for(var j=0;j<s.length;j++){ if(vowels.indexOf(s[j])>=0){
+    for(var k=0;k<vowels.length;k++){ if(vowels[k]!==s[j]){
+      var b=s.slice(); b[j]=vowels[k]; ops.push(b.join('')); } } } }
+  if(s.length>3){ ops.push(w.slice(0,-1)+w.slice(-1)+w.slice(-1)); ops.push(w.slice(0,-1)); }
+  return sh(ops.filter(function(x,i,arr){return x!==w && arr.indexOf(x)===i;})).slice(0,3);
+}
+function arcTdOptions(m){
+  var t=ARC.td, opts;
+  if(m.boss && m.spell){ opts=sh([m.word.w].concat(arcMutate(m.word.w))); }
+  else opts=sh([m.word.w].concat(arcDistractors(m.word,t.pool,ARC.g,3)));
+  t.opts=opts; t.optFor=m.id;
+  var box=document.getElementById('arc-opts'); if(!box) return;
+  box.innerHTML=opts.map(function(o,i){ return '<button class="arc-opt" lang="en" data-o="'+esc(o)+
+    '" onclick="arcTdPick(this)">'+(i+1)+'. '+esc(o)+'</button>'; }).join('');
+  var pt=document.getElementById('arc-prompt-txt');
+  if(pt){ pt.innerHTML = m.boss ? (m.spell?'👑 Boss 拼写题：「'+esc(m.word.c)+'」的正确拼写是？'
+        :'👑 Boss 来了：「'+esc(m.word.c)+'」的英文是？')
+      : (m.audio?'🎧 听发音，选出你听到的单词（点喇叭重听）'
+        :'「'+esc(m.word.c)+'」的英文是？'); }
+  if(m.audio && !m.boss) say(m.word.w);
+}
+function arcTdPick(btn){
+  var t=ARC.td; if(!t||t.paused||t.over||t.lock>0) return;
+  var m=arcTdTarget(); if(!m) return;
+  var pick=btn.getAttribute('data-o');
+  if(pick===m.word.w){
+    btn.classList.add('good'); t.right++; t.answered++; t.lock=0.28;
+    t.combo++; t.maxCombo=Math.max(t.maxCombo,t.combo);
+    var gain=Math.round((100+t.combo*10)*t.diff.score); t.score+=gain; arcMarkRight(m.word); say(m.word.w);
+    arcSfx('shoot'); t.recoil=1;
+    t.shots.push({m:m,t:0,dur:0.2,fromLane:m.lane});
+    m.hp--; m.flash=0.18; m.kx=0.035;
+    arcTdText(m.x, m.lane, '+'+gain, '#e8a13a');
+    if(t.combo>0 && t.combo%5===0) arcTdText(0.55,1.2,'🔥 连击 x'+t.combo,'#d66a4e',1.6);
+    if(m.hp<=0){ m.dying=0.45; arcTdBurst(m); arcSfx('hit',t.combo); }
+    else { m.spell=!m.spell; m.audio=false; t.optFor=0; arcSfx('hit',t.combo); }
+    arcSay('答对了'); arcTdHud(true);
+  } else {
+    btn.classList.add('bad'); btn.disabled=true;
+    t.combo=0; t.answered++; m.boost=2.2; m.angry=1.2;
+    if(!t.wrongSeen[m.word.w]){ t.wrongSeen[m.word.w]=1; t.wrong.push(m.word);
+      arcMarkWrong(m.word, t.opts.filter(function(o){return o!==m.word.w;})); }
+    arcSfx('bad'); arcSay('答错了，怪物加速了'); arcTdHud();
+  }
+}
+function arcTdText(x,lane,txt,color,scale){
+  ARC.td.texts.push({x:x,lane:lane,txt:txt,color:color,scale:scale||1,t:0});
+}
+function arcTdBurst(m){ var t=ARC.td;
+  var n=m.boss?60:(m.type==='tank'?34:22);
+  for(var i=0;i<n && t.parts.length<240;i++){
+    var a=Math.random()*6.28, sp=0.05+Math.random()*0.22;
+    t.parts.push({x:m.x,y:m.lane,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-0.12,
+      life:0.55+Math.random()*0.5,max:1.05,c:Math.random()<0.3?'#ffd97a':m.color,
+      s:0.5+Math.random(),star:Math.random()<0.35});
+  }
+  t.parts.push({ring:true,x:m.x,y:m.lane,life:0.35,max:0.35,c:'#ffd97a'});
+}
+function arcTdHud(pop){ var t=ARC.td; if(!t) return;
+  var set=function(id,v){ var e=document.getElementById(id); if(e) e.textContent=v; };
+  var hearts=''; for(var i=0;i<t.maxLives;i++) hearts+= i<t.lives?'❤️':'🖤';
+  set('arc-lives-pill',hearts); set('arc-score',t.score); set('arc-combo',t.combo);
+  set('arc-wave', t.bossSpawned?'👑 Boss 战':'第 '+Math.max(1,t.wave)+' 波');
+  if(pop){ ['arc-score-pill','arc-combo-pill'].forEach(function(id){
+    var e=document.getElementById(id); if(e){ e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); } }); }
+}
+
+/* ---------- 单词塔防：生成与更新 ---------- */
+var ARC_COLORS=['#7c5cd6','#3f9d63','#d66a4e','#4e7fd6','#c24e8a','#8a9a3b'];
+function arcTdSpawn(){
+  var t=ARC.td;
+  if(t.spawned<t.queue.length){
+    var w=t.queue[t.spawned]; t.spawned++;
+    t.wave=Math.floor((t.spawned-1)/6)+1;
+    var type='normal', r=Math.random();
+    if(t.wave===2 && r<0.35) type='fast';
+    if(t.wave>=3){ if(r<0.3) type='fast'; else if(r<0.55) type='tank'; }
+    t.monsters.push({id:t.spawned,word:w,type:type,lane:Math.random()*4|0,x:1.05,
+      hp:type==='tank'?2:1,maxhp:type==='tank'?2:1,boss:false,spell:false,
+      audio:Math.random()<0.4,boost:1,flash:0,kx:0,angry:0,dying:0,
+      color:type==='fast'?'#2aa198':type==='tank'?'#6b7a9e':
+        ARC_COLORS[Math.random()*ARC_COLORS.length|0],
+      ph:Math.random()*6.28});
+    if((t.spawned-1)%6===0){ t.banner='⚔️ 第 '+t.wave+' 波'; t.bannerT=1.6; t.theme=-1;
+      arcSfx('wave'); arcTdHud(); }
+  } else if(!t.bossSpawned && !t.monsters.some(function(m){return m.hp>0;})){
+    t.bossSpawned=true; t.banner='👑 Boss 来了！'; t.bannerT=2.2; t.theme=-1; t.shake=0.5;
+    arcSfx('boss');
+    var pool=t.pool.slice().sort(function(a,b){return b.w.length-a.w.length;});
+    t.boss={id:999,word:pool[0],type:'boss',lane:1.5,x:1.08,
+      hp:t.diff.bossHp,maxhp:t.diff.bossHp,boss:true,spell:true,audio:false,boost:1,flash:0,kx:0,angry:0,dying:0,
+      color:'#b03a3a',ph:0};
+    t.monsters.push(t.boss); arcTdHud(); arcSay('Boss 来了');
+  }
+}
+function arcTdMount(){
+  var cv=document.getElementById('arc-cv'); if(!cv||!ARC.td) return;
+  var ctx=cv.getContext('2d'), last=performance.now();
+  function resize(){ var r=cv.getBoundingClientRect(),
+      dpr=Math.min(2.3,window.devicePixelRatio||1);
+    cv.width=Math.max(320,Math.round(r.width*dpr));
+    cv.height=Math.max(300,Math.round(r.height*dpr));
+    if(ARC.td) ARC.td.theme=-1; }
+  resize();
+  if(window.ResizeObserver){ ARC.ro=new ResizeObserver(resize); ARC.ro.observe(cv); }
+  cv.onclick=function(){ arcTdReplay(); };
+  document.onkeydown=function(e){ if(ARC.view!=='td') return;
+    if(e.key>='1'&&e.key<='4'){ var bs=document.querySelectorAll('#arc-opts .arc-opt');
+      var b=bs[+e.key-1]; if(b&&!b.disabled) arcTdPick(b); }
+    if(e.key==='p'||e.key==='P') arcTdPause(); };
+  function frame(now){
+    var t=ARC.td; if(!t||!t.running||ARC.view!=='td') return;
+    var ms=now-last, dt=Math.min(0.05,ms/1000); last=now;
+    t.frames++; t.frameMs+=Math.min(ms,100);
+    if(!t.paused) arcTdUpdate(dt);
+    arcTdDraw(ctx,cv);
+    ARC.raf=requestAnimationFrame(frame);
+  }
+  ARC.raf=requestAnimationFrame(frame); arcTdHud();
+}
+function arcTdEnd(win){
+  var t=ARC.td; if(t.over) return;
+  t.over=true; t.win=win; t.endT=1.5;
+  arcSfx(win?'win':'lose');
+  if(win){ for(var i=0;i<90;i++) t.parts.push({confetti:true,x:Math.random(),y:-0.05-Math.random()*0.3,
+    vx:(Math.random()-0.5)*0.05,vy:0.12+Math.random()*0.15,life:1.6,max:1.6,
+    c:ARC_COLORS[i%ARC_COLORS.length],s:0.7+Math.random(),rot:Math.random()*6.28}); }
+}
+function arcTdUpdate(dt){
+  var t=ARC.td, g=ARC.g;
+  t.time+=dt;
+  if(t.lock>0) t.lock-=dt;
+  if(t.recoil>0) t.recoil=Math.max(0,t.recoil-dt*5);
+  t.clouds.forEach(function(c){ c.x+=c.v*dt; if(c.x>1.25) c.x=-0.25; });
+  if(t.over){
+    t.endT-=dt;
+    t.parts.forEach(function(p){ p.x+=p.vx*dt; p.y+=p.vy*dt;
+      if(!p.confetti) p.vy+=0.3*dt; p.life-=dt; if(p.rot!==undefined)p.rot+=dt*6; });
+    t.parts=t.parts.filter(function(p){return p.life>0;});
+    t.texts.forEach(function(x){ x.t+=dt; }); t.texts=t.texts.filter(function(x){return x.t<1.1;});
+    if(t.endT<=0 && t.running){ t.running=false;
+      arcFinish(t.score,t.right,Math.max(t.answered,t.right),t.maxCombo,t.wrong,t.win); }
+    return;
+  }
+  t.spawnT-=dt;
+  var interval=Math.max(1.5, (4.2-(g-3)*0.18-t.wave*0.25)*t.diff.spawn);
+  if(t.spawnT<=0 && (t.spawned<t.queue.length || !t.bossSpawned)){ arcTdSpawn(); t.spawnT=interval; }
+  var base=(0.026+(g-3)*0.0022+t.wave*0.0035)*t.diff.speed;
+  t.monsters.forEach(function(m){
+    if(m.flash>0) m.flash-=dt;
+    if(m.angry>0) m.angry-=dt;
+    if(m.kx>0) m.kx=Math.max(0,m.kx-dt*0.12);
+    if(m.dying>0){ m.dying-=dt; return; }
+    if(m.hp<=0) return;
+    m.boost=Math.max(1,m.boost-dt*0.8);
+    var sp=m.boss?0.55:m.type==='fast'?1.55:m.type==='tank'?0.62:1;
+    m.x-=base*sp*m.boost*dt;
+    m.ph+=dt*(m.type==='fast'?11:6.5);
+    if(m.x<=0.19){ m.hp=0; m.leaked=true; t.lives-=m.boss?2:1; t.combo=0;
+      t.shake=0.45; t.redFlash=0.5;
+      if(!t.wrongSeen[m.word.w]){ t.wrongSeen[m.word.w]=1; t.wrong.push(m.word);
+        arcMarkWrong(m.word, arcDistractors(m.word,t.pool,g,3)); }
+      arcSfx('leak');
+      arcSay(m.boss?'Boss 冲进城堡，扣 2 点生命':'怪物冲进城堡，扣 1 点生命');
+      arcTdHud(); }
+  });
+  t.monsters=t.monsters.filter(function(m){ return !m.leaked && !(m.hp<=0 && m.dying<=0); });
+  t.shots.forEach(function(s){ s.t+=dt/s.dur; });
+  t.shots=t.shots.filter(function(s){ return s.t<1; });
+  t.parts.forEach(function(p){ p.x+=p.vx*dt; p.y+=p.vy*dt; p.vy+=0.32*dt; p.life-=dt; });
+  t.parts=t.parts.filter(function(p){return p.life>0;});
+  t.texts.forEach(function(x){ x.t+=dt; }); t.texts=t.texts.filter(function(x){return x.t<1.1;});
+  if(t.bannerT>0) t.bannerT-=dt;
+  if(t.shake>0) t.shake-=dt;
+  if(t.redFlash>0) t.redFlash-=dt;
+  var target=arcTdTarget();
+  if(target && t.optFor!==target.id && t.lock<=0) arcTdOptions(target);
+  if(t.lives<=0) arcTdEnd(false);
+  else if(!target && t.bossSpawned && t.spawned>=t.queue.length &&
+    !t.monsters.some(function(m){return m.hp>0;})) arcTdEnd(true);
+}
+
+/* ---------- 单词塔防：绘制（原创手绘，色块+纹理+光影，无渐变） ---------- */
+function arcShade(hex,f){ var n=parseInt(hex.slice(1),16),
+  r=Math.min(255,Math.max(0,Math.round((n>>16)*f))),
+  g=Math.min(255,Math.max(0,Math.round(((n>>8)&255)*f))),
+  b=Math.min(255,Math.max(0,Math.round((n&255)*f)));
+  return 'rgb('+r+','+g+','+b+')'; }
+var ARC_THEMES=[ /* 白天 / 下午 / 黄昏 / Boss 夜 */
+ {sky:['#a8d8f0','#bfe3f5','#d8eef9'],sun:'#ffd94e',hill1:'#8fc7a0',hill2:'#6db184',
+  ground:'#7fbf6a',lane:'#e8d9ae',laneEdge:'#d9c48d',tree:'#3e7d4e',cloud:'#ffffff'},
+ {sky:['#9fd0ee','#c2e2f2','#f2e3c2'],sun:'#ffcf5e',hill1:'#86bd94',hill2:'#64a878',
+  ground:'#76b862',lane:'#ecd9a4',laneEdge:'#dcbf82',tree:'#39734a',cloud:'#fffaf0'},
+ {sky:['#7d86c4','#c98bb0','#f2b183'],sun:'#ff9e57',hill1:'#5f7d8a',hill2:'#4c6a72',
+  ground:'#5d9a5e',lane:'#e3c493',laneEdge:'#cda878',tree:'#2f5a44',cloud:'#f7d9c8'},
+ {sky:['#232c52','#2e3a68','#3d4a7d'],sun:'#f4ecd8',hill1:'#33415e',hill2:'#28334e',
+  ground:'#3f6b4a',lane:'#c9b183',laneEdge:'#ab9668',tree:'#1f3d30',cloud:'#46538a'}];
+function arcThemeIdx(){ var t=ARC.td, dark=document.body.dataset.mode==='dark';
+  var i=t.bossSpawned?3:Math.max(0,Math.min(2,t.wave-1));
+  if(dark) i=Math.min(3,i+2);
+  return i; }
+function arcLaneGeom(H){ var gy=H*0.30, lh=(H-gy)/4; return {gy:gy,lh:lh}; }
+function arcSeedRand(seed){ var s=seed; return function(){ s=(s*1103515245+12345)&0x7fffffff; return s/0x7fffffff; }; }
+function arcDrawBg(W,H){
+  var t=ARC.td, th=ARC_THEMES[arcThemeIdx()];
+  var bg=document.createElement('canvas'); bg.width=W; bg.height=H;
+  var c=bg.getContext('2d'), geo=arcLaneGeom(H), gy=geo.gy, lh=geo.lh, rnd=arcSeedRand(42);
+  /* 天空色带 */
+  c.fillStyle=th.sky[0]; c.fillRect(0,0,W,gy*0.45);
+  c.fillStyle=th.sky[1]; c.fillRect(0,gy*0.45,W,gy*0.35);
+  c.fillStyle=th.sky[2]; c.fillRect(0,gy*0.8,W,gy*0.2+2);
+  /* 太阳/月亮 + 光晕色块 */
+  var sx=W*0.86, sy=gy*0.42, sr=H*0.055;
+  c.fillStyle=th.sun; c.globalAlpha=0.25;
+  c.beginPath(); c.arc(sx,sy,sr*1.9,0,6.29); c.fill();
+  c.globalAlpha=0.4; c.beginPath(); c.arc(sx,sy,sr*1.4,0,6.29); c.fill();
+  c.globalAlpha=1; c.beginPath(); c.arc(sx,sy,sr,0,6.29); c.fill();
+  if(arcThemeIdx()===3){ c.fillStyle=th.sky[0];
+    c.beginPath(); c.arc(sx+sr*0.45,sy-sr*0.25,sr*0.82,0,6.29); c.fill();
+    c.fillStyle='#fff'; for(var i=0;i<60;i++){ c.globalAlpha=0.35+rnd()*0.65;
+      c.fillRect(rnd()*W,rnd()*gy*0.85,2.2,2.2); } c.globalAlpha=1; }
+  /* 远山两层 */
+  function hills(baseY,amp,color,seed){ var r2=arcSeedRand(seed); c.fillStyle=color;
+    c.beginPath(); c.moveTo(0,gy+2);
+    for(var x=0;x<=W;x+=W/14) c.lineTo(x,baseY-Math.abs(Math.sin(x*0.004+seed))*amp-r2()*amp*0.3);
+    c.lineTo(W,gy+2); c.closePath(); c.fill(); }
+  hills(gy*0.98,gy*0.34,th.hill1,7);
+  hills(gy*1.0,gy*0.2,th.hill2,13);
+  /* 树线 */
+  c.fillStyle=th.tree;
+  for(var tx=W*0.17;tx<W;tx+=W*0.045){ var thgt=gy*(0.16+rnd()*0.14), tw=W*0.02;
+    c.fillRect(tx,gy-thgt*0.35,tw*0.35,thgt*0.35);
+    c.beginPath(); c.moveTo(tx-tw*0.7,gy-thgt*0.3); c.lineTo(tx+tw*0.18,gy-thgt);
+    c.lineTo(tx+tw*1.05,gy-thgt*0.3); c.closePath(); c.fill(); }
+  /* 地面与四条土路 */
+  c.fillStyle=th.ground; c.fillRect(0,gy,W,H-gy);
+  for(var i2=0;i2<4;i2++){ var ly=gy+i2*lh;
+    c.fillStyle=th.lane; c.fillRect(W*0.14,ly+lh*0.16,W*0.86,lh*0.68);
+    c.fillStyle=th.laneEdge; c.fillRect(W*0.14,ly+lh*0.16,W*0.86,3);
+    c.fillRect(W*0.14,ly+lh*0.84-3,W*0.86,3);
+    /* 路面石子 */
+    c.fillStyle=th.laneEdge;
+    for(var s2=0;s2<26;s2++){ c.beginPath();
+      c.ellipse(W*0.16+rnd()*W*0.82, ly+lh*(0.24+rnd()*0.52), 2+rnd()*4, 1.5+rnd()*2.5, 0,0,6.29); c.fill(); }
+    /* 草丛与小花 */
+    for(var g2=0;g2<20;g2++){ var gx=W*0.15+rnd()*W*0.84, gyb=ly+lh*(0.06+rnd()*0.1);
+      if(i2===3) gyb=ly+lh*(0.88+rnd()*0.08);
+      c.strokeStyle=arcShade('#4e9448',0.9+rnd()*0.3); c.lineWidth=2;
+      c.beginPath(); c.moveTo(gx,gyb); c.lineTo(gx-3,gyb-lh*0.1);
+      c.moveTo(gx+3,gyb); c.lineTo(gx+5,gyb-lh*0.12); c.stroke();
+      if(rnd()<0.3){ c.fillStyle=['#ff8fab','#ffd94e','#ffffff'][g2%3];
+        c.beginPath(); c.arc(gx+8,gyb-4,3,0,6.29); c.fill(); } }
+  }
+  /* 城堡地基阴影 */
+  c.fillStyle='rgba(30,50,30,.18)';
+  c.beginPath(); c.ellipse(W*0.075,H*0.965,W*0.085,H*0.028,0,0,6.29); c.fill();
+  t.bg=bg; t.bgW=W; t.bgH=H; t.theme=arcThemeIdx();
+}
+function arcDrawCastle(c,W,H){
+  var t=ARC.td, geo=arcLaneGeom(H), gy=geo.gy;
+  var dark=document.body.dataset.mode==='dark';
+  var stone=dark?'#7d8fb3':'#93a7c9', stoneD=arcShade('#93a7c9',dark?0.62:0.78),
+      stoneL=arcShade('#93a7c9',dark?0.95:1.12), roof='#c0453e', roofD='#9c352f';
+  var bx=W*0.012, bw=W*0.15, top=H*0.16, bot=H*0.97;
+  /* 主楼 */
+  c.fillStyle=stone; c.fillRect(bx,top+ (bot-top)*0.18,bw,(bot-top)*0.82);
+  /* 石纹 */
+  c.strokeStyle=stoneD; c.lineWidth=1.4; c.globalAlpha=0.55;
+  for(var y=top+(bot-top)*0.26;y<bot-6;y+=(bot-top)*0.09){
+    c.beginPath(); c.moveTo(bx+2,y); c.lineTo(bx+bw-2,y); c.stroke(); }
+  c.globalAlpha=1;
+  /* 主楼雉堞 */
+  c.fillStyle=stone;
+  var cren=bw/5;
+  for(var i=0;i<5;i+=2) c.fillRect(bx+i*cren,top+(bot-top)*0.12,cren,(bot-top)*0.07);
+  c.fillStyle=stoneL; c.fillRect(bx,top+(bot-top)*0.18,bw,4);
+  /* 两侧塔楼 */
+  [[bx-bw*0.06,top],[bx+bw*0.78,top+(bot-top)*0.05]].forEach(function(p,idx){
+    var tw=bw*0.34, th2=bot-p[1];
+    c.fillStyle=idx?stone:stoneD; c.fillRect(p[0],p[1]+th2*0.14,tw,th2*0.86);
+    c.fillStyle=roof; c.beginPath();
+    c.moveTo(p[0]-tw*0.14,p[1]+th2*0.16); c.lineTo(p[0]+tw*0.5,p[1]-th2*0.06);
+    c.lineTo(p[0]+tw*1.14,p[1]+th2*0.16); c.closePath(); c.fill();
+    c.fillStyle=roofD; c.beginPath();
+    c.moveTo(p[0]+tw*0.5,p[1]-th2*0.06); c.lineTo(p[0]+tw*1.14,p[1]+th2*0.16);
+    c.lineTo(p[0]+tw*0.5,p[1]+th2*0.16); c.closePath(); c.fill();
+    /* 塔窗（亮灯） */
+    c.fillStyle='#ffd97a';
+    c.beginPath(); c.roundRect(p[0]+tw*0.32,p[1]+th2*0.3,tw*0.36,th2*0.09,tw*0.18); c.fill();
+    c.strokeStyle=stoneD; c.lineWidth=2; c.stroke();
+  });
+  /* 旗帜飘动 */
+  var fx=bx+bw*0.5, fy=top+(bot-top)*0.12, wave=Math.sin(t.time*5)*H*0.012;
+  c.strokeStyle='#5b4632'; c.lineWidth=3;
+  c.beginPath(); c.moveTo(fx,fy); c.lineTo(fx,fy-H*0.13); c.stroke();
+  c.fillStyle='#e8a13a'; c.beginPath();
+  c.moveTo(fx,fy-H*0.13);
+  c.quadraticCurveTo(fx+bw*0.3,fy-H*0.13+wave,fx+bw*0.52,fy-H*0.095+wave);
+  c.quadraticCurveTo(fx+bw*0.3,fy-H*0.065+wave*0.5,fx,fy-H*0.055);
+  c.closePath(); c.fill();
+  c.fillStyle='#c0453e'; c.font='bold '+Math.round(H*0.032)+'px sans-serif';
+  c.textAlign='center'; c.fillText('★',fx+bw*0.2,fy-H*0.082+wave*0.6);
+  /* 城门 */
+  var gw=bw*0.44, gh=(bot-top)*0.24, gx=bx+bw/2-gw/2;
+  c.fillStyle='#4a3826';
+  c.beginPath(); c.moveTo(gx,bot); c.lineTo(gx,bot-gh+gw/2);
+  c.arc(bx+bw/2,bot-gh+gw/2,gw/2,Math.PI,0); c.lineTo(gx+gw,bot); c.closePath(); c.fill();
+  c.strokeStyle='#33261a'; c.lineWidth=2;
+  for(var d=1;d<4;d++){ c.beginPath(); c.moveTo(gx+gw*d/4,bot-gh+gw*0.28);
+    c.lineTo(gx+gw*d/4,bot); c.stroke(); }
+  c.fillStyle='#e8c33a'; c.beginPath(); c.arc(bx+bw/2-gw*0.12,bot-gh*0.42,3.4,0,6.29); c.fill();
+  c.beginPath(); c.arc(bx+bw/2+gw*0.12,bot-gh*0.42,3.4,0,6.29); c.fill();
+  /* 盾徽 */
+  var shx=bx+bw/2, shy=top+(bot-top)*0.42, shr=bw*0.2;
+  c.fillStyle='#c0453e'; c.beginPath();
+  c.moveTo(shx-shr,shy-shr); c.lineTo(shx+shr,shy-shr); c.lineTo(shx+shr,shy+shr*0.3);
+  c.quadraticCurveTo(shx+shr,shy+shr*0.95,shx,shy+shr*1.25);
+  c.quadraticCurveTo(shx-shr,shy+shr*0.95,shx-shr,shy+shr*0.3);
+  c.closePath(); c.fill();
+  c.strokeStyle='#e8c33a'; c.lineWidth=2.5; c.stroke();
+  c.fillStyle='#fff'; c.font='bold '+Math.round(shr*1.1)+'px sans-serif';
+  c.fillText('A',shx,shy+shr*0.42);
+  /* 大炮（右塔平台，后坐） */
+  var cxx=bx+bw*0.95 - t.recoil*W*0.012, cyy=gy+geo.lh*0.28;
+  c.fillStyle='#4a5160';
+  c.beginPath(); c.roundRect(cxx,cyy-H*0.02,W*0.062,H*0.04,H*0.016); c.fill();
+  c.fillStyle='#6b7484'; c.fillRect(cxx+4,cyy-H*0.02,W*0.05,4);
+  c.fillStyle='#22262e'; c.beginPath(); c.arc(cxx+W*0.055,cyy,H*0.017,0,6.29); c.fill();
+  c.fillStyle='#5b4632'; c.beginPath(); c.arc(cxx+W*0.014,cyy+H*0.026,H*0.02,0,6.29); c.fill();
+  c.strokeStyle='#33261a'; c.lineWidth=2; c.stroke();
+  if(t.recoil>0.55){ /* 炮口火光 */
+    c.fillStyle='#ffd94e'; c.globalAlpha=(t.recoil-0.55)*2;
+    c.beginPath(); c.arc(cxx+W*0.07,cyy,H*0.032,0,6.29); c.fill();
+    c.fillStyle='#ff9e57'; c.beginPath(); c.arc(cxx+W*0.07,cyy,H*0.02,0,6.29); c.fill();
+    c.globalAlpha=1; }
+  /* 受损冒烟 */
+  if(t.lives<=2 && !t.over && Math.random()<0.25)
+    t.parts.push({x:0.06+Math.random()*0.05,y:-0.6,vx:0.008,vy:-0.05,
+      life:1.1,max:1.1,c:'rgba(90,90,100,.55)',s:1.6,smoke:true});
+  return {mx:bx+bw*0.95+W*0.06,my:cyy};
+}
+
+function arcDrawMonster(c,m,W,H,isTarget){
+  var t=ARC.td, geo=arcLaneGeom(H), lh=geo.lh;
+  var r=lh*(m.boss?0.62:m.type==='tank'?0.47:m.type==='fast'?0.31:0.39);
+  var x=(m.x+m.kx)*W, baseY=geo.gy+(m.lane+0.86)*lh;
+  var squash=1+Math.sin(m.ph*2)*0.06;
+  var bob=-Math.abs(Math.sin(m.ph))*r*0.14;
+  var cy=baseY-r*0.92+bob;
+  var dieScale=m.dying>0?Math.max(0.1,m.dying/0.45):1;
+  c.save();
+  c.translate(x,baseY); c.scale(dieScale,dieScale); c.translate(-x,-baseY);
+  if(m.dying>0) c.globalAlpha=Math.max(0,m.dying/0.45);
+  /* 地面影子 */
+  c.fillStyle='rgba(30,50,30,.22)';
+  c.beginPath(); c.ellipse(x,baseY+r*0.06,r*0.95,r*0.2,0,0,6.29); c.fill();
+  /* 加速速度线 */
+  if(m.boost>1.3||m.type==='fast'){
+    c.strokeStyle='rgba(255,255,255,.65)'; c.lineWidth=2.5; c.lineCap='round';
+    for(var li=0;li<3;li++){ var ly2=cy-r*0.5+li*r*0.45, off=(t.time*300+li*40)%30;
+      c.beginPath(); c.moveTo(x+r*1.05+off,ly2); c.lineTo(x+r*1.45+off,ly2); c.stroke(); } }
+  /* Boss 披风 */
+  if(m.boss){ c.fillStyle='#5e2430'; c.beginPath();
+    c.moveTo(x+r*0.55,cy-r*0.7);
+    c.quadraticCurveTo(x+r*1.5,cy+r*0.1+Math.sin(t.time*4)*r*0.08,x+r*1.25,baseY);
+    c.lineTo(x+r*0.35,baseY); c.closePath(); c.fill(); }
+  /* 脚（交替踏步） */
+  var step=Math.sin(m.ph)*r*0.34;
+  c.fillStyle=arcShade(m.color,0.72);
+  [[-0.42,step],[0.42,-step]].forEach(function(f){
+    c.beginPath();
+    c.ellipse(x+f[0]*r+f[1]*0.5,baseY-Math.max(0,f[1])*0.35,r*0.36,r*0.19,0,0,6.29);
+    c.fill(); });
+  /* 身体：色块+受光面+描边 */
+  var bw2=r*0.95, bh=r*0.92*squash;
+  c.fillStyle=m.flash>0?'#ffffff':m.color;
+  c.beginPath(); c.ellipse(x,cy,bw2,bh,0,0,6.29); c.fill();
+  c.fillStyle=m.flash>0?'#ffffff':arcShade(m.color,1.22);
+  c.beginPath(); c.ellipse(x-bw2*0.3,cy-bh*0.38,bw2*0.52,bh*0.42,-0.5,0,6.29); c.fill();
+  c.strokeStyle=arcShade(m.color,0.6); c.lineWidth=Math.max(2,r*0.07);
+  c.beginPath(); c.ellipse(x,cy,bw2,bh,0,0,6.29); c.stroke();
+  /* 肚皮 */
+  c.fillStyle='rgba(255,246,220,.9)';
+  c.beginPath(); c.ellipse(x,cy+bh*0.42,bw2*0.52,bh*0.42,0,0,6.29); c.fill();
+  /* 手臂：左臂举牌杆，右臂摆动 */
+  var armSwing=Math.sin(m.ph)*r*0.3;
+  c.strokeStyle=arcShade(m.color,0.8); c.lineCap='round'; c.lineWidth=r*0.3;
+  c.beginPath(); c.moveTo(x+bw2*0.8,cy+bh*0.1);
+  c.lineTo(x+bw2*1.15,cy+bh*0.45+armSwing*0.4); c.stroke();
+  c.beginPath(); c.moveTo(x-bw2*0.75,cy+bh*0.05);
+  c.lineTo(x-bw2*0.95,cy-bh*0.85); c.stroke();
+  /* 头顶特征 */
+  if(m.type==='fast'){ /* 头带+翅膀耳 */
+    c.fillStyle='#e8a13a';
+    c.beginPath(); c.ellipse(x-bw2*0.95,cy-bh*0.55,r*0.42,r*0.16,-0.6,0,6.29); c.fill();
+    c.beginPath(); c.ellipse(x+bw2*0.95,cy-bh*0.55,r*0.42,r*0.16,0.6,0,6.29); c.fill();
+    c.fillStyle='#c0453e';
+    c.beginPath(); c.ellipse(x,cy-bh*0.72,bw2*0.88,bh*0.3,0,Math.PI,0); c.fill();
+    c.fillRect(x+bw2*0.72,cy-bh*0.78,r*0.34,r*0.16);
+  } else if(m.type==='tank'){ /* 头盔+铠甲 */
+    c.fillStyle='#8d9bb5';
+    c.beginPath(); c.ellipse(x,cy-bh*0.55,bw2*0.92,bh*0.62,0,Math.PI,0); c.fill();
+    c.strokeStyle='#5f6d88'; c.lineWidth=2.5; c.stroke();
+    c.fillStyle='#aebbd2'; c.fillRect(x-r*0.09,cy-bh*1.28,r*0.18,bh*0.34);
+    c.fillStyle='#7c8aa5';
+    c.beginPath(); c.roundRect(x-bw2*0.62,cy+bh*0.18,bw2*1.24,bh*0.62,r*0.16); c.fill();
+    c.strokeStyle='#5f6d88'; c.stroke();
+    c.fillStyle='#e8c33a'; c.beginPath(); c.arc(x,cy+bh*0.48,r*0.14,0,6.29); c.fill();
+  } else { /* 角 */
+    c.fillStyle=arcShade(m.color,0.78);
+    [-1,1].forEach(function(s2){ c.beginPath();
+      c.moveTo(x+s2*bw2*0.62,cy-bh*0.78);
+      c.quadraticCurveTo(x+s2*bw2*0.95,cy-bh*1.3,x+s2*bw2*0.42,cy-bh*1.22);
+      c.quadraticCurveTo(x+s2*bw2*0.3,cy-bh*0.95,x+s2*bw2*0.3,cy-bh*0.82);
+      c.closePath(); c.fill(); });
+  }
+  if(m.boss){ /* 王冠 */
+    var ky=cy-bh*1.02;
+    c.fillStyle='#e8c33a'; c.beginPath();
+    c.moveTo(x-r*0.5,ky); c.lineTo(x-r*0.5,ky-r*0.34); c.lineTo(x-r*0.25,ky-r*0.12);
+    c.lineTo(x,ky-r*0.44); c.lineTo(x+r*0.25,ky-r*0.12); c.lineTo(x+r*0.5,ky-r*0.34);
+    c.lineTo(x+r*0.5,ky); c.closePath(); c.fill();
+    c.strokeStyle='#b8932a'; c.lineWidth=2; c.stroke();
+    c.fillStyle='#c0453e'; c.beginPath(); c.arc(x,ky-r*0.14,r*0.09,0,6.29); c.fill();
+    c.fillStyle='#4e7fd6'; c.beginPath(); c.arc(x-r*0.32,ky-r*0.12,r*0.07,0,6.29); c.fill();
+    c.beginPath(); c.arc(x+r*0.32,ky-r*0.12,r*0.07,0,6.29); c.fill();
+  }
+  /* 眼睛（眨眼+生气眉） */
+  var blink=(Math.sin(t.time*1.7+m.ph*3)>0.97)?0.12:1;
+  var lookX=-r*0.07;
+  [-0.34,0.34].forEach(function(o){
+    c.fillStyle='#fff'; c.beginPath();
+    c.ellipse(x+o*r,cy-bh*0.28,r*0.21,r*0.24*blink,0,0,6.29); c.fill();
+    if(blink>0.5){ c.fillStyle='#22262e'; c.beginPath();
+      c.arc(x+o*r+lookX,cy-bh*0.28,r*0.1,0,6.29); c.fill();
+      c.fillStyle='#fff'; c.beginPath();
+      c.arc(x+o*r+lookX+r*0.035,cy-bh*0.33,r*0.035,0,6.29); c.fill(); }
+  });
+  if(m.angry>0||m.boss){ c.strokeStyle='#33261a'; c.lineWidth=Math.max(2.5,r*0.09);
+    c.lineCap='round';
+    c.beginPath(); c.moveTo(x-r*0.55,cy-bh*0.62); c.lineTo(x-r*0.16,cy-bh*0.46); c.stroke();
+    c.beginPath(); c.moveTo(x+r*0.55,cy-bh*0.62); c.lineTo(x+r*0.16,cy-bh*0.46); c.stroke(); }
+  /* 腮红与嘴（獠牙） */
+  c.fillStyle='rgba(255,140,160,.55)';
+  c.beginPath(); c.ellipse(x-r*0.58,cy+bh*0.05,r*0.16,r*0.1,0,0,6.29); c.fill();
+  c.beginPath(); c.ellipse(x+r*0.58,cy+bh*0.05,r*0.16,r*0.1,0,0,6.29); c.fill();
+  c.strokeStyle='#33261a'; c.lineWidth=Math.max(2,r*0.07); c.lineCap='round';
+  c.beginPath(); c.arc(x,cy+bh*0.08,r*0.3,0.2*Math.PI,0.8*Math.PI); c.stroke();
+  c.fillStyle='#fff';
+  [-0.18,0.1].forEach(function(o){ c.beginPath();
+    c.moveTo(x+o*r,cy+bh*0.3); c.lineTo(x+(o+0.09)*r,cy+bh*0.46);
+    c.lineTo(x+(o+0.18)*r,cy+bh*0.3); c.closePath(); c.fill(); });
+  /* 举牌：木杆+木牌 */
+  var label=(m.audio&&!m.boss)?'':m.word.c;
+  var fs=Math.max(13,r*0.56);
+  c.font='bold '+Math.round(fs)+'px sans-serif';
+  var tw=c.measureText(label).width+r*0.62, th=r*0.86;
+  var bx=x-bw2*0.95-tw/2, by=cy-bh*1.0-th-r*0.55;
+  c.strokeStyle='#7a5a36'; c.lineWidth=Math.max(3,r*0.11); c.lineCap='round';
+  c.beginPath(); c.moveTo(x-bw2*0.95,cy-bh*0.8); c.lineTo(x-bw2*0.95,by+th*0.7); c.stroke();
+  c.fillStyle='#a9743f';
+  c.beginPath(); c.roundRect(bx,by,tw,th,r*0.18); c.fill();
+  c.fillStyle='#c08b4e';
+  c.beginPath(); c.roundRect(bx+3,by+3,tw-6,th-6,r*0.14); c.fill();
+  c.strokeStyle='rgba(122,90,54,.6)'; c.lineWidth=1.6;
+  c.beginPath(); c.moveTo(bx+6,by+th*0.34); c.lineTo(bx+tw-6,by+th*0.3); c.stroke();
+  c.beginPath(); c.moveTo(bx+6,by+th*0.7); c.lineTo(bx+tw-6,by+th*0.74); c.stroke();
+  c.fillStyle='#5b4632';
+  [[bx+7,by+7],[bx+tw-7,by+7]].forEach(function(p){
+    c.beginPath(); c.arc(p[0],p[1],2.4,0,6.29); c.fill(); });
+  c.fillStyle='#fff8e6'; c.textAlign='center'; c.textBaseline='middle';
+  if(label) c.fillText(label,bx+tw/2,by+th/2+1);
+  else { var spx=bx+tw/2-r*0.28, spy=by+th/2;
+    c.fillStyle='#fff8e6'; c.beginPath();
+    c.moveTo(spx-r*0.22,spy-r*0.13); c.lineTo(spx-r*0.05,spy-r*0.13);
+    c.lineTo(spx+r*0.24,spy-r*0.34); c.lineTo(spx+r*0.24,spy+r*0.34);
+    c.lineTo(spx-r*0.05,spy+r*0.13); c.lineTo(spx-r*0.22,spy+r*0.13);
+    c.closePath(); c.fill(); }
+  c.textBaseline='alphabetic';
+  if(m.audio&&!m.boss){ /* 声波 */
+    c.strokeStyle='#e8a13a'; c.lineWidth=2.5;
+    for(var wi=1;wi<=2;wi++){ c.globalAlpha=0.85-wi*0.3;
+      c.beginPath(); c.arc(bx+tw/2,by+th/2,r*0.3+wi*r*0.22+Math.sin(t.time*6)*2,-0.7,0.7); c.stroke(); }
+    c.globalAlpha=1; }
+  /* 坦克/Boss 血格 */
+  if(m.maxhp>1){ var segW=r*0.42, totalW=segW*m.maxhp+4*(m.maxhp-1);
+    var hx=x-totalW/2, hy=by-r*0.34;
+    for(var hi=0;hi<m.maxhp;hi++){
+      c.fillStyle=hi<m.hp?'#c0453e':'rgba(40,40,50,.35)';
+      c.beginPath(); c.roundRect(hx+hi*(segW+4),hy,segW,r*0.2,3); c.fill();
+      c.strokeStyle='rgba(255,255,255,.8)'; c.lineWidth=1.4; c.stroke(); } }
+  /* 目标金圈+箭头 */
+  if(isTarget && m.hp>0){
+    var pulse=1+Math.sin(t.time*6)*0.05;
+    c.strokeStyle='#e8a13a'; c.lineWidth=4;
+    c.beginPath(); c.ellipse(x,cy-bh*0.25,r*1.42*pulse,r*1.3*pulse,0,0,6.29); c.stroke();
+    c.strokeStyle='rgba(255,217,122,.8)'; c.lineWidth=2;
+    c.beginPath(); c.ellipse(x,cy-bh*0.25,r*1.55*pulse,r*1.42*pulse,0,0,6.29); c.stroke();
+    var ay=by-r*0.85+Math.sin(t.time*6)*r*0.12;
+    c.fillStyle='#e8a13a'; c.beginPath();
+    c.moveTo(x-r*0.24,ay); c.lineTo(x+r*0.24,ay); c.lineTo(x,ay+r*0.36);
+    c.closePath(); c.fill();
+  }
+  c.restore();
+  return {cx:x,cy:cy,r:r};
+}
+function arcTdDraw(ctx,cv){
+  var t=ARC.td, W=cv.width, H=cv.height, geo=arcLaneGeom(H), lh=geo.lh;
+  if(!t.bg||t.bgW!==W||t.bgH!==H||t.theme!==arcThemeIdx()) arcDrawBg(W,H);
+  ctx.clearRect(0,0,W,H);
+  var shakeX=t.shake>0?(Math.random()-0.5)*W*0.016*t.shake*2:0;
+  var shakeY=t.shake>0?(Math.random()-0.5)*H*0.012*t.shake*2:0;
+  ctx.save(); ctx.translate(shakeX,shakeY);
+  ctx.drawImage(t.bg,0,0);
+  /* 云朵漂移 */
+  var th=ARC_THEMES[arcThemeIdx()];
+  ctx.fillStyle=th.cloud;
+  t.clouds.forEach(function(cl){ var cx=cl.x*W, cyy=cl.y*H, s=cl.s*H*0.045;
+    ctx.globalAlpha=0.92;
+    ctx.beginPath();
+    ctx.ellipse(cx,cyy,s*1.5,s*0.62,0,0,6.29);
+    ctx.ellipse(cx-s*0.9,cyy+s*0.18,s*0.95,s*0.45,0,0,6.29);
+    ctx.ellipse(cx+s*0.95,cyy+s*0.15,s*1.05,s*0.5,0,0,6.29);
+    ctx.fill(); ctx.globalAlpha=1; });
+  var muzzle=arcDrawCastle(ctx,W,H);
+  var target=arcTdTarget();
+  var centers={};
+  t.monsters.slice().sort(function(a,b){return a.lane-b.lane;}).forEach(function(m){
+    centers[m.id]=arcDrawMonster(ctx,m,W,H,target&&m.id===target.id); });
+  /* 炮弹（弧线+拖尾） */
+  t.shots.forEach(function(s){ var mc=centers[s.m.id]; if(!mc) return;
+    var p=Math.min(1,s.t), x=muzzle.mx+(mc.cx-muzzle.mx)*p;
+    var y=muzzle.my+(mc.cy-muzzle.my)*p-Math.sin(p*Math.PI)*H*0.09;
+    ctx.strokeStyle='rgba(255,180,80,.55)'; ctx.lineWidth=3; ctx.lineCap='round';
+    ctx.beginPath();
+    for(var i=0;i<=6;i++){ var pp=Math.max(0,p-i*0.035);
+      var tx=muzzle.mx+(mc.cx-muzzle.mx)*pp;
+      var ty=muzzle.my+(mc.cy-muzzle.my)*pp-Math.sin(pp*Math.PI)*H*0.09;
+      if(i===0)ctx.moveTo(tx,ty); else ctx.lineTo(tx,ty); }
+    ctx.stroke();
+    ctx.fillStyle='#3a3f4a'; ctx.beginPath(); ctx.arc(x,y,H*0.02,0,6.29); ctx.fill();
+    ctx.fillStyle='#ffd94e'; ctx.beginPath(); ctx.arc(x-H*0.006,y-H*0.006,H*0.008,0,6.29); ctx.fill();
+  });
+  /* 粒子 */
+  t.parts.forEach(function(p){
+    var a=Math.max(0,Math.min(1,p.life/p.max));
+    if(p.confetti){ ctx.save(); ctx.globalAlpha=a; ctx.fillStyle=p.c;
+      ctx.translate(p.x*W,p.y*H); ctx.rotate(p.rot||0);
+      ctx.fillRect(-5*p.s,-3*p.s,10*p.s,6*p.s); ctx.restore(); return; }
+    var px=p.x*W, py=geo.gy+(p.y+0.45)*lh;
+    if(p.ring){ ctx.globalAlpha=a*0.9; ctx.strokeStyle=p.c; ctx.lineWidth=4;
+      ctx.beginPath(); ctx.arc(px,py,(1-a)*lh*0.85+8,0,6.29); ctx.stroke();
+      ctx.globalAlpha=1; return; }
+    ctx.globalAlpha=p.smoke?a*0.6:a; ctx.fillStyle=p.c;
+    if(p.star){ ctx.save(); ctx.translate(px,py); ctx.rotate(p.life*7);
+      ctx.beginPath();
+      for(var i=0;i<5;i++){ var ang=i*1.257-Math.PI/2, rr=H*0.016*p.s;
+        ctx.lineTo(Math.cos(ang)*rr,Math.sin(ang)*rr);
+        var ang2=ang+0.628; ctx.lineTo(Math.cos(ang2)*rr*0.45,Math.sin(ang2)*rr*0.45); }
+      ctx.closePath(); ctx.fill(); ctx.restore(); }
+    else { ctx.beginPath(); ctx.arc(px,py,H*(p.smoke?0.026:0.013)*p.s,0,6.29); ctx.fill(); }
+    ctx.globalAlpha=1;
+  });
+  /* 飘字 */
+  t.texts.forEach(function(x){ var p=x.t/1.1;
+    var fs=H*0.052*x.scale*(p<0.18?0.6+p/0.18*0.55:1.15-p*0.15);
+    ctx.font='800 '+Math.round(fs)+'px sans-serif'; ctx.textAlign='center';
+    ctx.globalAlpha=p>0.7?1-(p-0.7)/0.3:1;
+    ctx.lineWidth=5; ctx.strokeStyle='rgba(60,35,10,.85)';
+    var tx=x.x*W, ty=geo.gy+(x.lane+0.15-p*0.55)*lh;
+    ctx.strokeText(x.txt,tx,ty); ctx.fillStyle=x.color; ctx.fillText(x.txt,tx,ty);
+    ctx.globalAlpha=1; });
+  ctx.restore();
+  /* 受击红闪 */
+  if(t.redFlash>0){ ctx.fillStyle='rgba(192,69,62,'+(t.redFlash*0.35)+')';
+    ctx.fillRect(0,0,W,H); }
+  /* 波次横幅（砸入） */
+  if(t.bannerT>0){ var bp=1-Math.min(1,t.bannerT/0.45);
+    var ease=1+2.7*Math.pow(bp-1,3)+1.7*Math.pow(bp-1,2); /* easeOutBack */
+    var fs2=H*0.105*Math.max(0.2,ease);
+    ctx.font='800 '+Math.round(fs2)+'px sans-serif'; ctx.textAlign='center';
+    ctx.globalAlpha=Math.min(1,t.bannerT/0.4);
+    ctx.fillStyle='rgba(40,26,12,.55)'; var bw3=ctx.measureText(t.banner).width;
+    ctx.beginPath(); ctx.roundRect(W/2-bw3/2-26,H*0.24-fs2*0.82,bw3+52,fs2*1.15,fs2*0.3); ctx.fill();
+    ctx.lineWidth=8; ctx.strokeStyle='rgba(60,35,10,.9)';
+    ctx.strokeText(t.banner,W/2,H*0.24);
+    ctx.fillStyle='#ffd97a'; ctx.fillText(t.banner,W/2,H*0.24);
+    ctx.globalAlpha=1; }
+  if(t.paused){ ctx.fillStyle='rgba(10,16,30,.5)'; ctx.fillRect(0,0,W,H);
+    ctx.font='800 '+Math.round(H*0.09)+'px sans-serif'; ctx.textAlign='center';
+    ctx.fillStyle='#fff'; ctx.fillText('⏸ 已暂停',W/2,H/2); }
+  if(t.over){ ctx.font='800 '+Math.round(H*0.1)+'px sans-serif'; ctx.textAlign='center';
+    ctx.lineWidth=8; ctx.strokeStyle='rgba(60,35,10,.9)';
+    var msg=t.win?'🏆 城堡守住了！':'💥 城堡被攻破了';
+    ctx.strokeText(msg,W/2,H*0.42); ctx.fillStyle='#ffd97a';
+    ctx.fillText(msg,W/2,H*0.42); }
+}
+
+/* ---------- 闯关大冒险地图 ---------- */
+function arcAdvLevels(){
+  var g=ARC.g, levels=[];
+  function norm(list){ return list.map(function(w){ return {w:w.w,p:w.p||'',c:w.c,emo:w.emo||''}; }); }
+  if(ARC.unit && UNITS[g] && UNITS[g].by[ARC.unit]){
+    var words=norm(UNITS[g].by[ARC.unit]);
+    var chunk=Math.max(6,Math.ceil(words.length/6));
+    for(var i=0;i<words.length;i+=chunk)
+      levels.push({title:'第 '+(levels.length+1)+' 关',words:words.slice(i,i+chunk),boss:false});
+    levels.push({title:'Boss 关',words:words,boss:true});
+  } else {
+    var units=arcUnits(g);
+    if(units.length){
+      units.forEach(function(u){ levels.push({title:u,words:norm(UNITS[g].by[u]||[]),boss:false}); });
+      levels.push({title:'Boss 关',words:norm(WORDS[g]||[]),boss:true});
+    } else {
+      levels.push({title:'第 1 关',words:norm(WORDS[g]||[]),boss:false});
+      levels.push({title:'Boss 关',words:norm(WORDS[g]||[]),boss:true});
+    }
+  }
+  levels.forEach(function(l,i){ l.key=g+'|'+(ARC.unit||'ALL')+'|'+i; l.idx=i; });
+  return levels;
+}
+function arcAdvStars(level){ return arcRec().adv.stars[level.key]||0; }
+function arcAdvUnlocked(levels,i){ return i===0 || arcAdvStars(levels[i-1])>=1; }
+function arcMapHtml(){
+  var levels=arcAdvLevels(), rec=arcRec();
+  var totalStars=levels.reduce(function(a,l){return a+arcAdvStars(l);},0);
+  var cur=-1;
+  for(var i=0;i<levels.length;i++){ if(arcAdvUnlocked(levels,i)&&arcAdvStars(levels[i])<1){cur=i;break;} }
+  if(cur<0) cur=levels.length-1;
+  var H=levels.length*118+190;
+  function pos(i){ return {x:(i%2?74:26), y:H-100-i*118}; }
+  var pts=levels.map(function(l,i){return pos(i);});
+  var path='M '+pts[0].x+' '+pts[0].y;
+  for(var j=1;j<pts.length;j++){ var a=pts[j-1],b=pts[j];
+    path+=' Q '+((a.x+b.x)/2)+' '+((a.y+b.y)/2)+' '+b.x+' '+b.y; }
+  var deco=['🌲','🌳','⛰️','🌸','🏞️','🌲','🦋','🌳','⛺','🌻','🪨','🌲'];
+  var decoHtml='';
+  for(var d=0;d<Math.min(14,levels.length+5);d++){
+    var dx=(d*37+11)%88+4, dy=40+((d*97)%Math.max(120,H-140));
+    decoHtml+='<span class="arc-deco" aria-hidden="true" style="left:'+dx+'%;top:'+dy+'px">'+
+      deco[d%deco.length]+'</span>';
+  }
+  var nodes=levels.map(function(l,i){
+    var p=pos(i), st=arcAdvStars(l), un=arcAdvUnlocked(levels,i);
+    var cls='arc-node'+(l.boss?' boss':'')+(st>=1?' done':'')+(!un?' locked':'')+(i===cur&&un?' cur':'');
+    var icon=l.boss?'👑':(!un?'🔒':(st>=1?'✓':(i+1)));
+    var label=l.title+(l.boss?'（Boss）':'')+'，'+(!un?'未解锁':st>=1?('已通关，'+st+' 星'):'可挑战');
+    return '<button class="'+cls+'" style="left:'+p.x+'%;top:'+p.y+'px" '+
+      (un?'onclick="arcAdvStart('+i+')"':'disabled')+' aria-label="'+esc(label)+'">'+
+      (i===cur&&un?'<span class="arc-flag" aria-hidden="true">🚩</span>':'')+icon+'</button>'+
+      '<div class="arc-nstars" style="left:'+p.x+'%;top:'+(p.y+36)+'px" aria-hidden="true">'+
+      '⭐'.repeat(st)+'☆'.repeat(3-st)+'</div>'+
+      '<div class="arc-nlabel" style="left:'+p.x+'%;top:'+(p.y+56)+'px;max-width:150px">'+
+      esc(l.title)+'</div>';
+  }).join('');
+  return '<div class="sec" style="margin-top:6px"><div class="sec-t">🗺️ 闯关大冒险</div>'+
+    '<div class="sec-sub">'+GN[ARC.g]+(ARC.unit?' · '+esc(ARC.unit):' · 全部单元')+
+    ' · 本图已得 '+totalStars+'/'+(levels.length*3)+' ⭐ · 每关 10 题，正确率 80% 解锁下一关</div></div>'+
+    arcChipsHtml()+
+    '<div class="arc-map" style="height:'+H+'px">'+'<div aria-hidden="true" style="position:absolute;left:-20%;bottom:-60px;width:90%;height:220px;background:var(--ok-soft);border-radius:50%"></div>'+
+    '<div aria-hidden="true" style="position:absolute;right:-25%;bottom:-90px;width:95%;height:260px;background:var(--ok-soft);opacity:.65;border-radius:50%"></div>'+decoHtml+
+    '<svg width="100%" height="'+H+'" viewBox="0 0 100 '+H+'" preserveAspectRatio="none" aria-hidden="true" '+
+    'style="position:absolute;inset:0"><path d="'+path+'" fill="none" stroke="#c9a86a" '+
+    'stroke-width="2.2" stroke-dasharray="4 3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>'+
+    '<span class="arc-deco" aria-hidden="true" style="left:6%;top:14px;font-size:46px">🏰</span>'+
+    nodes+'</div>'+
+    '<button class="arc-btn" onclick="ARC.view=\'lobby\';render()">← 回游戏厅</button>';
+}
+/* ---------- 闯关大冒险：答题 ---------- */
+function arcAdvType(word,boss){
+  var g=ARC.g, pool=['zh2en','zh2en','en2zh','audio'];
+  if(word.emo) pool.push('pic','pic');
+  if(word.w.length>=4 && word.w.indexOf(' ')<0) pool.push('spell');
+  if(g>=7) pool.push('spell','audio');
+  if(boss) pool.push('spell','spell','audio');
+  var type=pool[Math.random()*pool.length|0];
+  if(type==='pic'&&!word.emo) type='zh2en';
+  if(type==='spell'&&(word.w.length<4||word.w.indexOf(' ')>-1)) type='zh2en';
+  return type;
+}
+function arcAdvStart(idx){
+  arcOpen(); arcStop();
+  var levels=arcAdvLevels(), level=levels[idx];
+  if(!level||!arcAdvUnlocked(levels,idx)) return;
+  var total=level.boss?12:10;
+  var revenge=[];
+  try{ weakWords().slice(0,6).forEach(function(w){
+    if(revenge.length<3&&w.w&&w.c) revenge.push({w:w.w,p:w.p||'',c:w.c,emo:w.emo||''}); }); }catch(e){}
+  if(revenge.length<3){ try{ dueList().forEach(function(d){
+    if(revenge.length>=3) return;
+    var m=ALLW.find(function(x){return x.w===d.a;});
+    if(m&&!revenge.some(function(r){return r.w===m.w;}))
+      revenge.push({w:m.w,p:m.p||'',c:m.c,emo:m.emo||''}); }); }catch(e){} }
+  var words=sh(level.words.slice());
+  var picked=[], seen={};
+  revenge.forEach(function(w){ if(picked.length<total&&!seen[w.w]){
+    seen[w.w]=1; picked.push({word:w,revenge:true}); } });
+  for(var i=0;picked.length<total;i++){
+    var w=words[i%words.length]; if(!w) break;
+    if(seen[w.w]&&words.length>=total) continue;
+    seen[w.w]=1; picked.push({word:w,revenge:false});
+    if(i>200) break;
+  }
+  picked=sh(picked);
+  var pool=arcPool(ARC.g,ARC.unit);
+  var qs=picked.map(function(p){
+    var type=arcAdvType(p.word,level.boss), opts, answer;
+    if(type==='en2zh'){
+      var ds=arcDistractors(p.word,pool,ARC.g,3);
+      var dcs=ds.map(function(dw){ var m=pool.find(function(x){return x.w===dw;})||
+        ALLW.find(function(x){return x.w===dw;}); return m?m.c:dw; });
+      opts=sh([p.word.c].concat(dcs)); answer=p.word.c;
+    } else if(type==='spell'){
+      opts=sh([p.word.w].concat(arcMutate(p.word.w))); answer=p.word.w;
+    } else {
+      opts=sh([p.word.w].concat(arcDistractors(p.word,pool,ARC.g,3))); answer=p.word.w;
+    }
+    return {word:p.word,type:type,revenge:p.revenge,opts:opts,answer:answer};
+  });
+  ARC.adv={level:idx,title:level.title,boss:level.boss,qs:qs,i:0,score:0,combo:0,
+    maxCombo:0,right:0,wrong:[],wrongSeen:{},lock:false,over:false,levels:levels};
+  ARC.view='adv'; render(); window.scrollTo(0,0);
+  setTimeout(arcAdvMount,0);
+}
+function arcSpellPattern(w){
+  var s=w.split(''), blanks=0;
+  for(var i=1;i<s.length-1&&blanks<2;i++){
+    if('aeiou'.indexOf(s[i])>=0){ s[i]='_'; blanks++; }
+  }
+  if(!blanks) s[Math.floor(s.length/2)]='_';
+  return s.join(' ');
+}
+function arcAdvHtml(){
+  var a=ARC.adv; if(!a) return '';
+  var q=a.qs[a.i];
+  var big,sub;
+  if(q.type==='zh2en'){ big=esc(q.word.c); sub='选出正确的英文单词'; }
+  else if(q.type==='en2zh'){ big='<span lang="en">'+esc(q.word.w)+'</span>';
+    sub=(q.word.p?esc(q.word.p)+' · ':'')+'选出正确的中文意思'; }
+  else if(q.type==='audio'){ big='🎧'; sub='听发音，选出你听到的单词（点喇叭重听）'; }
+  else if(q.type==='pic'){ big='<span class="arc-qemo" aria-hidden="true">'+esc(q.word.emo)+'</span>';
+    sub='看图选词'; }
+  else { big='<span lang="en">'+esc(arcSpellPattern(q.word.w))+'</span>';
+    sub='「'+esc(q.word.c)+'」的正确拼写是？'; }
+  return '<div class="arc-hud"><span class="pill">'+(a.boss?'👑 ':'🗺️ ')+esc(a.title)+'</span>'+
+    '<span class="pill">第 '+(a.i+1)+'/'+a.qs.length+' 题</span>'+
+    '<span class="pill" id="arc-ascore-pill">⭐ <span id="arc-ascore">'+a.score+'</span></span>'+
+    '<span class="pill" id="arc-acombo-pill">🔥 连击 <span id="arc-acombo">'+a.combo+'</span></span>'+
+    '<span class="sp"></span>'+
+    '<button class="arc-btn" onclick="ARC.view=\'map\';render()">回地图</button></div>'+
+    '<div class="arc-prog" role="progressbar" aria-valuemin="0" aria-valuemax="'+a.qs.length+
+    '" aria-valuenow="'+a.i+'" aria-label="答题进度"><i style="width:'+
+    Math.round(a.i/a.qs.length*100)+'%"></i></div>'+
+    '<div class="arc-qcard">'+
+    (q.revenge?'<span class="arc-revenge">👹 复仇怪！答对额外 +50 分</span>':'')+
+    '<div class="arc-qbig">'+big+'</div><div class="arc-qsub">'+sub+'</div>'+
+    '<button class="arc-replay" style="margin-top:10px;min-width:52px;min-height:52px;border-radius:999px;border:0;background:var(--pri-btn);color:#fff;font-size:22px;cursor:pointer" '+
+    'aria-label="朗读当前单词" onclick="say(\''+esc(q.word.w).replace(/'/g,"\\'")+'\')">🔊</button></div>'+
+    '<div class="arc-opts" role="group" aria-label="选项">'+
+    q.opts.map(function(o,i){ return '<button class="arc-opt" data-o="'+esc(o)+'" '+
+      (q.type==='en2zh'?'':'lang="en" ')+'onclick="arcAdvPick(this)">'+(i+1)+'. '+esc(o)+'</button>'; }).join('')+
+    '</div>';
+}
+function arcAdvMount(){
+  var a=ARC.adv; if(!a||ARC.view!=='adv') return;
+  var q=a.qs[a.i];
+  if(q&&q.type==='audio') say(q.word.w);
+  document.onkeydown=function(e){ if(ARC.view!=='adv') return;
+    if(e.key>='1'&&e.key<='4'){ var bs=document.querySelectorAll('.arc-opts .arc-opt');
+      var b=bs[+e.key-1]; if(b&&!b.disabled) arcAdvPick(b); } };
+}
+function arcAdvPick(btn){
+  var a=ARC.adv; if(!a||a.lock||a.over) return;
+  var q=a.qs[a.i], pick=btn.getAttribute('data-o');
+  a.lock=true;
+  var btns=document.querySelectorAll('.arc-opts .arc-opt');
+  if(pick===q.answer){
+    btn.classList.add('good'); a.right++; a.combo++;
+    a.maxCombo=Math.max(a.maxCombo,a.combo);
+    a.score+=100+a.combo*10+(q.revenge?50:0);
+    arcMarkRight(q.word); say(q.word.w); arcSfx('hit',a.combo);
+    arcSay(q.revenge?'打败复仇怪，答对了':'答对了');
+  } else {
+    btn.classList.add('bad'); a.combo=0;
+    btns.forEach(function(b){ if(b.getAttribute('data-o')===q.answer) b.classList.add('good'); });
+    if(!a.wrongSeen[q.word.w]){ a.wrongSeen[q.word.w]=1; a.wrong.push(q.word);
+      arcMarkWrong(q.word,q.opts.filter(function(o){return o!==q.word.w;})); }
+    arcSfx('bad'); arcSay('答错了，正确答案是 '+q.answer);
+  }
+  btns.forEach(function(b){ b.disabled=true; });
+  var set=function(id,v){ var e=document.getElementById(id); if(e)e.textContent=v; };
+  set('arc-ascore',a.score); set('arc-acombo',a.combo);
+  ['arc-ascore-pill','arc-acombo-pill'].forEach(function(id){
+    var e=document.getElementById(id); if(e){e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');} });
+  setTimeout(function(){
+    if(ARC.view!=='adv'||ARC.adv!==a) return;
+    a.i++; a.lock=false;
+    if(a.i>=a.qs.length) arcAdvFinish();
+    else { render(); setTimeout(arcAdvMount,0); }
+  }, pick===q.answer?750:1300);
+}
+function arcAdvFinish(){
+  var a=ARC.adv, rec=arcRec().adv;
+  var acc=a.qs.length?a.right/a.qs.length:0;
+  var stars=acc>=1?3:acc>=0.9?2:acc>=0.8?1:0;
+  var win=stars>=1, level=a.levels[a.level];
+  rec.plays++; if(win) rec.wins++;
+  if(a.score>rec.best) rec.best=a.score;
+  if(stars>(rec.stars[level.key]||0)) rec.stars[level.key]=stars;
+  save();
+  try{ bump('t',1); }catch(e){}
+  try{ if(typeof mechBadges==='function' && typeof mechSyncBadges==='function'){
+    var kn=ALLW.filter(function(w){ return S.known[wk(w)]; }).length;
+    var fresh=mechSyncBadges(S, mechBadges(mechStatsFromS(S,kn)));
+    if(fresh && fresh.length && typeof toast==='function') toast('🏅 获得新徽章：'+fresh[0].e+' '+fresh[0].n);
+  } }catch(e){}
+  arcSfx(win?'win':'lose');
+  var next=(a.level+1<a.levels.length&&arcAdvUnlocked(a.levels,a.level+1))?a.level+1:-1;
+  ARC.result={mode:'adv',score:a.score,right:a.right,total:a.qs.length,
+    maxCombo:a.maxCombo,wrong:a.wrong,win:win,best:rec.best,stars:stars,
+    level:a.level,title:a.title,next:next};
+  ARC.view='result'; render(); window.scrollTo(0,0);
+  arcSay(win?('通关，'+stars+' 星'):'未通关，正确率 '+Math.round(acc*100)+'%');
+}
 </script>
 </body>
 </html>
