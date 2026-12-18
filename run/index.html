@@ -182,6 +182,14 @@ body.kb button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
 #qRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 #qRow .chip{min-width:0;text-align:center;white-space:normal}
 @media (max-height:500px){#qRow{gap:6px}#qRow .chip{font-size:12.5px;padding:7px 4px}.settings{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.set{min-width:0}#scrHome .homebody{flex:1 1 auto;min-width:0;max-width:none}}
+/* 横屏题型：标题一行，四个按钮并排一列 */
+@media (orientation:landscape){
+ #qRow{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-height:500px){
+ .settings .set-q{grid-column:1/-1;order:4}
+ .settings .set:nth-child(4){order:3}
+}
 </style>
 </head>
 <body>
@@ -195,7 +203,7 @@ body.kb button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
    <div class="settings">
     <div class="set set-grade"><div class="lbl">年级</div><div class="row" id="gradeRow"></div></div>
     <div class="set"><div class="lbl">册别</div><div class="row" id="bookRow"></div></div>
-    <div class="set"><div class="lbl">题型</div><div class="row" id="qRow"></div></div>
+    <div class="set set-q"><div class="lbl">题型</div><div class="row" id="qRow"></div></div>
     <div class="set"><div class="lbl">拼写挑战</div><div class="row" id="spellRow"></div></div>
    </div>
   </div>
