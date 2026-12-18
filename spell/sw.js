@@ -2,7 +2,7 @@
    托管平台会把 /index.html 重定向到 /，带重定向的响应不能缓存后
    再作为导航响应返回（Safari 会报错）。只预缓存 './'，
    永不缓存、永不返回 redirected 响应。 */
-const V = 'spell-adv-v14';
+const V = 'spell-adv-v15';
 const CORE = ['./', 'words.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).catch(() => {}).then(() => self.skipWaiting()));
