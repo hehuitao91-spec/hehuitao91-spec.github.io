@@ -2337,11 +2337,11 @@ biology:[
    ===================================================================== */
 var app = document.getElementById('app');
 var store = {};
-var KEY = 'studyPlatform_v1';
+var KEY = 'studyPlatformZK_v1';
 var examStore = {wrong:{}, history:[], daily:{}, review:{}, checkin:{}, preview:{}, fav:{}, settings:{}};
-var KEY2 = 'studyPlatform_v1_exam';
+var KEY2 = 'studyPlatformZK_v1_exam';
 /* 多学生档案：默认档案沿用原存储 key（旧记录零迁移），新档案用带后缀的 key */
-var PROFILES_KEY = 'studyPlatform_profiles_v1';
+var PROFILES_KEY = 'studyPlatformZK_profiles_v1';
 var profiles = {current:'default', list:[{id:'default', name:'默认学生', grade:'g8'}]};
 function loadProfiles(){
   try{
@@ -2362,12 +2362,12 @@ function findProfile(id){
 function curProfile(){ return findProfile(profiles.current) || profiles.list[0]; }
 function applyProfileKeys(){
   var id = profiles.current;
-  KEY = id==='default' ? 'studyPlatform_v1' : 'studyPlatform_v1__'+id;
-  KEY2 = id==='default' ? 'studyPlatform_v1_exam' : 'studyPlatform_v1_exam__'+id;
+  KEY = id==='default' ? 'studyPlatformZK_v1' : 'studyPlatformZK_v1__'+id;
+  KEY2 = id==='default' ? 'studyPlatformZK_v1_exam' : 'studyPlatformZK_v1_exam__'+id;
 }
 function profileSummary(id){
-  var k1 = id==='default' ? 'studyPlatform_v1' : 'studyPlatform_v1__'+id;
-  var k2 = id==='default' ? 'studyPlatform_v1_exam' : 'studyPlatform_v1_exam__'+id;
+  var k1 = id==='default' ? 'studyPlatformZK_v1' : 'studyPlatformZK_v1__'+id;
+  var k2 = id==='default' ? 'studyPlatformZK_v1_exam' : 'studyPlatformZK_v1_exam__'+id;
   var done = 0, wrong = 0, hist = 0;
   try{
     var s = window.localStorage.getItem(k1);
@@ -2429,8 +2429,8 @@ function deleteProfile(id){
   if(!p){ return; }
   if(profiles.list.length<=1){ window.alert('至少保留一个学生档案。'); return; }
   if(!window.confirm('确定删除「'+p.name+'」的档案吗？该学生的全部学习记录（打勾、错题、考试）会一起删除，不能恢复。')){ return; }
-  var k1 = id==='default' ? 'studyPlatform_v1' : 'studyPlatform_v1__'+id;
-  var k2 = id==='default' ? 'studyPlatform_v1_exam' : 'studyPlatform_v1_exam__'+id;
+  var k1 = id==='default' ? 'studyPlatformZK_v1' : 'studyPlatformZK_v1__'+id;
+  var k2 = id==='default' ? 'studyPlatformZK_v1_exam' : 'studyPlatformZK_v1_exam__'+id;
   try{ window.localStorage.removeItem(k1); window.localStorage.removeItem(k2); }catch(e){}
   var next = [];
   for(var i=0;i<profiles.list.length;i++){ if(profiles.list[i].id!==id){ next.push(profiles.list[i]); } }
@@ -2666,7 +2666,7 @@ var RESERVED = {
 
 function renderHome(){
   var g = findGrade(state.grade), list = DATA[state.grade] || [];
-  var h = topBar('初中知识点学习平台', esc(curProfile().name)+' · '+g.name+' · 离线可用 · v8.33',null,true) + gradeTabs() + '<div class="wrap">';
+  var h = topBar('初中知识点学习平台', esc(curProfile().name)+' · '+g.name+' · 离线可用 · v8.34',null,true) + gradeTabs() + '<div class="wrap">';
   if(!g.ready || !list.length){
     var res = RESERVED[state.grade] || [];
     h += '<div class="box empty"><b>&#128218;</b>'+g.name+'内容暂未上线<br>下面 '+res.length+' 个学科的位置已预留，后续按学科逐步添加</div>';
@@ -4450,7 +4450,7 @@ var UNIT_MAP_G9_NEW = {"chinese|up|第一单元 现代诗歌":"第一单元 活�
     return out;
   };
   if(typeof CHANGELOG_TEXT!=='undefined'){
-    CHANGELOG_TEXT = 'v8.33 更新（商水县教材版）：50个无练习单元全补练习，每单元8题共400道（选择题带解析，公式单元含计算题），单元小测可正常抽题；现有题目与学习记录不变。\n\n' + 'v8.32 更新（商水县教材版）：UI 对齐 v8.30（Liquid Glass、主题全局配色14套、14条优化，iOS9.3降级不透明）；\n- 九年级七科课程按河南省周口市商水县现行教材重排：语文、道德与法治、历史用统编人教版2024版；数学改华东师大版2024版（二次根式→一元二次方程→图形的相似→解直角三角形→随机事件及其概率；二次函数→圆→基于数据解决问题）；英语按仁爱版2024版 Unit 1—9 话题单元重编；物理按人教版九年级全一册第13—22章重编；化学改人教版2024版（走进化学世界→空气和氧气→物质构成的奥秘→自然界的水→化学反应的定量关系→碳和碳的氧化物→能源的合理利用与开发；金属和金属材料→溶液→常见的酸、碱、盐→化学与社会）。\n- 八年级数学补齐华东师大版第19章数据的分析；九年级题库1669道按知识点对齐到新单元。\n- 七、八年级内容结构不变。\n\n' + CHANGELOG_TEXT;
+    CHANGELOG_TEXT = 'v8.34 更新（商水县教材版）：学习记录与原版初中平台隔离，同设备打开两版不再串记录；题目与内容不变。\n' + 'v8.33 更新（商水县教材版）：50个无练习单元全补练习，每单元8题共400道（选择题带解析，公式单元含计算题），单元小测可正常抽题；现有题目与学习记录不变。\n\n' + 'v8.32 更新（商水县教材版）：UI 对齐 v8.30（Liquid Glass、主题全局配色14套、14条优化，iOS9.3降级不透明）；\n- 九年级七科课程按河南省周口市商水县现行教材重排：语文、道德与法治、历史用统编人教版2024版；数学改华东师大版2024版（二次根式→一元二次方程→图形的相似→解直角三角形→随机事件及其概率；二次函数→圆→基于数据解决问题）；英语按仁爱版2024版 Unit 1—9 话题单元重编；物理按人教版九年级全一册第13—22章重编；化学改人教版2024版（走进化学世界→空气和氧气→物质构成的奥秘→自然界的水→化学反应的定量关系→碳和碳的氧化物→能源的合理利用与开发；金属和金属材料→溶液→常见的酸、碱、盐→化学与社会）。\n- 八年级数学补齐华东师大版第19章数据的分析；九年级题库1669道按知识点对齐到新单元。\n- 七、八年级内容结构不变。\n\n' + CHANGELOG_TEXT;
   }
 })();
 
