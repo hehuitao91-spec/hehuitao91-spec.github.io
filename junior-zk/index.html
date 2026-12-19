@@ -2342,7 +2342,7 @@ var examStore = {wrong:{}, history:[], daily:{}, review:{}, checkin:{}, preview:
 var KEY2 = 'studyPlatformZK_v1_exam';
 /* 多学生档案：默认档案沿用原存储 key（旧记录零迁移），新档案用带后缀的 key */
 var PROFILES_KEY = 'studyPlatformZK_profiles_v1';
-var profiles = {current:'default', list:[{id:'default', name:'默认学生', grade:'g8'}]};
+var profiles = {current:'default', list:[{id:'default', name:'默认学生', grade:'g7'}]};
 function loadProfiles(){
   try{
     var s = window.localStorage.getItem(PROFILES_KEY);
@@ -2360,6 +2360,8 @@ function findProfile(id){
   return null;
 }
 function curProfile(){ return findProfile(profiles.current) || profiles.list[0]; }
+/* v8.35：记住当前学生选中的年级，重进恢复；首次无记录默认七年级 */
+function rememberGrade(grade){ var p=curProfile(); if(p && findGrade(grade) && p.grade!==grade){ p.grade=grade; saveProfiles(); } }
 function applyProfileKeys(){
   var id = profiles.current;
   KEY = id==='default' ? 'studyPlatformZK_v1' : 'studyPlatformZK_v1__'+id;
@@ -2393,7 +2395,7 @@ function switchProfile(id){
   applySettings();
   state.openUnits = {}; state.openPts = {}; state.wrongFilter = ''; state.onlyUndone = false;
   curExam = null;
-  var g = curProfile().grade || 'g8';
+  var g = curProfile().grade || 'g7';
   if(location.hash === '#home/'+g){ render(); } else { location.hash = '#home/'+g; render(); }
 }
 function addProfile(){
@@ -2402,7 +2404,7 @@ function addProfile(){
   var name = nameEl ? nameEl.value.replace(/^\s+|\s+$/g,'') : '';
   if(!name){ window.alert('先输入学生姓名。'); return; }
   var id = 'p' + new Date().getTime();
-  profiles.list.push({id:id, name:name, grade:gradeEl ? gradeEl.value : 'g8'});
+  profiles.list.push({id:id, name:name, grade:gradeEl ? gradeEl.value : 'g7'});
   saveProfiles();
   switchProfile(id);
 }
@@ -2422,6 +2424,7 @@ function setProfileGrade(id, grade){
   if(!p){ return; }
   p.grade = grade;
   saveProfiles();
+  if(id===profiles.current){ location.hash = '#profiles/'+grade; }
   render();
 }
 function deleteProfile(id){
@@ -2443,6 +2446,7 @@ function deleteProfile(id){
     examStore = {wrong:{}, history:[], daily:{}, review:{}, checkin:{}, preview:{}, fav:{}, settings:{}};
     loadStore();
     applySettings();
+    location.hash = '#home/'+(curProfile().grade || 'g7');
   } else {
     saveProfiles();
   }
@@ -2562,7 +2566,7 @@ function todayStr(){
 
 /* 路由：#home/g8  #sub/g8/math/up  #search/g8  #papers/g8  #paper/math-up
          #wrong/g8  #report/g8  #notes/g8/math */
-var state = {view:'home', grade:'g8', sub:null, term:'up', openUnits:{}, openPts:{}, paper:null, deck:null, unitIdx:0, locate:null, onlyUndone:false, wrongFilter:'', formulaOpen:{math:true}, reviewAll:false};
+var state = {view:'home', grade:'g7', sub:null, term:'up', openUnits:{}, openPts:{}, paper:null, deck:null, unitIdx:0, locate:null, onlyUndone:false, wrongFilter:'', formulaOpen:{math:true}, reviewAll:false};
 function parseHash(){
   var h = (location.hash || '').replace('#','').split('/');
   if(h[0]==='sub' && h.length>=4){ state.view='sub'; state.grade=h[1]; state.sub=h[2]; state.term=h[3]; state.locate = h.length>=6 ? {u:parseInt(h[4],10), p:parseInt(h[5],10)} : null; }
@@ -2571,19 +2575,21 @@ function parseHash(){
   else if(h[0]==='paper'){ state.view='paper'; state.paper=h[1]||''; }
   else if(h[0]==='wrong'){ state.view='wrong'; if(h[1]){ state.grade=h[1]; } }
   else if(h[0]==='report'){ state.view='report'; if(h[1]){ state.grade=h[1]; } }
-  else if(h[0]==='notes'){ state.view='notes'; state.grade=h[1]||'g8'; state.sub=h[2]; }
-  else if(h[0]==='units'){ state.view='units'; state.grade=h[1]||'g8'; state.sub=h[2]; state.term=h[3]||'up'; }
+  else if(h[0]==='notes'){ state.view='notes'; state.grade=h[1]||curProfile().grade||'g7'; state.sub=h[2]; }
+  else if(h[0]==='units'){ state.view='units'; state.grade=h[1]||curProfile().grade||'g7'; state.sub=h[2]; state.term=h[3]||'up'; }
   else if(h[0]==='review'){ state.view='review'; if(h[1]){ state.grade=h[1]; } }
-  else if(h[0]==='preview'){ state.view='preview'; state.grade=h[1]||'g8'; state.sub=h[2]; state.term=h[3]||'up'; }
-  else if(h[0]==='previewunit'){ state.view='previewunit'; state.grade=h[1]||'g8'; state.sub=h[2]; state.term=h[3]||'up'; state.unitIdx=parseInt(h[4],10)||0; }
+  else if(h[0]==='preview'){ state.view='preview'; state.grade=h[1]||curProfile().grade||'g7'; state.sub=h[2]; state.term=h[3]||'up'; }
+  else if(h[0]==='previewunit'){ state.view='previewunit'; state.grade=h[1]||curProfile().grade||'g7'; state.sub=h[2]; state.term=h[3]||'up'; state.unitIdx=parseInt(h[4],10)||0; }
   else if(h[0]==='decks'){ state.view='decks'; if(h[1]){ state.grade=h[1]; } }
-  else if(h[0]==='deck'){ state.view='deck'; state.grade=h[1]||'g8'; state.deck=h[2]; }
+  else if(h[0]==='deck'){ state.view='deck'; state.grade=h[1]||curProfile().grade||'g7'; state.deck=h[2]; }
   else if(h[0]==='favs'){ state.view='favs'; if(h[1]){ state.grade=h[1]; } }
   else if(h[0]==='formulas'){ state.view='formulas'; if(h[1]){ state.grade=h[1]; } }
   else if(h[0]==='profiles'){ state.view='profiles'; if(h[1]){ state.grade=h[1]; } }
   else if(h[0]==='settings'){ state.view='settings'; if(h[1]){ state.grade=h[1]; } }
   else { state.view='home'; if(h[1]){ state.grade=h[1]; } }
-  if(!findGrade(state.grade)){ state.grade='g8'; }
+  if(!findGrade(state.grade)){ state.grade=curProfile().grade||'g7'; }
+  if(!findGrade(state.grade)){ state.grade='g7'; }
+  rememberGrade(state.grade);
 }
 function go(h){ location.hash = h; }
 
@@ -2666,7 +2672,7 @@ var RESERVED = {
 
 function renderHome(){
   var g = findGrade(state.grade), list = DATA[state.grade] || [];
-  var h = topBar('初中知识点学习平台', esc(curProfile().name)+' · '+g.name+' · 离线可用 · v8.34',null,true) + gradeTabs() + '<div class="wrap">';
+  var h = topBar('初中知识点学习平台', esc(curProfile().name)+' · '+g.name+' · 离线可用 · v8.35',null,true) + gradeTabs() + '<div class="wrap">';
   if(!g.ready || !list.length){
     var res = RESERVED[state.grade] || [];
     h += '<div class="box empty"><b>&#128218;</b>'+g.name+'内容暂未上线<br>下面 '+res.length+' 个学科的位置已预留，后续按学科逐步添加</div>';
@@ -3963,7 +3969,7 @@ function renderSettings(){
     '<div id="integrityBox" style="font-size:13px;color:#555;line-height:1.7;">检查打勾、错题、复习排期等记录有没有损坏。</div>' +
     '<div style="margin-top:10px;"><a class="btn btn-plain" href="javascript:checkIntegrity()">开始检查</a></div></div>';
   h += '<div class="box"><div class="rep-title">学生档案</div>' +
-    '<div style="font-size:13px;color:#555;line-height:1.7;">当前学生：<b>'+esc(curProfile().name)+'</b>（'+findGrade(curProfile().grade||'g8').name+'）。每个学生的打勾、错题、考试、复习记录分开保存，互不影响。</div>' +
+    '<div style="font-size:13px;color:#555;line-height:1.7;">当前学生：<b>'+esc(curProfile().name)+'</b>（'+findGrade(curProfile().grade||'g7').name+'）。每个学生的打勾、错题、考试、复习记录分开保存，互不影响。</div>' +
     '<div style="margin-top:10px;"><a class="btn btn-plain" href="#profiles/'+state.grade+'">切换 / 新增学生</a></div></div>';
   h += '<div class="box"><div class="rep-title">我的收藏</div>' +
     '<a class="btn btn-plain" href="#favs/'+state.grade+'">查看收藏的知识点</a></div>';
@@ -4132,15 +4138,15 @@ function renderProfiles(){
       '<a class="btn btn-plain" href="javascript:renameProfile(\''+p.id+'\')">改名</a> ' +
       '<a class="btn btn-plain" href="javascript:deleteProfile(\''+p.id+'\')">删除</a></div>' +
       '<div style="margin-top:10px;font-size:13px;color:#555;">默认年级：' +
-      '<a class="chip'+(p.grade==='g7'?' on':'')+'" href="javascript:setProfileGrade(\''+p.id+'\',\'g7\')">七年级</a>' +
-      '<a class="chip'+((p.grade||'g8')==='g8'?' on':'')+'" href="javascript:setProfileGrade(\''+p.id+'\',\'g8\')">八年级</a>' +
+      '<a class="chip'+((p.grade||'g7')==='g7'?' on':'')+'" href="javascript:setProfileGrade(\''+p.id+'\',\'g7\')">七年级</a>' +
+      '<a class="chip'+((p.grade||'g7')==='g8'?' on':'')+'" href="javascript:setProfileGrade(\''+p.id+'\',\'g8\')">八年级</a>' +
       '<a class="chip'+(p.grade==='g9'?' on':'')+'" href="javascript:setProfileGrade(\''+p.id+'\',\'g9\')">九年级</a></div>' +
       '</div>';
   }
   h += '<div class="box"><div class="rep-title">新增学生</div>' +
     '<input class="search" id="newProfileName" type="text" placeholder="学生姓名，如：小明" autocomplete="off">' +
     '<select id="newProfileGrade" class="search" style="margin-bottom:12px;">' +
-    '<option value="g7">七年级</option><option value="g8" selected>八年级</option><option value="g9">九年级</option></select>' +
+    '<option value="g7" selected>七年级</option><option value="g8">八年级</option><option value="g9">九年级</option></select>' +
     '<a class="btn btn-main" href="javascript:addProfile()">添加并切换到该学生</a>' +
     '<div class="tip" style="padding:8px 0 0;">新学生的记录从零开始；原来的学生记录保留，切换回来还在。备份只备份当前学生的记录。</div></div>';
   h += '</div>' + tabBar();
@@ -4450,7 +4456,7 @@ var UNIT_MAP_G9_NEW = {"chinese|up|第一单元 现代诗歌":"第一单元 活�
     return out;
   };
   if(typeof CHANGELOG_TEXT!=='undefined'){
-    CHANGELOG_TEXT = 'v8.34 更新（商水县教材版）：学习记录与原版初中平台隔离，同设备打开两版不再串记录；题目与内容不变。\n' + 'v8.33 更新（商水县教材版）：50个无练习单元全补练习，每单元8题共400道（选择题带解析，公式单元含计算题），单元小测可正常抽题；现有题目与学习记录不变。\n\n' + 'v8.32 更新（商水县教材版）：UI 对齐 v8.30（Liquid Glass、主题全局配色14套、14条优化，iOS9.3降级不透明）；\n- 九年级七科课程按河南省周口市商水县现行教材重排：语文、道德与法治、历史用统编人教版2024版；数学改华东师大版2024版（二次根式→一元二次方程→图形的相似→解直角三角形→随机事件及其概率；二次函数→圆→基于数据解决问题）；英语按仁爱版2024版 Unit 1—9 话题单元重编；物理按人教版九年级全一册第13—22章重编；化学改人教版2024版（走进化学世界→空气和氧气→物质构成的奥秘→自然界的水→化学反应的定量关系→碳和碳的氧化物→能源的合理利用与开发；金属和金属材料→溶液→常见的酸、碱、盐→化学与社会）。\n- 八年级数学补齐华东师大版第19章数据的分析；九年级题库1669道按知识点对齐到新单元。\n- 七、八年级内容结构不变。\n\n' + CHANGELOG_TEXT;
+    CHANGELOG_TEXT = 'v8.35 更新（商水县教材版）：年级选择会记住，选了几年级下次打开还是几年级（每个学生档案分别记）；第一次打开默认七年级。\n' + 'v8.34 更新（商水县教材版）：学习记录与原版初中平台隔离，同设备打开两版不再串记录；题目与内容不变。\n' + 'v8.33 更新（商水县教材版）：50个无练习单元全补练习，每单元8题共400道（选择题带解析，公式单元含计算题），单元小测可正常抽题；现有题目与学习记录不变。\n\n' + 'v8.32 更新（商水县教材版）：UI 对齐 v8.30（Liquid Glass、主题全局配色14套、14条优化，iOS9.3降级不透明）；\n- 九年级七科课程按河南省周口市商水县现行教材重排：语文、道德与法治、历史用统编人教版2024版；数学改华东师大版2024版（二次根式→一元二次方程→图形的相似→解直角三角形→随机事件及其概率；二次函数→圆→基于数据解决问题）；英语按仁爱版2024版 Unit 1—9 话题单元重编；物理按人教版九年级全一册第13—22章重编；化学改人教版2024版（走进化学世界→空气和氧气→物质构成的奥秘→自然界的水→化学反应的定量关系→碳和碳的氧化物→能源的合理利用与开发；金属和金属材料→溶液→常见的酸、碱、盐→化学与社会）。\n- 八年级数学补齐华东师大版第19章数据的分析；九年级题库1669道按知识点对齐到新单元。\n- 七、八年级内容结构不变。\n\n' + CHANGELOG_TEXT;
   }
 })();
 
@@ -4458,7 +4464,7 @@ window.addEventListener('hashchange', render, false);
 loadProfiles();
 loadStore();
 applySettings();
-if(!location.hash){ state.grade = curProfile().grade || 'g8'; }
+if(!location.hash){ state.grade = curProfile().grade || 'g7'; }
 render();
 
 </script>
