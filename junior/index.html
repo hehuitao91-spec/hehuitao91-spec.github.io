@@ -773,6 +773,102 @@ body.night #app .fill-input,body.night #app .essay-input,body.night #app .backup
   #app .top{border-radius:0;box-shadow:none;background:#fff;color:#000;}
   #app .tabbar,#app .submitbar,#app .hero,#app .qa-row{display:none !important;}
 }
+
+/* =====================================================================
+   v8.29 Liquid Glass（苹果27系统样式，与快乐英语一致）
+   磨砂透明 backdrop blur / 大圆角20-24 / 胶囊按钮 / 悬浮胶囊导航 / 无渐变
+   iOS9不支持backdrop-filter时先写接近不透明底色，@supports再恢复玻璃透明度
+   只改样式层，数据/逻辑/记录不动
+   ===================================================================== */
+body{font-family:-apple-system,"SF Pro",BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:#e9edf4;font-size:17px;line-height:1.6;padding-bottom:104px;}
+#app{padding-top:10px;}
+/* 顶栏：悬浮玻璃 */
+#app .top{top:8px;left:8px;right:8px;border-radius:999px;padding:12px 16px 13px;
+  background:rgba(19,38,74,.96);background:var(--hero);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:0 8px 24px rgba(19,38,74,.25);border:1px solid rgba(255,255,255,.18);}
+#app .top h1{font-size:20px;}
+#app .top .back,#app .ta{background:rgba(255,255,255,.20);border:1px solid rgba(255,255,255,.25);}
+#app .top .logo{border-radius:13px;box-shadow:0 4px 12px rgba(0,0,0,.18);}
+/* 年级/学期分段：玻璃胶囊 */
+#app .grades,#app .terms{background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:4px;
+  -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+  box-shadow:0 6px 18px rgba(30,50,90,.08);}
+#app .grades{margin-top:16px;}
+#app .gtab,#app .term{border-radius:999px;}
+#app .gtab.on,#app .term.on{background:rgba(255,255,255,.98);box-shadow:0 2px 8px rgba(20,35,70,.16);}
+/* 卡片玻璃 */
+#app .box,#app .unit,#app .quick3,#app .flashcard,#app .qa-row,#app .sj,#app .tile-in,#app .card .in{
+  background:rgba(255,255,255,.96);border:1px solid rgba(255,255,255,.65);border-radius:22px;
+  -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+  box-shadow:0 6px 20px rgba(30,50,90,.08);}
+#app .sj{border-radius:22px;}
+#app .tile-in{border-radius:20px;}
+#app .card .in{border-radius:22px;}
+#app .flashcard{border-radius:26px;}
+#app .qa-i{border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6);}
+/* hero 磨砂卡（去渐变，纯色玻璃） */
+#app .hero{background:#13264a;background:var(--hero);border:1px solid rgba(255,255,255,.22);border-radius:26px;
+  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:0 12px 28px rgba(19,38,74,.28);}
+#app .hero-btn{border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.14);}
+#app .hero-btn.ghost{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);box-shadow:none;}
+/* 搜索/选项/标签玻璃 */
+#app .search{background:rgba(255,255,255,.95);border:1px solid rgba(255,255,255,.7);border-radius:999px;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 6px 18px rgba(30,50,90,.07);}
+#app .opt{background:rgba(255,255,255,.95);border-radius:18px;}
+#app .chip{background:rgba(255,255,255,.94);border-radius:999px;}
+#app .btn{border-radius:999px;}
+#app .card-cell{background:rgba(255,255,255,.95);border-radius:13px;}
+#app .fill-input,#app .essay-input,#app .backup-text{background:rgba(255,255,255,.95);border-radius:16px;}
+#app .explain{border-radius:16px;}
+/* 底部悬浮胶囊导航 */
+#app .tabbar{left:12px;right:12px;bottom:12px;border-radius:999px;border:1px solid rgba(255,255,255,.65);border-top:1px solid rgba(255,255,255,.65);
+  background:rgba(255,255,255,.96);padding:8px 6px;
+  -webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);
+  box-shadow:0 10px 28px rgba(30,50,90,.20);}
+#app .tb-i{border-radius:999px;}
+#app .submitbar{left:12px;right:12px;bottom:12px;border-radius:999px;border:1px solid rgba(255,255,255,.65);border-top:1px solid rgba(255,255,255,.65);
+  background:rgba(255,255,255,.96);
+  -webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);
+  box-shadow:0 10px 28px rgba(30,50,90,.20);}
+/* 夜间玻璃 */
+body.night{background:#10141b;}
+body.night #app .box,body.night #app .unit,body.night #app .quick3,body.night #app .flashcard,
+body.night #app .qa-row,body.night #app .sj,body.night #app .tile-in,body.night #app .card .in{
+  background:rgba(23,29,39,.96);border-color:rgba(255,255,255,.10);}
+body.night #app .grades,body.night #app .terms{background:rgba(26,33,45,.95);border-color:rgba(255,255,255,.08);}
+body.night #app .tabbar,body.night #app .submitbar{background:rgba(20,26,36,.96);border-color:rgba(255,255,255,.10);box-shadow:0 10px 28px rgba(0,0,0,.45);}
+body.night #app .search,body.night #app .opt,body.night #app .chip,body.night #app .card-cell{background:rgba(27,34,45,.95);}
+body.night #app .fill-input,body.night #app .essay-input,body.night #app .backup-text{background:rgba(27,34,45,.95);}
+/* 支持磨砂的设备恢复玻璃透明度 */
+@supports (-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px)){
+  #app .top{background:rgba(19,38,74,.84);}
+  #app .grades,#app .terms{background:rgba(255,255,255,.55);}
+  #app .box,#app .unit,#app .quick3,#app .flashcard,#app .qa-row,#app .sj,#app .tile-in,#app .card .in{background:rgba(255,255,255,.78);}
+  #app .hero{background:rgba(19,38,74,.88);}
+  #app .search{background:rgba(255,255,255,.80);}
+  #app .opt{background:rgba(255,255,255,.72);}
+  #app .chip,#app .card-cell{background:rgba(255,255,255,.66);}
+  #app .fill-input,#app .essay-input,#app .backup-text{background:rgba(255,255,255,.82);}
+  #app .tabbar{background:rgba(255,255,255,.72);}
+  #app .submitbar{background:rgba(255,255,255,.80);}
+  body.night #app .box,body.night #app .unit,body.night #app .quick3,body.night #app .flashcard,
+  body.night #app .qa-row,body.night #app .sj,body.night #app .tile-in,body.night #app .card .in{background:rgba(23,29,39,.78);}
+  body.night #app .grades,body.night #app .terms{background:rgba(26,33,45,.62);}
+  body.night #app .tabbar,body.night #app .submitbar{background:rgba(20,26,36,.78);}
+  body.night #app .search,body.night #app .opt,body.night #app .chip,body.night #app .card-cell{background:rgba(27,34,45,.80);}
+}
+@media (min-width:700px){#app .top{left:16px;right:16px;}}
+@media print{#app .top{position:static;border-radius:0;box-shadow:none;background:#fff;color:#000;}
+  #app .tabbar,#app .submitbar{display:none !important;}body{padding-bottom:0;background:#fff;}}
+
+@media (max-width:480px){#app .top h1{font-size:18px;}}
+#app .grades{margin-left:14px;margin-right:14px;}
+@media (min-width:700px){#app .grades{max-width:872px;margin-left:auto;margin-right:auto;}}
+@media (min-width:1000px){#app .grades{max-width:1152px;width:calc(100% - 28px);}}
+@media (max-width:480px){#app .top h1{font-size:16px;}#app .top .logo{width:34px;height:34px;margin-right:8px;}#app .ta{width:34px;height:34px;margin-left:4px;}}
 </style>
 </head>
 <body>
@@ -2308,7 +2404,7 @@ var RESERVED = {
 
 function renderHome(){
   var g = findGrade(state.grade), list = DATA[state.grade] || [];
-  var h = topBar('初中知识点学习平台', esc(curProfile().name)+' · '+g.name+' · 离线可用 · v8.28',null,true) + gradeTabs() + '<div class="wrap">';
+  var h = topBar('初中知识点学习平台', esc(curProfile().name)+' · '+g.name+' · 离线可用 · v8.29',null,true) + gradeTabs() + '<div class="wrap">';
   if(!g.ready || !list.length){
     var res = RESERVED[state.grade] || [];
     h += '<div class="box empty"><b>&#128218;</b>'+g.name+'内容暂未上线<br>下面 '+res.length+' 个学科的位置已预留，后续按学科逐步添加</div>';
@@ -3563,7 +3659,7 @@ function ensureExamStoreFields(){
     else if(ac.addEventListener){ ac.addEventListener('updateready', onReady, false); }
   }catch(e){}
 })();
-var CHANGELOG_TEXT = "v8.28 更新：\n- 界面整体重设计：深海军蓝主视觉；首页新增「今日进度」大卡片（进度环、连续打卡、今日复习/每日一练一键直达）；学科改为带进度条的列表；底部导航改为 学习/闪卡/测验/错题/报告 五个标签（带线条图标和错题数角标），搜索、学生档案、外观设置移到顶栏图标；学科页功能入口改为图标卡片。学习内容、题库和记录数据不变（知识点 5831、题库 5117）。\n\nv8.27 更新：\n- 标记着色补齐：核心要点/读图方法/实验目的/交际功能/主要内容 5 类高频标记行新增着色，连带生活案例/区域案例/现象观察/材料器材（数据与ID不变）。\n\nv8.26 更新：\n- 全面页面检查修正：答题卡格子与标记疑难触控加大，速记行距统一。\n\nv8.25 更新：\n- 公式速查页排版修正：标题左对齐加粗、内容缩进统一、标记块间距收紧。\n\nv8.24 更新：\n- 学习内容字体修正：要点正文14→15.5px、颜色加深、左缩进收窄、标记行去掉重复圆点。\n\nv8.23 更新：\n- UI/布局/字体/排版审查修正（以v8.22为底）：正文行高统一、最小字号12px、触控目标加大、卡片等高、副标题不折行。\n\nv8.22 更新：\n- 知识点显示层推广到全科：按行首标记词给易错/例题/步骤/考点/性质/公式/方程式等行着色加粗（语文、历史、道法等文科仅标最常见几类，避免满屏颜色）；修复标记词前出现“待核实”时可能错位的问题（数据与ID不变）。\n\nv8.21 更新：\n- 数学公式识别放宽（行首12字内公式/定理/定律/法则），公式行允许换行；例题/易错提醒纳入标记。\n\nv8.20 更新：\n- 知识点显示层试点（数学）：公式/易错/例/步骤等行首标记自动样式，夜间与主题适配，打印去色（数据与ID不变）。\n\nv8.19 更新：\n- 选项校验脚本上线防残留复发；清理1处选项首空格（数量不变）。\n\nv8.18 更新：\n- 清理13道题选项「（1）」格式残留与3道重复选项，旧ID迁移（数量不变）。\n\nv8.17 更新：\n- B类23组选项集合均不同，恢复v8.16删除的23道，题库回到5117；B类27组全部保留。\n\nv8.16 更新：\n- B类重复题第一类23组合并删副本并迁移记录，题库5117→5094；第三类4组考点不同保留，第二类0组。（v8.17已恢复）\n\nv8.15 更新：\n- 英语听力/阅读/写作206道核查：答案无误；清理解析中错位选项字母，修正3处范文，11道双解题换干扰项并迁移ID（数量不变）。\n\nv8.14 更新：\n- 36道英语双解选择题逐道修改干扰项使答案唯一，旧ID迁移到新ID（数量不变）。\n\nv8.13 更新：\n- 知识点抽检176条修正1处语文表述（王选抉择），其余学科错误率0%（数量不变）。\n\nv8.12 更新：\n- 数值重算修正1道数学题（x²-5改x²-4，错题记录迁移）；英语6道填空加多答案判分容错（数量不变）。\n\nv8.11 更新：\n- 全库重复ID扫描为0；恢复2道因去重改变单元题量而未自动转填空的题目，保持原ID（数量不变）。\n\nv8.10 更新：\n- 51组重复题逐组对比：选项与答案全部一致，19组解析不一致已合并较好解析到保留题（数量不变）。\n\nv8.9 更新：\n- 待核实清单分类处理：可确认的语文篇目改成定论，其余保留小标并注明缺什么信息（数量不变）。\n\nv8.8 更新：\n- 使用说明与设置页恢复 v7.3–v8.7 完整更新记录（数量不变：知识点 5831、题库 5117）。\n\nv8.7 更新：\n- 修复 32 道判断题无选项、无法作答的问题，判断题格式统一（数量不变）。\n\nv8.6 更新：\n- 新增内容抽检 350 条后修正 5 处：语文词四首补《满江红》、英语 2 处、化学溶液配制去超纲、氯化钡鉴别题消除双正确答案（数量不变）。\n\nv8.5 更新：\n- 离线缓存检测到新版本时页面底部提示刷新，学习记录不丢（数量不变）。\n\nv8.4 更新：\n- 性能与 iOS 9 兼容检查：首屏实测、语法扫描无不兼容项；设置页新增存储空间用量，超过 3.5MB 预警并提示导出备份（数量不变）。\n\nv8.3 更新：\n- 待核实事项落地：九年级英语单元已确认改写，其余待核实显示黄色小标（数量不变）。\n\nv8.2 更新：\n- 重复清理第一步：删除 51 道完全重复题，题库 5168→5117，错题记录自动迁移合并；21 组重复知识点合并为复习引用（知识点仍 5831）。\n\nv8.1 更新：\n- 第十一项实验图解：新增知识点 172（文字 160+图解 12），知识点 5659→5831；新增实验题 100，题库 5068→5168。11 项升级路线完成。\n\nv8.0 更新：\n- 第十项地理目录核对：新增知识点 96，5563→5659；新增题目 60，5008→5068。\n\nv7.9 更新：\n- 第九项语文篇目对照：新增知识点 144，5419→5563；新增题目 90，4918→5008。\n\nv7.8 更新：\n- 第八项填空题判定优化：745 道填空合理写法互通，20 道多答案判定（数量不变：知识点 5419、题库 4918）。\n\nv7.7 更新：\n- 第六项英语仁爱版体系优化：新增知识点 144，5275→5419；新增题目 90，4828→4918。修正版修复九年级填空题解析与使用说明数量。\n\nv7.6 更新：\n- 第五项剩余 87 个弱知识点扩写完成，373 个一句话知识点全部扩写（数量不变：知识点 5275、题库 4828）。\n\nv7.5 更新：\n- 第四项 293 个一句话知识点扩写（道法/地理为主，含数学 7 个空概览）（数量不变）。\n\nv7.4 更新：\n- 第三项七年级历史结构调整：隋唐移入下册，知识点 5264→5275（+11），题库不变 4828。\n\nv7.3 更新：\n- 第二项八年级题库与课程单元名对齐：100 个单元映射，课程页新增「练 N 题」入口（数量不变：知识点 5264、题库 4828）。\n";
+var CHANGELOG_TEXT = "v8.29 更新：\n- 界面改苹果27系统 Liquid Glass 样式（与快乐英语一致）：磨砂透明、大圆角、胶囊按钮、底部悬浮胶囊导航；学习内容、题库和记录数据不变。\n\nv8.28 更新：\n- 界面整体重设计：深海军蓝主视觉；首页新增「今日进度」大卡片（进度环、连续打卡、今日复习/每日一练一键直达）；学科改为带进度条的列表；底部导航改为 学习/闪卡/测验/错题/报告 五个标签（带线条图标和错题数角标），搜索、学生档案、外观设置移到顶栏图标；学科页功能入口改为图标卡片。学习内容、题库和记录数据不变（知识点 5831、题库 5117）。\n\nv8.27 更新：\n- 标记着色补齐：核心要点/读图方法/实验目的/交际功能/主要内容 5 类高频标记行新增着色，连带生活案例/区域案例/现象观察/材料器材（数据与ID不变）。\n\nv8.26 更新：\n- 全面页面检查修正：答题卡格子与标记疑难触控加大，速记行距统一。\n\nv8.25 更新：\n- 公式速查页排版修正：标题左对齐加粗、内容缩进统一、标记块间距收紧。\n\nv8.24 更新：\n- 学习内容字体修正：要点正文14→15.5px、颜色加深、左缩进收窄、标记行去掉重复圆点。\n\nv8.23 更新：\n- UI/布局/字体/排版审查修正（以v8.22为底）：正文行高统一、最小字号12px、触控目标加大、卡片等高、副标题不折行。\n\nv8.22 更新：\n- 知识点显示层推广到全科：按行首标记词给易错/例题/步骤/考点/性质/公式/方程式等行着色加粗（语文、历史、道法等文科仅标最常见几类，避免满屏颜色）；修复标记词前出现“待核实”时可能错位的问题（数据与ID不变）。\n\nv8.21 更新：\n- 数学公式识别放宽（行首12字内公式/定理/定律/法则），公式行允许换行；例题/易错提醒纳入标记。\n\nv8.20 更新：\n- 知识点显示层试点（数学）：公式/易错/例/步骤等行首标记自动样式，夜间与主题适配，打印去色（数据与ID不变）。\n\nv8.19 更新：\n- 选项校验脚本上线防残留复发；清理1处选项首空格（数量不变）。\n\nv8.18 更新：\n- 清理13道题选项「（1）」格式残留与3道重复选项，旧ID迁移（数量不变）。\n\nv8.17 更新：\n- B类23组选项集合均不同，恢复v8.16删除的23道，题库回到5117；B类27组全部保留。\n\nv8.16 更新：\n- B类重复题第一类23组合并删副本并迁移记录，题库5117→5094；第三类4组考点不同保留，第二类0组。（v8.17已恢复）\n\nv8.15 更新：\n- 英语听力/阅读/写作206道核查：答案无误；清理解析中错位选项字母，修正3处范文，11道双解题换干扰项并迁移ID（数量不变）。\n\nv8.14 更新：\n- 36道英语双解选择题逐道修改干扰项使答案唯一，旧ID迁移到新ID（数量不变）。\n\nv8.13 更新：\n- 知识点抽检176条修正1处语文表述（王选抉择），其余学科错误率0%（数量不变）。\n\nv8.12 更新：\n- 数值重算修正1道数学题（x²-5改x²-4，错题记录迁移）；英语6道填空加多答案判分容错（数量不变）。\n\nv8.11 更新：\n- 全库重复ID扫描为0；恢复2道因去重改变单元题量而未自动转填空的题目，保持原ID（数量不变）。\n\nv8.10 更新：\n- 51组重复题逐组对比：选项与答案全部一致，19组解析不一致已合并较好解析到保留题（数量不变）。\n\nv8.9 更新：\n- 待核实清单分类处理：可确认的语文篇目改成定论，其余保留小标并注明缺什么信息（数量不变）。\n\nv8.8 更新：\n- 使用说明与设置页恢复 v7.3–v8.7 完整更新记录（数量不变：知识点 5831、题库 5117）。\n\nv8.7 更新：\n- 修复 32 道判断题无选项、无法作答的问题，判断题格式统一（数量不变）。\n\nv8.6 更新：\n- 新增内容抽检 350 条后修正 5 处：语文词四首补《满江红》、英语 2 处、化学溶液配制去超纲、氯化钡鉴别题消除双正确答案（数量不变）。\n\nv8.5 更新：\n- 离线缓存检测到新版本时页面底部提示刷新，学习记录不丢（数量不变）。\n\nv8.4 更新：\n- 性能与 iOS 9 兼容检查：首屏实测、语法扫描无不兼容项；设置页新增存储空间用量，超过 3.5MB 预警并提示导出备份（数量不变）。\n\nv8.3 更新：\n- 待核实事项落地：九年级英语单元已确认改写，其余待核实显示黄色小标（数量不变）。\n\nv8.2 更新：\n- 重复清理第一步：删除 51 道完全重复题，题库 5168→5117，错题记录自动迁移合并；21 组重复知识点合并为复习引用（知识点仍 5831）。\n\nv8.1 更新：\n- 第十一项实验图解：新增知识点 172（文字 160+图解 12），知识点 5659→5831；新增实验题 100，题库 5068→5168。11 项升级路线完成。\n\nv8.0 更新：\n- 第十项地理目录核对：新增知识点 96，5563→5659；新增题目 60，5008→5068。\n\nv7.9 更新：\n- 第九项语文篇目对照：新增知识点 144，5419→5563；新增题目 90，4918→5008。\n\nv7.8 更新：\n- 第八项填空题判定优化：745 道填空合理写法互通，20 道多答案判定（数量不变：知识点 5419、题库 4918）。\n\nv7.7 更新：\n- 第六项英语仁爱版体系优化：新增知识点 144，5275→5419；新增题目 90，4828→4918。修正版修复九年级填空题解析与使用说明数量。\n\nv7.6 更新：\n- 第五项剩余 87 个弱知识点扩写完成，373 个一句话知识点全部扩写（数量不变：知识点 5275、题库 4828）。\n\nv7.5 更新：\n- 第四项 293 个一句话知识点扩写（道法/地理为主，含数学 7 个空概览）（数量不变）。\n\nv7.4 更新：\n- 第三项七年级历史结构调整：隋唐移入下册，知识点 5264→5275（+11），题库不变 4828。\n\nv7.3 更新：\n- 第二项八年级题库与课程单元名对齐：100 个单元映射，课程页新增「练 N 题」入口（数量不变：知识点 5264、题库 4828）。\n";
 function storageUsage(){
   var total=0,k;
   try{ for(var i=0;i<window.localStorage.length;i++){ k=window.localStorage.key(i); total += (k.length + (window.localStorage.getItem(k)||'').length) * 2; } }catch(e){}
