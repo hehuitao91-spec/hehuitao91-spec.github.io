@@ -869,6 +869,266 @@ body.night #app .fill-input,body.night #app .essay-input,body.night #app .backup
 @media (min-width:700px){#app .grades{max-width:872px;margin-left:auto;margin-right:auto;}}
 @media (min-width:1000px){#app .grades{max-width:1152px;width:calc(100% - 28px);}}
 @media (max-width:480px){#app .top h1{font-size:16px;}#app .top .logo{width:34px;height:34px;margin-right:8px;}#app .ta{width:34px;height:34px;margin-left:4px;}}
+
+/* =====================================================================
+   v8.30 UI优化（清单14条）+ 主题全局配色
+   玻璃只留顶栏/底导航/分段，内容层接近不透明；主题色全局跟随
+   iOS9.3：静态色值兜底（不靠CSS变量），backdrop不支持时不透明底
+   ===================================================================== */
+/* 1 内容层接近不透明，去嵌套玻璃 */
+#app .box,#app .unit,#app .quick3,#app .flashcard,#app .qa-row,#app .sj,#app .tile-in,#app .card .in{
+  background:rgba(255,255,255,.97);-webkit-backdrop-filter:none;backdrop-filter:none;}
+#app .opt,#app .chip,#app .card-cell,#app .fill-input,#app .essay-input,#app .backup-text{background:rgba(255,255,255,.97);}
+body.night #app .box,body.night #app .unit,body.night #app .quick3,body.night #app .flashcard,
+body.night #app .qa-row,body.night #app .sj,body.night #app .tile-in,body.night #app .card .in{background:rgba(23,29,39,.97);}
+body.night #app .opt,body.night #app .chip,body.night #app .card-cell{background:rgba(27,34,45,.97);}
+/* 2 次要文字加深（对比≥4.5:1） */
+#app .sj-e,#app .qa-s,#app .sec span,#app .card .ed,#app .tip,#app .empty{color:#5a657d;}
+body.night #app .sj-e,body.night #app .qa-s,body.night #app .sec span,body.night #app .card .ed,
+body.night #app .tip,body.night #app .empty{color:#a3aec2;}
+/* 7 进度条轨道加深 */
+#app .bar,#app .sj-bar,#app .rep-bar{background:#ccd5e4;}
+body.night #app .bar,body.night #app .sj-bar,body.night #app .rep-bar{background:#39445a;}
+/* 8 玻璃高光边 */
+#app .top{box-shadow:0 8px 24px rgba(19,38,74,.25),inset 0 1px 0 rgba(255,255,255,.35);}
+#app .tabbar,#app .submitbar{box-shadow:0 10px 28px rgba(30,50,90,.20),inset 0 1px 0 rgba(255,255,255,.85);}
+#app .grades,#app .terms{box-shadow:0 6px 18px rgba(30,50,90,.08),inset 0 1px 0 rgba(255,255,255,.9);}
+body.night #app .tabbar,body.night #app .submitbar{box-shadow:0 10px 28px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16);}
+/* 9 同心圆角：卡内元素 */
+#app .qa-i{border-radius:14px;}
+#app .sj-i{border-radius:13px;}
+#app .opt{border-radius:16px;}
+#app .hero-btn{border-radius:999px;}
+/* 10 顶栏图标触控44px */
+#app .ta{width:44px;height:44px;border-radius:22px;}
+#app .top .back{width:44px;height:44px;border-radius:22px;}
+@media (max-width:480px){#app .ta{width:40px;height:40px;margin-left:3px;}}
+/* 11 空状态引导 */
+#app .empty{padding:36px 22px;}
+#app .empty b{color:#5a657d;}
+#app .empty .empty-go{display:inline-block;margin-top:14px;padding:11px 26px;border-radius:999px;
+  background:#3b6fd8;color:#fff;font-size:15px;font-weight:700;}
+/* 12 未开始进度灰字（JS加 .zero 类） */
+#app .sj-p b.zero{color:#8a94a8 !important;}
+/* 13 分段选中阴影+过渡 */
+#app .gtab,#app .term{-webkit-transition:background .18s,color .18s,box-shadow .18s;transition:background .18s,color .18s,box-shadow .18s;}
+#app .gtab.on,#app .term.on{box-shadow:0 3px 10px rgba(20,35,70,.20),inset 0 1px 0 rgba(255,255,255,.9);}
+/* 3 手机横屏底导航压扁 */
+@media (max-height:500px){
+  body{padding-bottom:72px;}
+  #app .tabbar{bottom:6px;padding:3px 6px;}
+  #app .tb-i{height:22px;width:44px;margin-bottom:0;}
+  #app .tb{font-size:10.5px;}
+  #app .top{padding:7px 14px 8px;}
+  #app .grades{margin-top:8px;}
+}
+/* 4 平板导航限宽居中 */
+@media (min-width:700px){
+  #app .tabbar{left:50%;right:auto;width:560px;margin-left:-280px;padding-left:6px;padding-right:6px;}
+  #app .submitbar{left:50%;right:auto;width:640px;margin-left:-320px;}
+}
+@media (min-width:700px) and (max-width:680px){#app .submitbar{width:auto;left:12px;right:12px;margin-left:0;}}
+/* ---- 主题全局配色（静态色，iOS9.3同样生效）---- */
+body{background:#f2f6fd;}
+body #app .top{background:rgba(19,38,74,0.94);box-shadow:0 8px 24px rgba(19,38,74,0.3),inset 0 1px 0 rgba(255,255,255,.35);}
+body #app .hero{background:rgba(19,38,74,0.96);box-shadow:0 12px 28px rgba(19,38,74,0.3);}
+body #app .box,body #app .unit,body #app .quick3,body #app .flashcard,body #app .qa-row,body #app .sj,body #app .tile-in,body #app .card .in{background:#fafbfe;border-color:#b8cbf2;}
+body #app .opt,body #app .chip,body #app .card-cell,body #app .fill-input,body #app .essay-input,body #app .backup-text,body #app .search{background:#fafbfe;border-color:#b8cbf2;}
+body #app .tabbar,body #app .submitbar{background:rgba(245,248,254,0.92);border-color:#b8cbf2;}
+body #app .grades,body #app .terms{background:rgba(245,248,254,0.85);border-color:#b8cbf2;}
+body #app .bar i{background:#3b6fd8;}body #app .sec h2{color:#13264a;}
+body #app .empty .empty-go{background:#3b6fd8;}
+body #app .tb.on{color:#13264a;}body #app .tb.on .tb-i{background:#e8effc;color:#3b6fd8;}
+body.night{background:#0f192c;}
+body.night #app .box,body.night #app .unit,body.night #app .quick3,body.night #app .flashcard,body.night #app .qa-row,body.night #app .sj,body.night #app .tile-in,body.night #app .card .in{background:#141d2f;border-color:rgba(255,255,255,.10);}
+body.night #app .opt,body.night #app .chip,body.night #app .card-cell,body.night #app .search{background:#141d2f;}
+body.night #app .tabbar,body.night #app .submitbar,body.night #app .grades,body.night #app .terms{background:rgba(17,27,46,0.94);}
+body.theme-green{background:#f0faf5;}
+body.theme-green #app .top{background:rgba(15,61,44,0.94);box-shadow:0 8px 24px rgba(15,61,44,0.3),inset 0 1px 0 rgba(255,255,255,.35);}
+body.theme-green #app .hero{background:rgba(15,61,44,0.96);box-shadow:0 12px 28px rgba(15,61,44,0.3);}
+body.theme-green #app .box,body.theme-green #app .unit,body.theme-green #app .quick3,body.theme-green #app .flashcard,body.theme-green #app .qa-row,body.theme-green #app .sj,body.theme-green #app .tile-in,body.theme-green #app .card .in{background:#f9fdfb;border-color:#acdcc6;}
+body.theme-green #app .opt,body.theme-green #app .chip,body.theme-green #app .card-cell,body.theme-green #app .fill-input,body.theme-green #app .essay-input,body.theme-green #app .backup-text,body.theme-green #app .search{background:#f9fdfb;border-color:#acdcc6;}
+body.theme-green #app .tabbar,body.theme-green #app .submitbar{background:rgba(242,250,246,0.92);border-color:#acdcc6;}
+body.theme-green #app .grades,body.theme-green #app .terms{background:rgba(242,250,246,0.85);border-color:#acdcc6;}
+body.theme-green #app .bar i{background:#1f9d63;}body.theme-green #app .sec h2{color:#0f3d2c;}
+body.theme-green #app .empty .empty-go{background:#1f9d63;}
+body.theme-green #app .tb.on{color:#0f3d2c;}body.theme-green #app .tb.on .tb-i{background:#e3f5ec;color:#1f9d63;}
+body.theme-green.night{background:#0d231f;}
+body.theme-green.night #app .box,body.theme-green.night #app .unit,body.theme-green.night #app .quick3,body.theme-green.night #app .flashcard,body.theme-green.night #app .qa-row,body.theme-green.night #app .sj,body.theme-green.night #app .tile-in,body.theme-green.night #app .card .in{background:#132426;border-color:rgba(255,255,255,.10);}
+body.theme-green.night #app .opt,body.theme-green.night #app .chip,body.theme-green.night #app .card-cell,body.theme-green.night #app .search{background:#132426;}
+body.theme-green.night #app .tabbar,body.theme-green.night #app .submitbar,body.theme-green.night #app .grades,body.theme-green.night #app .terms{background:rgba(16,35,36,0.94);}
+body.theme-orange{background:#fef7ef;}
+body.theme-orange #app .top{background:rgba(74,42,12,0.94);box-shadow:0 8px 24px rgba(74,42,12,0.3),inset 0 1px 0 rgba(255,255,255,.35);}
+body.theme-orange #app .hero{background:rgba(74,42,12,0.96);box-shadow:0 12px 28px rgba(74,42,12,0.3);}
+body.theme-orange #app .box,body.theme-orange #app .unit,body.theme-orange #app .quick3,body.theme-orange #app .flashcard,body.theme-orange #app .qa-row,body.theme-orange #app .sj,body.theme-orange #app .tile-in,body.theme-orange #app .card .in{background:#fffcf9;border-color:#f5cfad;}
+body.theme-orange #app .opt,body.theme-orange #app .chip,body.theme-orange #app .card-cell,body.theme-orange #app .fill-input,body.theme-orange #app .essay-input,body.theme-orange #app .backup-text,body.theme-orange #app .search{background:#fffcf9;border-color:#f5cfad;}
+body.theme-orange #app .tabbar,body.theme-orange #app .submitbar{background:rgba(254,248,242,0.92);border-color:#f5cfad;}
+body.theme-orange #app .grades,body.theme-orange #app .terms{background:rgba(254,248,242,0.85);border-color:#f5cfad;}
+body.theme-orange #app .bar i{background:#e07b24;}body.theme-orange #app .sec h2{color:#4a2a0c;}
+body.theme-orange #app .empty .empty-go{background:#e07b24;}
+body.theme-orange #app .tb.on{color:#4a2a0c;}body.theme-orange #app .tb.on .tb-i{background:#fdf0e2;color:#e07b24;}
+body.theme-orange.night{background:#271b10;}
+body.theme-orange.night #app .box,body.theme-orange.night #app .unit,body.theme-orange.night #app .quick3,body.theme-orange.night #app .flashcard,body.theme-orange.night #app .qa-row,body.theme-orange.night #app .sj,body.theme-orange.night #app .tile-in,body.theme-orange.night #app .card .in{background:#231e1d;border-color:rgba(255,255,255,.10);}
+body.theme-orange.night #app .opt,body.theme-orange.night #app .chip,body.theme-orange.night #app .card-cell,body.theme-orange.night #app .search{background:#231e1d;}
+body.theme-orange.night #app .tabbar,body.theme-orange.night #app .submitbar,body.theme-orange.night #app .grades,body.theme-orange.night #app .terms{background:rgba(36,28,24,0.94);}
+body.theme-purple{background:#f7f3fe;}
+body.theme-purple #app .top{background:rgba(43,26,87,0.94);box-shadow:0 8px 24px rgba(43,26,87,0.3),inset 0 1px 0 rgba(255,255,255,.35);}
+body.theme-purple #app .hero{background:rgba(43,26,87,0.96);box-shadow:0 12px 28px rgba(43,26,87,0.3);}
+body.theme-purple #app .box,body.theme-purple #app .unit,body.theme-purple #app .quick3,body.theme-purple #app .flashcard,body.theme-purple #app .qa-row,body.theme-purple #app .sj,body.theme-purple #app .tile-in,body.theme-purple #app .card .in{background:#fcfaff;border-color:#d0bef2;}
+body.theme-purple #app .opt,body.theme-purple #app .chip,body.theme-purple #app .card-cell,body.theme-purple #app .fill-input,body.theme-purple #app .essay-input,body.theme-purple #app .backup-text,body.theme-purple #app .search{background:#fcfaff;border-color:#d0bef2;}
+body.theme-purple #app .tabbar,body.theme-purple #app .submitbar{background:rgba(248,246,254,0.92);border-color:#d0bef2;}
+body.theme-purple #app .grades,body.theme-purple #app .terms{background:rgba(248,246,254,0.85);border-color:#d0bef2;}
+body.theme-purple #app .bar i{background:#7c4dd6;}body.theme-purple #app .sec h2{color:#2b1a57;}
+body.theme-purple #app .empty .empty-go{background:#7c4dd6;}
+body.theme-purple #app .tb.on{color:#2b1a57;}body.theme-purple #app .tb.on .tb-i{background:#f0eafd;color:#7c4dd6;}
+body.theme-purple.night{background:#191332;}
+body.theme-purple.night #app .box,body.theme-purple.night #app .unit,body.theme-purple.night #app .quick3,body.theme-purple.night #app .flashcard,body.theme-purple.night #app .qa-row,body.theme-purple.night #app .sj,body.theme-purple.night #app .tile-in,body.theme-purple.night #app .card .in{background:#1a1a32;border-color:rgba(255,255,255,.10);}
+body.theme-purple.night #app .opt,body.theme-purple.night #app .chip,body.theme-purple.night #app .card-cell,body.theme-purple.night #app .search{background:#1a1a32;}
+body.theme-purple.night #app .tabbar,body.theme-purple.night #app .submitbar,body.theme-purple.night #app .grades,body.theme-purple.night #app .terms{background:rgba(25,23,51,0.94);}
+body.theme-rose{background:#fef3f7;}
+body.theme-rose #app .top{background:rgba(77,22,48,0.94);box-shadow:0 8px 24px rgba(77,22,48,0.3),inset 0 1px 0 rgba(255,255,255,.35);}
+body.theme-rose #app .hero{background:rgba(77,22,48,0.96);box-shadow:0 12px 28px rgba(77,22,48,0.3);}
+body.theme-rose #app .box,body.theme-rose #app .unit,body.theme-rose #app .quick3,body.theme-rose #app .flashcard,body.theme-rose #app .qa-row,body.theme-rose #app .sj,body.theme-rose #app .tile-in,body.theme-rose #app .card .in{background:#fffafc;border-color:#f2bcd0;}
+body.theme-rose #app .opt,body.theme-rose #app .chip,body.theme-rose #app .card-cell,body.theme-rose #app .fill-input,body.theme-rose #app .essay-input,body.theme-rose #app .backup-text,body.theme-rose #app .search{background:#fffafc;border-color:#f2bcd0;}
+body.theme-rose #app .tabbar,body.theme-rose #app .submitbar{background:rgba(254,246,249,0.92);border-color:#f2bcd0;}
+body.theme-rose #app .grades,body.theme-rose #app .terms{background:rgba(254,246,249,0.85);border-color:#f2bcd0;}
+body.theme-rose #app .bar i{background:#d6457a;}body.theme-rose #app .sec h2{color:#4d1630;}
+body.theme-rose #app .empty .empty-go{background:#d6457a;}
+body.theme-rose #app .tb.on{color:#4d1630;}body.theme-rose #app .tb.on .tb-i{background:#fdeaf1;color:#d6457a;}
+body.theme-rose.night{background:#291221;}
+body.theme-rose.night #app .box,body.theme-rose.night #app .unit,body.theme-rose.night #app .quick3,body.theme-rose.night #app .flashcard,body.theme-rose.night #app .qa-row,body.theme-rose.night #app .sj,body.theme-rose.night #app .tile-in,body.theme-rose.night #app .card .in{background:#241927;border-color:rgba(255,255,255,.10);}
+body.theme-rose.night #app .opt,body.theme-rose.night #app .chip,body.theme-rose.night #app .card-cell,body.theme-rose.night #app .search{background:#241927;}
+body.theme-rose.night #app .tabbar,body.theme-rose.night #app .submitbar,body.theme-rose.night #app .grades,body.theme-rose.night #app .terms{background:rgba(37,21,37,0.94);}
+body.theme-teal{background:#eef9f9;}
+body.theme-teal #app .top{background:rgba(8,57,59,0.94);box-shadow:0 8px 24px rgba(8,57,59,0.3),inset 0 1px 0 rgba(255,255,255,.35);}
+body.theme-teal #app .hero{background:rgba(8,57,59,0.96);box-shadow:0 12px 28px rgba(8,57,59,0.3);}
+body.theme-teal #app .box,body.theme-teal #app .unit,body.theme-teal #app .quick3,body.theme-teal #app .flashcard,body.theme-teal #app .qa-row,body.theme-teal #app .sj,body.theme-teal #app .tile-in,body.theme-teal #app .card .in{background:#f8fdfd;border-color:#a5d6d6;}
+body.theme-teal #app .opt,body.theme-teal #app .chip,body.theme-teal #app .card-cell,body.theme-teal #app .fill-input,body.theme-teal #app .essay-input,body.theme-teal #app .backup-text,body.theme-teal #app .search{background:#f8fdfd;border-color:#a5d6d6;}
+body.theme-teal #app .tabbar,body.theme-teal #app .submitbar{background:rgba(241,250,250,0.92);border-color:#a5d6d6;}
+body.theme-teal #app .grades,body.theme-teal #app .terms{background:rgba(241,250,250,0.85);border-color:#a5d6d6;}
+body.theme-teal #app .bar i{background:#0e8a8a;}body.theme-teal #app .sec h2{color:#08393b;}
+body.theme-teal #app .empty .empty-go{background:#0e8a8a;}
+body.theme-teal #app .tb.on{color:#08393b;}body.theme-teal #app .tb.on .tb-i{background:#e0f4f4;color:#0e8a8a;}
+body.theme-teal.night{background:#0a2126;}
+body.theme-teal.night #app .box,body.theme-teal.night #app .unit,body.theme-teal.night #app .quick3,body.theme-teal.night #app .flashcard,body.theme-teal.night #app .qa-row,body.theme-teal.night #app .sj,body.theme-teal.night #app .tile-in,body.theme-teal.night #app .card .in{background:#11232a;border-color:rgba(255,255,255,.10);}
+body.theme-teal.night #app .opt,body.theme-teal.night #app .chip,body.theme-teal.night #app .card-cell,body.theme-teal.night #app .search{background:#11232a;}
+body.theme-teal.night #app .tabbar,body.theme-teal.night #app .submitbar,body.theme-teal.night #app .grades,body.theme-teal.night #app .terms{background:rgba(13,34,41,0.94);}
+body.theme-graphite{background:#f5f6f8;}
+body.theme-graphite #app .top{background:rgba(29,37,49,0.94);box-shadow:0 8px 24px rgba(29,37,49,0.3),inset 0 1px 0 rgba(255,255,255,.35);}
+body.theme-graphite #app .hero{background:rgba(29,37,49,0.96);box-shadow:0 12px 28px rgba(29,37,49,0.3);}
+body.theme-graphite #app .box,body.theme-graphite #app .unit,body.theme-graphite #app .quick3,body.theme-graphite #app .flashcard,body.theme-graphite #app .qa-row,body.theme-graphite #app .sj,body.theme-graphite #app .tile-in,body.theme-graphite #app .card .in{background:#fbfbfc;border-color:#babfc6;}
+body.theme-graphite #app .opt,body.theme-graphite #app .chip,body.theme-graphite #app .card-cell,body.theme-graphite #app .fill-input,body.theme-graphite #app .essay-input,body.theme-graphite #app .backup-text,body.theme-graphite #app .search{background:#fbfbfc;border-color:#babfc6;}
+body.theme-graphite #app .tabbar,body.theme-graphite #app .submitbar{background:rgba(246,248,250,0.92);border-color:#babfc6;}
+body.theme-graphite #app .grades,body.theme-graphite #app .terms{background:rgba(246,248,250,0.85);border-color:#babfc6;}
+body.theme-graphite #app .bar i{background:#3a4452;}body.theme-graphite #app .sec h2{color:#1d2531;}
+body.theme-graphite #app .empty .empty-go{background:#3a4452;}
+body.theme-graphite #app .tb.on{color:#1d2531;}body.theme-graphite #app .tb.on .tb-i{background:#eceff3;color:#3a4452;}
+body.theme-graphite.night{background:#131821;}
+body.theme-graphite.night #app .box,body.theme-graphite.night #app .unit,body.theme-graphite.night #app .quick3,body.theme-graphite.night #app .flashcard,body.theme-graphite.night #app .qa-row,body.theme-graphite.night #app .sj,body.theme-graphite.night #app .tile-in,body.theme-graphite.night #app .card .in{background:#171d28;border-color:rgba(255,255,255,.10);}
+body.theme-graphite.night #app .opt,body.theme-graphite.night #app .chip,body.theme-graphite.night #app .card-cell,body.theme-graphite.night #app .search{background:#171d28;}
+body.theme-graphite.night #app .tabbar,body.theme-graphite.night #app .submitbar,body.theme-graphite.night #app .grades,body.theme-graphite.night #app .terms{background:rgba(21,27,37,0.94);}
+body.theme-crimson{background:#fef3f3;}
+body.theme-crimson #app .top{background:rgba(90,18,24,0.94);box-shadow:0 8px 24px rgba(90,18,24,0.3),inset 0 1px 0 rgba(255,255,255,.35);}
+body.theme-crimson #app .hero{background:rgba(90,18,24,0.96);box-shadow:0 12px 28px rgba(90,18,24,0.3);}
+body.theme-crimson #app .box,body.theme-crimson #app .unit,body.theme-crimson #app .quick3,body.theme-crimson #app .flashcard,body.theme-crimson #app .qa-row,body.theme-crimson #app .sj,body.theme-crimson #app .tile-in,body.theme-crimson #app .card .in{background:#fffafa;border-color:#f0b9b9;}
+body.theme-crimson #app .opt,body.theme-crimson #app .chip,body.theme-crimson #app .card-cell,body.theme-crimson #app .fill-input,body.theme-crimson #app .essay-input,body.theme-crimson #app .backup-text,body.theme-crimson #app .search{background:#fffafa;border-color:#f0b9b9;}
+body.theme-crimson #app .tabbar,body.theme-crimson #app .submitbar{background:rgba(254,246,246,0.92);border-color:#f0b9b9;}
+body.theme-crimson #app .grades,body.theme-crimson #app .terms{background:rgba(254,246,246,0.85);border-color:#f0b9b9;}
+body.theme-crimson #app .bar i{background:#d03a3a;}body.theme-crimson #app .sec h2{color:#5a1218;}
+body.theme-crimson #app .empty .empty-go{background:#d03a3a;}
+body.theme-crimson #app .tb.on{color:#5a1218;}body.theme-crimson #app .tb.on .tb-i{background:#fdeaea;color:#d03a3a;}
+body.theme-crimson.night{background:#2f1016;}
+body.theme-crimson.night #app .box,body.theme-crimson.night #app .unit,body.theme-crimson.night #app .quick3,body.theme-crimson.night #app .flashcard,body.theme-crimson.night #app .qa-row,body.theme-crimson.night #app .sj,body.theme-crimson.night #app .tile-in,body.theme-crimson.night #app .card .in{background:#281821;border-color:rgba(255,255,255,.10);}
+body.theme-crimson.night #app .opt,body.theme-crimson.night #app .chip,body.theme-crimson.night #app .card-cell,body.theme-crimson.night #app .search{background:#281821;}
+body.theme-crimson.night #app .tabbar,body.theme-crimson.night #app .submitbar,body.theme-crimson.night #app .grades,body.theme-crimson.night #app .terms{background:rgba(42,20,29,0.94);}
+body.theme-amber{background:#fff8e8;}
+body.theme-amber #app .top{background:rgba(74,51,5,0.94);box-shadow:0 8px 24px rgba(74,51,5,0.3),inset 0 1px 0 rgba(255,255,255,.35);}
+body.theme-amber #app .hero{background:rgba(74,51,5,0.96);box-shadow:0 12px 28px rgba(74,51,5,0.3);}
+body.theme-amber #app .box,body.theme-amber #app .unit,body.theme-amber #app .quick3,body.theme-amber #app .flashcard,body.theme-amber #app .qa-row,body.theme-amber #app .sj,body.theme-amber #app .tile-in,body.theme-amber #app .card .in{background:#fffcf6;border-color:#ebd19a;}
+body.theme-amber #app .opt,body.theme-amber #app .chip,body.theme-amber #app .card-cell,body.theme-amber #app .fill-input,body.theme-amber #app .essay-input,body.theme-amber #app .backup-text,body.theme-amber #app .search{background:#fffcf6;border-color:#ebd19a;}
+body.theme-amber #app .tabbar,body.theme-amber #app .submitbar{background:rgba(255,250,237,0.92);border-color:#ebd19a;}
+body.theme-amber #app .grades,body.theme-amber #app .terms{background:rgba(255,250,237,0.85);border-color:#ebd19a;}
+body.theme-amber #app .bar i{background:#b97a00;}body.theme-amber #app .sec h2{color:#4a3305;}
+body.theme-amber #app .empty .empty-go{background:#b97a00;}
+body.theme-amber #app .tb.on{color:#4a3305;}body.theme-amber #app .tb.on .tb-i{background:#fff3d6;color:#b97a00;}
+body.theme-amber.night{background:#271f0d;}
+body.theme-amber.night #app .box,body.theme-amber.night #app .unit,body.theme-amber.night #app .quick3,body.theme-amber.night #app .flashcard,body.theme-amber.night #app .qa-row,body.theme-amber.night #app .sj,body.theme-amber.night #app .tile-in,body.theme-amber.night #app .card .in{background:#23211b;border-color:rgba(255,255,255,.10);}
+body.theme-amber.night #app .opt,body.theme-amber.night #app .chip,body.theme-amber.night #app .card-cell,body.theme-amber.night #app .search{background:#23211b;}
+body.theme-amber.night #app .tabbar,body.theme-amber.night #app .submitbar,body.theme-amber.night #app .grades,body.theme-amber.night #app .terms{background:rgba(36,32,22,0.94);}
+body.theme-indigo{background:#f5f5fe;}
+body.theme-indigo #app .top{background:rgba(28,30,92,0.94);box-shadow:0 8px 24px rgba(28,30,92,0.3),inset 0 1px 0 rgba(255,255,255,.35);}
+body.theme-indigo #app .hero{background:rgba(28,30,92,0.96);box-shadow:0 12px 28px rgba(28,30,92,0.3);}
+body.theme-indigo #app .box,body.theme-indigo #app .unit,body.theme-indigo #app .quick3,body.theme-indigo #app .flashcard,body.theme-indigo #app .qa-row,body.theme-indigo #app .sj,body.theme-indigo #app .tile-in,body.theme-indigo #app .card .in{background:#fbfbff;border-color:#c0c2f2;}
+body.theme-indigo #app .opt,body.theme-indigo #app .chip,body.theme-indigo #app .card-cell,body.theme-indigo #app .fill-input,body.theme-indigo #app .essay-input,body.theme-indigo #app .backup-text,body.theme-indigo #app .search{background:#fbfbff;border-color:#c0c2f2;}
+body.theme-indigo #app .tabbar,body.theme-indigo #app .submitbar{background:rgba(246,246,254,0.92);border-color:#c0c2f2;}
+body.theme-indigo #app .grades,body.theme-indigo #app .terms{background:rgba(246,246,254,0.85);border-color:#c0c2f2;}
+body.theme-indigo #app .bar i{background:#4f55d6;}body.theme-indigo #app .sec h2{color:#1c1e5c;}
+body.theme-indigo #app .empty .empty-go{background:#4f55d6;}
+body.theme-indigo #app .tb.on{color:#1c1e5c;}body.theme-indigo #app .tb.on .tb-i{background:#ececfd;color:#4f55d6;}
+body.theme-indigo.night{background:#131534;}
+body.theme-indigo.night #app .box,body.theme-indigo.night #app .unit,body.theme-indigo.night #app .quick3,body.theme-indigo.night #app .flashcard,body.theme-indigo.night #app .qa-row,body.theme-indigo.night #app .sj,body.theme-indigo.night #app .tile-in,body.theme-indigo.night #app .card .in{background:#161b34;border-color:rgba(255,255,255,.10);}
+body.theme-indigo.night #app .opt,body.theme-indigo.night #app .chip,body.theme-indigo.night #app .card-cell,body.theme-indigo.night #app .search{background:#161b34;}
+body.theme-indigo.night #app .tabbar,body.theme-indigo.night #app .submitbar,body.theme-indigo.night #app .grades,body.theme-indigo.night #app .terms{background:rgba(20,24,52,0.94);}
+body.theme-sky{background:#f0f8fd;}
+body.theme-sky #app .top{background:rgba(12,53,86,0.94);box-shadow:0 8px 24px rgba(12,53,86,0.3),inset 0 1px 0 rgba(255,255,255,.35);}
+body.theme-sky #app .hero{background:rgba(12,53,86,0.96);box-shadow:0 12px 28px rgba(12,53,86,0.3);}
+body.theme-sky #app .box,body.theme-sky #app .unit,body.theme-sky #app .quick3,body.theme-sky #app .flashcard,body.theme-sky #app .qa-row,body.theme-sky #app .sj,body.theme-sky #app .tile-in,body.theme-sky #app .card .in{background:#f9fcfe;border-color:#acd4f1;}
+body.theme-sky #app .opt,body.theme-sky #app .chip,body.theme-sky #app .card-cell,body.theme-sky #app .fill-input,body.theme-sky #app .essay-input,body.theme-sky #app .backup-text,body.theme-sky #app .search{background:#f9fcfe;border-color:#acd4f1;}
+body.theme-sky #app .tabbar,body.theme-sky #app .submitbar{background:rgba(242,249,254,0.92);border-color:#acd4f1;}
+body.theme-sky #app .grades,body.theme-sky #app .terms{background:rgba(242,249,254,0.85);border-color:#acd4f1;}
+body.theme-sky #app .bar i{background:#1e88d6;}body.theme-sky #app .sec h2{color:#0c3556;}
+body.theme-sky #app .empty .empty-go{background:#1e88d6;}
+body.theme-sky #app .tb.on{color:#0c3556;}body.theme-sky #app .tb.on .tb-i{background:#e3f2fc;color:#1e88d6;}
+body.theme-sky.night{background:#0b2032;}
+body.theme-sky.night #app .box,body.theme-sky.night #app .unit,body.theme-sky.night #app .quick3,body.theme-sky.night #app .flashcard,body.theme-sky.night #app .qa-row,body.theme-sky.night #app .sj,body.theme-sky.night #app .tile-in,body.theme-sky.night #app .card .in{background:#122232;border-color:rgba(255,255,255,.10);}
+body.theme-sky.night #app .opt,body.theme-sky.night #app .chip,body.theme-sky.night #app .card-cell,body.theme-sky.night #app .search{background:#122232;}
+body.theme-sky.night #app .tabbar,body.theme-sky.night #app .submitbar,body.theme-sky.night #app .grades,body.theme-sky.night #app .terms{background:rgba(15,32,50,0.94);}
+body.theme-lime{background:#f5faed;}
+body.theme-lime #app .top{background:rgba(39,64,26,0.94);box-shadow:0 8px 24px rgba(39,64,26,0.3),inset 0 1px 0 rgba(255,255,255,.35);}
+body.theme-lime #app .hero{background:rgba(39,64,26,0.96);box-shadow:0 12px 28px rgba(39,64,26,0.3);}
+body.theme-lime #app .box,body.theme-lime #app .unit,body.theme-lime #app .quick3,body.theme-lime #app .flashcard,body.theme-lime #app .qa-row,body.theme-lime #app .sj,body.theme-lime #app .tile-in,body.theme-lime #app .card .in{background:#fbfdf8;border-color:#c5d8a9;}
+body.theme-lime #app .opt,body.theme-lime #app .chip,body.theme-lime #app .card-cell,body.theme-lime #app .fill-input,body.theme-lime #app .essay-input,body.theme-lime #app .backup-text,body.theme-lime #app .search{background:#fbfdf8;border-color:#c5d8a9;}
+body.theme-lime #app .tabbar,body.theme-lime #app .submitbar{background:rgba(247,250,240,0.92);border-color:#c5d8a9;}
+body.theme-lime #app .grades,body.theme-lime #app .terms{background:rgba(247,250,240,0.85);border-color:#c5d8a9;}
+body.theme-lime #app .bar i{background:#5f8f1f;}body.theme-lime #app .sec h2{color:#27401a;}
+body.theme-lime #app .empty .empty-go{background:#5f8f1f;}
+body.theme-lime #app .tb.on{color:#27401a;}body.theme-lime #app .tb.on .tb-i{background:#edf5de;color:#5f8f1f;}
+body.theme-lime.night{background:#182417;}
+body.theme-lime.night #app .box,body.theme-lime.night #app .unit,body.theme-lime.night #app .quick3,body.theme-lime.night #app .flashcard,body.theme-lime.night #app .qa-row,body.theme-lime.night #app .sj,body.theme-lime.night #app .tile-in,body.theme-lime.night #app .card .in{background:#192521;border-color:rgba(255,255,255,.10);}
+body.theme-lime.night #app .opt,body.theme-lime.night #app .chip,body.theme-lime.night #app .card-cell,body.theme-lime.night #app .search{background:#192521;}
+body.theme-lime.night #app .tabbar,body.theme-lime.night #app .submitbar,body.theme-lime.night #app .grades,body.theme-lime.night #app .terms{background:rgba(24,36,29,0.94);}
+body.theme-brown{background:#f9f4f0;}
+body.theme-brown #app .top{background:rgba(59,36,24,0.94);box-shadow:0 8px 24px rgba(59,36,24,0.3),inset 0 1px 0 rgba(255,255,255,.35);}
+body.theme-brown #app .hero{background:rgba(59,36,24,0.96);box-shadow:0 12px 28px rgba(59,36,24,0.3);}
+body.theme-brown #app .box,body.theme-brown #app .unit,body.theme-brown #app .quick3,body.theme-brown #app .flashcard,body.theme-brown #app .qa-row,body.theme-brown #app .sj,body.theme-brown #app .tile-in,body.theme-brown #app .card .in{background:#fdfbf9;border-color:#d7c2b5;}
+body.theme-brown #app .opt,body.theme-brown #app .chip,body.theme-brown #app .card-cell,body.theme-brown #app .fill-input,body.theme-brown #app .essay-input,body.theme-brown #app .backup-text,body.theme-brown #app .search{background:#fdfbf9;border-color:#d7c2b5;}
+body.theme-brown #app .tabbar,body.theme-brown #app .submitbar{background:rgba(250,246,243,0.92);border-color:#d7c2b5;}
+body.theme-brown #app .grades,body.theme-brown #app .terms{background:rgba(250,246,243,0.85);border-color:#d7c2b5;}
+body.theme-brown #app .bar i{background:#8d5a3b;}body.theme-brown #app .sec h2{color:#3b2418;}
+body.theme-brown #app .empty .empty-go{background:#8d5a3b;}
+body.theme-brown #app .tb.on{color:#3b2418;}body.theme-brown #app .tb.on .tb-i{background:#f4ebe4;color:#8d5a3b;}
+body.theme-brown.night{background:#211816;}
+body.theme-brown.night #app .box,body.theme-brown.night #app .unit,body.theme-brown.night #app .quick3,body.theme-brown.night #app .flashcard,body.theme-brown.night #app .qa-row,body.theme-brown.night #app .sj,body.theme-brown.night #app .tile-in,body.theme-brown.night #app .card .in{background:#1f1d21;border-color:rgba(255,255,255,.10);}
+body.theme-brown.night #app .opt,body.theme-brown.night #app .chip,body.theme-brown.night #app .card-cell,body.theme-brown.night #app .search{background:#1f1d21;}
+body.theme-brown.night #app .tabbar,body.theme-brown.night #app .submitbar,body.theme-brown.night #app .grades,body.theme-brown.night #app .terms{background:rgba(31,26,29,0.94);}
+body.theme-magenta{background:#fdf3fb;}
+body.theme-magenta #app .top{background:rgba(74,18,69,0.94);box-shadow:0 8px 24px rgba(74,18,69,0.3),inset 0 1px 0 rgba(255,255,255,.35);}
+body.theme-magenta #app .hero{background:rgba(74,18,69,0.96);box-shadow:0 12px 28px rgba(74,18,69,0.3);}
+body.theme-magenta #app .box,body.theme-magenta #app .unit,body.theme-magenta #app .quick3,body.theme-magenta #app .flashcard,body.theme-magenta #app .qa-row,body.theme-magenta #app .sj,body.theme-magenta #app .tile-in,body.theme-magenta #app .card .in{background:#fefafd;border-color:#e6b7df;}
+body.theme-magenta #app .opt,body.theme-magenta #app .chip,body.theme-magenta #app .card-cell,body.theme-magenta #app .fill-input,body.theme-magenta #app .essay-input,body.theme-magenta #app .backup-text,body.theme-magenta #app .search{background:#fefafd;border-color:#e6b7df;}
+body.theme-magenta #app .tabbar,body.theme-magenta #app .submitbar{background:rgba(253,245,252,0.92);border-color:#e6b7df;}
+body.theme-magenta #app .grades,body.theme-magenta #app .terms{background:rgba(253,245,252,0.85);border-color:#e6b7df;}
+body.theme-magenta #app .bar i{background:#b0379f;}body.theme-magenta #app .sec h2{color:#4a1245;}
+body.theme-magenta #app .empty .empty-go{background:#b0379f;}
+body.theme-magenta #app .tb.on{color:#4a1245;}body.theme-magenta #app .tb.on .tb-i{background:#fbe9f8;color:#b0379f;}
+body.theme-magenta.night{background:#27102a;}
+body.theme-magenta.night #app .box,body.theme-magenta.night #app .unit,body.theme-magenta.night #app .quick3,body.theme-magenta.night #app .flashcard,body.theme-magenta.night #app .qa-row,body.theme-magenta.night #app .sj,body.theme-magenta.night #app .tile-in,body.theme-magenta.night #app .card .in{background:#23182d;border-color:rgba(255,255,255,.10);}
+body.theme-magenta.night #app .opt,body.theme-magenta.night #app .chip,body.theme-magenta.night #app .card-cell,body.theme-magenta.night #app .search{background:#23182d;}
+body.theme-magenta.night #app .tabbar,body.theme-magenta.night #app .submitbar,body.theme-magenta.night #app .grades,body.theme-magenta.night #app .terms{background:rgba(36,20,44,0.94);}
+@supports (-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px)){
+  #app .tabbar{background:rgba(255,255,255,.82);}
+}
+@media print{body{background:#fff;}}
 </style>
 </head>
 <body>
@@ -2404,7 +2664,7 @@ var RESERVED = {
 
 function renderHome(){
   var g = findGrade(state.grade), list = DATA[state.grade] || [];
-  var h = topBar('初中知识点学习平台', esc(curProfile().name)+' · '+g.name+' · 离线可用 · v8.29',null,true) + gradeTabs() + '<div class="wrap">';
+  var h = topBar('初中知识点学习平台', esc(curProfile().name)+' · '+g.name+' · 离线可用 · v8.30',null,true) + gradeTabs() + '<div class="wrap">';
   if(!g.ready || !list.length){
     var res = RESERVED[state.grade] || [];
     h += '<div class="box empty"><b>&#128218;</b>'+g.name+'内容暂未上线<br>下面 '+res.length+' 个学科的位置已预留，后续按学科逐步添加</div>';
@@ -2436,7 +2696,7 @@ function renderHome(){
            : '<a class="hero-btn" href="javascript:startExam(\'daily-'+state.grade+'\')">'+ico('pen',18)+'每日一练</a>') +
       '<a class="hero-btn ghost" href="#decks/'+state.grade+'">'+ico('cards',18)+'闪卡背诵</a></div></div>';
     h += '<div class="qa-row">' +
-      '<a class="qa" href="javascript:startExam(\'daily-'+state.grade+'\')"><span class="qa-i c1">'+ico('pen',23)+'</span><span class="qa-t">每日一练</span><span class="qa-s">'+(dailyDone!==undefined?'今日 '+dailyDone+' 分':'10 道题')+'</span></a>' +
+      '<a class="qa" href="#wrong/'+state.grade+'"><span class="qa-i c6">'+ico('wrong',23)+'</span><span class="qa-t">错题本</span><span class="qa-s">'+(wrongCount()?'共 '+wrongCount()+' 道':'暂无错题')+'</span></a>' +
       '<a class="qa" href="#review/'+state.grade+'"><span class="qa-i c2">'+ico('refresh',23)+'</span><span class="qa-t">今日复习</span><span class="qa-s">'+(due?due+' 个到期':'暂无到期')+'</span></a>' +
       '<a class="qa" href="#formulas/'+state.grade+'"><span class="qa-i c3">'+ico('sigma',23)+'</span><span class="qa-t">公式速查</span><span class="qa-s">数理化</span></a>' +
       '<a class="qa" href="#favs/'+state.grade+'"><span class="qa-i c4">'+ico('star',23)+'</span><span class="qa-t">我的收藏</span><span class="qa-s">重点标记</span></a>' +
@@ -2448,7 +2708,7 @@ function renderHome(){
         '<span class="sj-i" style="background:'+s.color+'">'+s.icon+'</span>' +
         '<span class="sj-b"><span class="sj-n">'+s.name+'</span><span class="sj-e">'+s.edition+' · '+s.publisher+'</span>' +
         '<span class="sj-bar"><i style="width:'+pct(sc)+'%;background:'+s.color+'"></i></span></span>' +
-        '<span class="sj-p"><b style="color:'+s.color+'">'+pct(sc)+'%</b><small>'+sc.done+'/'+sc.total+'</small></span>' +
+        '<span class="sj-p"><b'+(pct(sc)===0?' class="zero"':'')+' style="color:'+s.color+'">'+pct(sc)+'%</b><small>'+sc.done+'/'+sc.total+'</small></span>' +
         '<span class="chev">'+ico('chev',18)+'</span></a>';
     }
     h += '</div>';
@@ -3001,8 +3261,7 @@ function renderWrong(){
   keys.sort(function(a,b){ return wrongTimes(b)-wrongTimes(a) || a-b; });
   var h = topBar('错题本', '共 '+keys.length+' 道 · 做对后自动移出', '#home/'+state.grade) + '<div class="wrap">';
   if(!keys.length){
-    h += '<div class="box empty"><b>&#10003;</b>错题本是空的<br>去试卷中心做一套卷子检验一下吧</div>' +
-         '<div class="box" style="text-align:center;"><a class="btn btn-main" href="#papers/'+state.grade+'">去做试卷</a></div>';
+    h += '<div class="box empty"><b>&#10003;</b>错题本是空的，做得不错<br>去试卷中心做一套卷子检验一下吧<br><a class="empty-go" href="#papers/'+state.grade+'">去做试卷</a></div>';
   } else {
     var subCounts = {}, hi2 = 0, ci2;
     for(ci2=0;ci2<keys.length;ci2++){
@@ -3446,6 +3705,10 @@ function deckList(){
   if(state.grade==='g7' && typeof DECKS7!=='undefined'){ return DECKS7; }
   return DECKS;
 }
+var DECK_SUB_COLOR={'语文':'#e0674f','数学':'#3b6fd8','英语':'#8e5fd1','道德与法治':'#d9822b','历史':'#a65d3f','地理':'#2f9e44','生物':'#4aa84a','物理':'#1fa6a0','化学':'#5b8c5a'};
+function deckSubName(d){ return String(d.sub||'').split(' ·')[0]; }
+function deckColor(d){ return DECK_SUB_COLOR[deckSubName(d)] || '#8e5fd1'; }
+function deckGlyph(d){ var n=deckSubName(d); return n ? n.charAt(0) : '卡'; }
 function renderDecks(){
   var decks = deckList();
   var h = topBar('闪卡背诵', '点卡片翻面 · 会的点「记住了」', '#home/'+state.grade) + '<div class="wrap">';
@@ -3453,7 +3716,7 @@ function renderDecks(){
   for(var i=0;i<decks.length;i++){
     var d = decks[i];
     h += '<a class="card" href="#deck/'+state.grade+'/'+d.id+'"><div class="in">' +
-         '<span class="ic" style="background:#8e5fd1;">卡</span>' +
+         '<span class="ic" style="background:'+deckColor(d)+';">'+esc(deckGlyph(d))+'</span>' +
          '<div class="nm">'+esc(d.name)+'</div><div class="ed">'+esc(d.sub)+'</div>' +
          '<div class="pg">'+d.cards.length+' 张卡片</div></div></a>';
   }
@@ -3659,7 +3922,7 @@ function ensureExamStoreFields(){
     else if(ac.addEventListener){ ac.addEventListener('updateready', onReady, false); }
   }catch(e){}
 })();
-var CHANGELOG_TEXT = "v8.29 更新：\n- 界面改苹果27系统 Liquid Glass 样式（与快乐英语一致）：磨砂透明、大圆角、胶囊按钮、底部悬浮胶囊导航；学习内容、题库和记录数据不变。\n\nv8.28 更新：\n- 界面整体重设计：深海军蓝主视觉；首页新增「今日进度」大卡片（进度环、连续打卡、今日复习/每日一练一键直达）；学科改为带进度条的列表；底部导航改为 学习/闪卡/测验/错题/报告 五个标签（带线条图标和错题数角标），搜索、学生档案、外观设置移到顶栏图标；学科页功能入口改为图标卡片。学习内容、题库和记录数据不变（知识点 5831、题库 5117）。\n\nv8.27 更新：\n- 标记着色补齐：核心要点/读图方法/实验目的/交际功能/主要内容 5 类高频标记行新增着色，连带生活案例/区域案例/现象观察/材料器材（数据与ID不变）。\n\nv8.26 更新：\n- 全面页面检查修正：答题卡格子与标记疑难触控加大，速记行距统一。\n\nv8.25 更新：\n- 公式速查页排版修正：标题左对齐加粗、内容缩进统一、标记块间距收紧。\n\nv8.24 更新：\n- 学习内容字体修正：要点正文14→15.5px、颜色加深、左缩进收窄、标记行去掉重复圆点。\n\nv8.23 更新：\n- UI/布局/字体/排版审查修正（以v8.22为底）：正文行高统一、最小字号12px、触控目标加大、卡片等高、副标题不折行。\n\nv8.22 更新：\n- 知识点显示层推广到全科：按行首标记词给易错/例题/步骤/考点/性质/公式/方程式等行着色加粗（语文、历史、道法等文科仅标最常见几类，避免满屏颜色）；修复标记词前出现“待核实”时可能错位的问题（数据与ID不变）。\n\nv8.21 更新：\n- 数学公式识别放宽（行首12字内公式/定理/定律/法则），公式行允许换行；例题/易错提醒纳入标记。\n\nv8.20 更新：\n- 知识点显示层试点（数学）：公式/易错/例/步骤等行首标记自动样式，夜间与主题适配，打印去色（数据与ID不变）。\n\nv8.19 更新：\n- 选项校验脚本上线防残留复发；清理1处选项首空格（数量不变）。\n\nv8.18 更新：\n- 清理13道题选项「（1）」格式残留与3道重复选项，旧ID迁移（数量不变）。\n\nv8.17 更新：\n- B类23组选项集合均不同，恢复v8.16删除的23道，题库回到5117；B类27组全部保留。\n\nv8.16 更新：\n- B类重复题第一类23组合并删副本并迁移记录，题库5117→5094；第三类4组考点不同保留，第二类0组。（v8.17已恢复）\n\nv8.15 更新：\n- 英语听力/阅读/写作206道核查：答案无误；清理解析中错位选项字母，修正3处范文，11道双解题换干扰项并迁移ID（数量不变）。\n\nv8.14 更新：\n- 36道英语双解选择题逐道修改干扰项使答案唯一，旧ID迁移到新ID（数量不变）。\n\nv8.13 更新：\n- 知识点抽检176条修正1处语文表述（王选抉择），其余学科错误率0%（数量不变）。\n\nv8.12 更新：\n- 数值重算修正1道数学题（x²-5改x²-4，错题记录迁移）；英语6道填空加多答案判分容错（数量不变）。\n\nv8.11 更新：\n- 全库重复ID扫描为0；恢复2道因去重改变单元题量而未自动转填空的题目，保持原ID（数量不变）。\n\nv8.10 更新：\n- 51组重复题逐组对比：选项与答案全部一致，19组解析不一致已合并较好解析到保留题（数量不变）。\n\nv8.9 更新：\n- 待核实清单分类处理：可确认的语文篇目改成定论，其余保留小标并注明缺什么信息（数量不变）。\n\nv8.8 更新：\n- 使用说明与设置页恢复 v7.3–v8.7 完整更新记录（数量不变：知识点 5831、题库 5117）。\n\nv8.7 更新：\n- 修复 32 道判断题无选项、无法作答的问题，判断题格式统一（数量不变）。\n\nv8.6 更新：\n- 新增内容抽检 350 条后修正 5 处：语文词四首补《满江红》、英语 2 处、化学溶液配制去超纲、氯化钡鉴别题消除双正确答案（数量不变）。\n\nv8.5 更新：\n- 离线缓存检测到新版本时页面底部提示刷新，学习记录不丢（数量不变）。\n\nv8.4 更新：\n- 性能与 iOS 9 兼容检查：首屏实测、语法扫描无不兼容项；设置页新增存储空间用量，超过 3.5MB 预警并提示导出备份（数量不变）。\n\nv8.3 更新：\n- 待核实事项落地：九年级英语单元已确认改写，其余待核实显示黄色小标（数量不变）。\n\nv8.2 更新：\n- 重复清理第一步：删除 51 道完全重复题，题库 5168→5117，错题记录自动迁移合并；21 组重复知识点合并为复习引用（知识点仍 5831）。\n\nv8.1 更新：\n- 第十一项实验图解：新增知识点 172（文字 160+图解 12），知识点 5659→5831；新增实验题 100，题库 5068→5168。11 项升级路线完成。\n\nv8.0 更新：\n- 第十项地理目录核对：新增知识点 96，5563→5659；新增题目 60，5008→5068。\n\nv7.9 更新：\n- 第九项语文篇目对照：新增知识点 144，5419→5563；新增题目 90，4918→5008。\n\nv7.8 更新：\n- 第八项填空题判定优化：745 道填空合理写法互通，20 道多答案判定（数量不变：知识点 5419、题库 4918）。\n\nv7.7 更新：\n- 第六项英语仁爱版体系优化：新增知识点 144，5275→5419；新增题目 90，4828→4918。修正版修复九年级填空题解析与使用说明数量。\n\nv7.6 更新：\n- 第五项剩余 87 个弱知识点扩写完成，373 个一句话知识点全部扩写（数量不变：知识点 5275、题库 4828）。\n\nv7.5 更新：\n- 第四项 293 个一句话知识点扩写（道法/地理为主，含数学 7 个空概览）（数量不变）。\n\nv7.4 更新：\n- 第三项七年级历史结构调整：隋唐移入下册，知识点 5264→5275（+11），题库不变 4828。\n\nv7.3 更新：\n- 第二项八年级题库与课程单元名对齐：100 个单元映射，课程页新增「练 N 题」入口（数量不变：知识点 5264、题库 4828）。\n";
+var CHANGELOG_TEXT = "v8.30 更新：\n- UI优化：内容卡改接近不透明（玻璃只留顶栏/导航/分段）、次要文字加深、横屏导航压扁、平板导航限宽居中、主页快捷入口去重（每日一练只留一处，换错题本）、闪卡图标按学科色、进度条轨道加深、玻璃高光边、顶栏触控加大、空状态引导、未开始进度灰字、分段选中阴影；主题颜色改为全局配色，切换主题背景/卡片/导航/按钮一起变。学习内容、题库和记录数据不变。\n\nv8.29 更新：\n- 界面改苹果27系统 Liquid Glass 样式（与快乐英语一致）：磨砂透明、大圆角、胶囊按钮、底部悬浮胶囊导航；学习内容、题库和记录数据不变。\n\nv8.28 更新：\n- 界面整体重设计：深海军蓝主视觉；首页新增「今日进度」大卡片（进度环、连续打卡、今日复习/每日一练一键直达）；学科改为带进度条的列表；底部导航改为 学习/闪卡/测验/错题/报告 五个标签（带线条图标和错题数角标），搜索、学生档案、外观设置移到顶栏图标；学科页功能入口改为图标卡片。学习内容、题库和记录数据不变（知识点 5831、题库 5117）。\n\nv8.27 更新：\n- 标记着色补齐：核心要点/读图方法/实验目的/交际功能/主要内容 5 类高频标记行新增着色，连带生活案例/区域案例/现象观察/材料器材（数据与ID不变）。\n\nv8.26 更新：\n- 全面页面检查修正：答题卡格子与标记疑难触控加大，速记行距统一。\n\nv8.25 更新：\n- 公式速查页排版修正：标题左对齐加粗、内容缩进统一、标记块间距收紧。\n\nv8.24 更新：\n- 学习内容字体修正：要点正文14→15.5px、颜色加深、左缩进收窄、标记行去掉重复圆点。\n\nv8.23 更新：\n- UI/布局/字体/排版审查修正（以v8.22为底）：正文行高统一、最小字号12px、触控目标加大、卡片等高、副标题不折行。\n\nv8.22 更新：\n- 知识点显示层推广到全科：按行首标记词给易错/例题/步骤/考点/性质/公式/方程式等行着色加粗（语文、历史、道法等文科仅标最常见几类，避免满屏颜色）；修复标记词前出现“待核实”时可能错位的问题（数据与ID不变）。\n\nv8.21 更新：\n- 数学公式识别放宽（行首12字内公式/定理/定律/法则），公式行允许换行；例题/易错提醒纳入标记。\n\nv8.20 更新：\n- 知识点显示层试点（数学）：公式/易错/例/步骤等行首标记自动样式，夜间与主题适配，打印去色（数据与ID不变）。\n\nv8.19 更新：\n- 选项校验脚本上线防残留复发；清理1处选项首空格（数量不变）。\n\nv8.18 更新：\n- 清理13道题选项「（1）」格式残留与3道重复选项，旧ID迁移（数量不变）。\n\nv8.17 更新：\n- B类23组选项集合均不同，恢复v8.16删除的23道，题库回到5117；B类27组全部保留。\n\nv8.16 更新：\n- B类重复题第一类23组合并删副本并迁移记录，题库5117→5094；第三类4组考点不同保留，第二类0组。（v8.17已恢复）\n\nv8.15 更新：\n- 英语听力/阅读/写作206道核查：答案无误；清理解析中错位选项字母，修正3处范文，11道双解题换干扰项并迁移ID（数量不变）。\n\nv8.14 更新：\n- 36道英语双解选择题逐道修改干扰项使答案唯一，旧ID迁移到新ID（数量不变）。\n\nv8.13 更新：\n- 知识点抽检176条修正1处语文表述（王选抉择），其余学科错误率0%（数量不变）。\n\nv8.12 更新：\n- 数值重算修正1道数学题（x²-5改x²-4，错题记录迁移）；英语6道填空加多答案判分容错（数量不变）。\n\nv8.11 更新：\n- 全库重复ID扫描为0；恢复2道因去重改变单元题量而未自动转填空的题目，保持原ID（数量不变）。\n\nv8.10 更新：\n- 51组重复题逐组对比：选项与答案全部一致，19组解析不一致已合并较好解析到保留题（数量不变）。\n\nv8.9 更新：\n- 待核实清单分类处理：可确认的语文篇目改成定论，其余保留小标并注明缺什么信息（数量不变）。\n\nv8.8 更新：\n- 使用说明与设置页恢复 v7.3–v8.7 完整更新记录（数量不变：知识点 5831、题库 5117）。\n\nv8.7 更新：\n- 修复 32 道判断题无选项、无法作答的问题，判断题格式统一（数量不变）。\n\nv8.6 更新：\n- 新增内容抽检 350 条后修正 5 处：语文词四首补《满江红》、英语 2 处、化学溶液配制去超纲、氯化钡鉴别题消除双正确答案（数量不变）。\n\nv8.5 更新：\n- 离线缓存检测到新版本时页面底部提示刷新，学习记录不丢（数量不变）。\n\nv8.4 更新：\n- 性能与 iOS 9 兼容检查：首屏实测、语法扫描无不兼容项；设置页新增存储空间用量，超过 3.5MB 预警并提示导出备份（数量不变）。\n\nv8.3 更新：\n- 待核实事项落地：九年级英语单元已确认改写，其余待核实显示黄色小标（数量不变）。\n\nv8.2 更新：\n- 重复清理第一步：删除 51 道完全重复题，题库 5168→5117，错题记录自动迁移合并；21 组重复知识点合并为复习引用（知识点仍 5831）。\n\nv8.1 更新：\n- 第十一项实验图解：新增知识点 172（文字 160+图解 12），知识点 5659→5831；新增实验题 100，题库 5068→5168。11 项升级路线完成。\n\nv8.0 更新：\n- 第十项地理目录核对：新增知识点 96，5563→5659；新增题目 60，5008→5068。\n\nv7.9 更新：\n- 第九项语文篇目对照：新增知识点 144，5419→5563；新增题目 90，4918→5008。\n\nv7.8 更新：\n- 第八项填空题判定优化：745 道填空合理写法互通，20 道多答案判定（数量不变：知识点 5419、题库 4918）。\n\nv7.7 更新：\n- 第六项英语仁爱版体系优化：新增知识点 144，5275→5419；新增题目 90，4828→4918。修正版修复九年级填空题解析与使用说明数量。\n\nv7.6 更新：\n- 第五项剩余 87 个弱知识点扩写完成，373 个一句话知识点全部扩写（数量不变：知识点 5275、题库 4828）。\n\nv7.5 更新：\n- 第四项 293 个一句话知识点扩写（道法/地理为主，含数学 7 个空概览）（数量不变）。\n\nv7.4 更新：\n- 第三项七年级历史结构调整：隋唐移入下册，知识点 5264→5275（+11），题库不变 4828。\n\nv7.3 更新：\n- 第二项八年级题库与课程单元名对齐：100 个单元映射，课程页新增「练 N 题」入口（数量不变：知识点 5264、题库 4828）。\n";
 function storageUsage(){
   var total=0,k;
   try{ for(var i=0;i<window.localStorage.length;i++){ k=window.localStorage.key(i); total += (k.length + (window.localStorage.getItem(k)||'').length) * 2; } }catch(e){}
