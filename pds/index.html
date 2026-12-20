@@ -196,8 +196,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="数学pds">
 <meta name="format-detection" content="telephone=no">
-<meta name="description" content="数学公式学习平台 2.20.7：分步解析、公式闪卡、互动测验、错题复习、家长学习报告，支持离线使用。">
-<title>数学公式学习平台 2.20.7 · 小学到高中</title>
+<meta name="description" content="数学公式学习平台 2.20.9-ios9：分步解析、公式闪卡、互动测验、错题复习、家长学习报告，支持离线使用。">
+<title>数学公式学习平台 2.20.9-ios9 · 小学到高中</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -749,6 +749,266 @@ input[type=search]{background:var(--glass);backdrop-filter:var(--glass-blur);-we
 /* iOS 9：闪卡翻转时，带 transform/背景图的子元素会"透"到背面，需要各自也关掉背面可见 */
 .fc .e9b,.fc .e9i,.fc .e9p{-webkit-backface-visibility:hidden;backface-visibility:hidden}
 
+
+/* ===== 柔和层：浅色质感面/轻投影/薄边/小沉降/淡圆点纹理（在质感层基础上收柔） ===== */
+body{background-color:var(--bg);
+  background-image:radial-gradient(rgba(var(--pri-rgb),.045) 1px,transparent 1.4px);
+  background-size:36px 36px;background-position:center top}
+/* 顶栏/每日卡：柔和浅色面 + 顶部柔光，不压黑；文字改墨色 */
+header{color:var(--ink);background:var(--pri-soft);
+  background-image:linear-gradient(165deg,rgba(255,255,255,.65) 0%,rgba(255,255,255,.12) 52%,rgba(255,255,255,0) 78%);
+  border-bottom:1px solid rgba(var(--pri-rgb),.10);border-radius:0 0 28px 28px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 8px 28px rgba(var(--pri-rgb),.10)}
+.daily{color:var(--ink);background:var(--pri-soft);
+  background-image:linear-gradient(160deg,rgba(255,255,255,.60) 0%,rgba(255,255,255,.10) 55%,rgba(255,255,255,0) 80%);
+  border:1px solid rgba(var(--pri-rgb),.10);border-radius:26px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 10px 30px rgba(var(--pri-rgb),.10)}
+header .ic,.daily .ic{background:rgba(255,255,255,.55);color:var(--pri-deep);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 8px rgba(var(--pri-rgb),.08)}
+header .ic:active,.daily .ic:active{background:rgba(255,255,255,.85)}
+.stu-chip{background:rgba(255,255,255,.55);color:var(--pri-deep);border-color:rgba(var(--pri-rgb),.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+.bar{background:rgba(var(--pri-rgb),.14);box-shadow:inset 0 1px 2px rgba(var(--pri-rgb),.10)}
+.bar i{background:var(--pri);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.daily #ck{background:var(--pri);color:#fff;box-shadow:0 4px 14px rgba(var(--pri-rgb),.25)}
+.daily #ck.done{background:rgba(255,255,255,.55);color:var(--pri-deep);box-shadow:none}
+.hgp button,.dqd summary em{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 8px rgba(0,0,0,.05)}
+/* 夜间：浅色面自动变深一档的柔和面，高光减弱，文字保持浅色 */
+:root[data-theme="dark"] header,:root[data-theme="dark"] .daily{
+  background-image:linear-gradient(165deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,0) 60%);
+  border-bottom-color:rgba(255,255,255,.06);border-color:rgba(255,255,255,.06);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 8px 28px rgba(0,0,0,.25)}
+:root[data-theme="dark"] header .ic,:root[data-theme="dark"] .daily .ic,
+:root[data-theme="dark"] .stu-chip,:root[data-theme="dark"] .daily #ck.done{
+  background:rgba(255,255,255,.08);color:var(--ink);border-color:rgba(255,255,255,.10);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+:root[data-theme="dark"] .bar{background:rgba(255,255,255,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) header,:root:not([data-theme="light"]) .daily{
+  background-image:linear-gradient(165deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,0) 60%);
+  border-bottom-color:rgba(255,255,255,.06);border-color:rgba(255,255,255,.06);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 8px 28px rgba(0,0,0,.25)}
+:root:not([data-theme="light"]) header .ic,:root:not([data-theme="light"]) .daily .ic,
+:root:not([data-theme="light"]) .stu-chip,:root:not([data-theme="light"]) .daily #ck.done{
+  background:rgba(255,255,255,.08);color:var(--ink);border-color:rgba(255,255,255,.10);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+:root:not([data-theme="light"]) .bar{background:rgba(255,255,255,.12)}}
+.daily .hgp button{background:rgba(255,255,255,.55);border-color:rgba(var(--pri-rgb),.16);color:var(--pri-deep)}
+.daily .hgp button.on{background:var(--pri);color:#fff;border-color:transparent}
+.dqd summary em{background:rgba(var(--pri-rgb),.10);color:var(--pri-deep)}
+:root[data-theme="dark"] .daily .hgp button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12);color:var(--ink)}
+:root[data-theme="dark"] .daily .hgp button.on{background:var(--pri);color:#0b1220}
+:root[data-theme="dark"] .dqd summary em{background:rgba(255,255,255,.10);color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .daily .hgp button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12);color:var(--ink)}
+:root:not([data-theme="light"]) .daily .hgp button.on{background:var(--pri);color:#0b1220}
+:root:not([data-theme="light"]) .dqd summary em{background:rgba(255,255,255,.10);color:var(--ink)}}
+/* 卡片：投影更轻更散，高光更淡 */
+.card,.fc,.item,.zm,.tab,.gs,.opt,.hero-stat,.quick-actions button,.bg,.dlg,.seg button,.sw,input[type=search],.fillin,.tip{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 2px rgba(22,35,58,.03),0 10px 28px rgba(22,35,58,.05)}
+:root[data-theme="dark"] .card,:root[data-theme="dark"] .fc,:root[data-theme="dark"] .item,:root[data-theme="dark"] .zm,
+:root[data-theme="dark"] .tab,:root[data-theme="dark"] .gs,:root[data-theme="dark"] .opt,:root[data-theme="dark"] .hero-stat,
+:root[data-theme="dark"] .quick-actions button,:root[data-theme="dark"] .bg,:root[data-theme="dark"] .dlg,
+:root[data-theme="dark"] .seg button,:root[data-theme="dark"] .sw,:root[data-theme="dark"] input[type=search],
+:root[data-theme="dark"] .fillin,:root[data-theme="dark"] .tip{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.18),0 10px 28px rgba(0,0,0,.28)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .card,:root:not([data-theme="light"]) .fc,
+:root:not([data-theme="light"]) .item,:root:not([data-theme="light"]) .zm,:root:not([data-theme="light"]) .tab,
+:root:not([data-theme="light"]) .gs,:root:not([data-theme="light"]) .opt,:root:not([data-theme="light"]) .hero-stat,
+:root:not([data-theme="light"]) .quick-actions button,:root:not([data-theme="light"]) .bg,:root:not([data-theme="light"]) .dlg,
+:root:not([data-theme="light"]) .seg button,:root:not([data-theme="light"]) .sw,:root:not([data-theme="light"]) input[type=search],
+:root:not([data-theme="light"]) .fillin,:root:not([data-theme="light"]) .tip{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.18),0 10px 28px rgba(0,0,0,.28)}}
+.f b,.zq,.zg .opt,.hero-stat b,.rgrid b,.daily .fd,.brow b,.day span{
+  font-family:ui-monospace,"SF Mono",Menlo,Consolas,"PingFang SC","Microsoft YaHei",monospace;
+  font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+/* 徽标：渐变柔和，压边减薄 */
+.g{background:var(--pri);background-image:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%),linear-gradient(160deg,var(--pri),var(--pri-deep));color:#fff;
+  padding:5px 10px;border-radius:11px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.07),0 3px 8px rgba(var(--pri-rgb),.20)}
+:root[data-theme="dark"] .g{color:#0b1220}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .g{color:#0b1220}}
+.qtype{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 2px 6px rgba(var(--pri-rgb),.10)}
+/* 主按钮/选中态：厚边减薄，沉降减小，过渡放缓 */
+.main{background-image:linear-gradient(165deg,rgba(255,255,255,.30),rgba(255,255,255,0) 60%),linear-gradient(165deg,var(--pri),var(--pri-deep));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 0 rgba(var(--pri-rgb),.35),0 8px 18px rgba(var(--pri-rgb),.22);
+  transition:transform .16s ease,box-shadow .16s ease}
+.main:active{transform:translateY(1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 1px 0 rgba(var(--pri-rgb),.30),0 4px 10px rgba(var(--pri-rgb),.18)}
+.main.done{background-image:linear-gradient(165deg,rgba(255,255,255,.16),rgba(255,255,255,0) 55%),linear-gradient(165deg,#22c55e,#15803d);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 0 rgba(20,83,45,.35),0 8px 18px rgba(22,163,74,.20)}
+.tab.on,.gs.on{background-image:linear-gradient(165deg,rgba(255,255,255,.30),rgba(255,255,255,0) 60%),linear-gradient(165deg,var(--pri),var(--pri-deep));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 0 rgba(var(--pri-rgb),.30),0 7px 16px rgba(var(--pri-rgb),.20)}
+.tab:active,.gs:active,.item:active,.zm:active,.opt:active,.quick-actions button:active,.seg button:active,.sw:active{
+  transform:translateY(1px);box-shadow:inset 0 1px 4px rgba(22,35,58,.08),0 2px 6px rgba(22,35,58,.05)}
+.item.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 0 2px var(--pri),0 8px 20px rgba(var(--pri-rgb),.14)}
+.zm.rec{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 0 1.5px var(--pri),0 8px 20px rgba(var(--pri-rgb),.12)}
+.seg button[aria-pressed=true],.sw[aria-pressed=true]{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 0 1.5px var(--pri),0 7px 16px rgba(var(--pri-rgb),.12)}
+.bnav{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 28px rgba(22,35,58,.14)}
+.bnav button[aria-current=page]{background-image:linear-gradient(165deg,var(--pri-soft),var(--pri-soft));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(var(--pri-rgb),.16),0 3px 8px rgba(var(--pri-rgb),.10)}
+.zs{box-shadow:inset 0 1px 2px rgba(22,35,58,.10)}
+.zs i{background-image:linear-gradient(90deg,var(--pri),var(--pri-deep));box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.day i{background-image:linear-gradient(180deg,var(--pri),var(--pri-deep));box-shadow:inset 0 1px 0 rgba(255,255,255,.30)}
+input[type=search]:focus,.fillin:focus{box-shadow:inset 0 1px 3px rgba(22,35,58,.05),0 0 0 3px var(--pri-soft)}
+@media (hover:hover){.item:hover,.zm:hover,.opt:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 3px 6px rgba(22,35,58,.04),0 14px 30px rgba(22,35,58,.08)}}
+/* ===== 细节打磨层（柔和）：对齐/间距/圆角/对比统一 ===== */
+/* 顶栏：标题图标同心、进度条可见、学生胶囊对齐 */
+h1{display:flex;align-items:center;line-height:1.25}
+h1 svg{flex:none}
+.bar{height:5px;margin-top:9px;background:rgba(var(--pri-rgb),.18)}
+.sub{line-height:1.5;flex-wrap:wrap}
+.stu-chip{display:inline-flex;align-items:center;gap:3px;line-height:1.4;padding:3px 10px;min-height:24px}
+header .ic{display:inline-flex;align-items:center;justify-content:center;line-height:1.3}
+/* 底部导航不遮内容 */
+@media (max-width:759px){.wrap{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}.toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}}
+/* 圆角阶梯统一：卡片20 / 列表行与选项16~18 / 小徽标11 */
+.item,.zm{border-radius:18px;padding:14px 16px}
+.opt{border-radius:16px;line-height:1.45}
+.tab{border-radius:18px;line-height:1.35}
+.card,.fc,.daily{border-radius:22px}
+.hero-stat,.quick-actions button,.bg{border-radius:16px}
+.seg button{border-radius:14px}
+.sw{border-radius:16px}
+input[type=search],.fillin{border-radius:16px;min-height:50px}
+.main{line-height:1.35}
+/* 年级/学段胶囊等高对齐 */
+.gp{gap:8px}
+.gs{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 14px;line-height:1.3}
+.daily .hgp button{display:inline-flex;align-items:center;justify-content:center;line-height:1.3}
+.daily .fd{line-height:1.5}
+.daily p{flex-wrap:wrap;line-height:1.55}
+.daily .ic{min-height:36px;padding:6px 12px;align-self:center}
+/* 搜索占位字对比与窄列截断 */
+input[type=search]::placeholder,.fillin::placeholder{color:var(--mut);opacity:.85}
+@media (min-width:760px) and (max-width:1080px){input[type=search]{font-size:14px;padding-left:13px;padding-right:13px}}
+/* 列表标题行与分组标题对齐 */
+.ghead{margin:18px 2px 9px;line-height:1.4}
+.thead{margin:12px 2px 7px}
+.detail>h3{padding:0 4px;color:var(--mut);font-size:15px}
+.item span.t,.zm b{line-height:1.4}
+.item em{align-self:center;line-height:1}
+/* 公式行：标签不再被挤成竖排，公式区保底宽 */
+.f{align-items:baseline}
+.f>span:first-child{flex:0 1 7em;min-width:3.4em;line-height:1.5}
+.f>b{flex:1 1 55%;min-width:0;line-height:1.55;text-align:right}
+.f.lg>b{text-align:left}
+@media (max-width:420px){.f>b{font-size:16px}}
+/* 徽标：题型/当前/序号对比与居中 */
+.qtype{padding:4px 10px;font-size:12px;line-height:1.4;color:var(--pri-deep);background:var(--pri-soft)}
+.card .f .g{color:#fff!important;vertical-align:2px;margin-left:6px;display:inline-flex;align-items:center;justify-content:center;min-height:24px}
+.fc .g{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:30px}
+.g{line-height:1.35}
+/* 返回链接触控与对齐 */
+.back{display:inline-flex;align-items:center;min-height:40px;margin-bottom:4px;line-height:1.3}
+/* 填空行等高 */
+.fillrow{align-items:stretch}
+.fillrow .main{width:auto;flex:none;padding-left:20px;padding-right:20px}
+/* 闪卡/报告/快捷入口 */
+.fc .fr{align-items:center}
+.hero-stat b{line-height:1.15}
+.quick-actions button{line-height:1.4;padding:12px 8px}
+.rgrid b{line-height:1.25}
+.empty .em-ic{line-height:1.3}
+/* 学生管理输入框与按钮圆角一致 */
+#nsn{border-radius:16px!important;min-height:48px}
+.danger-zone .opt{text-align:center}
+/* 弹窗与焦点环柔和统一 */
+.dlg{padding:22px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+/* 横屏顶栏收紧 */
+@media (orientation:landscape) and (max-height:520px){.bar{margin-top:6px}.sub{margin-top:3px}header{border-radius:0 0 20px 20px}}
+/* 夜间：卡片实心分层、顶栏提亮、占位字可读 */
+:root[data-theme="dark"] .card,:root[data-theme="dark"] .fc,:root[data-theme="dark"] .item,:root[data-theme="dark"] .zm,
+:root[data-theme="dark"] .tab,:root[data-theme="dark"] .gs,:root[data-theme="dark"] .opt,
+:root[data-theme="dark"] input[type=search],:root[data-theme="dark"] .fillin,
+:root[data-theme="dark"] .seg button,:root[data-theme="dark"] .sw,:root[data-theme="dark"] .quick-actions button{background:var(--card)}
+:root[data-theme="dark"] header,:root[data-theme="dark"] .daily{background-image:linear-gradient(165deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 60%)}
+:root[data-theme="dark"] .bnav{background:var(--card)}
+:root[data-theme="dark"] input[type=search]::placeholder,:root[data-theme="dark"] .fillin::placeholder{color:var(--mut);opacity:1}
+:root[data-theme="dark"] .card .f .g{color:#0b1220!important}
+:root[data-theme="dark"] .qtype{color:var(--pri-deep)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .card,:root:not([data-theme="light"]) .fc,:root:not([data-theme="light"]) .item,:root:not([data-theme="light"]) .zm,
+:root:not([data-theme="light"]) .tab,:root:not([data-theme="light"]) .gs,:root:not([data-theme="light"]) .opt,
+:root:not([data-theme="light"]) input[type=search],:root:not([data-theme="light"]) .fillin,
+:root:not([data-theme="light"]) .seg button,:root:not([data-theme="light"]) .sw,:root:not([data-theme="light"]) .quick-actions button{background:var(--card)}
+:root:not([data-theme="light"]) header,:root:not([data-theme="light"]) .daily{background-image:linear-gradient(165deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 60%)}
+:root:not([data-theme="light"]) .bnav{background:var(--card)}
+:root:not([data-theme="light"]) input[type=search]::placeholder,:root:not([data-theme="light"]) .fillin::placeholder{color:var(--mut);opacity:1}
+:root:not([data-theme="light"]) .card .f .g{color:#0b1220!important}
+:root:not([data-theme="light"]) .qtype{color:var(--pri-deep)}}
+
+/* 打磨修正：窄屏隐藏顶栏快捷按钮、学生行徽标同行、夜间选中态保留主题面 */
+@media (max-width:759px){header .ic.dk{display:none}}
+.f>span:first-child{flex:0 1 auto}
+:root[data-theme="dark"] .tab.on,:root[data-theme="dark"] .gs.on{background:var(--pri);background-image:linear-gradient(165deg,rgba(255,255,255,.30),rgba(255,255,255,0) 60%),linear-gradient(165deg,var(--pri),var(--pri-deep));color:#0b1220}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tab.on,:root:not([data-theme="light"]) .gs.on{background:var(--pri);background-image:linear-gradient(165deg,rgba(255,255,255,.30),rgba(255,255,255,0) 60%),linear-gradient(165deg,var(--pri),var(--pri-deep));color:#0b1220}}
+/* ===== 清爽层（去油腻）：哑光纯色/无光泽/轻投影，细节打磨层保留 ===== */
+:root{--glass-blur:blur(12px) saturate(1.05);--shadow:0 4px 16px rgba(22,35,58,.05)}
+body{background-image:none}
+/* 顶栏/每日卡：干净哑光面，无渐变光泽 */
+header,.daily{background:var(--pri-soft);background-image:none;
+  border-color:rgba(var(--pri-rgb),.08);box-shadow:0 4px 16px rgba(var(--pri-rgb),.06)}
+header{border-bottom:1px solid rgba(var(--pri-rgb),.08)}
+header .ic,.daily .ic,.stu-chip,.daily .hgp button{background:rgba(255,255,255,.72);
+  border-color:rgba(var(--pri-rgb),.12);box-shadow:none}
+header .ic:active,.daily .ic:active{background:#fff}
+.daily #ck{box-shadow:0 2px 8px rgba(var(--pri-rgb),.18)}
+.daily #ck.done{background:rgba(255,255,255,.72);box-shadow:none}
+.hgp button,.dqd summary em{box-shadow:none}
+.bar{background:rgba(var(--pri-rgb),.12);box-shadow:none}
+.bar i{background:var(--pri);box-shadow:none}
+/* 卡片：投影再轻一档，无内高光 */
+.card,.fc,.item,.zm,.tab,.gs,.opt,.hero-stat,.quick-actions button,.bg,.dlg,.seg button,.sw,input[type=search],.fillin,.tip{
+  box-shadow:0 1px 2px rgba(22,35,58,.03),0 6px 18px rgba(22,35,58,.04)}
+.dlg{backdrop-filter:blur(16px) saturate(1.05);-webkit-backdrop-filter:blur(16px) saturate(1.05)}
+/* 徽标：纯色，无渐变无压边 */
+.g{background:var(--pri);background-image:none;box-shadow:none}
+.qtype{box-shadow:none}
+/* 主按钮/选中态：干净纯色，厚边取消 */
+.main{background:var(--pri);background-image:none;box-shadow:0 4px 12px rgba(var(--pri-rgb),.16)}
+.main:active{transform:translateY(1px);box-shadow:0 2px 6px rgba(var(--pri-rgb),.14)}
+.main.done{background:#16a34a;background-image:none;box-shadow:0 4px 12px rgba(22,163,74,.16)}
+.main.dgr{background:var(--bad);background-image:none;box-shadow:0 4px 12px rgba(220,38,38,.16)}
+.tab.on,.gs.on,.daily .hgp button.on{background:var(--pri);background-image:none;box-shadow:0 3px 10px rgba(var(--pri-rgb),.14)}
+.tab:active,.gs:active,.item:active,.zm:active,.opt:active,.quick-actions button:active,.seg button:active,.sw:active{
+  transform:translateY(1px);box-shadow:0 2px 6px rgba(22,35,58,.04)}
+.item.on{box-shadow:0 0 0 1.5px var(--pri),0 4px 14px rgba(var(--pri-rgb),.08)}
+.zm.rec{box-shadow:0 0 0 1.5px var(--pri),0 4px 14px rgba(var(--pri-rgb),.07)}
+.seg button[aria-pressed=true],.sw[aria-pressed=true]{box-shadow:0 0 0 1.5px var(--pri),0 4px 12px rgba(var(--pri-rgb),.07)}
+/* 底栏/进度/图表：纯色无光泽 */
+.bnav{box-shadow:0 6px 20px rgba(22,35,58,.10)}
+.bnav button[aria-current=page]{background:var(--pri-soft);background-image:none;box-shadow:none}
+.zs{box-shadow:none}
+.zs i,.day i{background:var(--pri);background-image:none;box-shadow:none}
+input[type=search]:focus,.fillin:focus{box-shadow:0 0 0 3px var(--pri-soft)}
+@media (hover:hover){.item:hover,.zm:hover,.opt:hover{box-shadow:0 2px 4px rgba(22,35,58,.03),0 10px 24px rgba(22,35,58,.06)}}
+/* 夜间：哑光面，无提亮渐变，投影轻 */
+:root[data-theme="dark"] header,:root[data-theme="dark"] .daily{background-image:none;
+  border-color:rgba(255,255,255,.06);box-shadow:0 4px 16px rgba(0,0,0,.22)}
+:root[data-theme="dark"] header .ic,:root[data-theme="dark"] .daily .ic,
+:root[data-theme="dark"] .stu-chip,:root[data-theme="dark"] .daily #ck.done,
+:root[data-theme="dark"] .daily .hgp button{background:rgba(255,255,255,.07);box-shadow:none}
+:root[data-theme="dark"] .daily .hgp button.on{background:var(--pri);background-image:none}
+:root[data-theme="dark"] .card,:root[data-theme="dark"] .fc,:root[data-theme="dark"] .item,:root[data-theme="dark"] .zm,
+:root[data-theme="dark"] .tab,:root[data-theme="dark"] .gs,:root[data-theme="dark"] .opt,:root[data-theme="dark"] .hero-stat,
+:root[data-theme="dark"] .quick-actions button,:root[data-theme="dark"] .bg,:root[data-theme="dark"] .dlg,
+:root[data-theme="dark"] .seg button,:root[data-theme="dark"] .sw,:root[data-theme="dark"] input[type=search],
+:root[data-theme="dark"] .fillin,:root[data-theme="dark"] .tip{
+  box-shadow:0 1px 2px rgba(0,0,0,.16),0 6px 18px rgba(0,0,0,.22)}
+:root[data-theme="dark"] .tab.on,:root[data-theme="dark"] .gs.on{background:var(--pri);background-image:none;color:#0b1220}
+:root[data-theme="dark"] .bnav{box-shadow:0 6px 20px rgba(0,0,0,.32)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) header,:root:not([data-theme="light"]) .daily{background-image:none;
+  border-color:rgba(255,255,255,.06);box-shadow:0 4px 16px rgba(0,0,0,.22)}
+:root:not([data-theme="light"]) header .ic,:root:not([data-theme="light"]) .daily .ic,
+:root:not([data-theme="light"]) .stu-chip,:root:not([data-theme="light"]) .daily #ck.done,
+:root:not([data-theme="light"]) .daily .hgp button{background:rgba(255,255,255,.07);box-shadow:none}
+:root:not([data-theme="light"]) .daily .hgp button.on{background:var(--pri);background-image:none}
+:root:not([data-theme="light"]) .card,:root:not([data-theme="light"]) .fc,:root:not([data-theme="light"]) .item,:root:not([data-theme="light"]) .zm,
+:root:not([data-theme="light"]) .tab,:root:not([data-theme="light"]) .gs,:root:not([data-theme="light"]) .opt,:root:not([data-theme="light"]) .hero-stat,
+:root:not([data-theme="light"]) .quick-actions button,:root:not([data-theme="light"]) .bg,:root:not([data-theme="light"]) .dlg,
+:root:not([data-theme="light"]) .seg button,:root:not([data-theme="light"]) .sw,:root:not([data-theme="light"]) input[type=search],
+:root:not([data-theme="light"]) .fillin,:root:not([data-theme="light"]) .tip{
+  box-shadow:0 1px 2px rgba(0,0,0,.16),0 6px 18px rgba(0,0,0,.22)}
+:root:not([data-theme="light"]) .tab.on,:root:not([data-theme="light"]) .gs.on{background:var(--pri);background-image:none;color:#0b1220}
+:root:not([data-theme="light"]) .bnav{box-shadow:0 6px 20px rgba(0,0,0,.32)}}
 </style>
 </head>
 <body>
@@ -775,7 +1035,7 @@ input[type=search]{background:var(--glass);backdrop-filter:var(--glass-blur);-we
     <div id="ls"></div>
     <div class="off-foot">
       <button id="ins" style="display:none">安装到桌面</button>
-      <div class="offline-tip">离线可用 · 进度存本机 · v2.20.7-ios9</div>
+      <div class="offline-tip">离线可用 · 进度存本机 · v2.20.9-ios9</div>
     </div>
   </section>
   <section class="detail" id="dt"></section>
