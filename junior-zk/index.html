@@ -1129,6 +1129,91 @@ body.theme-magenta.night #app .tabbar,body.theme-magenta.night #app .submitbar,b
   #app .tabbar{background:rgba(255,255,255,.82);}
 }
 @media print{body{background:#fff;}}
+
+/* ===== v8.36 全面对齐：字与标/图标/徽章垂直居中（只动样式） ===== */
+/* 选项：A/B/C/D 圆标与选项文字同行居中 */
+#app .opt{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;}
+#app .opt .oletter{display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;-webkit-flex:none;flex:none;width:26px;height:26px;line-height:1;margin-right:10px;vertical-align:middle;}
+/* 题号行：序号圆 + 来源标签 + 标记疑难 */
+#app .qhead{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;line-height:1.5;min-height:24px;}
+#app .qno{display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;-webkit-flex:none;flex:none;line-height:1;vertical-align:middle;}
+#app .qtag{-webkit-flex:1;flex:1;min-width:0;line-height:1.5;vertical-align:middle;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#app .flag-btn{display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;-webkit-flex:none;flex:none;float:none;min-height:24px;line-height:1.3;padding:0 2px 0 10px;white-space:nowrap;vertical-align:middle;}
+/* 单元/卡片标题行：标题 + 练题胶囊/计数徽章/学科小标 */
+#app .uh{line-height:1.5;}
+#app .uh .cnt{top:50%;height:22px;line-height:22px;padding-top:0;padding-bottom:0;margin-top:-11px;white-space:nowrap;}
+#app .uh .ic{display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;line-height:1;margin-right:8px;vertical-align:middle !important;}
+#app .uh .un,#app .uh .uc{vertical-align:middle;}
+#app .unit-practice{display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;-webkit-flex:none;flex:none;min-height:34px;line-height:1.3;margin-left:10px;vertical-align:middle;white-space:nowrap;}
+/* 知识点行：勾选圆/收藏星与标题 */
+#app .ck{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;line-height:1;}
+#app .fav{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;width:40px;height:40px;min-width:40px;min-height:40px;line-height:1;margin-top:-20px;}
+#app .ph .pn{line-height:1.5;}
+/* 预习清单：勾选圆与要点首行 */
+#app .prev-row{display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;font-size:15px;}
+#app .prev-ck{display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;-webkit-flex:none;flex:none;line-height:1;margin-top:1px;}
+#app .prev-t{-webkit-flex:1;flex:1;width:auto;min-width:0;}
+/* 列表行：试卷行箭头 / 历史分数 / 删除 */
+#app .pr-t,#app .pr-s{line-height:1.45;}
+#app .pr-go{height:24px;line-height:24px;margin-top:-12px;}
+#app .hist-s{top:50%;height:24px;line-height:24px;margin-top:-12px;}
+#app .hist-t,#app .hist-d{line-height:1.5;}
+#app .rm{top:50%;margin-top:-14px;min-height:28px;line-height:28px;padding-top:0;padding-bottom:0;}
+/* 报告行：学科名 + 进度条 + 数字 / 弱项按钮 */
+#app .rep-row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;font-size:14px;}
+#app .rep-name{-webkit-flex:none;flex:none;line-height:1.5;}
+#app .rep-bar{-webkit-flex:1;flex:1;width:auto;min-width:0;}
+#app .rep-num{-webkit-flex:none;flex:none;line-height:1.5;white-space:nowrap;}
+#app .rep-row .btn{margin-top:0;-webkit-flex:none;flex:none;}
+#app .rep-stat b{line-height:1.3;}
+#app .rep-stat span{line-height:1.5;}
+/* 按钮/标签/分段：文字在胶囊内居中，图标与字同行 */
+#app .btn{display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;line-height:1.35;vertical-align:middle;}
+#app .btn .ico{margin-right:6px;-webkit-flex:none;flex:none;}
+#app .chip{display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;line-height:1.35;vertical-align:middle;}
+#app .gtab,#app .term{line-height:1.4;vertical-align:middle;}
+#app .gtab .lock{vertical-align:middle;}
+#app .grades,#app .terms{line-height:1;}
+#app .verify-badge{display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;line-height:1.5;min-height:20px;vertical-align:middle;}
+#app .empty .empty-go{display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;line-height:1.35;}
+/* 首页：区块标题 / 学科行 / 快捷入口 / 今日卡 */
+#app .sec{-webkit-align-items:center;align-items:center;}
+#app .sec h2{line-height:1.35;}
+#app .sec span{line-height:1.5;}
+#app .sj-i{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;line-height:1;}
+#app .sj .chev{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;}
+#app .qa-i .ico,#app .tile-i .ico,#app .tb-i .ico,#app .top .ico{display:block;}
+#app .qa-t,#app .qa-s{line-height:1.45;}
+#app .hero-s .fl{display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;vertical-align:middle;margin-top:-2px;}
+#app .hero-btn em{display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;line-height:1;}
+#app .hero-ring b{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;line-height:1;}
+/* 学科功能格：图标与标题/副标题整块居中 */
+#app .tile-in{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center;}
+#app .tile-i{top:50%;margin-top:-18px;}
+/* 闪卡/卡组/快捷格小标 */
+#app .card .ic,#app .qk .qic{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;line-height:1;}
+#app .qk .qic{margin-left:auto;margin-right:auto;}
+#app .fc-side{display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;line-height:1.5;}
+#app .card .nm,#app .card .ed,#app .card .pg{line-height:1.45;}
+/* 答题卡格 / 底栏徽章 / 导航字 */
+#app .card-cell{display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;line-height:1;vertical-align:top;}
+#app .tb-badge{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;line-height:1;}
+#app .tb{line-height:1.4;}
+/* 交卷栏：已答/倒计时/打印/交卷同行居中 */
+#app .submitbar{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;}
+#app .submit-btn{float:none;-webkit-flex:none;flex:none;margin:0 0 0 auto;line-height:1.35;display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;}
+#app .submitbar .print-link{line-height:1.5;white-space:nowrap;}
+#app .exam-clock{line-height:1.5;white-space:nowrap;}
+/* 正文小标/圆点/空状态/日历/输入框 */
+#app .pd p:before{top:0;line-height:inherit;}
+#app .empty b{line-height:1.2;}
+#app .cal td,#app .cal th{line-height:1.5;vertical-align:middle;}
+#app .search,#app .fill-input,#app .essay-input{line-height:1.5;}
+#app .score-num{line-height:1.2;}
+#app .score-num span{vertical-align:baseline;}
+#app .swatch{line-height:1.45;}
+#app .explain,#app .qtext{line-height:1.65;}
+@media print{#app .submitbar,#app .flag-btn{display:none !important;}}
 </style>
 </head>
 <body>
@@ -2672,7 +2757,7 @@ var RESERVED = {
 
 function renderHome(){
   var g = findGrade(state.grade), list = DATA[state.grade] || [];
-  var h = topBar('初中知识点学习平台', esc(curProfile().name)+' · '+g.name+' · 离线可用 · v8.35',null,true) + gradeTabs() + '<div class="wrap">';
+  var h = topBar('初中知识点学习平台', esc(curProfile().name)+' · '+g.name+' · 离线可用 · v8.36',null,true) + gradeTabs() + '<div class="wrap">';
   if(!g.ready || !list.length){
     var res = RESERVED[state.grade] || [];
     h += '<div class="box empty"><b>&#128218;</b>'+g.name+'内容暂未上线<br>下面 '+res.length+' 个学科的位置已预留，后续按学科逐步添加</div>';
@@ -4456,7 +4541,7 @@ var UNIT_MAP_G9_NEW = {"chinese|up|第一单元 现代诗歌":"第一单元 活�
     return out;
   };
   if(typeof CHANGELOG_TEXT!=='undefined'){
-    CHANGELOG_TEXT = 'v8.35 更新（商水县教材版）：年级选择会记住，选了几年级下次打开还是几年级（每个学生档案分别记）；第一次打开默认七年级。\n' + 'v8.34 更新（商水县教材版）：学习记录与原版初中平台隔离，同设备打开两版不再串记录；题目与内容不变。\n' + 'v8.33 更新（商水县教材版）：50个无练习单元全补练习，每单元8题共400道（选择题带解析，公式单元含计算题），单元小测可正常抽题；现有题目与学习记录不变。\n\n' + 'v8.32 更新（商水县教材版）：UI 对齐 v8.30（Liquid Glass、主题全局配色14套、14条优化，iOS9.3降级不透明）；\n- 九年级七科课程按河南省周口市商水县现行教材重排：语文、道德与法治、历史用统编人教版2024版；数学改华东师大版2024版（二次根式→一元二次方程→图形的相似→解直角三角形→随机事件及其概率；二次函数→圆→基于数据解决问题）；英语按仁爱版2024版 Unit 1—9 话题单元重编；物理按人教版九年级全一册第13—22章重编；化学改人教版2024版（走进化学世界→空气和氧气→物质构成的奥秘→自然界的水→化学反应的定量关系→碳和碳的氧化物→能源的合理利用与开发；金属和金属材料→溶液→常见的酸、碱、盐→化学与社会）。\n- 八年级数学补齐华东师大版第19章数据的分析；九年级题库1669道按知识点对齐到新单元。\n- 七、八年级内容结构不变。\n\n' + CHANGELOG_TEXT;
+    CHANGELOG_TEXT = 'v8.36 更新：\n- 全面对齐：选项字母圆标、题号、标记疑难、单元标题与练题/计数徽章、勾选圆与收藏星、列表箭头、按钮标签、导航图标等，字和标统一垂直居中对齐。\n\n' + 'v8.35 更新（商水县教材版）：年级选择会记住，选了几年级下次打开还是几年级（每个学生档案分别记）；第一次打开默认七年级。\n' + 'v8.34 更新（商水县教材版）：学习记录与原版初中平台隔离，同设备打开两版不再串记录；题目与内容不变。\n' + 'v8.33 更新（商水县教材版）：50个无练习单元全补练习，每单元8题共400道（选择题带解析，公式单元含计算题），单元小测可正常抽题；现有题目与学习记录不变。\n\n' + 'v8.32 更新（商水县教材版）：UI 对齐 v8.30（Liquid Glass、主题全局配色14套、14条优化，iOS9.3降级不透明）；\n- 九年级七科课程按河南省周口市商水县现行教材重排：语文、道德与法治、历史用统编人教版2024版；数学改华东师大版2024版（二次根式→一元二次方程→图形的相似→解直角三角形→随机事件及其概率；二次函数→圆→基于数据解决问题）；英语按仁爱版2024版 Unit 1—9 话题单元重编；物理按人教版九年级全一册第13—22章重编；化学改人教版2024版（走进化学世界→空气和氧气→物质构成的奥秘→自然界的水→化学反应的定量关系→碳和碳的氧化物→能源的合理利用与开发；金属和金属材料→溶液→常见的酸、碱、盐→化学与社会）。\n- 八年级数学补齐华东师大版第19章数据的分析；九年级题库1669道按知识点对齐到新单元。\n- 七、八年级内容结构不变。\n\n' + CHANGELOG_TEXT;
   }
 })();
 
