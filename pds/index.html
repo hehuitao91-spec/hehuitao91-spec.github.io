@@ -196,8 +196,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="数学pds">
 <meta name="format-detection" content="telephone=no">
-<meta name="description" content="数学公式学习平台 2.20.9-ios9：分步解析、公式闪卡、互动测验、错题复习、家长学习报告，支持离线使用。">
-<title>数学公式学习平台 2.20.9-ios9 · 小学到高中</title>
+<meta name="description" content="数学公式学习平台 2.20.10-ios9：分步解析、公式闪卡、互动测验、错题复习、家长学习报告，支持离线使用。">
+<title>数学公式学习平台 2.20.10-ios9 · 小学到高中</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -1009,6 +1009,95 @@ input[type=search]:focus,.fillin:focus{box-shadow:0 0 0 3px var(--pri-soft)}
   box-shadow:0 1px 2px rgba(0,0,0,.16),0 6px 18px rgba(0,0,0,.22)}
 :root:not([data-theme="light"]) .tab.on,:root:not([data-theme="light"]) .gs.on{background:var(--pri);background-image:none;color:#0b1220}
 :root:not([data-theme="light"]) .bnav{box-shadow:0 6px 20px rgba(0,0,0,.32)}}
+/* ===== 对比度修复层：每日卡改浅底后遗留的白字 + 全平台白字/浅底排查 ===== */
+/* 每日一题：选项/解析改墨色，底色与每日卡内其他按钮一致 */
+.dqb{border-top-color:rgba(var(--pri-rgb),.14)}
+.dqb .opt{background:rgba(255,255,255,.72);border-color:rgba(var(--pri-rgb),.16);color:var(--ink)}
+.dqb .exl{color:var(--mut);border-top-color:rgba(var(--pri-rgb),.16)}
+.dqb .explain-detail b{color:var(--pri-deep)}
+:root[data-theme="dark"] .dqb{border-top-color:rgba(255,255,255,.10)}
+:root[data-theme="dark"] .dqb .opt{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12);color:var(--ink)}
+:root[data-theme="dark"] .dqb .exl{border-top-color:rgba(255,255,255,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dqb{border-top-color:rgba(255,255,255,.10)}
+:root:not([data-theme="light"]) .dqb .opt{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12);color:var(--ink)}
+:root:not([data-theme="light"]) .dqb .exl{border-top-color:rgba(255,255,255,.12)}}
+/* 绿/红字对比：浅色加深绿，夜间提亮绿红（作文字用）；实心按钮底色固定深色配白字 */
+:root{--ok:#15803d}
+:root[data-theme="dark"]{--ok:#4ade80;--bad:#f87171}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ok:#4ade80;--bad:#f87171}}
+.main.done{background:#15803d}
+.main.dgr{background:#dc2626}
+/* 报告弱项百分比徽标：红底配白字（原为绿字压红底） */
+.item em[style*="background:var(--bad)"]{background:#dc2626!important;color:#fff;padding:3px 8px}
+/* 夜间打卡按钮：主题色变浅，文字改深色（与主按钮/选中态一致） */
+:root[data-theme="dark"] .daily #ck{color:#0b1220}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .daily #ck{color:#0b1220}}
+/* 底栏当前项：主题色压浅底对比不足的配色改深一档 */
+.bnav button[aria-current=page]{color:var(--pri-deep)}
+/* 透明度压低的次要文字恢复可读对比 */
+.ghead span{opacity:1}
+.thead{color:var(--pri-deep);opacity:1}
+.tab small{opacity:1}
+input[type=search]::placeholder,.fillin::placeholder{opacity:1}
+/* 未解锁徽章：保留灰显区分但字能看清 */
+.bg{opacity:.7}
+/* 对比度修复层补充：夜间实心绿/红按钮白字、红字加深、每日解析墨色 */
+:root{--bad:#b91c1c}
+.dqb .exl{color:var(--ink)}
+:root[data-theme="dark"] .main.done,:root[data-theme="dark"] .main.dgr{color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .main.done,:root:not([data-theme="light"]) .main.dgr{color:#fff}}
+/* ===== 恢复色面层：顶栏与每日卡恢复主题色面（哑光纯色），卡内配色适配色面 ===== */
+header,.daily{background:var(--pri);background-image:none;color:#fff;
+  border-color:transparent;box-shadow:0 6px 20px rgba(var(--pri-rgb),.22)}
+header{border-bottom:0}
+:root[data-theme="dark"] header,:root[data-theme="dark"] .daily{background:var(--hd1);background-image:none;color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) header,:root:not([data-theme="light"]) .daily{background:var(--hd1);background-image:none;color:#fff}}
+header .ic,.daily .ic,.stu-chip{background:rgba(0,0,0,.16);color:#fff;border-color:rgba(255,255,255,.28);box-shadow:none}
+header .ic:active,.daily .ic:active{background:rgba(0,0,0,.28)}
+.bar{background:rgba(255,255,255,.28);box-shadow:none}
+.bar i{background:var(--gold);box-shadow:none}
+.sub{opacity:.95}
+.daily #ck{background:#fff;color:var(--ck);box-shadow:0 2px 8px rgba(0,0,0,.16)}
+.daily #ck.done{background:rgba(0,0,0,.20);color:#fff;box-shadow:none}
+.daily .hgp button{background:rgba(0,0,0,.16);border-color:rgba(255,255,255,.32);color:#fff;box-shadow:none}
+.daily .hgp button.on{background:#fff;color:var(--ck);border-color:#fff}
+.dqd summary em{background:rgba(0,0,0,.20);color:#fff;box-shadow:none}
+.dqb{border-top-color:rgba(255,255,255,.32)}
+.dqb .opt{background:rgba(0,0,0,.16);border-color:rgba(255,255,255,.32);color:#fff;box-shadow:none}
+.dqb .exl{color:#fff;border-top-color:rgba(255,255,255,.32)}
+.dqb .explain-detail b{color:#fff}
+.daily .fillin{background:#fff;color:#16233a;border-color:transparent}
+.daily .fillin::placeholder{color:#5b6474}
+.daily .main{background:#fff;color:var(--ck);box-shadow:0 2px 8px rgba(0,0,0,.16)}
+/* 恢复色面层夜间补齐（同特异度靠后覆盖）+ 徽章/大数字/绿字微调 */
+:root{--ok:#166534}
+.hero-stat b{color:var(--pri-deep)}
+.bg{opacity:.9;filter:grayscale(.7)}
+.bg.on{opacity:1;filter:none}
+.bg small{color:var(--ink);opacity:.75}
+:root[data-theme="dark"] header .ic,:root[data-theme="dark"] .daily .ic,
+:root[data-theme="dark"] .stu-chip,:root[data-theme="dark"] .daily #ck.done,
+:root[data-theme="dark"] .daily .hgp button{background:rgba(0,0,0,.22);color:#fff;border-color:rgba(255,255,255,.28)}
+:root[data-theme="dark"] .daily #ck{background:#fff;color:var(--ck)}
+:root[data-theme="dark"] .daily .hgp button.on{background:#fff;color:var(--ck);border-color:#fff}
+:root[data-theme="dark"] .dqd summary em{background:rgba(0,0,0,.26);color:#fff}
+:root[data-theme="dark"] .dqb{border-top-color:rgba(255,255,255,.28)}
+:root[data-theme="dark"] .dqb .opt{background:rgba(0,0,0,.22);border-color:rgba(255,255,255,.28);color:#fff}
+:root[data-theme="dark"] .dqb .exl{color:#fff;border-top-color:rgba(255,255,255,.28)}
+:root[data-theme="dark"] .daily .fillin{background:#fff;color:#16233a}
+:root[data-theme="dark"] .daily .main{background:#fff;color:var(--ck)}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) header .ic,:root:not([data-theme="light"]) .daily .ic,
+:root:not([data-theme="light"]) .stu-chip,:root:not([data-theme="light"]) .daily #ck.done,
+:root:not([data-theme="light"]) .daily .hgp button{background:rgba(0,0,0,.22);color:#fff;border-color:rgba(255,255,255,.28)}
+:root:not([data-theme="light"]) .daily #ck{background:#fff;color:var(--ck)}
+:root:not([data-theme="light"]) .daily .hgp button.on{background:#fff;color:var(--ck);border-color:#fff}
+:root:not([data-theme="light"]) .dqd summary em{background:rgba(0,0,0,.26);color:#fff}
+:root:not([data-theme="light"]) .dqb{border-top-color:rgba(255,255,255,.28)}
+:root:not([data-theme="light"]) .dqb .opt{background:rgba(0,0,0,.22);border-color:rgba(255,255,255,.28);color:#fff}
+:root:not([data-theme="light"]) .dqb .exl{color:#fff;border-top-color:rgba(255,255,255,.28)}
+:root:not([data-theme="light"]) .daily .fillin{background:#fff;color:#16233a}
+:root:not([data-theme="light"]) .daily .main{background:#fff;color:var(--ck)}}
 </style>
 </head>
 <body>
@@ -1035,7 +1124,7 @@ input[type=search]:focus,.fillin:focus{box-shadow:0 0 0 3px var(--pri-soft)}
     <div id="ls"></div>
     <div class="off-foot">
       <button id="ins" style="display:none">安装到桌面</button>
-      <div class="offline-tip">离线可用 · 进度存本机 · v2.20.9-ios9</div>
+      <div class="offline-tip">离线可用 · 进度存本机 · v2.20.10-ios9</div>
     </div>
   </section>
   <section class="detail" id="dt"></section>
