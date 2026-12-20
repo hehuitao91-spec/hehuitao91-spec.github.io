@@ -190,6 +190,220 @@ body.kb button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
  .settings .set-q{grid-column:1/-1;order:4}
  .settings .set:nth-child(4){order:3}
 }
+
+
+/* ===== 视觉美化升级 v8：清爽游戏化、层次感与触控反馈 ===== */
+:root{
+ --sky:#d9f0ff;--paper:#ffffff;--ink:#17324d;--blue:#2789ed;
+ --line:#c5e4fa;--green:#36b96b;--orange:#ff9638;
+}
+body{
+ background:
+  radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.9),transparent 34%),
+  radial-gradient(ellipse at 90% 85%,rgba(91,181,255,.42),transparent 38%),
+  linear-gradient(145deg,#9bd8ff,#c9eaff 48%,#8fc9f2);
+}
+#app{
+ background:
+  radial-gradient(circle at 90% 4%,rgba(255,255,255,.65) 0 3px,transparent 4px) 0 0/30px 30px,
+  linear-gradient(180deg,#e9f7ff 0%,#d8f0ff 100%);
+ box-shadow:0 18px 60px rgba(20,75,120,.25);
+}
+.hero .sign{
+ background:linear-gradient(180deg,#63c4ff 0%,#2385e8 58%,#1765c1 100%);
+ border:4px solid #fff;
+ outline:3px solid #277cc7;
+ border-radius:22px;
+ box-shadow:0 7px 0 #14579f,0 12px 22px rgba(22,100,170,.2),inset 0 2px 0 rgba(255,255,255,.55);
+ text-shadow:0 3px 0 rgba(13,64,120,.28);
+}
+.hero p{color:#326b98;text-shadow:0 1px #fff}
+#heroCv{
+ border:3px solid rgba(255,255,255,.95);
+ background:linear-gradient(180deg,#b8e6ff,#e9f8ff);
+ box-shadow:0 5px 0 rgba(52,133,190,.16),0 10px 24px rgba(50,120,170,.12);
+}
+.homebody{gap:13px}
+.stats{gap:10px}
+.stat{
+ border:1px solid rgba(117,184,226,.45);
+ background:linear-gradient(180deg,#fff,#f3faff);
+ border-radius:18px;
+ box-shadow:0 4px 0 rgba(73,147,198,.13),0 8px 18px rgba(48,119,169,.07);
+ padding:10px 8px;
+}
+.stat b{color:#1d5c91}
+.stat span{color:#6285a1;font-weight:700}
+.big{
+ border-radius:19px;
+ box-shadow:0 6px 0 rgba(24,77,119,.22),0 10px 18px rgba(38,103,151,.12),inset 0 1px 0 rgba(255,255,255,.35);
+ transition:transform .15s ease,filter .15s ease,box-shadow .15s ease;
+}
+.big:active{filter:brightness(.97)}
+.b-orange{background:linear-gradient(180deg,#ffc15d 0%,#ff9638 55%,#ed711d 100%)}
+.b-green{background:linear-gradient(180deg,#70df88 0%,#39bb68 58%,#24934f 100%)}
+.b-blue{background:linear-gradient(180deg,#75caff 0%,#3699ef 58%,#2173ce 100%)}
+.chip{
+ border:1.5px solid #b8d9ef;
+ background:linear-gradient(180deg,#fff,#f4faff);
+ color:#315b7b;
+ box-shadow:0 2px 0 rgba(71,139,183,.1);
+ transition:transform .12s ease,background .12s ease,border-color .12s ease;
+}
+.chip:active{transform:translateY(2px)}
+.chip.sel{
+ color:#704400;
+ background:linear-gradient(180deg,#fff1a7,#ffd34d);
+ border-color:#e9ad22;
+ box-shadow:0 3px 0 #d69a16,inset 0 1px 0 rgba(255,255,255,.65);
+}
+.lbl{color:#4c7898;letter-spacing:1.2px}
+.top{
+ background:linear-gradient(180deg,#fff,#f1f9ff);
+ border-bottom:1px solid #c4e2f6;
+ box-shadow:0 3px 12px rgba(48,112,157,.08);
+}
+.top h2{color:#20577f}
+.ib{
+ background:linear-gradient(180deg,#fff,#edf7ff);
+ border:1.5px solid #b9d9ef;
+ color:#28618d;
+ box-shadow:0 2px 0 rgba(62,129,175,.12);
+}
+.lv{
+ border:1px solid #c5e2f4;
+ border-radius:18px;
+ background:linear-gradient(110deg,#fff,#f3faff);
+ box-shadow:0 4px 0 rgba(63,139,190,.12),0 8px 18px rgba(50,120,170,.06);
+ transition:transform .14s ease,box-shadow .14s ease;
+}
+.lv:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(63,139,190,.12)}
+.lv .n{
+ background:linear-gradient(145deg,#67c3ff,#2584e2);
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 2px 4px rgba(25,96,157,.18);
+}
+#hud{
+ background:linear-gradient(180deg,#fff,#f2f9ff);
+ box-shadow:0 3px 12px rgba(30,90,140,.08);
+}
+#prog{background:#dcecf7;border:1px solid #c5ddeb}
+#progBar{background:linear-gradient(90deg,#35c879,#8cdd62);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+#prompt{
+ background:linear-gradient(180deg,#fff,#f4faff);
+ border-bottom:2px solid #c2e0f4;
+}
+#pw{color:#174d7b;text-shadow:0 2px 0 #e3f4ff}
+#pph{color:#6386a0}
+#prompt button{
+ background:linear-gradient(180deg,#ffc15d,#ff8e2f);
+ box-shadow:0 4px 0 #d66b1b,0 5px 12px rgba(212,111,30,.18);
+}
+#stage{
+ background:linear-gradient(180deg,#bdeaff 0%,#e9f8ff 65%,#c2e7fa 100%);
+}
+#dashBtn{
+ background:linear-gradient(180deg,#ffbf58,#ff8730 60%,#e96b1d);
+ box-shadow:0 5px 0 rgba(142,70,18,.45),0 8px 16px rgba(139,76,29,.18),inset 0 1px 0 rgba(255,255,255,.4);
+}
+.gc{
+ border:2.5px solid #68a9d7;
+ background:linear-gradient(180deg,#fff,#f0f8ff);
+ box-shadow:0 5px 0 #5796c4,0 8px 15px rgba(39,102,151,.12);
+ color:#214d70;
+}
+.gc.sel{background:linear-gradient(180deg,#fff5d4,#ffe29a)}
+.gc.good{background:linear-gradient(180deg,#e2ffea,#b9efc8)}
+.gc.bad{background:linear-gradient(180deg,#ffe9e4,#ffc8bd)}
+.ov{backdrop-filter:blur(5px);background:rgba(13,43,69,.58)}
+.panel{
+ border:2px solid #b7dcf4;
+ background:linear-gradient(155deg,#fff 0%,#f5fbff 100%);
+ box-shadow:0 18px 50px rgba(4,37,65,.28),inset 0 1px 0 #fff;
+}
+.panel h2{color:#20577f}
+.cardbig .zh{color:#27618d}
+.shopitem{
+ border:1.5px solid #c8e2f3;
+ background:linear-gradient(110deg,#fff,#f1f8ff);
+}
+.shopitem.own{background:linear-gradient(110deg,#effff2,#dff8e5)}
+.shopitem.use{background:linear-gradient(110deg,#fff9df,#ffefb6)}
+.tile{
+ background:linear-gradient(180deg,#a8dcff,#5aa9ed);
+ border-color:#327fc0;
+ box-shadow:0 5px 0 #205b94,0 7px 12px rgba(24,82,132,.13),inset 0 1px 0 rgba(255,255,255,.5);
+}
+.slot{border-color:#9ac4e0;background:linear-gradient(180deg,#fff,#f1f8fd)}
+.slot.f{background:linear-gradient(180deg,#effff2,#d8f6df)}
+#toast{box-shadow:0 6px 18px rgba(0,0,0,.2);backdrop-filter:blur(6px)}
+button:focus-visible{outline:3px solid #ffbd3d!important;outline-offset:3px}
+@media (max-width:420px){
+ .stats{gap:6px}
+ .stat{border-radius:14px}
+ .homebody{gap:10px}
+}
+@media (prefers-reduced-motion:reduce){
+ .big,.chip,.lv{transition:none}
+}
+
+
+/* ===== 跑酷地图与庆祝特效升级 ===== */
+#lvList{position:relative;isolation:isolate;padding:12px 12px 26px}
+#lvList:before{
+ content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;
+ width:7px;transform:translateX(-50%);border-radius:9px;
+ background:repeating-linear-gradient(to bottom,#8ec9ef 0 13px,#dff3ff 13px 24px);
+ box-shadow:0 0 0 3px rgba(255,255,255,.65);
+}
+#lvList .lv{
+ position:relative;width:calc(50% - 22px);min-height:68px;margin:8px 0;
+ display:flex;align-items:center;gap:8px;padding:10px;
+ animation:mapEnter .38s both;
+}
+#lvList .lv:nth-child(odd){margin-right:auto}
+#lvList .lv:nth-child(even){margin-left:auto}
+#lvList .lv:after{
+ content:"";position:absolute;top:50%;width:22px;height:4px;
+ background:#8ec9ef;border-radius:5px;
+}
+#lvList .lv:nth-child(odd):after{right:-23px}
+#lvList .lv:nth-child(even):after{left:-23px}
+#lvList .lv .n{flex:0 0 38px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:3px solid #fff;font-size:17px}
+#lvList .lv .t{min-width:0;flex:1;text-align:left;font-size:14px}
+#lvList .lv .t small{font-size:11px}
+#lvList .lv:nth-child(even) .t{order:0}
+#lvList .lv.lock{opacity:.66;filter:saturate(.65)}
+#lvList .lv:not(.lock):active{transform:scale(.97)}
+#lvList .lv:nth-child(1){animation-delay:.02s}
+#lvList .lv:nth-child(2){animation-delay:.05s}
+#lvList .lv:nth-child(3){animation-delay:.08s}
+#lvList .lv:nth-child(4){animation-delay:.11s}
+#lvList .lv:nth-child(5){animation-delay:.14s}
+@keyframes mapEnter{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+#lvList .lv .n{position:relative}
+#lvList .lv:not(.lock) .n:before{content:"";position:absolute;inset:-5px;border:2px solid rgba(65,160,225,.35);border-radius:50%;animation:nodePulse 2.2s infinite}
+@keyframes nodePulse{0%,100%{transform:scale(.92);opacity:.4}50%{transform:scale(1.15);opacity:1}}
+#heroCv{animation:heroFloat 3s ease-in-out infinite}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+#dashBtn{animation:dashGlow 2s ease-in-out infinite}
+@keyframes dashGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(255,174,65,0))}50%{filter:drop-shadow(0 0 8px rgba(255,174,65,.7))}}
+#coinBox.coin-pop,#stCoin.coin-pop{animation:coinPop .38s cubic-bezier(.2,1.7,.4,1)}
+@keyframes coinPop{50%{transform:scale(1.22) rotate(-5deg);color:#e68b00}}
+.float{animation:rise 1s ease-out forwards;filter:drop-shadow(0 2px 2px rgba(255,255,255,.7))}
+#ovRes .panel{overflow:hidden}
+#ovRes .panel:before{content:"✨  🎊  ✨";display:block;font-size:23px;letter-spacing:8px;margin:-5px 0 4px;animation:celebrate 1.5s ease-in-out infinite}
+@keyframes celebrate{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+#rStars span.in{filter:drop-shadow(0 3px 5px rgba(255,180,30,.4))}
+@media(max-width:380px){
+ #lvList{padding-left:8px;padding-right:8px}
+ #lvList .lv{width:calc(50% - 17px);padding:8px;gap:5px}
+ #lvList .lv .n{width:32px;height:32px;flex-basis:32px;font-size:14px}
+ #lvList .lv .t{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ #heroCv,#dashBtn,#lvList .lv .n:before,#ovRes .panel:before{animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -224,7 +438,30 @@ body.kb button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
  <div class="ov" id="ovSkin"><div class="panel"><h2>👟 换角色</h2><p id="skCoin" style="margin:0 0 6px;font-weight:800"></p><div id="skList"></div><button class="chip" id="flipBtn" style="width:100%;margin-top:4px">↔️ 动物方向反了？点这里翻转</button><div class="row" style="margin-top:10px"><button class="big b-green" id="skDone" style="justify-content:center">完成</button></div></div></div>
  <div id="toast" role="status"></div>
 </div>
-<script src="words.js"></script>
+<script src="words.js">
+/* ===== 反馈细节：金币跳动与轻触音 ===== */
+(function polishFeedback(){
+ let lastCoinText="";
+ const coinNodes=[$("coinBox"),$("stCoin")];
+ const obs=new MutationObserver(()=>{
+   coinNodes.forEach(n=>{
+     if(!n)return;
+     const now=n.textContent||"";
+     if(lastCoinText && now!==lastCoinText){
+       n.classList.remove("coin-pop");void n.offsetWidth;n.classList.add("coin-pop");
+     }
+     if(now)lastCoinText=now;
+   });
+ });
+ coinNodes.forEach(n=>{if(n)obs.observe(n,{childList:true,subtree:true,characterData:true});});
+ document.addEventListener("click",ev=>{
+   const b=ev.target.closest("button");
+   if(!b||b.disabled||b.id==="muteBtn"||b.id==="sayBtn"||b.id==="cSay"||b.id==="spSay")return;
+   if(typeof sfx!=="undefined"&&sfx.tap)sfx.tap();
+ },{passive:true});
+})();
+
+</script>
 <script>
 "use strict";
 /* ============ 存档 ============ */
