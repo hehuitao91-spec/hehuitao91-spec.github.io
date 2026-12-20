@@ -1,5 +1,5 @@
 /* 数学公式学习平台 · Service Worker：缓存优先 + 后台更新 */
-const V = "mp-v2.20.16-ios9";
+const V = "mp-v2.20.17-ios9";
 const CORE = ['./', 'index.html', 'emoji-img.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
