@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>数学游戏厅</title>
+<meta name="description" content="小学数学口算闯关、数学塔防和生活数学小店">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="数学游戏厅">
+<meta name="theme-color" content="#0e7c86">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--teal:#0e7c86;--teal-d:#0a5c64;--ink:#173a3f;--mut:#5b7a7e;--bg:#eef7f5;--card:#fff;--amber:#f5a623;--amber-d:#d98a06;--coral:#ef6461;--green:#3fae6a;--blue:#3d7bd9;--line:#d7e8e4;--rad:18px}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:linear-gradient(180deg,#123a6d 0,#17617f 30%,#0e7c86 55%,#57b8a2 100%);background-repeat:no-repeat;color:var(--ink);font-size:16px;line-height:1.5;min-height:100vh;min-height:100dvh}
+#app{max-width:1080px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.logo{font-size:27px;font-weight:900;letter-spacing:2px;color:#fff;text-shadow:0 2px 0 rgba(10,50,80,.55),0 4px 14px rgba(0,0,0,.25)}
+.logo .ver{font-size:13px;font-weight:600;color:#fff;background:var(--teal);border-radius:999px;padding:2px 9px;vertical-align:4px;margin-left:6px;letter-spacing:0}
+.stats{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.stat{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:5px 13px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:6px;min-height:36px}
+.coin-ic{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ffe29a,#f5a623 70%);border:2px solid var(--amber-d);display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:#8a5a00;font-weight:800}
+.star-ic{color:var(--amber);font-size:17px}
+.hero{background:linear-gradient(180deg,#bfe8ef,#e8f7ee);border:1.5px solid var(--line);border-radius:22px;overflow:hidden;margin-bottom:14px}
+.hero svg{display:block;width:100%;height:auto}
+.panel{background:repeating-linear-gradient(0deg,#fff8ea 0 26px,#fff3da 26px 27px);border:3px solid #c99a5b;border-radius:var(--rad);padding:16px;margin-bottom:14px;box-shadow:0 5px 0 rgba(122,74,33,.35),0 12px 26px rgba(8,40,60,.22)}
+.panel h2{margin:0 0 10px;font-size:18px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:48px;padding:8px 16px;border-radius:14px;border:2px solid var(--line);background:#f4faf8;font-size:16px;font-weight:700;color:var(--mut)}
+.seg button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.seg .gbtn{min-width:58px}
+.modes{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:14px}
+@media(min-width:700px){.modes{grid-template-columns:repeat(3,1fr)}}
+.mode-card{text-align:left;background:repeating-linear-gradient(0deg,#fffdf6 0 26px,#fdf3dc 26px 27px);border:3px solid #c99a5b;border-top:10px solid var(--green);border-radius:20px;padding:14px 16px 16px;min-height:44px;width:100%;box-shadow:0 6px 0 rgba(122,74,33,.35),0 14px 28px rgba(8,40,60,.25)}
+.mode-card:nth-child(2){border-top-color:var(--coral)}
+.mode-card:nth-child(3){border-top-color:var(--amber)}
+.mode-card svg{width:100%;height:104px;display:block;margin-bottom:8px}
+.mode-card h3{margin:0 0 4px;font-size:20px}
+.mode-card p{margin:0;color:var(--mut);font-size:14px}
+.mode-card .go{margin-top:10px;display:inline-block;background:var(--amber);color:#5c3d00;font-weight:800;border-radius:999px;padding:7px 18px;font-size:15px}
+.rowbtns{display:flex;gap:10px;flex-wrap:wrap}
+.bigbtn{min-height:52px;padding:10px 22px;border-radius:14px;font-size:17px;font-weight:800;background:linear-gradient(180deg,#12909c,#0a5c64);color:#fff;box-shadow:0 4px 0 #073f45;transition:transform .08s,box-shadow .08s}
+.bigbtn.amber{background:var(--amber);color:#5c3d00}
+.bigbtn.ghost{background:#fff;color:var(--teal-d);border:2px solid var(--teal)}
+.bigbtn.coral{background:var(--coral);color:#fff}
+.note{color:var(--mut);font-size:13.5px;margin-top:10px}
+.backbtn{min-height:48px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:16px}
+.screen-head{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.screen-head h2{margin:0;font-size:22px}
+.mapwrap{background:linear-gradient(180deg,#cdeef2,#eaf7e9 60%,#fdf3d8);border:1.5px solid var(--line);border-radius:22px;padding:14px 8px;position:relative;overflow:hidden}
+.map-svg{width:100%;height:auto;display:block}
+.node{cursor:pointer}
+.node circle{stroke:#fff;stroke-width:3}
+.node text{font-weight:800;fill:#fff;text-anchor:middle;pointer-events:none}
+.node .nm{fill:var(--ink);font-size:16.5px;font-weight:700}
+.node .st{fill:var(--amber-d);font-size:13px}
+.qcard{background:repeating-linear-gradient(0deg,#fffdf6 0 30px,#fdf3dc 30px 31px);border:3px solid #c99a5b;border-radius:20px;padding:18px;box-shadow:0 6px 0 rgba(122,74,33,.35),0 14px 28px rgba(8,40,60,.25)}
+.qmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:var(--mut);font-size:14px;font-weight:700;margin-bottom:8px}
+.qmeta .tag{background:#e3f2f0;color:var(--teal-d);border-radius:999px;padding:2px 11px}
+.qmeta .tag.revenge{background:#fde3e2;color:#b23a37}
+.qmeta .combo{color:var(--amber-d)}
+.progress{height:12px;background:#e3efec;border-radius:999px;overflow:hidden;margin:8px 0 14px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--green));border-radius:999px;transition:width .35s}
+.qtext{font-size:30px;font-weight:800;text-align:center;padding:14px 6px;word-break:break-word}
+.qtext.small{font-size:22px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.opt{min-height:60px;font-size:22px;font-weight:800;background:linear-gradient(180deg,#ffffff,#eef7f2);border:2.5px solid #b9d8d2;border-radius:16px;padding:10px;color:var(--ink);box-shadow:0 4px 0 #b9d8d2;transition:transform .08s,box-shadow .08s}
+.opt.right{background:#dff3e4;border-color:var(--green);color:#1e6b3c}
+.opt.wrong{background:#fde3e2;border-color:var(--coral);color:#b23a37}
+.opt:disabled{opacity:.55}
+.opt.right:disabled,.opt.wrong:disabled{opacity:1}
+.feedback{margin-top:14px;border-radius:14px;padding:13px 15px;font-size:16px;display:none}
+.feedback.show{display:block}
+.feedback.good{background:#dff3e4;color:#1e6b3c}
+.feedback.bad{background:#fff3d6;color:#7a5200}
+.feedback b{display:block;margin-bottom:2px}
+.nextrow{margin-top:14px;display:flex;justify-content:flex-end}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.pop{animation:pop .35s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.shake{animation:shake .3s ease}
+.td-layout{display:flex;flex-direction:column;gap:12px}
+.td-stage{background:#123a6d;border:1.5px solid var(--line);border-radius:20px;overflow:hidden;align-self:flex-start}
+#tdCanvas{display:block;width:100%;height:auto;touch-action:none}
+.td-side{display:flex;flex-direction:column;gap:10px}
+.td-hud{display:flex;gap:8px;flex-wrap:wrap}
+.td-q{font-size:27px;font-weight:800;text-align:center;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 8px;min-height:62px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.td-q .ansbox{border-bottom:3.5px solid var(--amber);min-width:76px;display:inline-block;color:var(--teal-d)}
+.keypad{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.keypad button{min-height:56px;font-size:21px;font-weight:800;background:#f4faf8;border:2px solid var(--line);border-radius:14px;color:var(--ink)}
+.keypad button.act{background:var(--teal);color:#fff;border-color:var(--teal)}
+.keypad button.del{background:#fde3e2;color:#b23a37}
+@media(min-width:900px) and (orientation:landscape){.td-layout{flex-direction:row}.td-stage{flex:1.9}.td-side{flex:1}}
+@media(orientation:landscape) and (max-height:500px){
+ .td-layout{flex-direction:row}.td-stage{flex:1.75}.td-side{flex:1}
+ .td-q{font-size:21px;min-height:50px;padding:6px}
+ .keypad button{min-height:46px;font-size:18px}
+ .opts .opt{min-height:50px;font-size:19px}
+ .qtext{font-size:24px;padding:8px 4px}
+ .logo{font-size:21px}
+ .hero{display:none}
+}
+.scene{max-width:460px;margin:0 auto}
+.scene svg{width:100%;height:auto;display:block}
+.coinrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.moneybtn{min-height:58px;min-width:76px;border-radius:14px;border:2.5px solid var(--amber-d);background:linear-gradient(180deg,#ffe9b0,#ffd166);font-weight:800;font-size:18px;color:#7a5200;padding:6px 12px}
+.moneybtn.note-b{border-color:var(--green);background:linear-gradient(180deg,#cdeeda,#9fd8b4);color:#1e6b3c}
+.tray{text-align:center;font-size:19px;font-weight:800;background:#f4faf8;border:2px dashed var(--line);border-radius:14px;padding:11px;min-height:52px}
+.wrong-item{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-bottom:11px}
+.wrong-item .wq{font-size:19px;font-weight:800}
+.wrong-item .wa{color:var(--mut);font-size:14.5px;margin:4px 0 10px}
+.result{text-align:center;padding:26px 16px}
+.result .bigstars{font-size:52px;color:var(--amber);letter-spacing:8px;line-height:1.2}
+.result .bigstars .off{color:#d9e4e0}
+.result h2{font-size:26px;margin:8px 0}
+.result p{color:var(--mut);margin:4px 0 16px}
+.result .rowbtns{justify-content:center}
+.hidden{display:none!important}
+@media(hover:hover){
+ .mode-card:hover{border-color:var(--teal);transform:translateY(-2px)}
+ .opt:hover:not(:disabled){border-color:var(--teal)}
+ .seg button:hover{border-color:var(--teal)}
+ .keypad button:hover{border-color:var(--teal)}
+ .bigbtn:hover{filter:brightness(1.07)}
+}
+.mode-card{transition:transform .15s,border-color .15s}
+
+button:active{transform:translateY(2px) scale(.98)}
+.opt:active:not(:disabled),.bigbtn:active{box-shadow:0 1px 0 #b9d8d2}
+#app>*{animation:screenIn .32s ease both}
+@keyframes screenIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.floaty{animation:floaty 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.floaty.d1{animation-delay:-1.2s}.floaty.d2{animation-delay:-2.4s}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-11px) rotate(3deg)}}
+.owlbob{animation:owlbob 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 90%}
+@keyframes owlbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.confetti{position:fixed;width:9px;height:13px;border-radius:2px;pointer-events:none;z-index:60;animation:confFall .95s ease-in forwards}
+@keyframes confFall{to{transform:translate(var(--dx),var(--dy)) rotate(560deg);opacity:0}}
+.combo-fire{color:#e86a17;font-weight:900}
+.screen-head h2{color:#fff;text-shadow:0 2px 0 rgba(10,50,80,.5)}
+.note{color:#083f47;background:rgba(255,248,234,.85);border-radius:10px;padding:7px 11px}
+.panel .note,.qcard .note{background:none;padding:0}.panel .note,.qcard .note,.result p{color:var(--mut)}
+.mapwrap{box-shadow:0 6px 0 rgba(122,74,33,.35),0 14px 28px rgba(8,40,60,.25);border:3px solid #c99a5b}
+.td-stage{border:3px solid #c99a5b;box-shadow:0 6px 0 rgba(122,74,33,.35),0 14px 28px rgba(8,40,60,.25)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}
+
+/* ---- v1.1 additions ---- */
+button,.node{touch-action:manipulation}
+button,.opt,.keypad button,.moneybtn{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.node:focus{outline:none}
+.node:focus-visible circle{stroke:#f5a623;stroke-width:6}
+.opt.tried{opacity:1}
+.keypad button.wide{grid-column:span 3}
+.keypad.k3{grid-template-columns:repeat(4,1fr)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#173a3f;color:#fff;padding:11px 20px;border-radius:999px;font-weight:700;font-size:16px;z-index:90;max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:toastIn .22s ease both}
+.toast.out{opacity:0;transition:opacity .35s}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+.modal-back{position:fixed;inset:0;background:rgba(8,40,60,.55);display:flex;align-items:center;justify-content:center;padding:18px;z-index:80}
+.modal{background:#fff8ea;border:3px solid #c99a5b;border-radius:20px;padding:20px;width:100%;max-width:420px;box-shadow:0 10px 0 rgba(122,74,33,.3),0 18px 40px rgba(0,0,0,.35)}
+.modal h3{margin:0 0 8px;font-size:20px}
+.modal p{margin:0 0 14px;font-size:17px}
+.modal textarea{width:100%;min-height:110px;border:2px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:14px;margin-bottom:12px}
+.modal .col{display:flex;flex-direction:column;gap:10px}
+.modal .rowbtns{justify-content:flex-end}
+details.catalog{margin-top:12px;background:rgba(255,248,234,.92);border-radius:12px;padding:8px 14px;color:var(--mut);font-size:14px}
+details.catalog summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:36px;display:flex;align-items:center}
+details.catalog ol{margin:6px 0 4px;padding-left:22px;columns:2;column-gap:20px}
+@media(max-width:560px){details.catalog ol{columns:1}}
+@media(max-width:699px){
+ .td-screen .logo{display:none}
+ .td-screen .topbar{margin-bottom:6px}
+ .td-screen .screen-head{margin-bottom:8px;gap:8px}
+ .td-screen .screen-head h2{font-size:18px}
+ .td-screen .keypad{gap:7px}
+ .td-screen .keypad button{min-height:48px;font-size:20px}
+ .td-screen .td-q{font-size:21px;min-height:52px;padding:6px}
+ .td-screen .td-side{gap:8px}
+ .td-screen .opts .opt{min-height:52px;font-size:20px}
+}
+/* ---- 平板（宽度≥700 且高度≥600，不影响手机横屏）---- */
+@media(min-width:700px) and (min-height:600px){
+ .qcard{max-width:860px;margin-left:auto;margin-right:auto;padding:24px 28px}
+ .qcard .qtext{font-size:40px;padding:22px 8px}
+ .qcard .qtext.small{font-size:27px}
+ .qcard .qmeta{font-size:16px}
+ .qcard .opt{min-height:80px;font-size:30px;border-radius:20px}
+ .qcard .feedback{font-size:19px}
+ .qcard .scene{max-width:580px}
+ .qcard .moneybtn{min-height:68px;min-width:92px;font-size:21px}
+ .qcard .tray{font-size:22px;padding:14px}
+ .qcard .progress{height:14px}
+ .screen-head h2{font-size:26px}
+ .panel.result{max-width:760px;margin-left:auto;margin-right:auto}
+ .wrong-item{max-width:860px;margin-left:auto;margin-right:auto}
+ .wrong-item .wq{font-size:22px}
+ .td-q{font-size:32px;min-height:74px}
+ .keypad button{min-height:64px;font-size:25px}
+ .td-side .opts .opt{min-height:72px;font-size:26px}
+ .mapwrap{max-width:900px;margin-left:auto;margin-right:auto}
+}
+@media(min-width:700px) and (min-height:600px) and (orientation:landscape){
+ .qcard{padding:18px 26px}
+ .qcard .scene{max-width:380px}
+ .qcard .qtext{padding:12px 8px;font-size:36px}
+ .qcard .qtext.small{font-size:25px;padding:8px}
+ .qcard .opt{min-height:68px;font-size:28px}
+ .qcard .progress{margin:6px 0 8px}
+ .qcard .coinrow{margin:8px 0}
+}
+/* ---- 塔防·横屏平板/桌面：画面按高度放到最大，题目+键盘排成画面下方一条横带 ---- */
+@media(min-width:900px) and (min-height:600px) and (orientation:landscape){
+ .td-screen .logo{display:none}
+ .td-screen .topbar{margin-bottom:6px}
+ .td-screen .screen-head{margin-bottom:8px}
+ .td-layout{flex-direction:column;align-items:center;gap:10px}
+ .td-stage{align-self:center;flex:none;width:min(100%,calc((100vh - 345px)*1.7778))}
+ .td-side{display:grid;grid-template-columns:minmax(220px,1fr) 2.2fr;grid-template-rows:auto auto;gap:8px 12px;width:100%;align-items:stretch}
+ .td-side .td-q{grid-column:1;grid-row:1;font-size:30px;min-height:64px}
+ .td-side #tdInput{grid-column:2;grid-row:1 / span 2}
+ .td-side .rowbtns{grid-column:1;grid-row:2;align-self:start;flex-wrap:nowrap;gap:8px}
+ .td-side .rowbtns .bigbtn{min-height:48px;padding:8px 14px;font-size:16px}
+ .td-side #tdMsg{grid-column:1 / -1;grid-row:3;margin:0}
+ .td-side .keypad{grid-template-columns:repeat(7,1fr);gap:7px}
+ .td-side .keypad button{min-height:54px;font-size:22px}
+ .td-side .keypad button.wide{grid-column:span 1}
+ .td-side .opts{grid-template-columns:repeat(4,1fr);margin-top:0}
+ .td-side .opts .opt{min-height:64px;font-size:26px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+"use strict";
+/* ===== 目录：真实提取自现有数学 pds（苏教版，烘焙目录）/ zk（人教版，显示重排表）小学主题 ===== */
+var CATALOG={"pds": {"一年级": ["数一数、比一比与分一分", "认位置", "认识图形（一）：立体图形", "认识10以内的数与加减法", "认识11~20各数", "20以内的加法和减法", "20以内的退位减法", "认识图形（二）", "认识100以内的数（数位与比大小）", "100以内的加法和减法（一）", "认识人民币", "分类与整理", "找规律"], "二年级": ["100以内的加法和减法（三）", "平行四边形的初步认识", "有趣的七巧板（图形的拼组）", "表内乘法（乘法口诀）", "表内除法", "厘米和米（长度单位）", "认识钟表（整时与半时）", "认识时间", "观察物体", "有余数的除法", "时、分、秒", "认识方向", "认识万以内的数", "分米和毫米", "两、三位数的加法和减法", "角的初步认识", "数据的收集和整理（一）", "拓展·数学广角：推理"], "三年级": ["两、三位数乘一位数", "千克和克", "长方形和正方形", "两、三位数除以一位数", "分数的初步认识", "倍的认识", "两位数乘两位数", "千米和吨（含毫米、分米）", "混合运算", "年、月、日", "面积和面积单位", "小数的初步认识", "数据的收集和整理（二）：复式统计表", "解决问题的策略", "拓展·集合与重叠", "拓展·搭配（排列组合）"], "四年级": ["升和毫升", "两、三位数除以两位数", "观察物体", "统计表和条形统计图（二）：平均数", "可能性", "整数四则混合运算", "垂线与平行线", "角的度量", "平移、旋转和轴对称", "认识多位数", "三位数乘两位数", "运算律", "三角形、平行四边形和梯形（一）：三角形", "三角形、平行四边形和梯形（二）：平行四边形与梯形", "确定位置（数对）", "拓展·优化（沏茶与烙饼）", "拓展·行程问题"], "五年级": ["负数的初步认识", "多边形的面积", "小数的意义和性质、小数加法和减法", "小数乘法和除法", "公顷和平方千米", "解决问题的策略：鸡兔同笼", "拓展·植树问题", "简易方程", "折线统计图", "因数和倍数", "分数的意义和性质", "分数加法和减法", "圆", "拓展·找次品"], "六年级": ["长方体和正方体", "分数乘法和除法", "比的意义和性质", "分数四则混合运算", "百分数的意义和互化", "百分数的应用", "扇形统计图（统计与统计图）", "圆柱和圆锥", "面积的变化", "比例（比与比例、正反比例）", "比例的应用（比例尺、按比例分配）", "拓展·确定位置（方向角）", "拓展·数与形", "拓展·数学广角：鸽巢问题"]}, "zk": {"一年级": ["准备课：数一数、比多少", "1~10的认识和加减法", "位置", "认识图形（一）", "11~20各数的认识", "认识钟表", "20以内的进位加法", "认识图形（二）", "认识图形（二）：图形的拼组", "20以内的退位减法", "分类与整理", "100以内数的认识", "认识人民币", "100以内的加法和减法（一）", "找规律"], "二年级": ["长度单位", "100以内的加法和减法（二）", "角的初步认识", "表内乘法", "观察物体（一）", "认识时间", "数据收集整理", "表内除法", "混合运算", "有余数的除法", "万以内数的认识", "克和千克", "数学广角：推理"], "三年级": ["时、分、秒", "万以内的加法和减法", "测量（毫米、分米、千米、吨）", "测量：毫米与分米", "倍的认识", "多位数乘一位数", "长方形和正方形", "分数的初步认识", "数学广角：集合", "位置与方向（一）", "除数是一位数的除法", "复式统计表", "两位数乘两位数", "面积", "年、月、日", "小数的初步认识", "数学广角：搭配", "拓展·解决问题的策略"], "四年级": ["大数的认识", "公顷和平方千米", "角的度量", "三位数乘两位数", "平行与垂直", "拓展·平行四边形的初步认识", "平行四边形和梯形", "除数是两位数的除法", "拓展·升和毫升", "数学广角：优化", "四则运算", "运算定律", "小数的意义、性质和加减法", "三角形", "图形的运动（二）", "平均数与条形统计图", "数学广角：鸡兔同笼", "拓展·行程问题"], "五年级": ["小数乘法和除法", "位置", "可能性", "简易方程", "多边形的面积", "数学广角：植树问题", "观察物体（三）", "因数与倍数", "长方体和正方体", "分数的意义和性质", "分数的加法和减法", "折线统计图", "数学广角：找次品"], "六年级": ["分数乘法和除法", "拓展·分数四则混合运算", "位置与方向（二）", "比", "圆", "百分数（一）", "扇形统计图", "数学广角：数与形", "负数", "百分数（二）", "圆柱与圆锥", "拓展·面积的变化", "比例", "比例的应用", "数学广角：鸽巢问题"]}};
+var GRADES=["一年级","二年级","三年级","四年级","五年级","六年级"];
+var LS_KEY="mathArcade1";
+var S=null;
+var WRONG_MAX=80,APP_VER="1.1";
+function defState(){return{v:2,grade:3,edition:"pds",coins:0,sound:true,progress:{},wrong:[],tdBest:{},shopStars:{},plays:0};}
+function nm(x,min,max,def){x=+x;return isFinite(x)?Math.min(max,Math.max(min,Math.floor(x))):def;}
+function isObj(o){return !!o&&typeof o==="object"&&!Array.isArray(o);}
+function cleanStr(x,n){return typeof x==="string"?x.slice(0,n):"";}
+function safeScene(x){
+ if(typeof x!=="string"||x.length>30000)return "";
+ if(!/^<div class="scene"><svg[\s\S]*<\/svg><\/div>$/.test(x))return "";
+ if(/<script|<iframe|<foreignObject|<image|<a[\s>]|javascript:|\son[a-z]+\s*=/i.test(x))return "";
+ return x;
+}
+function sanitizeState(d){
+ var s=defState(),k,i;if(!isObj(d))return s;
+ s.grade=nm(d.grade,1,6,3);s.edition=d.edition==="zk"?"zk":"pds";s.coins=nm(d.coins,0,1e9,0);s.sound=d.sound!==false;s.plays=nm(d.plays,0,1e9,0);
+ if(isObj(d.progress))for(k in d.progress){
+  if(!/^(pds|zk)-[1-6]$/.test(k)||!isObj(d.progress[k]))continue;
+  var lv=isObj(d.progress[k].levels)?d.progress[k].levels:{},o={};
+  for(i in lv)if(/^([0-9]|1[01])$/.test(i))o[i]=nm(lv[i],0,3,0);
+  s.progress[k]={levels:o};
+ }
+ if(isObj(d.tdBest))for(k in d.tdBest)if(/^[1-6]-(easy|normal|hard|hell)$/.test(k))s.tdBest[k]=nm(d.tdBest[k],0,1e9,0);
+ if(isObj(d.shopStars))for(k in d.shopStars)if(/^[1-6]-(pds|zk)$/.test(k))s.shopStars[k]=nm(d.shopStars[k],0,3,0);
+ if(Array.isArray(d.wrong))d.wrong.forEach(function(w){
+  if(!isObj(w)||typeof w.q!=="string"||typeof w.ans!=="string")return;
+  var e={q:cleanStr(w.q,400),ans:cleanStr(w.ans,60),opts:[],explain:cleanStr(w.explain,600),grade:nm(w.grade,1,6,3),mode:cleanStr(w.mode,8)||"闯关",count:nm(w.count,1,99,1)};
+  if(Array.isArray(w.opts))w.opts.slice(0,8).forEach(function(x){if(typeof x==="string")e.opts.push(x.slice(0,60));});
+  var sc=safeScene(w.scene);if(sc)e.scene=sc;
+  if(isObj(w.coin)&&Array.isArray(w.coin.denoms)){
+   var dn=w.coin.denoms.filter(function(x){return typeof x==="number"&&isFinite(x)&&x>0&&x<=1000;}).slice(0,8);
+   if(dn.length&&typeof w.coin.target==="number"&&isFinite(w.coin.target))e.coin={denoms:dn,target:w.coin.target};
+  }
+  if(e.mode==="小店"&&(!e.scene))return;           /* 旧版本存的小店题没有图，无法重练 */
+  if(!e.coin&&e.opts.indexOf(e.ans)<0)return;
+  S_tmp_push(s,e);
+ });
+ return s;
+}
+function S_tmp_push(s,e){s.wrong.push(e);while(s.wrong.length>WRONG_MAX)s.wrong.shift();}
+function load(){try{var r=localStorage.getItem(LS_KEY);S=r?sanitizeState(JSON.parse(r)):defState();}catch(e){S=defState();}}
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){}}
+load();
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function gcd(a,b){return b?gcd(b,a%b):a;}
+function frac(n,d){var g=gcd(Math.abs(n),Math.abs(d));n/=g;d/=g;return d===1?String(n):n+"/"+d;}
+function fmtNum(x){if(Math.abs(x-Math.round(x))<1e-9)return String(Math.round(x));var s=x.toFixed(4).replace(/0+$/,"").replace(/\.$/,"");return s;}
+/* 通用小组件：点击、提示、弹窗 */
+function onTap(el,fn){el.addEventListener("click",fn);}
+function toast(msg){var t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=msg;document.body.appendChild(t);setTimeout(function(){t.classList.add("out");},2300);setTimeout(function(){t.remove();},2700);}
+function openModal(html,bind){
+ var m=document.createElement("div");m.className="modal-back";
+ m.innerHTML='<div class="modal" role="dialog" aria-modal="true">'+html+'</div>';
+ document.body.appendChild(m);
+ function close(){document.removeEventListener("keydown",onKey);m.remove();}
+ function onKey(e){if(e.key==="Escape")close();}
+ document.addEventListener("keydown",onKey);
+ m.addEventListener("click",function(e){if(e.target===m)close();});
+ if(bind)bind(m,close);
+ var f=m.querySelector("textarea,button");if(f)f.focus();
+ return close;
+}
+function askConfirm(msg,yes,yesLabel){
+ openModal('<p>'+esc(msg)+'</p><div class="rowbtns"><button class="bigbtn ghost" data-no>再想想</button><button class="bigbtn coral" data-yes>'+esc(yesLabel||"确定")+'</button></div>',function(m,close){
+  m.querySelector("[data-no]").onclick=close;
+  m.querySelector("[data-yes]").onclick=function(){close();yes();};
+ });
+}
+/* 音效 */
+var AC=null;
+function beep(f,t0,d,type,g){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();var o=AC.createOscillator(),gn=AC.createGain();o.type=type||"sine";o.frequency.value=f;gn.gain.setValueAtTime(g||.14,AC.currentTime+t0);gn.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t0+d);o.connect(gn);gn.connect(AC.destination);o.start(AC.currentTime+t0);o.stop(AC.currentTime+t0+d+.02);}catch(e){}}
+function sfx(name){if(name==="good"){beep(659,0,.14);beep(880,.09,.2);}else if(name==="bad"){beep(220,0,.2,"triangle",.12);}else if(name==="coin"){beep(988,0,.09,"square",.06);beep(1319,.07,.16,"square",.06);}else if(name==="win"){ [523,659,784,1047].forEach(function(f,i){beep(f,i*.13,.24);});}else if(name==="hit"){beep(1568,0,.07,"square",.05);beep(784,.05,.12);}else if(name==="hurt"){beep(160,0,.3,"sawtooth",.09);}else if(name==="click"){beep(700,0,.05,"sine",.05);}}
+/* ===== 题目生成：{q,ans,opts,explain,hint} ans/opts 均为字符串 ===== */
+function mkOpts(ansStr,numVal,fmt,spread){
+ var set={},opts=[ansStr];set[ansStr]=1;
+ var deltas=shuffle([1,-1,2,-2,3,-3,5,-5,10,-10,4,-4]);
+ for(var i=0;i<deltas.length&&opts.length<4;i++){
+  var v=numVal+deltas[i]*(spread||1);
+  if(v<0)continue;
+  var s=fmt(v);
+  if(!set[s]){set[s]=1;opts.push(s);}
+ }
+ var k=2;
+ while(opts.length<4){var v2=numVal+k*(spread||1)*3;var s2=fmt(v2);if(!set[s2]){set[s2]=1;opts.push(s2);}k++;}
+ return shuffle(opts);
+}
+function qNum(q,val,explain,hint,fmt,spread){
+ fmt=fmt||fmtNum;var a=fmt(val);
+ return{q:q,ans:a,opts:mkOpts(a,val,fmt,spread),explain:explain,hint:hint||"再仔细算一算，想想计算方法。",num:val};
+}
+function qFrac(q,n,d,explain,hint){
+ var a=frac(n,d),set={},opts=[a];set[a]=1;
+ var cands=[[n+1,d],[n-1,d],[n,d+1],[n+2,d],[n,d-1],[n+1,d+1],[n-1,d+1]];
+ cands=shuffle(cands);
+ for(var i=0;i<cands.length&&opts.length<4;i++){var c=cands[i];if(c[0]<=0||c[1]<=1)continue;var s=frac(c[0],c[1]);if(!set[s]){set[s]=1;opts.push(s);}}
+ return{q:q,ans:a,opts:shuffle(opts),explain:explain,hint:hint||"先通分或约分，再计算。",num:n/d};
+}
+var GENS={
+1:[
+ function(){var a=ri(2,9),b=ri(2,9);return qNum(a+" + "+b+" = ?",a+b,"把 "+a+" 和 "+b+" 合起来，一共是 "+(a+b)+"。","可以接着数：从 "+a+" 往后数 "+b+" 个。");},
+ function(){var a=ri(6,18),b=ri(2,Math.min(9,a-1));return qNum(a+" − "+b+" = ?",a-b,a+" 拿走 "+b+"，还剩 "+(a-b)+"。","想想 "+b+" 加几等于 "+a+"。");},
+ function(){var a=ri(6,9),b=ri(11-a,9);return qNum(a+" + "+b+" = ?（凑十法）",a+b,"凑十法："+a+" 先和 "+(10-a)+" 凑成 10，再加剩下的 "+(b-(10-a))+"，得 "+(a+b)+"。","先把 "+a+" 凑成 10。");},
+ function(){var a=ri(11,19),b=ri(2,9);if(a-b<2)b=a-2;return qNum(a+" − "+b+" = ?",a-b,"破十法：先用 10 − "+b+" = "+(10-b)+"，再加 "+(a-10)+"，得 "+(a-b)+"。","把 "+a+" 分成 10 和 "+(a-10)+"。");},
+ function(){var a=ri(3,20),b=Math.random()<.2?a:ri(3,20);var ans=a>b?">":(a<b?"<":"=");return{q:a+" ○ "+b+"，○ 里填什么？",ans:ans,opts:shuffle([">","<","="]),explain:a===b?a+" 和 "+b+" 一样大，所以填 =。":a+(a>b?" 比 ":" 比 ")+b+(a>b?" 大":" 小")+"，所以填 "+ans+"。",hint:"数一数，哪个数更大？",num:null};},
+ function(){var a=ri(11,19);return qNum(a+" 的个位上是几？",a-10,"十位上的 1 表示 1 个十，个位上的数是 "+(a-10)+"。","右边第一位是个位。");}
+],
+2:[
+ function(){var a=ri(23,89),b=ri(12,Math.min(60,99-a));return qNum(a+" + "+b+" = ?",a+b,"个位 "+(a%10)+"+"+(b%10)+"，十位 "+Math.floor(a/10)+"+"+Math.floor(b/10)+"，合起来是 "+(a+b)+"。","相同数位对齐再加。");},
+ function(){var a=ri(35,98),b=ri(11,a-12);return qNum(a+" − "+b+" = ?",a-b,"个位不够减要向十位借 1。"+a+" − "+b+" = "+(a-b)+"。","从个位减起，不够就借位。");},
+ function(){var a=ri(2,9),b=ri(2,9);return qNum(a+" × "+b+" = ?",a*b,"乘法口诀："+a+"×"+b+" = "+(a*b)+"，就是 "+a+" 个 "+b+" 相加。","想乘法口诀表。");},
+ function(){var b=ri(2,9),c=ri(2,9);return qNum((b*c)+" ÷ "+b+" = ?",c,"想口诀："+b+"×"+c+" = "+(b*c)+"，所以 "+(b*c)+"÷"+b+" = "+c+"。","用乘法口诀想除法。");},
+ function(){var a=ri(3,9),b=ri(3,9),c=ri(2,20);return qNum(a+" × "+b+" + "+c+" = ?",a*b+c,"先算乘法 "+a+"×"+b+" = "+(a*b)+"，再加 "+c+"，得 "+(a*b+c)+"。","先乘除，后加减。");},
+ function(){var a=ri(4,9),b=ri(2,a-1),r=ri(1,b-1);return qNum((a*b+r)+" ÷ "+b+" 的余数是几？",r,b+"×"+a+" = "+(a*b)+"，"+(a*b+r)+" − "+(a*b)+" = "+r+"，余数是 "+r+"（余数要比除数小）。","先想口诀，再看剩下多少。");}
+],
+3:[
+ function(){var a=ri(120,860),b=ri(110,Math.min(900,999-a+100));return qNum(a+" + "+b+" = ?",a+b,"相同数位对齐，从个位加起，满十进一。"+a+"+"+b+" = "+(a+b)+"。","个位加起，满十进一。");},
+ function(){var a=ri(320,980),b=ri(110,a-90);return qNum(a+" − "+b+" = ?",a-b,"从个位减起，不够减向高位借 1。"+a+"−"+b+" = "+(a-b)+"。","不够减就借位。");},
+ function(){var a=ri(13,89),b=ri(3,9);return qNum(a+" × "+b+" = ?",a*b,a+"×"+b+"：先算 "+(a%10)+"×"+b+"，再算 "+(Math.floor(a/10)*10)+"×"+b+"，合起来是 "+(a*b)+"。","用一位数依次乘每一位。");},
+ function(){var a=ri(120,480),b=ri(3,9);return qNum(a+" × "+b+" = ?",a*b,a+"×"+b+" = "+(a*b)+"，注意进位。","从个位乘起，满几十进几。");},
+ function(){var b=ri(3,9),c=ri(12,96);return qNum((b*c)+" ÷ "+b+" = ?",c,"从高位除起，"+(b*c)+"÷"+b+" = "+c+"。验算："+c+"×"+b+" = "+(b*c)+"。","从最高位开始除。");},
+ function(){var d=pick([4,5,6,8,10]),n=ri(1,d-1),m=ri(1,d-n);return qFrac(n+"/"+d+" + "+m+"/"+d+" = ?",n+m,d,"分母相同，分子相加："+n+"+"+m+" = "+(n+m)+"，结果是 "+frac(n+m,d)+"。","分母不变，只加分子。");},
+ function(){var a=ri(2,9),b=ri(3,12);return qNum(a+" 的 "+b+" 倍是多少？",a*b,"求一个数的几倍用乘法："+a+"×"+b+" = "+(a*b)+"。","“几倍”用乘法。");}
+],
+4:[
+ function(){var a=ri(120,480),b=ri(12,39);return qNum(a+" × "+b+" = ?",a*b,"先算 "+a+"×"+(b%10)+"，再算 "+a+"×"+(Math.floor(b/10)*10)+"，相加得 "+(a*b)+"。","分两步乘再相加。",fmtNum,10);},
+ function(){var b=ri(12,48),c=ri(12,39);return qNum((b*c)+" ÷ "+b+" = ?",c,"试商："+b+"×"+c+" = "+(b*c)+"，所以商是 "+c+"。","把除数看成整十数试商。");},
+ function(){var a=ri(15,89)/10,b=ri(11,69)/10;return qNum(fmtNum(a)+" + "+fmtNum(b)+" = ?",Math.round((a+b)*10)/10,"小数点对齐，相同数位相加："+fmtNum(a)+"+"+fmtNum(b)+" = "+fmtNum(Math.round((a+b)*10)/10)+"。","小数点要对齐。",function(v){return fmtNum(Math.round(v*10)/10);},0.1);},
+ function(){var a=ri(35,98)/10,b=ri(11,Math.floor(a*10)-5)/10;return qNum(fmtNum(a)+" − "+fmtNum(b)+" = ?",Math.round((a-b)*10)/10,"小数点对齐，从末位减起："+fmtNum(a)+"−"+fmtNum(b)+" = "+fmtNum(Math.round((a-b)*10)/10)+"。","小数点要对齐。",function(v){return fmtNum(Math.round(v*10)/10);},0.1);},
+ function(){var a=ri(13,48),b=ri(3,9),c=ri(20,90);return qNum(a+" × "+b+" + "+c+" = ?",a*b+c,"先乘后加："+a+"×"+b+" = "+(a*b)+"，再加 "+c+" 得 "+(a*b+c)+"。","没有括号，先乘除后加减。");},
+ function(){var a=pick([25,50,125]),b=ri(3,9),c=a===25?4:(a===50?2:8);return qNum(a+" × "+b+" × "+c+" = ?",a*b*c,"用乘法结合律先算 "+a+"×"+c+" = "+(a*c)+"，再乘 "+b+" 得 "+(a*b*c)+"。","先找能凑成整百整千的两个数。",fmtNum,25);}
+],
+5:[
+ function(){var a=ri(12,89)/10,b=ri(3,9);return qNum(fmtNum(a)+" × "+b+" = ?",Math.round(a*b*10)/10,"先按整数乘："+Math.round(a*10)+"×"+b+" = "+(Math.round(a*10)*b)+"，再点上小数点得 "+fmtNum(Math.round(a*b*10)/10)+"。","先算整数乘法，再数小数位数。",function(v){return fmtNum(Math.round(v*10)/10);},0.2);},
+ function(){var b=ri(3,9),c=ri(12,68)/10;return qNum(fmtNum(Math.round(b*c*10)/10)+" ÷ "+b+" = ?",c,"商的小数点要和被除数的小数点对齐："+fmtNum(Math.round(b*c*10)/10)+"÷"+b+" = "+fmtNum(c)+"。","商的小数点与被除数对齐。",function(v){return fmtNum(Math.round(v*10)/10);},0.1);},
+ function(){var d1=pick([2,3,4,6]),d2=pick([3,4,6,8]);if(d1===d2)d2=8;var n1=ri(1,d1-1),n2=ri(1,d2-1);var L=d1*d2/gcd(d1,d2);var n=n1*(L/d1)+n2*(L/d2);return qFrac(n1+"/"+d1+" + "+n2+"/"+d2+" = ?",n,L,"先通分成分母是 "+L+" 的分数，再把分子相加，结果约分得 "+frac(n,L)+"。","异分母先通分。");},
+ function(){var x=ri(3,18),a=ri(4,30);return qNum("解方程：x + "+a+" = "+(x+a)+"，x = ?",x,"方程两边同时减 "+a+"，x = "+(x+a)+" − "+a+" = "+x+"。","等式两边同时减同一个数。");},
+ function(){var x=ri(3,15),a=ri(3,9);return qNum("解方程："+a+"x = "+(a*x)+"，x = ?",x,"方程两边同时除以 "+a+"，x = "+(a*x)+" ÷ "+a+" = "+x+"。","等式两边同时除以同一个数。");},
+ function(){var a=ri(24,96),b=ri(12,48);var g=gcd(a,b);return qNum(a+" 和 "+b+" 的最大公因数是几？",g,a+" 和 "+b+" 公有的因数里最大的是 "+g+"。","列出两个数的因数再找公有的。");}
+],
+6:[
+ function(){var d1=pick([3,4,5,6,8]),n1=ri(1,d1-1),d2=pick([2,3,4,5,6]),n2=ri(1,d2-1);return qFrac(n1+"/"+d1+" × "+n2+"/"+d2+" = ?",n1*n2,d1*d2,"分子乘分子、分母乘分母："+(n1*n2)+"/"+(d1*d2)+"，约分得 "+frac(n1*n2,d1*d2)+"。","能约分的先约分。");},
+ function(){var d1=pick([3,4,5,6]),n1=ri(1,d1-1),d2=pick([2,3,4,5]),n2=ri(1,d2-1);return qFrac(n1+"/"+d1+" ÷ "+n2+"/"+d2+" = ?",n1*d2,d1*n2,"除以一个分数等于乘它的倒数："+n1+"/"+d1+" × "+d2+"/"+n2+" = "+frac(n1*d2,d1*n2)+"。","把除法变成乘倒数。");},
+ function(){var p=pick([10,20,25,30,40,50,60,75,80]),base=pick([40,80,120,160,200,240,300,400]);return qNum(base+" 的 "+p+"% 是多少？",base*p/100,base+" × "+p+"% = "+base+" × "+fmtNum(p/100)+" = "+fmtNum(base*p/100)+"。","百分数先化成小数再乘。");},
+ function(){var a,b;do{a=ri(2,9);b=a+ri(1,6);}while(gcd(a,b)!==1);var k=ri(2,6);return qNum("把 "+(a*k)+" : "+(b*k)+" 化成最简比，前项是几？",a,"前后项同时除以最大公因数 "+k+"，得 "+a+" : "+b+"，前项是 "+a+"。","前后项同时除以它们的最大公因数。");},
+ function(){var r=pick([1,2,3,4,5,10]);return qNum("半径 "+r+" cm 的圆，周长是多少 cm？（π 取 3.14）",Math.round(2*3.14*r*100)/100,"圆周长 C = 2πr = 2×3.14×"+r+" = "+fmtNum(Math.round(2*3.14*r*100)/100)+" cm。","周长公式 C = 2πr。",function(v){return fmtNum(Math.round(v*100)/100);},0.5);},
+ function(){var r=pick([1,2,3,5]),h=ri(2,9);return qNum("底面半径 "+r+" cm、高 "+h+" cm 的圆柱，体积是多少 cm³？（π 取 3.14）",Math.round(3.14*r*r*h*100)/100,"圆柱体积 V = πr²h = 3.14×"+r+"²×"+h+" = "+fmtNum(Math.round(3.14*r*r*h*100)/100)+" cm³。","先算底面积 πr²，再乘高。",function(v){return fmtNum(Math.round(v*100)/100);},2);},
+ function(){var total=pick([60,90,120,150,180,240]),p=pick([20,25,30,40,50,60]);var part=total*p/100;return qNum("一本书 "+total+" 页，看了 "+p+"%，还剩多少页？",total-part,"看了 "+total+"×"+p+"% = "+fmtNum(part)+" 页，还剩 "+total+" − "+fmtNum(part)+" = "+fmtNum(total-part)+" 页。","先求看了多少页。");}
+]
+};
+var SKILLS={
+1:["20以内加法","20以内减法","凑十法","破十法","比大小","个位和十位"],
+2:["两位数加法","两位数减法","表内乘法","表内除法","乘加混合","有余数的除法"],
+3:["三位数加法","三位数减法","两位数乘一位数","三位数乘一位数","一位数除法","同分母分数加法","倍的认识"],
+4:["三位数乘两位数","除数是两位数的除法","小数加法","小数减法","乘加混合运算","乘法结合律"],
+5:["小数乘整数","小数除以整数","异分母分数加法","解方程（加减）","解方程（乘除）","最大公因数"],
+6:["分数乘法","分数除法","求百分数","比的化简","圆的周长","圆柱的体积","百分数应用题"]
+};
+var PLANS={};
+function getPlan(grade){
+ if(PLANS[grade])return PLANS[grade];
+ var k=SKILLS[grade].length,pl=[];
+ function L(i){pl.push({label:SKILLS[grade][i],pool:[i]});}
+ function M(n,name){var p=[];for(var i=0;i<n;i++)p.push(i);pl.push({label:name,pool:p});}
+ if(k===6){L(0);L(1);M(2,"综合练习一");L(2);L(3);M(4,"综合练习二");L(4);L(5);M(6,"综合练习三");M(6,"综合挑战");M(6,"综合挑战（二）");M(6,"Boss 总复习");}
+ else{L(0);L(1);M(2,"综合练习一");L(2);L(3);M(4,"综合练习二");L(4);L(5);L(6);M(7,"综合挑战");M(7,"综合挑战（二）");M(7,"Boss 总复习");}
+ return PLANS[grade]=pl;
+}
+function genQ(grade,level){
+ var gens=GENS[grade];
+ if(level==null||level<0)return gens[ri(0,gens.length-1)]();
+ var pl=getPlan(grade)[level];
+ return gens[pick(pl?pl.pool:[0])]();
+}
+function genUniqueQ(grade,level,seen){
+ var q;
+ for(var i=0;i<30;i++){q=genQ(grade,level);if(!seen[q.q])break;}
+ seen[q.q]=1;return q;
+}
+function tdLabel(q){return q.q.replace(/\s*=\s*\?/,"").replace("（凑十法）","");}
+function genNumericQ(grade,wave){
+ var gens=GENS[grade],n=gens.length;
+ var cap=wave?Math.min(n,Math.ceil(n*(.5+wave*.1))):n;
+ for(var i=0;i<40;i++){var q=gens[ri(0,cap-1)]();if(q.num!=null&&isFinite(q.num)&&tdLabel(q).length<=20)return q;}
+ return gens[0]();
+}
+/* 错题本 */
+function addWrong(q,grade,mode){
+ var ex=null;
+ for(var i=0;i<S.wrong.length;i++)if(S.wrong[i].q===q.q)ex=S.wrong[i];
+ if(ex){ex.count=Math.min(99,ex.count+1);ex.ans=q.ans;ex.explain=q.explain;ex.opts=q.opts||[];if(q.scene)ex.scene=q.scene;if(q.coin)ex.coin=q.coin;}
+ else{var e={q:q.q,ans:q.ans,opts:q.opts||[],explain:q.explain,grade:grade,mode:mode,count:1};if(q.scene)e.scene=q.scene;if(q.coin)e.coin=q.coin;S.wrong.push(e);}
+ while(S.wrong.length>WRONG_MAX)S.wrong.shift();
+ save();
+}
+function totalStars(){var t=0;for(var k in S.progress){var lv=S.progress[k].levels||{};for(var i in lv)t+=lv[i];}for(var j in S.shopStars)t+=S.shopStars[j];return t;}
+function progKey(){return S.edition+"-"+S.grade;}
+function getProg(){var k=progKey();if(!S.progress[k])S.progress[k]={levels:{}};return S.progress[k];}
+function levelTheme(grade,edition,lv){
+ var pl=getPlan(grade)[lv];return pl?pl.label:"第 "+(lv+1)+" 关";
+}
+</script>
+<script>
+/* ===== 界面 ===== */
+var app=$("app");
+function topbar(){
+ return '<div class="topbar"><div class="logo">数学游戏厅<span class="ver">v'+APP_VER+'</span></div>'+
+ '<div class="stats"><span class="stat"><span class="coin-ic">¥</span><span id="stCoins">'+S.coins+'</span></span>'+
+ '<span class="stat"><span class="star-ic">★</span>'+totalStars()+'</span>'+
+ '<span class="stat">错题 '+S.wrong.length+'</span>'+
+ '<button class="stat" id="soundBtn" aria-label="声音开关">'+(S.sound?"声音开":"静音")+'</button></div></div>';
+}
+function bindTop(){var b=$("soundBtn");if(b)b.onclick=function(){S.sound=!S.sound;save();b.textContent=S.sound?"声音开":"静音";if(S.sound)sfx("click");};}
+var REDUCED=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function confettiAt(el,n){
+ if(REDUCED||!el)return;
+ var r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ var colors=["#f5a623","#3fae6a","#ef6461","#3d7bd9","#7c5cbf"];
+ for(var i=0;i<(n||16);i++){
+  var d=document.createElement("div");d.className="confetti";
+  d.style.left=cx+"px";d.style.top=cy+"px";d.style.background=colors[i%colors.length];
+  d.style.setProperty("--dx",(Math.random()*260-130)+"px");
+  d.style.setProperty("--dy",(90+Math.random()*170)+"px");
+  document.body.appendChild(d);
+  (function(x){setTimeout(function(){x.remove();},1000);})(d);
+ }
+}
+function rollCoins(from,to){
+ var el=$("stCoins");if(!el)return;
+ if(REDUCED||from===to){el.textContent=to;return;}
+ var t0=performance.now();
+ (function step(t){var k=Math.min(1,(t-t0)/450);el.textContent=Math.round(from+(to-from)*k);if(k<1)requestAnimationFrame(step);})(t0);
+}
+function heroSVG(){
+ return '<svg viewBox="0 0 960 260" role="img" aria-label="数字王国：城堡、猫头鹰老师、数字小怪与生活小店">'
+ +'<defs><linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123a6d"/><stop offset=".55" stop-color="#17617f"/><stop offset="1" stop-color="#3fae9a"/></linearGradient></defs>'
+ +'<rect width="960" height="260" fill="url(#skyG)"/>'
+ +'<g fill="#fff"><circle cx="90" cy="34" r="2.6"/><circle cx="300" cy="22" r="2"/><circle cx="520" cy="40" r="2.4"/><circle cx="700" cy="26" r="2"/><circle cx="900" cy="90" r="2.2"/><circle cx="430" cy="66" r="1.8"/></g>'
+ +'<circle cx="872" cy="48" r="28" fill="#ffd166"/><circle cx="872" cy="48" r="44" fill="#ffd166" opacity=".25"/>'
+ +'<g fill="#fff" opacity=".92"><circle cx="176" cy="56" r="20"/><circle cx="208" cy="44" r="26"/><circle cx="242" cy="56" r="19"/><rect x="176" y="52" width="66" height="20" rx="10"/></g><g fill="#fff" opacity=".85"><circle cx="562" cy="42" r="15"/><circle cx="588" cy="33" r="20"/><circle cx="614" cy="42" r="14"/><rect x="562" y="39" width="52" height="15" rx="7"/></g>'
+ +'<path d="M0 168 L150 92 L300 168 L440 104 L590 168 L740 96 L960 172 V260 H0Z" fill="#2a7f8c" opacity=".65"/>'
+ +'<path d="M0 206 Q240 164 480 198 T960 192 V260 H0Z" fill="#57b878"/><path d="M0 232 Q320 208 640 228 T960 224 V260 H0Z" fill="#3f9e5f"/>'
+ /* 漂浮符号精灵 */
+ +'<g font-weight="900" text-anchor="middle">'
+ +'<g class="floaty"><circle cx="330" cy="86" r="21" fill="#ffd166" stroke="#d98a06" stroke-width="3"/><text x="330" y="95" font-size="22" fill="#8a5a00">+</text></g>'
+ +'<g class="floaty d1"><circle cx="392" cy="140" r="17" fill="#fff" stroke="#0e7c86" stroke-width="3"/><text x="392" y="148" font-size="18" fill="#0a5c64">×</text></g>'
+ +'<g class="floaty d2"><circle cx="540" cy="92" r="19" fill="#ffb3b0" stroke="#ef6461" stroke-width="3"/><text x="540" y="101" font-size="20" fill="#a52a27">÷</text></g>'
+ +'<g class="floaty d1"><rect x="588" y="140" width="38" height="38" rx="10" fill="#cdeeda" stroke="#3fae6a" stroke-width="3"/><text x="607" y="167" font-size="21" fill="#1e6b3c">7</text></g>'
+ +'</g>'
+ /* 城堡 */
+ +'<g><rect x="96" y="112" width="118" height="106" rx="8" fill="#f2e3c6" stroke="#b07a3f" stroke-width="3.5"/>'
+ +'<rect x="76" y="86" width="44" height="132" rx="7" fill="#e8d3ac" stroke="#b07a3f" stroke-width="3.5"/><rect x="190" y="86" width="44" height="132" rx="7" fill="#e8d3ac" stroke="#b07a3f" stroke-width="3.5"/>'
+ +'<path d="M70 90 L98 48 L126 90Z" fill="#ef6461"/><path d="M184 90 L212 48 L240 90Z" fill="#ef6461"/><path d="M128 116 L155 76 L182 116Z" fill="#0e7c86"/>'
+ +'<rect x="152" y="52" width="4" height="28" fill="#7a4a21"/><path d="M156 52 L184 60 L156 69Z" fill="#f5a623"/>'
+ +'<path d="M132 218 v-38 a23 23 0 0 1 46 0 v38Z" fill="#7a4a21"/><rect x="90" y="112" width="16" height="24" rx="8" fill="#ffd166"/><rect x="204" y="112" width="16" height="24" rx="8" fill="#ffd166"/>'
+ +'<text x="155" y="146" font-size="29" font-weight="900" fill="#0a5c64" text-anchor="middle">123</text></g>'
+ /* 猫头鹰老师 */
+ +'<g class="owlbob"><ellipse cx="468" cy="226" rx="40" ry="8" fill="#000" opacity=".16"/>'
+ +'<path d="M428 222 q40-16 80 0 l-6 10 h-68Z" fill="#7a4a21"/>'
+ +'<ellipse cx="468" cy="172" rx="42" ry="52" fill="#8a5a8e"/><ellipse cx="468" cy="190" rx="27" ry="34" fill="#f7e8c9"/>'
+ +'<path d="M432 132 l-10-24 26 12Z M504 132 l10-24 -26 12Z" fill="#6d4472"/>'
+ +'<circle cx="450" cy="152" r="17" fill="#fff"/><circle cx="486" cy="152" r="17" fill="#fff"/>'
+ +'<circle cx="450" cy="154" r="7.5" fill="#222"/><circle cx="486" cy="154" r="7.5" fill="#222"/>'
+ +'<circle cx="453" cy="151" r="2.6" fill="#fff"/><circle cx="489" cy="151" r="2.6" fill="#fff"/>'
+ +'<path d="M460 168 h16 l-8 11Z" fill="#f5a623"/>'
+ +'<path d="M428 176 q-24 8-28 30 q22 2 34-14Z M508 176 q24 8 28 30 q-22 2-34-14Z" fill="#6d4472"/>'
+ +'<rect x="438" y="196" width="60" height="34" rx="5" fill="#3d7bd9" stroke="#2a5aa8" stroke-width="2.5"/><text x="468" y="220" font-size="19" font-weight="900" fill="#fff" text-anchor="middle">数学</text>'
+ +'<path d="M448 224 v8 M488 224 v8" stroke="#f5a623" stroke-width="5" stroke-linecap="round"/></g>'
+ /* 数字小怪 */
+ +'<g><ellipse cx="660" cy="228" rx="38" ry="8" fill="#000" opacity=".15"/><path d="M626 224 a34 40 0 0 1 68 0Z" fill="#7c5cbf"/><circle cx="648" cy="194" r="7.5" fill="#fff"/><circle cx="672" cy="194" r="7.5" fill="#fff"/><circle cx="648" cy="196" r="3.8" fill="#222"/><circle cx="672" cy="196" r="3.8" fill="#222"/><path d="M650 212 q10 7 20 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M640 162 l-7-16 M680 162 l7-16" stroke="#7c5cbf" stroke-width="7" stroke-linecap="round"/><circle cx="631" cy="144" r="7.5" fill="#f5a623"/><circle cx="689" cy="144" r="7.5" fill="#f5a623"/>'
+ +'<rect x="626" y="96" width="68" height="32" rx="10" fill="#fff" stroke="#d7e8e4" stroke-width="2"/><text x="660" y="119" font-size="18" font-weight="900" fill="#173a3f" text-anchor="middle">6×7</text></g>'
+ /* 小店 */
+ +'<g><rect x="736" y="132" width="176" height="86" rx="8" fill="#fff4e0" stroke="#b07a3f" stroke-width="3.5"/>'
+ +'<path d="M722 136 L746 94 h156 L926 136Z" fill="#ef6461"/><path d="M762 94 l10 42 M808 94 l7 42 M854 94 l4 42 M898 94 l0 42" stroke="#fff" stroke-width="12" opacity=".55"/>'
+ +'<rect x="758" y="160" width="56" height="58" rx="6" fill="#8a5a2b"/><rect x="828" y="158" width="62" height="42" rx="6" fill="#bfe8ef" stroke="#8a5a2b" stroke-width="3"/>'
+ +'<circle cx="846" cy="180" r="10" fill="#ef6461"/><circle cx="870" cy="180" r="10" fill="#f5a623"/><path d="M846 170 q3-8 10-9 M870 170 q3-8 10-9" stroke="#3fae6a" stroke-width="3.5" fill="none"/>'
+ +'<text x="824" y="122" font-size="20" font-weight="900" fill="#fff" text-anchor="middle">生活小店</text></g>'
+ +'</svg>';
+}
+function modeIcon(kind){
+ if(kind==="adv")return '<svg viewBox="0 0 300 104"><path d="M14 88 C80 20 130 96 190 44 S268 30 288 22" fill="none" stroke="#f5a623" stroke-width="7" stroke-dasharray="2 14" stroke-linecap="round"/><circle cx="26" cy="84" r="17" fill="#3fae6a"/><text x="26" y="91" fill="#fff" font-size="16" font-weight="800" text-anchor="middle">1</text><circle cx="150" cy="66" r="17" fill="#3d7bd9"/><text x="150" y="73" fill="#fff" font-size="16" font-weight="800" text-anchor="middle">2</text><path d="M262 6 l7 15 16 2 -12 11 3 16 -14-8 -14 8 3-16 -12-11 16-2Z" fill="#f5a623" stroke="#d98a06" stroke-width="2"/><path d="M0 100 Q80 84 160 96 T300 92 V104 H0Z" fill="#8fd0a0"/></svg>';
+ if(kind==="td")return '<svg viewBox="0 0 300 104"><defs><linearGradient id="tdSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123a6d"/><stop offset="1" stop-color="#3fae9a"/></linearGradient></defs><rect width="300" height="104" fill="url(#tdSky)"/><circle cx="272" cy="20" r="13" fill="#ffd166"/><path d="M0 78 H300 V104 H0Z" fill="#57b878"/><rect x="26" y="38" width="44" height="48" rx="5" fill="#f2e3c6" stroke="#b07a3f" stroke-width="2.5"/><rect x="14" y="28" width="20" height="58" rx="4" fill="#e8d3ac" stroke="#b07a3f" stroke-width="2.5"/><rect x="62" y="28" width="20" height="58" rx="4" fill="#e8d3ac" stroke="#b07a3f" stroke-width="2.5"/><path d="M10 30 L24 10 L38 30Z M58 30 L72 10 L86 30Z" fill="#ef6461"/><path d="M36 86 v-18 a12 12 0 0 1 24 0 v18Z" fill="#7a4a21"/><text x="48" y="52" font-size="13" font-weight="900" fill="#0a5c64" text-anchor="middle">123</text><path d="M212 86 a30 34 0 0 1 60 0Z" fill="#7c5cbf"/><circle cx="232" cy="62" r="6" fill="#fff"/><circle cx="252" cy="62" r="6" fill="#fff"/><circle cx="232" cy="64" r="3" fill="#222"/><circle cx="252" cy="64" r="3" fill="#222"/><rect x="214" y="12" width="56" height="26" rx="8" fill="#fff"/><text x="242" y="31" font-size="15" font-weight="800" text-anchor="middle" fill="#173a3f">8×6</text><circle cx="150" cy="44" r="9" fill="#f5a623"/><path d="M96 40 q28-12 44 2" stroke="#f5a623" stroke-width="4" fill="none" stroke-dasharray="1 9" stroke-linecap="round"/></svg>';
+ return '<svg viewBox="0 0 300 104"><rect x="66" y="40" width="168" height="56" rx="7" fill="#fff4e0" stroke="#d9b380" stroke-width="3"/><path d="M54 44 L76 10 h148 L246 44Z" fill="#ef6461"/><path d="M108 10 l8 34 M150 10 l4 34 M192 10 l0 34" stroke="#fff" stroke-width="11" opacity=".55"/><circle cx="104" cy="72" r="15" fill="#ffd166" stroke="#d98a06" stroke-width="3"/><text x="104" y="79" font-size="15" font-weight="800" fill="#8a5a00" text-anchor="middle">¥</text><circle cx="196" cy="70" r="17" fill="#fff" stroke="#0e7c86" stroke-width="3.5"/><path d="M196 70 V58 M196 70 L205 75" stroke="#173a3f" stroke-width="3.5" stroke-linecap="round"/><path d="M0 98 Q90 86 180 95 T300 92 V104 H0Z" fill="#8fd0a0"/></svg>';
+}
+function renderHome(){
+ stopTD();
+ var gbtns=GRADES.map(function(g,i){return '<button class="gbtn'+(S.grade===i+1?" on":"")+'" data-grade="'+(i+1)+'">'+g+'</button>';}).join("");
+ app.innerHTML=topbar()
+ +'<div class="hero">'+heroSVG()+'</div>'
+ +'<div class="panel"><h2>选年级</h2><div class="seg" id="gradeSeg">'+gbtns+'</div>'
+ +'<h2 style="margin-top:16px">教材版</h2><div class="seg" id="edSeg">'
+ +'<button data-ed="pds" class="'+(S.edition==="pds"?"on":"")+'">pds · 苏教版</button>'
+ +'<button data-ed="zk" class="'+(S.edition==="zk"?"on":"")+'">zk · 人教版</button></div>'
+ +'<p class="note">年级和教材版会记住，闯关进度按年级＋教材版分别保存。关卡按能力点出题（比如「凑十法」「分数乘法」）；教材版只决定地图下方显示哪一版的章节目录供对照，两版的题目是一样的。</p></div>'
+ +'<div class="modes">'
+ +'<button class="mode-card" id="mAdv">'+modeIcon("adv")+'<h3>口算闯关大冒险</h3><p>'+GRADES[S.grade-1]+' 12 关地图，每关 10 题，末关 Boss，答对 8 题解锁下一关。</p><span class="go">进入地图</span></button>'
+ +'<button class="mode-card" id="mTD">'+modeIcon("td")+'<h3>数学塔防</h3><p>怪物顶着算式冲向城堡，算对才能打掉它。守住 5 波就是胜利！</p><span class="go">开始守城</span></button>'
+ +'<button class="mode-card" id="mShop">'+modeIcon("shop")+'<h3>生活数学小店</h3><p>找零、看钟表、切蛋糕、量长度……每局 8 个生活任务，赚金币。</p><span class="go">开店营业</span></button>'
+ +'</div>'
+ +'<div class="panel"><div class="rowbtns">'
+ +'<button class="bigbtn ghost" id="mWrong">错题本（'+S.wrong.length+'）</button>'
+ +'<button class="bigbtn ghost" id="expBtn">导出存档</button>'
+ +'<button class="bigbtn ghost" id="impBtn">导入存档</button>'
+ +'<input type="file" id="impFile" accept=".json,application/json" class="hidden">'
+ +'</div><p class="note">存档只存在这台设备的浏览器里（键 mathArcade1），和数学 pds/zk 平台的记录不互通；换设备或清浏览器数据会丢失，可用「导出存档」保存成文件或复制成文字备份。</p></div>';
+ bindTop();
+ $("gradeSeg").querySelectorAll("button").forEach(function(b){b.onclick=function(){S.grade=+b.dataset.grade;save();sfx("click");renderHome();};});
+ $("edSeg").querySelectorAll("button").forEach(function(b){b.onclick=function(){S.edition=b.dataset.ed;save();sfx("click");renderHome();};});
+ $("mAdv").onclick=function(){sfx("click");renderMap();};
+ $("mTD").onclick=function(){sfx("click");renderTDSetup();};
+ $("mShop").onclick=function(){sfx("click");startShop();};
+ $("mWrong").onclick=function(){sfx("click");renderWrong();};
+ $("expBtn").onclick=exportSave;
+ $("impBtn").onclick=importModal;
+ $("impFile").onchange=importSave;
+ window.scrollTo(0,0);
+}
+function copyText(t,cb){
+ function fallback(){var ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}ta.remove();cb(ok);}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){cb(true);},fallback);}else fallback();
+}
+function saveFile(){
+ var blob=new Blob([JSON.stringify(S)],{type:"application/json"});
+ try{
+  var f=new File([blob],"数学游戏厅存档.json",{type:"application/json"});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:"数学游戏厅存档"}).catch(function(){});return;}
+ }catch(e){}
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="数学游戏厅存档.json";document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+}
+function exportSave(){
+ openModal('<h3>备份存档</h3><div class="col"><button class="bigbtn" data-file>保存为文件</button><button class="bigbtn ghost" data-copy>复制存档文字</button><button class="bigbtn ghost" data-close>关闭</button></div>',function(m,close){
+  m.querySelector("[data-close]").onclick=close;
+  m.querySelector("[data-file]").onclick=function(){close();saveFile();};
+  m.querySelector("[data-copy]").onclick=function(){copyText(JSON.stringify(S),function(ok){toast(ok?"已复制，可以粘贴到备忘录里保存":"复制失败，请改用「保存为文件」");});close();};
+ });
+}
+function importText(txt){
+ try{var d=JSON.parse(txt);if(!isObj(d)||!("grade" in d))throw 0;S=sanitizeState(d);save();toast("存档导入成功");renderHome();return true;}
+ catch(e){toast("这不是数学游戏厅的存档");return false;}
+}
+function importModal(){
+ openModal('<h3>导入存档</h3><div class="col"><button class="bigbtn" data-pick>选择存档文件</button><textarea placeholder="或者把复制的存档文字粘贴到这里" data-ta></textarea><button class="bigbtn amber" data-go>导入粘贴的文字</button><button class="bigbtn ghost" data-close>取消</button></div><p class="note" style="margin-top:10px">导入会覆盖这台设备上现在的存档。</p>',function(m,close){
+  m.querySelector("[data-close]").onclick=close;
+  m.querySelector("[data-pick]").onclick=function(){close();$("impFile").click();};
+  m.querySelector("[data-go]").onclick=function(){var v=m.querySelector("[data-ta]").value.trim();if(!v){toast("先粘贴存档文字");return;}if(importText(v))close();};
+ });
+}
+function importSave(ev){
+ var f=ev.target.files[0];if(!f)return;
+ var r=new FileReader();r.onload=function(){importText(r.result);};r.readAsText(f);ev.target.value="";
+}
+/* ===== 口算闯关地图 ===== */
+function unlocked(lv){if(lv===0)return true;var p=getProg();return (p.levels[lv-1]||0)>=1;}
+function renderMap(){
+ stopTD();
+ var p=getProg();
+ var W=720,H=606,pos=[];
+ for(var i=0;i<12;i++){
+  var row=Math.floor(i/4),col=i%4;
+  var x=row%2===0?110+col*168:610-col*168;
+  var y=78+row*205;
+  pos.push([x,y]);
+ }
+ var path="M"+pos.map(function(pt){return pt[0]+" "+pt[1];}).join(" L");
+ var nodes="";
+ for(var j=0;j<12;j++){
+  var un=unlocked(j),stars=p.levels[j]||0,boss=j===11;
+  var fill=!un?"#b9cdc9":(boss?"#ef6461":(stars?"#3fae6a":"#3d7bd9"));
+  var theme=levelTheme(S.grade,S.edition,j);
+  var short=theme.length>9?theme.slice(0,9)+"…":theme;
+  nodes+='<g class="node" data-lv="'+j+'" role="button" tabindex="0" aria-label="第'+(j+1)+'关 '+esc(theme)+(un?"":"（未解锁）")+'">'
+   +'<circle cx="'+pos[j][0]+'" cy="'+pos[j][1]+'" r="'+(boss?40:34)+'" fill="'+fill+'"/>'
+   +'<text x="'+pos[j][0]+'" y="'+(pos[j][1]+8)+'" font-size="'+(boss?19:21)+'">'+(un?(boss?"Boss":(j+1)):"锁")+'</text>'
+   +'<text class="st" x="'+pos[j][0]+'" y="'+(pos[j][1]+(boss?62:56))+'">'+(stars?"★★★".slice(0,stars)+"☆☆☆".slice(0,3-stars):"")+'</text>'
+   +'<text class="nm" x="'+pos[j][0]+'" y="'+(pos[j][1]+(boss?82:76))+'">'+esc(short)+'</text></g>';
+ }
+ var cat=(CATALOG[S.edition]&&CATALOG[S.edition][GRADES[S.grade-1]])||[];
+ var catHtml=cat.length?'<details class="catalog"><summary>'+GRADES[S.grade-1]+'教材目录参考（'+(S.edition==="pds"?"苏教版":"人教版")+'）</summary><ol>'
+  +cat.map(function(c){return '<li>'+esc(c)+'</li>';}).join("")+'</ol><p style="margin:6px 0 0">闯关题目按能力点出（就是地图上的关卡名），并不逐章对应这份目录。</p></details>':"";
+ app.innerHTML=topbar()
+ +'<div class="screen-head"><button class="backbtn" id="backHome">← 首页</button><h2>口算闯关 · '+GRADES[S.grade-1]+'（'+(S.edition==="pds"?"苏教版":"人教版")+'）</h2></div>'
+ +'<div class="mapwrap"><svg class="map-svg" viewBox="0 0 '+W+' '+H+'" role="group" aria-label="闯关地图">'
+ +'<circle cx="664" cy="52" r="30" fill="#ffd166" opacity=".8"/>'
+ +'<path d="M0 536 Q180 492 360 528 T720 520 V606 H0Z" fill="#a8dba8" opacity=".7"/>'
+ +'<g fill="#5aa96e"><path d="M52 470 l16-42 16 42Z"/><path d="M640 452 l16-42 16 42Z"/><path d="M356 120 l13-34 13 34Z"/></g>'
+ +'<path d="'+path+'" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>'
+ +'<path d="'+path+'" fill="none" stroke="#f5a623" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 15"/>'
+ +nodes+'</svg></div>'
+ +'<p class="note">每关 10 题，每个单项关练一个能力点，综合关会混着出。第一次就答对 8 题以上解锁下一关；8 题 1 星、9 题 2 星、10 题 3 星，可以重打刷星。答错的题会进错题本，并在本关后面以「复仇题」再出现。</p>'
+ +catHtml;
+ bindTop();
+ $("backHome").onclick=renderHome;
+ function openLevel(n){
+  var lv=+n.dataset.lv;
+  if(!unlocked(lv)){toast("先通过上一关（答对 8 题以上）才能解锁这一关");return;}
+  sfx("click");startLevel(lv);
+ }
+ app.querySelectorAll(".node").forEach(function(n){
+  n.addEventListener("click",function(){openLevel(n);});
+  n.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openLevel(n);}});
+ });
+ window.scrollTo(0,0);
+}
+/* ===== 通用答题流程（闯关） ===== */
+var quiz=null;
+function startLevel(lv){
+ var queue=[];
+ var seen={};
+ for(var i=0;i<10;i++)queue.push({q:genUniqueQ(S.grade,lv,seen),revenge:false});
+ quiz={lv:lv,queue:queue,idx:0,firstRight:0,combo:0,tries:0,coins:0,theme:levelTheme(S.grade,S.edition,lv)};
+ S.plays++;save();
+ renderQuizQ();
+}
+function renderQuizQ(){
+ var item=quiz.queue[quiz.idx],q=item.q;
+ quiz.tries=0;
+ var total=quiz.queue.length;
+ app.innerHTML=topbar()
+ +'<div class="screen-head"><button class="backbtn" id="qBack">← 地图</button><h2>第 '+(quiz.lv+1)+' 关'+(quiz.lv===11?" · Boss":"")+'</h2></div>'
+ +'<div class="qcard"><div class="qmeta"><span class="tag">'+esc(quiz.theme)+'</span>'
+ +(item.revenge?'<span class="tag revenge">复仇题</span>':"")
+ +'<span>第 '+(quiz.idx+1)+' / '+total+' 题</span><span>答对 '+quiz.firstRight+'</span>'
+ +(quiz.combo>=2?'<span class="combo">连击 ×'+quiz.combo+'</span>':"")+'</div>'
+ +'<div class="progress"><i style="width:'+Math.round(quiz.idx/total*100)+'%"></i></div>'
+ +'<div class="qtext" id="qText">'+esc(q.q)+'</div>'
+ +'<div class="opts" id="opts">'+q.opts.map(function(o){return '<button class="opt" data-v="'+esc(o)+'">'+esc(o)+'</button>';}).join("")+'</div>'
+ +'<div class="feedback" id="fb" aria-live="polite"></div>'
+ +'<div class="nextrow hidden" id="nextRow"><button class="bigbtn" id="nextBtn">'+(quiz.idx+1>=total?"看结果":"下一题")+'</button></div>'
+ +'</div>';
+ bindTop();
+ $("qBack").onclick=function(){askConfirm("这一关还没打完，确定回地图吗？本关进度不保存。",renderMap,"回地图");};
+ $("opts").querySelectorAll(".opt").forEach(function(b){
+  onTap(b,function(){answerQuiz(b);});
+ });
+ window.scrollTo(0,0);
+}
+function answerQuiz(btn){
+ var item=quiz.queue[quiz.idx],q=item.q;
+ if(btn.disabled||quiz.locked)return;
+ var v=btn.dataset.v;
+ if(v===q.ans){
+  quiz.locked=true;
+  btn.classList.add("right","pop");
+  $("opts").querySelectorAll(".opt").forEach(function(b){b.disabled=true;});
+  var first=quiz.tries===0;
+  if(first&&!item.revenge)quiz.firstRight++;
+  quiz.combo++;var gain=5+(quiz.combo>=3?2:0);quiz.coins+=gain;S.coins+=gain;
+  /* 复仇题答对不再直接清掉错题：要去错题本重练答对才会减次数 */
+  save();sfx("good");setTimeout(function(){sfx("coin");},120);confettiAt(btn,quiz.combo>=3?26:14);
+  var fb=$("fb");fb.className="feedback show good";
+  fb.innerHTML="<b>答对了！+"+gain+" 金币</b>"+esc(q.explain);
+  rollCoins(S.coins-gain,S.coins);
+  $("nextRow").classList.remove("hidden");
+  $("nextBtn").onclick=function(){quiz.locked=false;quiz.idx++;if(quiz.idx>=quiz.queue.length)finishLevel();else renderQuizQ();};
+ }else{
+  quiz.tries++;quiz.combo=0;sfx("bad");
+  btn.classList.add("wrong","shake");btn.disabled=true;
+  var fb2=$("fb");
+  if(quiz.tries===1){
+   fb2.className="feedback show bad";
+   fb2.innerHTML="<b>差一点，再想想</b>提示："+esc(q.hint);
+  }else{
+   quiz.locked=true;
+   addWrong(q,S.grade,"闯关");
+   if(!item.revenge)quiz.queue.push({q:Object.assign({},q,{opts:shuffle(q.opts)}),revenge:true});
+   $("opts").querySelectorAll(".opt").forEach(function(b){b.disabled=true;if(b.dataset.v===q.ans)b.classList.add("right");});
+   fb2.className="feedback show bad";
+   fb2.innerHTML="<b>正确答案是 "+esc(q.ans)+"</b>"+esc(q.explain)+(item.revenge?"":"<br>这道题已进错题本，本关后面还会以复仇题出现。");
+   $("nextRow").classList.remove("hidden");
+   $("nextBtn").textContent=quiz.idx+1>=quiz.queue.length?"看结果":"下一题";
+   $("nextBtn").onclick=function(){quiz.locked=false;quiz.idx++;if(quiz.idx>=quiz.queue.length)finishLevel();else renderQuizQ();};
+  }
+ }
+}
+function downgradeWrong(qtext){
+ for(var i=0;i<S.wrong.length;i++){if(S.wrong[i].q===qtext){S.wrong[i].count--;if(S.wrong[i].count<=0)S.wrong.splice(i,1);break;}}
+ save();
+}
+function finishLevel(){
+ var score=quiz.firstRight;
+ var stars=score>=10?3:(score>=9?2:(score>=8?1:0));
+ var p=getProg(),old=p.levels[quiz.lv]||0;
+ if(stars>old)p.levels[quiz.lv]=stars;
+ var bonus=stars>0?stars*10:0;S.coins+=bonus;save();
+ if(stars>0)sfx("win");
+ var starHtml="★".repeat(stars)+'<span class="off">'+"★".repeat(3-stars)+"</span>";
+ app.innerHTML=topbar()
+ +'<div class="panel result"><div class="bigstars">'+starHtml+'</div>'
+ +'<h2>'+(stars>0?(quiz.lv===11?"Boss 打败了，通关啦！":"过关啦！"):"差一点点")+'</h2>'
+ +'<p>第一次答对 '+score+' / 10 题 · 本关赚了 '+(quiz.coins+bonus)+' 金币'+(stars>0?"（含过关奖励 "+bonus+"）":"")+'<br>'
+ +(stars>0?(quiz.lv<11?"下一关已解锁。":"这一年级的地图全部完成，可以换个年级或教材版继续。"):"答对 8 题才能解锁下一关，错题在错题本里可以重练。")+'</p>'
+ +'<div class="rowbtns"><button class="bigbtn ghost" id="rMap">回地图</button>'
+ +'<button class="bigbtn amber" id="rRetry">重打本关</button>'
+ +(stars>0&&quiz.lv<11?'<button class="bigbtn" id="rNext">下一关</button>':"")
+ +'</div></div>';
+ bindTop();
+ $("rMap").onclick=renderMap;
+ $("rRetry").onclick=function(){startLevel(quiz.lv);};
+ var nx=$("rNext");if(nx)nx.onclick=function(){startLevel(quiz.lv+1);};
+ window.scrollTo(0,0);
+}
+/* ===== 错题本 ===== */
+function renderWrong(){
+ stopTD();
+ var list=S.wrong.length?S.wrong.map(function(w,i){
+  return '<div class="wrong-item"><div class="wq">'+esc(w.q)+'</div>'
+  +'<div class="wa">'+GRADES[w.grade-1]+' · '+esc(w.mode)+' · 错了 '+w.count+' 次<br>正确答案：<b>'+esc(w.ans)+'</b><br>'+esc(w.explain)+'</div>'
+  +'<button class="bigbtn" data-retry="'+i+'">重练这道</button></div>';
+ }).join(""):'<div class="panel result"><h2>错题本是空的</h2><p>太棒了，暂时没有错题。去闯关或守城吧！</p></div>';
+ app.innerHTML=topbar()
+ +'<div class="screen-head"><button class="backbtn" id="wBack">← 首页</button><h2>错题本（'+S.wrong.length+'）</h2></div>'
+ +list+'<p class="note">重练答对后，错误次数减 1，减到 0 就从错题本清掉。</p>';
+ bindTop();
+ $("wBack").onclick=renderHome;
+ app.querySelectorAll("[data-retry]").forEach(function(b){b.onclick=function(){retryWrong(+b.dataset.retry);};});
+ window.scrollTo(0,0);
+}
+function retryWrong(i){
+ var w=S.wrong[i];if(!w){renderWrong();return;}
+ var coin=w.coin,tray=0,done=false,inputHtml;
+ if(coin){
+  inputHtml='<div class="tray" id="tray">已选 0 元</div><div class="coinrow">'
+   +coin.denoms.map(function(d){return '<button class="moneybtn'+(d>=5?" note-b":"")+'" data-money="'+d+'">'+fmtNum(d)+' 元</button>';}).join("")
+   +'</div><div class="rowbtns" style="justify-content:center"><button class="bigbtn ghost" id="trayClear">清空重选</button><button class="bigbtn amber" id="trayOk">就找这些</button></div>';
+ }else{
+  inputHtml='<div class="opts" id="opts">'+shuffle(w.opts).map(function(o){return '<button class="opt" data-v="'+esc(o)+'">'+esc(o)+'</button>';}).join("")+'</div>';
+ }
+ app.innerHTML=topbar()
+ +'<div class="screen-head"><button class="backbtn" id="wBack">← 错题本</button><h2>错题重练</h2></div>'
+ +'<div class="qcard">'+(w.scene||"")+'<div class="qtext'+(w.scene?" small":"")+'" id="qText">'+esc(w.q)+'</div>'
+ +inputHtml
+ +'<div class="feedback" id="fb" aria-live="polite"></div>'
+ +'<div class="nextrow hidden" id="nextRow"><button class="bigbtn" id="nextBtn">回错题本</button></div></div>';
+ bindTop();
+ $("wBack").onclick=renderWrong;
+ function finish(v,el){
+  if(done)return;done=true;
+  var fb=$("fb");
+  if(ansEqual(v,w.ans)){
+   if(el&&el.classList)el.classList.add("right","pop");
+   downgradeWrong(w.q);S.coins+=3;save();sfx("good");
+   fb.className="feedback show good";fb.innerHTML="<b>答对了！+3 金币</b>"+esc(w.explain);
+  }else{
+   if(el&&el.classList&&el.classList.contains("opt"))el.classList.add("wrong","shake");
+   sfx("bad");
+   if(!coin)$("opts").querySelectorAll(".opt").forEach(function(x){if(x.dataset.v===w.ans)x.classList.add("right");});
+   fb.className="feedback show bad";fb.innerHTML="<b>正确答案是 "+esc(w.ans)+(coin?" 元":"")+"</b>"+esc(w.explain);
+  }
+  if(!coin)$("opts").querySelectorAll(".opt").forEach(function(x){x.disabled=true;});
+  $("nextRow").classList.remove("hidden");
+  $("nextBtn").onclick=renderWrong;
+ }
+ if(coin){
+  app.querySelectorAll("[data-money]").forEach(function(b){
+   onTap(b,function(){if(done)return;tray=Math.round((tray+ +b.dataset.money)*10)/10;sfx("coin");$("tray").textContent="已选 "+fmtNum(tray)+" 元";});
+  });
+  onTap($("trayClear"),function(){if(done)return;tray=0;$("tray").textContent="已选 0 元";});
+  onTap($("trayOk"),function(){finish(fmtNum(tray),$("tray"));});
+ }else{
+  $("opts").querySelectorAll(".opt").forEach(function(b){onTap(b,function(){finish(b.dataset.v,b);});});
+ }
+}
+</script>
+<script>
+/* ===== 数学塔防 ===== */
+var TD=null,tdRAF=null,tdLast=0;
+var TD_DIFF={easy:{name:"简单",sec:26},normal:{name:"普通",sec:20},hard:{name:"困难",sec:14},hell:{name:"地狱",sec:10}};
+var TD_SPAWN_X=920,TD_CASTLE_X=140;
+function renderTDSetup(){
+ stopTD();
+ var diffs=Object.keys(TD_DIFF).map(function(k){
+  var best=S.tdBest[S.grade+"-"+k];
+  return '<button data-diff="'+k+'" class="'+(k==="normal"?"on":"")+'">'+TD_DIFF[k].name+'<br><small>怪走约 '+TD_DIFF[k].sec+' 秒'+(best?" · 最高 "+best+" 分":"")+'</small></button>';
+ }).join("");
+ app.innerHTML=topbar()
+ +'<div class="screen-head"><button class="backbtn" id="tdBack">← 首页</button><h2>数学塔防 · '+GRADES[S.grade-1]+'</h2></div>'
+ +'<div class="panel"><h2>选难度（怪物从出现走到城堡的时间）</h2><div class="seg" id="diffSeg">'+diffs+'</div>'
+ +'<h2 style="margin-top:16px">答题方式</h2><div class="seg" id="inputSeg">'
+ +'<button data-in="choice" class="'+(S.grade<=2?"on":"")+'">点选答案</button>'
+ +'<button data-in="keypad" class="'+(S.grade>2?"on":"")+'">数字键盘输入</button></div>'
+ +'<p class="note">怪物顶着算式从右边冲向城堡，黄色光圈圈住的是当前目标。答对发射炮弹打掉它；答错怪物会短暂加速、连击清零（点选模式下答错的选项会变灰，不能再点）；怪物碰到城堡扣 1 点生命（共 5 点）。守住 5 波胜利，最后一波有 Boss（要答对 3 次）。什么都不做，怪物会一直走到城堡。</p>'
+ +'<div class="rowbtns"><button class="bigbtn amber" id="tdStart">开始守城</button></div></div>';
+ bindTop();
+ var diff="normal",input=S.grade<=2?"choice":"keypad";
+ $("tdBack").onclick=renderHome;
+ $("diffSeg").querySelectorAll("button").forEach(function(b){b.onclick=function(){diff=b.dataset.diff;$("diffSeg").querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b);});sfx("click");};});
+ $("inputSeg").querySelectorAll("button").forEach(function(b){b.onclick=function(){input=b.dataset.in;$("inputSeg").querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b);});sfx("click");};});
+ $("tdStart").onclick=function(){startTD(diff,input);};
+ window.scrollTo(0,0);
+}
+function startTD(diff,input){
+ stopTD();
+ TD={diff:diff,input:input,speed:(TD_SPAWN_X-TD_CASTLE_X)/TD_DIFF[diff].sec,
+  monsters:[],shots:[],parts:[],floats:[],wave:0,toSpawn:0,spawnT:0,lives:5,score:0,combo:0,kills:0,coins:0,
+  paused:false,over:false,hitStop:0,curQ:null,curTarget:null,typed:"",shakeT:0,time:0};
+ S.plays++;save();
+ app.innerHTML='<div class="td-screen">'+topbar()
+ +'<div class="screen-head"><button class="backbtn" id="tdQuit">← 退出</button><h2>数学塔防 · '+TD_DIFF[diff].name+'</h2>'
+ +'<span class="stat" id="tdHud"></span></div>'
+ +'<div class="td-layout"><div class="td-stage"><canvas id="tdCanvas" width="960" height="540"></canvas></div>'
+ +'<div class="td-side"><div class="td-q" id="tdQ">准备……</div><div id="tdInput"></div>'
+ +'<div class="rowbtns"><button class="bigbtn ghost" id="tdPause">暂停</button>'
+ +'<button class="bigbtn ghost" id="tdRestart">重开</button>'
+ +'<button class="bigbtn ghost" id="tdToggle">'+(input==="choice"?"换键盘输入":"换点选答案")+'</button></div>'
+ +'<p class="note" id="tdMsg">答对当前目标头顶的算式！</p></div></div></div>';
+ var cv0=$("tdCanvas");TD.dpr=Math.min(2,window.devicePixelRatio||1);cv0.width=Math.round(960*TD.dpr);cv0.height=Math.round(540*TD.dpr);
+ bindTop();
+ $("tdQuit").onclick=function(){stopTD();renderHome();};
+ $("tdPause").onclick=function(){if(!TD||TD.over)return;TD.paused=!TD.paused;this.textContent=TD.paused?"继续":"暂停";};
+ $("tdRestart").onclick=function(){startTD(diff,TD.input);};
+ $("tdToggle").onclick=function(){if(!TD)return;TD.input=TD.input==="choice"?"keypad":"choice";this.textContent=TD.input==="choice"?"换键盘输入":"换点选答案";TD.typed="";renderTDInput(true);};
+ nextWave();
+ tdLast=performance.now();
+ tdRAF=requestAnimationFrame(tdLoop);
+ window.scrollTo(0,0);
+}
+function nextWave(){
+ TD.wave++;TD.toSpawn=5+TD.wave;TD.spawnT=0.6;
+ addFloat(480,140,"第 "+TD.wave+" 波"+(TD.wave===5?" · Boss 来了！":""),TD.wave===5?"#ef6461":"#ffffff",TD.wave===5?46:36);
+}
+function spawnMonster(){
+ var boss=TD.wave===5&&TD.toSpawn===1;
+ var lane=ri(0,2);
+ TD.monsters.push({x:TD_SPAWN_X,y:300+lane*78,lane:lane,hp:boss?3:1,boss:boss,
+  type:boss?3:ri(0,2),q:genNumericQ(S.grade,TD.wave),boost:0,phase:Math.random()*6,flash:0,dead:false});
+ TD.toSpawn--;
+}
+function tdTarget(){
+ var t=null;
+ TD.monsters.forEach(function(m){if(!m.dead&&(!t||m.x<t.x))t=m;});
+ return t;
+}
+function tdQHtml(){
+ var qt=TD.curQ.q.replace("（凑十法）",""),
+     eq=/=\s*\?/.test(qt),ph=eq?"？":"＿＿",
+     box='<span class="ansbox">'+esc(TD.input==="keypad"?(TD.typed||ph):ph)+'</span>',
+     h=esc(qt);
+ if(eq)return h.replace(/\s*=\s*\?/," = "+box);
+ return h+" "+box;
+}
+function renderTDInput(force){
+ var box=$("tdInput");if(!box||!TD)return;
+ var t=tdTarget();
+ if(!t||TD.over){TD.curQ=null;TD.curTarget=null;box.innerHTML="";box.dataset.sig="";$("tdQ").textContent=TD.over?"战斗结束":"怪物来袭中……";return;}
+ if(TD.curTarget!==t){TD.curTarget=t;TD.curQ=t.q;TD.typed="";force=true;}
+ $("tdQ").innerHTML=tdQHtml();
+ if(!force&&box.dataset.sig===TD.input&&box.firstChild)return;   /* 目标没变就不重画按钮，避免打断正在按的手指 */
+ box.dataset.sig=TD.input;
+ if(TD.input==="choice"){
+  box.innerHTML='<div class="opts" id="tdOpts">'+TD.curQ.opts.map(function(o){
+   var tried=t.tried&&t.tried[o];
+   return '<button class="opt'+(tried?" wrong tried":"")+'" data-v="'+esc(o)+'"'+(tried?" disabled":"")+'>'+esc(o)+'</button>';}).join("")+'</div>';
+  box.querySelectorAll(".opt").forEach(function(b){onTap(b,function(){tdAnswer(b.dataset.v);});});
+ }else{
+  var small=S.grade<=2;
+  var keys=small?["1","2","3","⌫","4","5","6","0","7","8","9","确定"]:["1","2","3","⌫","4","5","6",".","7","8","9","/","0","确定"];
+  box.innerHTML='<div class="keypad" id="tdKeys">'+keys.map(function(k){
+   var cls=k==="确定"?"act"+(small?"":" wide"):(k==="⌫"?"del":"");
+   return '<button class="'+cls+'" data-k="'+k+'">'+k+'</button>';}).join("")+'</div>';
+  box.querySelectorAll("button").forEach(function(b){onTap(b,function(){tdKey(b.dataset.k);});});
+ }
+}
+function tdKey(k){
+ if(!TD||TD.paused||TD.over)return;
+ if(k==="⌫")TD.typed=TD.typed.slice(0,-1);
+ else if(k==="确定"){if(TD.typed)tdAnswer(TD.typed);return;}
+ else if(TD.typed.length<10)TD.typed+=k;
+ renderTDInput();
+}
+function ansEqual(a,b){
+ a=String(a).trim();b=String(b).trim();
+ if(a===b)return true;
+ function parse(s){
+  if(s.slice(-1)==="%")return parseFloat(s)/100;
+  if(s.indexOf("/")>0){var p=s.split("/");return parseFloat(p[0])/parseFloat(p[1]);}
+  return parseFloat(s);
+ }
+ var x=parse(a),y=parse(b);
+ return isFinite(x)&&isFinite(y)&&Math.abs(x-y)<1e-9;
+}
+function tdAnswer(v){
+ if(!TD||TD.paused||TD.over)return;
+ var t=tdTarget();if(!t)return;
+ if(TD.curTarget!==t){renderTDInput();return;}
+ if(ansEqual(v,t.q.ans)){
+  TD.combo++;TD.score+=10+Math.min(20,TD.combo*2);
+  TD.shots.push({x:150,y:150,tx:t.x,ty:t.y-30,target:t,t:0});
+  sfx("hit");
+  t.hp--;t.flash=.25;
+  if(t.hp<=0){
+   t.dead=true;TD.kills++;
+   var gain=t.boss?30:5;TD.coins+=gain;S.coins+=gain;save();
+   burst(t.x,t.y-30,t.boss?"#ef6461":"#f5a623",t.boss?34:18);
+   if(!REDUCED)TD.hitStop=t.boss?.12:.05;
+   addFloat(t.x,t.y-96,"+"+gain+" 金币","#d98a06",22);
+   $("stCoins").textContent=S.coins;
+  }else{
+   t.q=genNumericQ(S.grade,TD.wave);t.tried=null;t.logged=false;
+   addFloat(t.x,t.y-96,"Boss 还剩 "+t.hp+" 点血","#b23a37",20);
+  }
+  TD.curTarget=null;TD.typed="";
+  $("tdMsg").textContent="打中了！连击 ×"+TD.combo;
+ }else{
+  TD.combo=0;t.boost=2;TD.typed="";sfx("bad");
+  if(TD.input==="choice"){(t.tried=t.tried||{})[v]=1;}
+  if(!t.logged){t.logged=true;addWrong(t.q,S.grade,"塔防");}
+  $("tdMsg").textContent="答错了，怪物加速了！提示："+t.q.hint;
+  var qEl=$("tdQ");qEl.classList.remove("shake");void qEl.offsetWidth;qEl.classList.add("shake");
+ }
+renderTDInput(true);updateTDHud();
+}
+function updateTDHud(){
+ var h=$("tdHud");if(!h||!TD)return;
+ var txt="生命 "+"♥".repeat(Math.max(0,TD.lives))+" · 第 "+TD.wave+"/5 波 · 分数 "+TD.score+" · 连击 ×"+TD.combo;
+ if(h._t!==txt){h._t=txt;h.textContent=txt;}
+}
+function burst(x,y,color,n){if(TD.parts.length>220)TD.parts.splice(0,TD.parts.length-220);for(var i=0;i<n;i++){var a=Math.random()*6.28,v=60+Math.random()*190;TD.parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,life:.7,color:color,r:3+Math.random()*4});}}
+function addFloat(x,y,text,color,size){if(TD)TD.floats.push({x:x,y:y,text:text,color:color,size:size||20,life:1.4});}
+function tdLoop(now){
+ if(!TD)return;
+ var dt=Math.min(.05,(now-tdLast)/1000);tdLast=now;
+ if(!TD.paused&&!TD.over)tdUpdate(dt);
+ tdDraw();
+ tdRAF=requestAnimationFrame(tdLoop);
+}
+function tdUpdate(dt){
+ TD.time+=dt;
+ if(TD.hitStop>0){TD.hitStop-=dt;dt*=.12;}
+ if(TD.toSpawn>0){TD.spawnT-=dt;if(TD.spawnT<=0){spawnMonster();TD.spawnT=Math.max(1.6,3.4-TD.wave*.3);}}
+ var reached=[];
+ TD.monsters.forEach(function(m){
+  if(m.dead)return;
+  if(m.boost>0)m.boost-=dt;
+  if(m.flash>0)m.flash-=dt;
+  m.x-=TD.speed*(m.boss?.82:1)*(m.boost>0?1.6:1)*dt;
+  m.phase+=dt*7;
+  if(m.x<=TD_CASTLE_X){m.dead=true;reached.push(m);}
+ });
+ if(reached.length){
+  TD.lives-=reached.length;TD.combo=0;TD.shakeT=.4;sfx("hurt");
+  burst(TD_CASTLE_X,330,"#ef6461",22);
+  addFloat(210,210,"城堡被撞！生命 -"+reached.length,"#b23a37",26);
+  TD.curTarget=null;renderTDInput();
+  if(TD.lives<=0)return tdFinish(false);
+ }
+ TD.monsters=TD.monsters.filter(function(m){return !m.dead;});
+ TD.shots.forEach(function(s){s.t+=dt*3.2;if(s.target)s.tx=s.target.x,s.ty=s.target.y-30;});
+ TD.shots=TD.shots.filter(function(s){return s.t<1;});
+ TD.parts.forEach(function(p){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=320*dt;});
+ TD.parts=TD.parts.filter(function(p){return p.life>0;});
+ TD.floats.forEach(function(f){f.life-=dt;f.y-=34*dt;});
+ TD.floats=TD.floats.filter(function(f){return f.life>0;});
+ if(TD.shakeT>0)TD.shakeT-=dt;
+ var t=tdTarget();
+ if(t&&TD.curTarget!==t)renderTDInput();
+ if(TD.toSpawn===0&&TD.monsters.length===0){
+  if(TD.wave>=5)return tdFinish(true);
+  nextWave();renderTDInput();
+ }
+ updateTDHud();
+}
+function tdFinish(win){
+ TD.over=true;
+ var key=S.grade+"-"+TD.diff;
+ if(TD.score>(S.tdBest[key]||0))S.tdBest[key]=TD.score;
+ var bonus=win?50:0;S.coins+=bonus;TD.coins+=bonus;save();
+ if(win)sfx("win");else sfx("hurt");
+ renderTDInput();updateTDHud();
+ var msg=$("tdMsg");
+ msg.innerHTML="<b>"+(win?"胜利！守住了城堡！":"城堡被攻破了")+"</b> 分数 "+TD.score+" · 打掉 "+TD.kills+" 只怪 · 赚了 "+TD.coins+" 金币"+(win?"（含胜利奖励 50）":"")+" · 最高分 "+S.tdBest[key]
+  +'<div class="rowbtns" style="margin-top:12px"><button class="bigbtn amber" id="tdAgain">再来一局</button><button class="bigbtn ghost" id="tdHome2">回首页</button></div>';
+ try{msg.scrollIntoView({block:"nearest",behavior:REDUCED?"auto":"smooth"});}catch(e){}
+ $("tdAgain").onclick=function(){startTD(TD.diff,TD.input);};
+ $("tdHome2").onclick=function(){stopTD();renderHome();};
+}
+function stopTD(){if(tdRAF)cancelAnimationFrame(tdRAF);tdRAF=null;TD=null;}
+function tdDraw(){
+ var cv=$("tdCanvas");if(!cv||!TD)return;
+ var ctx=cv.getContext("2d"),W=960,H=540;
+ ctx.setTransform(TD.dpr||1,0,0,TD.dpr||1,0,0);
+ ctx.save();
+ if(TD.shakeT>0)ctx.translate((Math.random()-.5)*10,(Math.random()-.5)*8);
+ var sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,"#123a6d");sky.addColorStop(.45,"#17617f");sky.addColorStop(.75,"#3fae9a");sky.addColorStop(1,"#9fd8c8");
+ ctx.fillStyle=sky;ctx.fillRect(-12,-12,W+24,H+24);
+ ctx.fillStyle="#ffd166";ctx.beginPath();ctx.arc(884,64,34,0,6.29);ctx.fill();
+ ctx.fillStyle="rgba(255,255,255,.92)";
+ [[200,60],[520,44],[720,84]].forEach(function(c){var cx=c[0]+(REDUCED?0:Math.sin(TD.time*.2+c[0])*8);
+  ctx.beginPath();ctx.arc(cx-34,c[1]+6,20,0,6.29);ctx.arc(cx,c[1]-6,27,0,6.29);ctx.arc(cx+36,c[1]+6,19,0,6.29);ctx.fill();
+  ctx.fillRect(cx-34,c[1]+2,70,20);});
+ ctx.fillStyle="rgba(255,255,255,.85)";[[90,34],[330,24],[560,44],[700,28]].forEach(function(st){ctx.beginPath();ctx.arc(st[0],st[1],2.4,0,6.29);ctx.fill();});
+ ctx.fillStyle="rgba(42,127,140,.75)";ctx.beginPath();ctx.moveTo(0,300);ctx.lineTo(170,206);ctx.lineTo(330,300);ctx.lineTo(500,222);ctx.lineTo(670,300);ctx.lineTo(830,214);ctx.lineTo(960,292);ctx.lineTo(960,540);ctx.lineTo(0,540);ctx.fill();
+ ctx.fillStyle="#57b878";ctx.beginPath();ctx.moveTo(0,322);ctx.quadraticCurveTo(300,268,600,306);ctx.quadraticCurveTo(800,330,960,304);ctx.lineTo(960,540);ctx.lineTo(0,540);ctx.fill();
+ ctx.font="900 30px sans-serif";ctx.textAlign="center";
+ [["+",300,120,"#ffd166"],["×",470,86,"#ffffff"],["÷",640,128,"#ffb3b0"],["7",790,92,"#cdeeda"]].forEach(function(sym,i){
+  var yy=sym[2]+(REDUCED?0:Math.sin(TD.time*1.4+i*1.7)*8);
+  ctx.globalAlpha=.9;ctx.fillStyle=sym[3];ctx.fillText(sym[0],sym[1],yy);ctx.globalAlpha=1;});
+ /* 跑道 */
+ for(var lane=0;lane<3;lane++){
+  var y=300+lane*78;
+  ctx.fillStyle=lane%2?"#e8d9b0":"#efdfba";ctx.fillRect(120,y-26,840,58);
+  ctx.strokeStyle="rgba(160,130,80,.5)";ctx.setLineDash([16,14]);ctx.lineWidth=3;
+  ctx.beginPath();ctx.moveTo(130,y+26);ctx.lineTo(950,y+26);ctx.stroke();ctx.setLineDash([]);
+ }
+ ctx.strokeStyle="#3f9e5f";ctx.lineWidth=3;ctx.lineCap="round";
+ for(var gi=0;gi<22;gi++){var gx=150+((gi*173)%790),gy=508+((gi*37)%24);
+  ctx.beginPath();ctx.moveTo(gx,gy);ctx.lineTo(gx-5,gy-11);ctx.moveTo(gx+5,gy);ctx.lineTo(gx+7,gy-13);ctx.stroke();}
+ /* 城堡 */
+ ctx.fillStyle="rgba(0,0,0,.14)";ctx.beginPath();ctx.ellipse(88,486,76,13,0,0,6.29);ctx.fill();
+ ctx.fillStyle="#f2e3c6";ctx.strokeStyle="#c9a86a";ctx.lineWidth=3;
+ roundRect(ctx,30,238,116,248,10);ctx.fill();ctx.stroke();
+ ctx.fillStyle="#e8d3ac";roundRect(ctx,8,196,48,290,9);ctx.fill();ctx.stroke();
+ roundRect(ctx,120,196,48,290,9);ctx.fill();ctx.stroke();
+ ctx.fillStyle="#ef6461";
+ [[32,196],[144,196]].forEach(function(p){ctx.beginPath();ctx.moveTo(p[0]-30,p[1]+4);ctx.lineTo(p[0],p[1]-48);ctx.lineTo(p[0]+30,p[1]+4);ctx.closePath();ctx.fill();});
+ ctx.fillStyle="#0e7c86";ctx.beginPath();ctx.moveTo(56,242);ctx.lineTo(88,192);ctx.lineTo(120,242);ctx.closePath();ctx.fill();
+ ctx.strokeStyle="#8a6d3b";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(88,192);ctx.lineTo(88,158);ctx.stroke();
+ ctx.fillStyle="#f5a623";ctx.beginPath();ctx.moveTo(88,158);ctx.lineTo(120,166);ctx.lineTo(88,176);ctx.closePath();ctx.fill();
+ ctx.fillStyle="#7a4a21";ctx.beginPath();ctx.moveTo(62,486);ctx.lineTo(62,428);ctx.arc(88,428,26,3.14,0);ctx.lineTo(114,486);ctx.closePath();ctx.fill();
+ ctx.fillStyle="#3d7bd9";roundRect(ctx,22,250,20,32,9);ctx.fill();roundRect(ctx,134,250,20,32,9);ctx.fill();
+ ctx.fillStyle="#0a5c64";ctx.font="800 30px sans-serif";ctx.textAlign="center";ctx.fillText("123",88,330);
+ /* 生命 */
+ ctx.font="22px sans-serif";ctx.textAlign="left";
+ for(var i=0;i<5;i++){ctx.fillStyle=i<TD.lives?"#ef6461":"rgba(0,0,0,.18)";ctx.fillText("♥",18+i*27,42);}
+ var target=tdTarget();
+ /* 怪物按 lane 从远到近画 */
+ TD.monsters.slice().sort(function(a,b){return a.y-b.y;}).forEach(function(m){drawMonster(ctx,m,m===target);});
+ /* 炮弹 */
+ TD.shots.forEach(function(s){
+  var x=s.x+(s.tx-s.x)*s.t,y=s.y+(s.ty-s.y)*s.t-Math.sin(s.t*3.14)*70;
+  ctx.fillStyle="#f5a623";ctx.beginPath();ctx.arc(x,y,11,0,6.29);ctx.fill();
+  ctx.fillStyle="#fff3d6";ctx.beginPath();ctx.arc(x-3,y-3,4.5,0,6.29);ctx.fill();
+ });
+ TD.parts.forEach(function(p){ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.29);ctx.fill();});
+ ctx.globalAlpha=1;
+ TD.floats.forEach(function(f){ctx.globalAlpha=Math.min(1,f.life);ctx.font="800 "+f.size+"px sans-serif";ctx.textAlign="center";ctx.lineWidth=5;ctx.strokeStyle="rgba(255,255,255,.85)";ctx.strokeText(f.text,f.x,f.y);ctx.fillStyle=f.color;ctx.fillText(f.text,f.x,f.y);});
+ ctx.globalAlpha=1;
+ if(TD.paused){ctx.fillStyle="rgba(10,50,55,.45)";ctx.fillRect(0,0,W,H);ctx.fillStyle="#fff";ctx.font="800 44px sans-serif";ctx.textAlign="center";ctx.fillText("已暂停",480,280);}
+ ctx.restore();
+}
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function drawMonster(ctx,m,isTarget){
+ var s=m.boss?1.55:1,bob=Math.abs(Math.sin(m.phase))*6*s;
+ var squash=m.flash>0&&!REDUCED?1.14:1;
+ var x=m.x,y=m.y-bob;
+ var colors=["#7c5cbf","#3fae6a","#3d7bd9","#c0392b"];
+ var col=m.flash>0?"#ffffff":colors[m.type];
+ ctx.fillStyle="rgba(0,0,0,.16)";ctx.beginPath();ctx.ellipse(x,m.y+16,36*s,8*s,0,0,6.29);ctx.fill();
+ if(isTarget){ctx.strokeStyle="#f5a623";ctx.lineWidth=5;ctx.setLineDash([10,8]);ctx.beginPath();ctx.ellipse(x,y-24*s,52*s,62*s,0,0,6.29);ctx.stroke();ctx.setLineDash([]);}
+ /* 脚 */
+ ctx.fillStyle="#4a3a2a";
+ var step=Math.sin(m.phase)*13*s;
+ ctx.beginPath();ctx.ellipse(x-16*s+step,m.y+12,13*s,7*s,0,0,6.29);ctx.fill();
+ ctx.beginPath();ctx.ellipse(x+16*s-step,m.y+12,13*s,7*s,0,0,6.29);ctx.fill();
+ /* 身体 */
+ ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x-38*s*squash,y+14*s);ctx.quadraticCurveTo(x-40*s*squash,y-58*s/squash,x,y-62*s/squash);ctx.quadraticCurveTo(x+40*s*squash,y-58*s/squash,x+38*s*squash,y+14*s);ctx.closePath();ctx.fill();
+ ctx.fillStyle="rgba(255,255,255,.28)";ctx.beginPath();ctx.ellipse(x-14*s,y-42*s,13*s,18*s,-.4,0,6.29);ctx.fill();
+ /* 肚皮 */
+ ctx.fillStyle="rgba(255,244,214,.9)";ctx.beginPath();ctx.ellipse(x,y-8*s,21*s,19*s,0,0,6.29);ctx.fill();
+ /* 角/耳朵 */
+ ctx.strokeStyle=col;ctx.lineWidth=7*s;ctx.lineCap="round";
+ ctx.beginPath();ctx.moveTo(x-22*s,y-56*s);ctx.lineTo(x-32*s,y-78*s);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(x+22*s,y-56*s);ctx.lineTo(x+32*s,y-78*s);ctx.stroke();
+ ctx.fillStyle="#f5a623";ctx.beginPath();ctx.arc(x-33*s,y-80*s,8*s,0,6.29);ctx.fill();ctx.beginPath();ctx.arc(x+33*s,y-80*s,8*s,0,6.29);ctx.fill();
+ /* 眼睛嘴 */
+ ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(x-14*s,y-38*s,9*s,0,6.29);ctx.arc(x+14*s,y-38*s,9*s,0,6.29);ctx.fill();
+ ctx.fillStyle="#222";ctx.beginPath();ctx.arc(x-16*s,y-37*s,4.4*s,0,6.29);ctx.arc(x+12*s,y-37*s,4.4*s,0,6.29);ctx.fill();
+ ctx.strokeStyle="#fff";ctx.lineWidth=4*s;ctx.beginPath();ctx.arc(x,y-24*s,11*s,.25,2.9);ctx.stroke();
+ if(m.boss){ctx.fillStyle="#ffd166";ctx.beginPath();ctx.moveTo(x-24*s,y-72*s);ctx.lineTo(x-24*s,y-94*s);ctx.lineTo(x-8*s,y-80*s);ctx.lineTo(x,y-98*s);ctx.lineTo(x+8*s,y-80*s);ctx.lineTo(x+24*s,y-94*s);ctx.lineTo(x+24*s,y-72*s);ctx.closePath();ctx.fill();
+  for(var i=0;i<3;i++){ctx.fillStyle=i<m.hp?"#ef6461":"rgba(0,0,0,.2)";ctx.font=(20*s)+"px sans-serif";ctx.textAlign="center";ctx.fillText("♥",x+(i-1)*24*s,y-112*s);}}
+ /* 算式牌 */
+ var label=m.q.q.replace(/\s*=\s*\?/,"").replace("（凑十法）","");
+ var fs=m.boss?24:21;ctx.font="800 "+fs+"px sans-serif";var tw=ctx.measureText(label).width;
+ if(tw>250){fs=Math.max(13,Math.floor(fs*250/tw));ctx.font="800 "+fs+"px sans-serif";tw=ctx.measureText(label).width;}
+ var w=Math.max(74,tw+26);
+ var py=y-(m.boss?168:118)*s;
+ ctx.fillStyle=isTarget?"#fff3d6":"#ffffff";ctx.strokeStyle=isTarget?"#f5a623":"#d7e8e4";ctx.lineWidth=isTarget?4:2.5;
+ roundRect(ctx,x-w/2,py-24,w,40,11);ctx.fill();ctx.stroke();
+ ctx.fillStyle="#173a3f";ctx.textAlign="center";ctx.fillText(label,x,py+5);
+}
+</script>
+<script>
+/* ===== 生活数学小店 ===== */
+var shop=null;
+var CUSTOMERS=["小兔","小熊","小猫","小狗","小鸟","小狐狸","小猪","小猴"];
+function custSVG(name,color){
+ return '<svg viewBox="0 0 120 110" style="width:92px;height:auto"><ellipse cx="60" cy="102" rx="34" ry="6" fill="#000" opacity=".13"/>'
+ +'<circle cx="60" cy="58" r="38" fill="'+color+'"/>'
+ +'<path d="M34 34 l-8-24 22 12Z M86 34 l8-24 -22 12Z" fill="'+color+'"/>'
+ +'<ellipse cx="60" cy="72" rx="20" ry="16" fill="#fff4e0"/>'
+ +'<circle cx="46" cy="52" r="5.5" fill="#222"/><circle cx="74" cy="52" r="5.5" fill="#222"/>'
+ +'<circle cx="48" cy="50" r="1.8" fill="#fff"/><circle cx="76" cy="50" r="1.8" fill="#fff"/>'
+ +'<path d="M54 66 q6 5 12 0" stroke="#7a4a21" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
+ +'<circle cx="36" cy="64" r="6" fill="#ffb3b0" opacity=".8"/><circle cx="84" cy="64" r="6" fill="#ffb3b0" opacity=".8"/>'
+ +'<text x="60" y="108" font-size="0" fill="none">'+name+'</text></svg>';
+}
+function shopScene(inner){return '<div class="scene"><svg viewBox="0 0 460 250">'+inner+'</svg></div>';}
+function awning(){
+ return '<rect x="30" y="52" width="400" height="182" rx="12" fill="#fff4e0" stroke="#b07a3f" stroke-width="3.5"/>'
+ +'<path d="M16 58 L48 12 h364 L444 58Z" fill="#ef6461"/>'
+ +'<path d="M110 12 l10 46 M190 12 l7 46 M270 12 l4 46 M350 12 l0 46" stroke="#fff" stroke-width="17" opacity=".5"/>';
+}
+function genShopTask(kind,grade){
+ var cust=pick(CUSTOMERS),color=pick(["#f2b8c6","#c9a86a","#a8c8e8","#f5d6a0","#b5dfb8","#f0b27a"]);
+ var head=awning()+'<g transform="translate(18,96)">'+custSVG(cust,color).replace(/<svg[^>]*>/,"").replace("</svg>","")+'</g>';
+ if(kind==="change"){
+  var price,pay;
+  if(grade<=1){price=ri(2,8);pay=10;}
+  else if(grade===2){price=ri(12,47);pay=50;}
+  else if(grade===3){price=ri(23,86);pay=100;}
+  else{price=(ri(35,189)/2);pay=price>50?100:50;}
+  var change=Math.round((pay-price)*10)/10;
+  var denoms=grade<=2?[10,5,1]:[50,20,10,5,1,0.5];
+  return{kind:kind,cust:cust,scene:shopScene(head
+   +'<g><rect x="196" y="120" width="96" height="76" rx="10" fill="#8a5a2b"/><rect x="196" y="120" width="96" height="22" rx="10" fill="#6d4420"/>'
+   +'<circle cx="224" cy="168" r="14" fill="#ef6461"/><circle cx="256" cy="168" r="14" fill="#f5a623"/>'
+   +'<path d="M224 154 q3-9 11-10 M256 154 q3-9 11-10" stroke="#3fae6a" stroke-width="4" fill="none"/>'
+   +'<rect x="310" y="86" width="104" height="64" rx="10" fill="#fff" stroke="#d7e8e4" stroke-width="2.5"/>'
+   +'<text x="362" y="114" font-size="17" fill="#5b7a7e" text-anchor="middle">一共</text>'
+   +'<text x="362" y="142" font-size="25" font-weight="900" fill="#173a3f" text-anchor="middle">'+fmtNum(price)+' 元</text></g>'),
+   q:cust+"买了 "+fmtNum(price)+" 元的东西，给了你 "+pay+" 元。请点选钱币，凑出要找的零钱。",
+   ans:fmtNum(change),coinPick:{denoms:denoms,target:change},
+   explain:"找零 = "+pay+" − "+fmtNum(price)+" = "+fmtNum(change)+" 元。",
+   hint:"用给的钱减去价格。"};
+ }
+ if(kind==="clock"){
+  var h=ri(1,12),m=grade<=2?pick([0,30]):pick([0,15,30,45]);
+  var ha=(h%12)*30+m*.5,ma=m*6;
+  function hand(ang,len,w,col){var r=ang*Math.PI/180;return '<line x1="300" y1="148" x2="'+(300+len*Math.sin(r)).toFixed(1)+'" y2="'+(148-len*Math.cos(r)).toFixed(1)+'" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round"/>';}
+  var ticks="";
+  for(var i=0;i<12;i++){var r=i*30*Math.PI/180;ticks+='<circle cx="'+(300+66*Math.sin(r)).toFixed(1)+'" cy="'+(148-66*Math.cos(r)).toFixed(1)+'" r="3.5" fill="#5b7a7e"/>';}
+  var ans=h+":"+(m===0?"00":m);
+  var opts=[ans];
+  [[h+1,m],[h,m===0?30:0],[h===1?12:h-1,m]].forEach(function(t){var s=((t[0]-1)%12+1)+":"+(t[1]===0?"00":t[1]);if(opts.indexOf(s)<0)opts.push(s);});
+  return{kind:kind,cust:cust,scene:shopScene(head
+   +'<circle cx="300" cy="148" r="80" fill="#fff" stroke="#0e7c86" stroke-width="6"/>'+ticks
+   +'<text x="300" y="86" font-size="19" font-weight="900" fill="#173a3f" text-anchor="middle">12</text>'
+   +'<text x="366" y="155" font-size="19" font-weight="900" fill="#173a3f" text-anchor="middle">3</text>'
+   +'<text x="300" y="222" font-size="19" font-weight="900" fill="#173a3f" text-anchor="middle">6</text>'
+   +'<text x="234" y="155" font-size="19" font-weight="900" fill="#173a3f" text-anchor="middle">9</text>'
+   +hand(ha,44,8,"#173a3f")+hand(ma,64,5,"#ef6461")+'<circle cx="300" cy="148" r="7" fill="#f5a623"/>'),
+   q:cust+"问：小店墙上的钟现在是几点？",ans:ans,opts:shuffle(opts),
+   explain:"短针指着 "+h+" 附近是 "+h+" 点，长针指 "+(m===0?"12 是整点":(m/5)+" 是 "+m+" 分")+"，所以是 "+ans+"。",
+   hint:"短针看几点，长针看几分。"};
+ }
+ if(kind==="unit"){
+  var items=grade<=2?[
+    {q:"一支铅笔长 15 厘米，15 厘米 = ? 毫米",v:150,u:"毫米",ex:"1 厘米 = 10 毫米，15 厘米 = 150 毫米。",len:15},
+    {q:"一根绳子长 2 米，2 米 = ? 厘米",v:200,u:"厘米",ex:"1 米 = 100 厘米，2 米 = 200 厘米。",len:2}]
+   :grade<=4?[
+    {q:"一袋大米重 5 千克，5 千克 = ? 克",v:5000,u:"克",ex:"1 千克 = 1000 克，5 千克 = 5000 克。",len:5},
+    {q:"从家到学校 3 千米，3 千米 = ? 米",v:3000,u:"米",ex:"1 千米 = 1000 米，3 千米 = 3000 米。",len:3},
+    {q:"一瓶水 2 升，2 升 = ? 毫升",v:2000,u:"毫升",ex:"1 升 = 1000 毫升，2 升 = 2000 毫升。",len:2}]
+   :[
+    {q:"一块菜地 2 公顷，2 公顷 = ? 平方米",v:20000,u:"平方米",ex:"1 公顷 = 10000 平方米，2 公顷 = 20000 平方米。",len:2},
+    {q:"一桶油 4.5 升，4.5 升 = ? 毫升",v:4500,u:"毫升",ex:"1 升 = 1000 毫升，4.5 升 = 4500 毫升。",len:4.5}];
+  var it=pick(items);
+  var ruler="";
+  for(var i=0;i<=10;i++)ruler+='<line x1="'+(196+i*22)+'" y1="176" x2="'+(196+i*22)+'" y2="'+(i%5===0?150:162)+'" stroke="#7a4a21" stroke-width="2.5"/><text x="'+(196+i*22)+'" y="196" font-size="12" fill="#7a4a21" text-anchor="middle">'+i+'</text>';
+  var qq=qNum(it.q,it.v,it.ex,"想一想两个单位之间的进率。",fmtNum,Math.max(1,it.v/10));
+  return{kind:kind,cust:cust,scene:shopScene(head
+   +'<rect x="186" y="142" width="240" height="66" rx="8" fill="#ffe9b0" stroke="#d98a06" stroke-width="3"/>'+ruler
+   +'<text x="306" y="122" font-size="19" font-weight="900" fill="#173a3f" text-anchor="middle">量一量 · 换一换</text>'),
+   q:cust+"来请教："+it.q,ans:qq.ans,opts:qq.opts,explain:it.ex,hint:qq.hint};
+ }
+ if(kind==="cake"){
+  var d=pick([4,6,8]),n=ri(1,d-1);
+  if(grade<=4){while(gcd(n,d)!==1)n=ri(1,d-1);}
+  var red=gcd(n,d)!==1;
+  var cx=306,cy=150,R=74,paths="";
+  for(var i=0;i<d;i++){
+   var a1=-Math.PI/2+i*2*Math.PI/d,a2=-Math.PI/2+(i+1)*2*Math.PI/d;
+   paths+='<path d="M'+cx+' '+cy+' L'+(cx+R*Math.cos(a1)).toFixed(1)+' '+(cy+R*Math.sin(a1)).toFixed(1)
+    +' A'+R+' '+R+' 0 0 1 '+(cx+R*Math.cos(a2)).toFixed(1)+' '+(cy+R*Math.sin(a2)).toFixed(1)+' Z" fill="'+(i<n?"#ef6461":"#ffe9b0")+'" stroke="#fff" stroke-width="3.5"/>';
+  }
+  var f=qFrac("",n,d,"");
+  return{kind:kind,cust:cust,scene:shopScene(head
+   +'<ellipse cx="'+cx+'" cy="'+(cy+R+12)+'" rx="92" ry="13" fill="#d7e8e4"/>'+paths
+   +'<circle cx="'+cx+'" cy="'+cy+'" r="13" fill="#c0392b"/><path d="M'+cx+' '+(cy-12)+' q6-14 18-15" stroke="#3fae6a" stroke-width="4" fill="none"/>'),
+   q:cust+"买蛋糕：一个蛋糕平均切成 "+d+" 块，红色的是他买走的。买走的是整个蛋糕的几分之几？"+(red?"（写成最简分数）":""),
+   ans:f.ans,opts:f.opts,
+   explain:"平均分成 "+d+" 份，买走 "+n+" 份，就是 "+n+"/"+d+(f.ans!==n+"/"+d?"，约分得 "+f.ans:"")+"。",
+   hint:"分母是总块数，分子是买走的块数。"};
+ }
+ if(kind==="rect"){
+  var w=ri(3,grade<=3?6:9),h=ri(2,grade<=3?5:7);
+  var askArea=grade>=3&&Math.random()<.6;
+  var val=askArea?w*h:2*(w+h);
+  var cell=Math.min(30,Math.floor(200/w),Math.floor(120/h));
+  var gx=306-w*cell/2,gy=150-h*cell/2,cells="";
+  for(var r=0;r<h;r++)for(var c=0;c<w;c++)
+   cells+='<rect x="'+(gx+c*cell)+'" y="'+(gy+r*cell)+'" width="'+cell+'" height="'+cell+'" fill="'+((r+c)%2?"#bfe8d8":"#dff3e4")+'" stroke="#3fae6a" stroke-width="1.6"/>';
+  var qq2=qNum("",val,"");
+  return{kind:kind,cust:cust,scene:shopScene(head+cells
+   +'<text x="306" y="'+(gy-14)+'" font-size="18" font-weight="900" fill="#173a3f" text-anchor="middle">长 '+w+' 米</text>'
+   +'<text x="'+(gx+w*cell+16)+'" y="156" font-size="18" font-weight="900" fill="#173a3f">宽 '+h+' 米</text>'),
+   q:cust+"要围一块长方形菜地，长 "+w+" 米、宽 "+h+" 米。"+(askArea?"菜地的面积是多少平方米？":"围一圈篱笆要多少米？"),
+   ans:qq2.ans,opts:qq2.opts,
+   explain:askArea?"面积 = 长 × 宽 = "+w+" × "+h+" = "+val+" 平方米。":"周长 =（长 + 宽）× 2 =（"+w+" + "+h+"）× 2 = "+val+" 米。",
+   hint:askArea?"数一数格子：每行 "+w+" 个，有 "+h+" 行。":"把四条边加起来。"};
+ }
+ if(kind==="chart"){
+  var names=["苹果","香蕉","橙子"],vals,hi=grade<=1?6:12;
+  do{vals=[ri(2,hi),ri(2,hi),ri(2,hi)];}while(vals[0]===vals[1]||vals[1]===vals[2]||vals[0]===vals[2]);   /* 三个数各不相同，最大值唯一 */
+  var mode=pick(["total","diff","most"]);
+  var maxV=Math.max.apply(null,vals),bars="",cols=["#ef6461","#f5a623","#ff8c42"];
+  vals.forEach(function(v,i){
+   var bh=v/maxV*88,x=216+i*74;
+   bars+='<rect x="'+x+'" y="'+(196-bh)+'" width="48" height="'+bh+'" rx="6" fill="'+cols[i]+'"/>'
+    +'<text x="'+(x+24)+'" y="'+(186-bh)+'" font-size="17" font-weight="900" fill="#173a3f" text-anchor="middle">'+v+'</text>'
+    +'<text x="'+(x+24)+'" y="220" font-size="16" fill="#173a3f" text-anchor="middle">'+names[i]+'</text>';
+  });
+  var ans,explain,qtext,opts;
+  if(mode==="total"){var t=vals[0]+vals[1]+vals[2];ans=String(t);explain=vals.join(" + ")+" = "+t+" 个。";qtext="今天小店卖出水果如图，一共卖了多少个？";opts=mkOpts(ans,t,fmtNum,1);}
+  else if(mode==="diff"){var mx=Math.max(vals[0],vals[1]),mn=Math.min(vals[0],vals[1]);ans=String(mx-mn);explain="苹果 "+vals[0]+" 个、香蕉 "+vals[1]+" 个，相差 "+mx+" − "+mn+" = "+(mx-mn)+" 个。";qtext="苹果比香蕉多卖（或少卖）多少个？";opts=mkOpts(ans,mx-mn,fmtNum,1);}
+  else{var mi=vals.indexOf(maxV);ans=names[mi];explain=names[mi]+"卖了 "+maxV+" 个，是最多的。";qtext="哪种水果卖得最多？";opts=shuffle(names.slice());}
+  return{kind:kind,cust:cust,scene:shopScene(head
+   +'<line x1="200" y1="196" x2="432" y2="196" stroke="#7a4a21" stroke-width="3.5"/>'+bars
+   +'<text x="316" y="80" font-size="18" font-weight="900" fill="#173a3f" text-anchor="middle">今日销量（个）</text>'),
+   q:cust+"看统计图问："+qtext,ans:ans,opts:opts,explain:explain,hint:"先看清每根柱子上面的数字。"};
+ }
+ /* weight */
+ var a=ri(2,9),b=ri(2,9);
+ var totalW=a+b;
+ var qq3=qNum("",totalW,"");
+ return{kind:"weight",cust:cust,scene:shopScene(head
+  +'<g><path d="M306 84 v70" stroke="#7a4a21" stroke-width="7"/><path d="M226 104 h160" stroke="#7a4a21" stroke-width="7" stroke-linecap="round"/>'
+  +'<path d="M226 104 l-30 52 h60Z" fill="none" stroke="#7a4a21" stroke-width="3.5"/><path d="M386 104 l-30 52 h60Z" fill="none" stroke="#7a4a21" stroke-width="3.5"/>'
+  +'<ellipse cx="226" cy="162" rx="38" ry="10" fill="#c99a5b"/><ellipse cx="386" cy="162" rx="38" ry="10" fill="#c99a5b"/>'
+  +'<rect x="196" y="118" width="60" height="38" rx="8" fill="#3d7bd9"/><text x="226" y="144" font-size="18" font-weight="900" fill="#fff" text-anchor="middle">'+a+' kg</text>'
+  +'<rect x="356" y="118" width="60" height="38" rx="8" fill="#3fae6a"/><text x="386" y="144" font-size="18" font-weight="900" fill="#fff" text-anchor="middle">'+b+' kg</text>'
+  +'<path d="M272 226 h68 l-10-34 h-48Z" fill="#8a5a2b"/></g>'),
+  q:cust+"买了两袋米，一袋 "+a+" 千克、一袋 "+b+" 千克，一共多少千克？",
+  ans:qq3.ans,opts:qq3.opts,explain:a+" + "+b+" = "+totalW+" 千克。",hint:"把两袋的重量加起来。"};
+}
+function shopKinds(g){
+ /* 按年级挑任务：低年级不出分数、周长、单位换算等还没学的内容 */
+ var base=g<=1?["change","clock","weight","chart"]
+  :g===2?["change","clock","weight","chart","unit"]
+  :["change","clock","unit","cake","rect","chart","weight"];
+ var out=[];while(out.length<8)out=out.concat(shuffle(base));
+ return shuffle(out.slice(0,8));
+}
+function startShop(){
+ stopTD();
+ var kinds=shopKinds(S.grade);
+ shop={tasks:kinds.map(function(k){return genShopTask(k,S.grade);}),idx:0,firstRight:0,combo:0,coins:0,tries:0,tray:0};
+ S.plays++;save();
+ renderShopTask();
+}
+function renderShopTask(){
+ var t=shop.tasks[shop.idx];shop.tries=0;shop.tray=0;
+ var inputHtml;
+ if(t.coinPick){
+  inputHtml='<div class="tray" id="tray">已选 0 元</div><div class="coinrow">'
+   +t.coinPick.denoms.map(function(d){return '<button class="moneybtn'+(d>=5?" note-b":"")+'" data-money="'+d+'">'+fmtNum(d)+' 元</button>';}).join("")
+   +'</div><div class="rowbtns" style="justify-content:center"><button class="bigbtn ghost" id="trayClear">清空重选</button>'
+   +'<button class="bigbtn amber" id="trayOk">就找这些</button></div>';
+ }else{
+  inputHtml='<div class="opts" id="opts">'+t.opts.map(function(o){return '<button class="opt" data-v="'+esc(o)+'">'+esc(o)+'</button>';}).join("")+'</div>';
+ }
+ app.innerHTML=topbar()
+ +'<div class="screen-head"><button class="backbtn" id="sBack">← 首页</button><h2>生活数学小店 · '+GRADES[S.grade-1]+'</h2></div>'
+ +'<div class="qcard"><div class="qmeta"><span class="tag">顾客：'+esc(t.cust)+'</span><span>第 '+(shop.idx+1)+' / 8 个任务</span>'
+ +'<span>完成 '+shop.firstRight+'</span>'+(shop.combo>=2?'<span class="combo">连击 ×'+shop.combo+'</span>':"")+'</div>'
+ +'<div class="progress"><i style="width:'+Math.round(shop.idx/8*100)+'%"></i></div>'
+ +t.scene
+ +'<div class="qtext small">'+esc(t.q)+'</div>'
+ +inputHtml
+ +'<div class="feedback" id="fb" aria-live="polite"></div>'
+ +'<div class="nextrow hidden" id="nextRow"><button class="bigbtn" id="nextBtn">'+(shop.idx+1>=8?"看结算":"下一位顾客")+'</button></div>'
+ +'</div>';
+ bindTop();
+ $("sBack").onclick=function(){askConfirm("小店还没打烊，确定回首页吗？本局进度不保存。",renderHome,"回首页");};
+ if(t.coinPick){
+  app.querySelectorAll("[data-money]").forEach(function(b){
+   onTap(b,function(){if(shop.locked)return;shop.tray=Math.round((shop.tray+ +b.dataset.money)*10)/10;sfx("coin");$("tray").textContent="已选 "+fmtNum(shop.tray)+" 元";});
+  });
+  $("trayClear").onclick=function(){if(shop.locked)return;shop.tray=0;$("tray").textContent="已选 0 元";};
+  onTap($("trayOk"),function(){answerShop(fmtNum(shop.tray),$("tray"));});
+ }else{
+  $("opts").querySelectorAll(".opt").forEach(function(b){
+   onTap(b,function(){answerShop(b.dataset.v,b);});
+  });
+ }
+ window.scrollTo(0,0);
+}
+function answerShop(v,el){
+ var t=shop.tasks[shop.idx];
+ if(shop.locked)return;
+ if(ansEqual(v,t.ans)){
+  shop.locked=true;
+  if(el&&el.classList)el.classList.add("right","pop");
+  if(shop.tries===0)shop.firstRight++;
+  shop.combo++;var gain=8+(shop.combo>=3?3:0);shop.coins+=gain;S.coins+=gain;save();
+  sfx("good");setTimeout(function(){sfx("coin");},120);confettiAt(el,shop.combo>=3?26:16);
+  var fb=$("fb");fb.className="feedback show good";
+  fb.innerHTML="<b>"+esc(t.cust)+"很满意！+"+gain+" 金币</b>"+esc(t.explain);
+  rollCoins(S.coins-gain,S.coins);
+  shopNext();
+ }else{
+  shop.tries++;shop.combo=0;sfx("bad");
+  if(el&&el.classList&&el.classList.contains("opt")){el.classList.add("wrong","shake");el.disabled=true;}
+  var fb2=$("fb");
+  if(shop.tries===1){
+   fb2.className="feedback show bad";
+   fb2.innerHTML="<b>再想想</b>提示："+esc(t.hint);
+   if(t.coinPick){shop.tray=0;$("tray").textContent="已选 0 元";}
+  }else{
+   shop.locked=true;
+   addWrong({q:t.q,ans:t.ans,opts:t.opts||[],explain:t.explain,scene:t.scene,coin:t.coinPick},S.grade,"小店");
+   if(!t.coinPick)$("opts").querySelectorAll(".opt").forEach(function(b){b.disabled=true;if(b.dataset.v===t.ans)b.classList.add("right");});
+   fb2.className="feedback show bad";
+   fb2.innerHTML="<b>正确答案是 "+esc(t.ans)+(t.coinPick?" 元":"")+"</b>"+esc(t.explain)+"<br>已进错题本，可以去重练。";
+   shopNext();
+  }
+ }
+}
+function shopNext(){
+ $("nextRow").classList.remove("hidden");
+ $("nextBtn").onclick=function(){shop.locked=false;shop.idx++;if(shop.idx>=8)finishShop();else renderShopTask();};
+}
+function finishShop(){
+ var score=shop.firstRight;
+ var stars=score>=8?3:(score>=6?2:(score>=4?1:0));
+ var key=S.grade+"-"+S.edition,old=S.shopStars[key]||0;
+ if(stars>old)S.shopStars[key]=stars;
+ var bonus=stars*10;S.coins+=bonus;save();
+ if(stars>0)sfx("win");
+ var starHtml="★".repeat(stars)+'<span class="off">'+"★".repeat(3-stars)+"</span>";
+ app.innerHTML=topbar()
+ +'<div class="panel result"><div class="bigstars">'+starHtml+'</div>'
+ +'<h2>'+(stars===3?"金牌小店长！":stars>0?"打烊啦，干得不错！":"明天继续加油")+'</h2>'
+ +'<p>第一次就做对 '+score+' / 8 个任务 · 本局赚了 '+(shop.coins+bonus)+' 金币（含结算奖励 '+bonus+'）</p>'
+ +'<div class="rowbtns"><button class="bigbtn ghost" id="sHome">回首页</button>'
+ +'<button class="bigbtn amber" id="sAgain">再开一局</button></div></div>';
+ bindTop();
+ confettiAt(document.querySelector(".bigstars"),stars===3?40:18);
+ $("sHome").onclick=renderHome;
+ $("sAgain").onclick=startShop;
+ window.scrollTo(0,0);
+}
+/* 初始化与测试钩子 */
+renderHome();
+if(/[?&]debug\b/.test(location.search))window.__MA={genQ:genQ,genShopTask:genShopTask,getState:function(){return S;},getTD:function(){return TD;},getQuiz:function(){return quiz;},getShop:function(){return shop;},TD_DIFF:TD_DIFF,startTD:startTD,renderHome:renderHome};
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
+ navigator.serviceWorker.register("sw.js").catch(function(){});
+}
+</script>
+</body>
+</html>
