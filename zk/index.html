@@ -11,8 +11,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="数学zk">
 <meta name="format-detection" content="telephone=no">
-<meta name="description" content="数学公式学习平台 2.21.10：分步解析、公式闪卡、互动测验、错题复习、家长学习报告，支持离线使用。">
-<title>数学公式学习平台 2.21.10 · 小学到高中</title>
+<meta name="description" content="数学公式学习平台 2.21.11：分步解析、公式闪卡、互动测验、错题复习、家长学习报告，支持离线使用。">
+<title>数学公式学习平台 2.21.11 · 小学到高中</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -826,6 +826,22 @@ header .ic:active,.daily .ic:active{background:rgba(0,0,0,.28)}
 :root:not([data-theme="light"]) .dqb .exl{color:#fff;border-top-color:rgba(255,255,255,.28)}
 :root:not([data-theme="light"]) .daily .fillin{background:#fff;color:#16233a}
 :root:not([data-theme="light"]) .daily .main{background:#fff;color:var(--ck)}}
+
+/* ===== 公式行统一排版：标签在上、公式整行左对齐（宽屏标签左固定宽） ===== */
+.f.fxrow{display:block;padding:11px 0;border-bottom:1px dashed var(--line);text-align:left}
+.f.fxrow:last-child{border-bottom:0}
+.f.fxrow>span.formula{display:block;flex:none;min-width:0;max-width:100%;margin:0 0 3px;
+  color:var(--mut);font-size:13px;font-weight:600;line-height:1.45;letter-spacing:.02em;text-align:left}
+.f.fxrow>b,.f.fxrow.lg>b{display:block;flex:none;min-width:0;max-width:100%;
+  color:var(--pri);font-size:17px;font-weight:650;line-height:1.6;text-align:left;
+  white-space:normal;word-break:break-word;overflow-wrap:break-word}
+@media (max-width:420px){.f.fxrow>b,.f.fxrow.lg>b{font-size:16.5px}}
+@media (min-width:1000px){
+  .f.fxrow{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:baseline;gap:14px}
+  .f.fxrow>span.formula{flex:0 0 8.5em;margin:0}
+  .f.fxrow>b,.f.fxrow.lg>b{flex:1 1 auto}
+  .nogap .f.fxrow>span.formula{margin-right:14px}
+}
 </style>
 </head>
 <body>
@@ -852,7 +868,7 @@ header .ic:active,.daily .ic:active{background:rgba(0,0,0,.28)}
     <div id="ls"></div>
     <div class="off-foot">
       <button id="ins" style="display:none">安装到桌面</button>
-      <div class="offline-tip">离线可用 · 进度存本机 · v2.21.10</div>
+      <div class="offline-tip">离线可用 · 进度存本机 · v2.21.11</div>
     </div>
   </section>
   <section class="detail" id="dt"></section>
@@ -1804,7 +1820,7 @@ const FT="(?:\\([^()]*\\)!?|[\\w\\u00B2\\u00B3\\u00B9\\u2070-\\u209F\\u221A\\u03
 function fxs(s){return /^\([^()]*\)$/.test(s)?s.slice(1,-1):s}
 /* 公式文本：转义 + 把「分子/分母」排成上下分数 */
 function fx(s){return esc(s).replace(FR,(m,a,b)=>'<span class="frac"><span>'+fxs(a)+'</span><span>'+fxs(b)+'</span></span>')}
-function fRow(f){return '<div class="f'+(f[1].length>20?' lg':'')+'"><span class="formula">'+esc(f[0])+'</span><b>'+fx(f[1])+'</b></div>'}
+function fRow(f){return '<div class="f fxrow'+(f[1].length>20?' lg':'')+'"><span class="formula">'+esc(f[0])+'</span><b>'+fx(f[1])+'</b></div>'}
 const PALS=[["", "海蓝", "#2f6bd8", "#e8f0fd"], ["teal", "薄荷", "#0f766e", "#def5f1"], ["orange", "暖橙", "#c2410c", "#fdebdd"], ["rose", "玫瑰", "#be123c", "#fde8ee"], ["indigo", "靛紫", "#5b54d9", "#eceafd"], ["slate", "石墨", "#334155", "#e8ecf2"], ["forest", "森林", "#2e6b46", "#e1f1e7"], ["paper", "米黄", "#8a5a1c", "#f3e6cc"], ["berry", "莓果", "#a21caf", "#f9e6fb"], ["sky", "晴空", "#0369a1", "#e0f2fe"], ["sakura", "樱花", "#b83a6b", "#fce8f0"]];
 function syncMeta(){const h=document.querySelector("header");if(!h)return;const c=getComputedStyle(h).backgroundColor;document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.removeAttribute("media");m.content=c})}
 function setPal(k){const r=document.documentElement;if(k)r.dataset.pal=k;else delete r.dataset.pal;try{k?localStorage.setItem("mpal",k):localStorage.removeItem("mpal")}catch(e){}syncMeta()}
