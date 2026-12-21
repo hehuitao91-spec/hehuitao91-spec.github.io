@@ -436,7 +436,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .species svg .char{animation-duration:3.8s}
 </style></head><body><div id="app"></div>
 <noscript>需要开启 JavaScript 才能玩。</noscript>
-<script>window.APP_VER="1.8";</script>
+<script>window.APP_VER="1.9";</script>
 <script>/* ===== 工具函数 ===== */
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -1844,6 +1844,7 @@ function sceneSVG(cat){
 }
 
 const ICON={
+ home:`<svg viewBox="0 0 32 32"><path d="M23 6h4v7l-4-3z" fill="#c75b39" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 16L16 4l13 12-3 3L16 10 6 19z" fill="#e07a4a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 15v13h18V15l-9-7z" fill="#ffe9c4" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 28v-8a3 3 0 016 0v8z" fill="#a9703a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="14" r="2.2" fill="#7ad0ff" stroke="currentColor" stroke-width="1.6"/></svg>`,
  map:`<svg viewBox="0 0 32 32"><path d="M4 8l8-3 8 3 8-3v19l-8 3-8-3-8 3z" fill="#7bc67e" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 5v19M20 8v19" stroke="currentColor" stroke-width="2"/></svg>`,
  hero:`<svg viewBox="0 0 32 32"><circle cx="16" cy="12" r="7" fill="#ffb86b" stroke="currentColor" stroke-width="2"/><path d="M5 29c0-7 5-10 11-10s11 3 11 10z" fill="#ffb86b" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
  book:`<svg viewBox="0 0 32 32"><path d="M5 6h10c2 0 3 1 3 3v18c0-2-1-3-3-3H5zM27 6H17c-2 0-3 1-3 3v18c0-2 1-3 3-3h10z" fill="#c7a6ff" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`
@@ -1864,7 +1865,7 @@ function closeModal(){const m=$("#modal");if(m)m.remove();}
 const coinChip=()=>`<span class="chip"><i></i>${S.coins}</span>`;
 function nav(){
  const on=screen;const b=(id,ic,tx,extra)=>`<button data-a="go:${id}" class="${on===id?"on":""}">${ic}${tx}${extra||""}</button>`;
- return `<div class="nav">${b("map",ICON.map,"地图")}${b("hero",ICON.hero,"英雄")}${b("book",ICON.book,"魔法书",S.wrong.length?`<span class="badge">${S.wrong.length}</span>`:"")}</div>`;
+ return `<div class="nav">${b("title",ICON.home,"首页")}${b("map",ICON.map,"地图")}${b("hero",ICON.hero,"英雄")}${b("book",ICON.book,"魔法书",S.wrong.length?`<span class="badge">${S.wrong.length}</span>`:"")}</div>`;
 }
 function go(s){screen=s;clearTimers();render();if(s!=="map")window.scrollTo(0,0);}
 function render(){
