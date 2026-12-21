@@ -434,9 +434,117 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 /* 装备小预览图不动，选角小图放慢 */
 .gi svg g{animation:none!important}
 .species svg .char{animation-duration:3.8s}
+
+/* ===== v2.0 混搭试玩：宝可梦明亮 + 星铁演出 + HD-2D景深 ===== */
+/* 角色精修：饱和 + 粗描边感（四向投影描边） */
+.alive-svg{filter:saturate(1.22) contrast(1.06) drop-shadow(1.6px 0 0 rgba(46,36,28,.5)) drop-shadow(-1.6px 0 0 rgba(46,36,28,.5)) drop-shadow(0 1.6px 0 rgba(46,36,28,.5)) drop-shadow(0 -1.6px 0 rgba(46,36,28,.45))}
+.species .alive-svg{filter:saturate(1.22) contrast(1.06) drop-shadow(1px 0 0 rgba(46,36,28,.45)) drop-shadow(-1px 0 0 rgba(46,36,28,.45)) drop-shadow(0 1px 0 rgba(46,36,28,.45))}
+#hero .armR,.stage-hero .armR{filter:drop-shadow(0 0 5px rgba(255,190,60,.75))}
+.hero,.mon{z-index:3}
+.hud{z-index:5;filter:drop-shadow(0 4px 8px rgba(10,24,40,.4))}
+.fxlayer{z-index:6}.pop{z-index:8}
+/* 场景景深分层 */
+.scene-bg .far{filter:blur(1.3px) saturate(.82) brightness(1.06);opacity:.92}
+.scene-bg .mid{filter:saturate(1.08)}
+.scene-bg .fore{filter:blur(1.7px) saturate(1.05) brightness(.97)}
+.scene-bg .cloud{filter:blur(.7px)}
+.scene-bg .rays{transform-origin:692px 64px;animation:raysway 11s ease-in-out infinite alternate}
+@keyframes raysway{from{transform:rotate(-2.4deg);opacity:.75}to{transform:rotate(2.4deg);opacity:1}}
+.scene-bg .dust circle{opacity:.0;animation:dustfloat 7s ease-in-out infinite}
+@keyframes dustfloat{0%,100%{transform:translateY(0);opacity:0}25%,70%{opacity:.85}55%{transform:translateY(-16px);opacity:.55}}
+/* tilt-shift 上下模糊带 + 暗角 + 前景草影 */
+.bt .scene::after,.stage::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
+ background:radial-gradient(ellipse 118% 96% at 50% 42%,transparent 58%,rgba(16,34,24,.34) 100%),
+ radial-gradient(ellipse 60px 26px at 6% 103%,rgba(24,72,40,.55),transparent 70%),
+ radial-gradient(ellipse 90px 30px at 96% 104%,rgba(24,72,40,.5),transparent 70%),
+ linear-gradient(180deg,rgba(255,246,200,.14),transparent 26%,transparent 78%,rgba(20,60,34,.18));
+ -webkit-backdrop-filter:blur(1.6px);backdrop-filter:blur(1.6px);
+ -webkit-mask-image:linear-gradient(180deg,#000 0,transparent 13%,transparent 84%,#000 100%);
+ mask-image:linear-gradient(180deg,#000 0,transparent 13%,transparent 84%,#000 100%)}
+.stage::after{z-index:2}
+.stage-hero{z-index:3}.nameplate{z-index:5}
+/* 首页/地图氛围 */
+.title::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 120% 90% at 50% 38%,transparent 55%,rgba(16,34,24,.36) 100%)}
+.title-hero{z-index:2}
+.path{background:radial-gradient(ellipse 130% 60% at 50% 0%,rgba(255,250,210,.5),transparent 55%),radial-gradient(circle at 24px 40px,rgba(255,255,255,.5) 3px,transparent 4px),radial-gradient(circle at 90% 120px,rgba(255,214,90,.65) 4px,transparent 5px),radial-gradient(circle at 12% 300px,rgba(255,158,181,.6) 4px,transparent 5px),linear-gradient(#c9ecab,#9ad37e 55%,#7ab95f);box-shadow:inset 0 0 0 4px rgba(255,255,255,.25),inset 0 -46px 46px -30px rgba(20,60,34,.45),0 6px 14px rgba(36,51,36,.18)}
+.node .orb{filter:saturate(1.25)}
+.node .txt{clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+/* 星铁式 HUD：斜切深色半透明 */
+.hud .box{background:linear-gradient(120deg,rgba(18,30,48,.88),rgba(30,44,66,.8));border:1.5px solid rgba(255,213,74,.75);border-radius:4px;clip-path:polygon(11px 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%,0 11px);color:#fff;box-shadow:none}
+.hud .hname{color:#fff}
+.hud .hname .hpnum,.hud .barlab .mnum{color:#ffb3b3}
+.hud .enrow{color:#cfe2ff}
+.hud .mname{color:#fff}
+.bar{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.35)}
+/* 题目区：斜切边但干净高对比 */
+.bt .qtxt{clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);border-radius:4px}
+.bt .opt{clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);border-radius:4px}
+.bt .qfig{border-radius:4px;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.bt .ult{clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);border-radius:4px;position:relative;overflow:hidden}
+.bt .ult:not(:disabled)::after{content:"";position:absolute;top:0;bottom:0;width:44%;left:-50%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.75),transparent);animation:ultshine 1.5s ease-in-out infinite}
+@keyframes ultshine{0%{left:-50%}60%,100%{left:115%}}
+/* 暴击大字 / 伤害飘字加强 */
+.pop{letter-spacing:1px}
+.pop.crit{font-size:47px;color:#ffd54a;text-shadow:0 3px 0 #9c4a12,-2px 0 0 #9c4a12,2px 0 0 #9c4a12,0 -2px 0 #9c4a12,0 0 22px rgba(255,180,40,.95),0 6px 14px rgba(0,0,0,.4)}
+.pop.ultpop{font-size:52px;text-shadow:0 3px 0 #9c4a12,-2px 0 0 #9c4a12,2px 0 0 #9c4a12,0 -2px 0 #9c4a12,0 0 26px rgba(255,200,60,1),0 6px 14px rgba(0,0,0,.4)}
+/* 连击大字 */
+.combobig{position:absolute;top:64px;left:50%;transform:translateX(-50%) skewX(-10deg);z-index:7;pointer-events:none;
+ display:flex;align-items:baseline;gap:7px;padding:5px 20px 7px;color:#fff;
+ background:linear-gradient(100deg,rgba(18,30,48,.92),rgba(58,42,110,.88));
+ border:2px solid #ffd54a;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);
+ filter:drop-shadow(0 5px 12px rgba(10,24,40,.45));animation:comboin 1.05s cubic-bezier(.17,.89,.32,1.28) forwards}
+.combobig span{font-weight:900;font-size:19px;letter-spacing:3px}
+.combobig b{font-size:34px;font-weight:900;color:#ffd54a;text-shadow:0 2px 0 #9c4a12,0 0 16px rgba(255,190,60,.9);line-height:1}
+.combobig i{font-style:normal;color:#ffe36b;font-size:14px;letter-spacing:2px}
+@keyframes comboin{0%{transform:translateX(-50%) skewX(-10deg) scale(.4);opacity:0}18%{transform:translateX(-50%) skewX(-10deg) scale(1.18);opacity:1}30%{transform:translateX(-50%) skewX(-10deg) scale(1)}78%{opacity:1}100%{transform:translateX(-50%) skewX(-10deg) scale(1) translateY(-12px);opacity:0}}
+/* 命中顿帧 + 闪光 */
+.scene.hitstop .hero,.scene.hitstop .mon{animation-play-state:paused}
+.fxflash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 72% 62%,rgba(255,255,255,.85),rgba(255,230,160,.35) 34%,transparent 62%);animation:fxfade .24s forwards}
+.fxflash.crit{background:radial-gradient(circle at 72% 62%,#ffffff,rgba(255,205,70,.65) 38%,transparent 68%);animation-duration:.34s}
+/* 怪物硬直后仰更重 / 打败消散 */
+@keyframes knockR{0%{transform:translateX(0);filter:brightness(2.6) saturate(.25)}26%{transform:translateX(27px) rotate(5deg) scale(.96);filter:brightness(1.8) drop-shadow(0 0 14px rgba(229,72,77,.95))}55%{transform:translateX(18px) rotate(3deg)}78%{transform:translateX(5px) rotate(-1deg)}100%{transform:translateX(0);filter:drop-shadow(0 3px 3px rgba(36,51,36,.3))}}
+@keyframes die{0%{transform:scale(1);filter:brightness(2.2)}45%{transform:scale(1.08) rotate(-5deg);opacity:.9;filter:brightness(1.7) saturate(.4)}100%{transform:scale(.16) translateY(-34px) rotate(38deg);opacity:0;filter:brightness(2.4) blur(2px)}}
+/* 大招切入 */
+.bt{position:relative}
+.ultcut{position:absolute;inset:0;z-index:30;overflow:hidden;cursor:pointer;
+ background:linear-gradient(115deg,rgba(8,14,28,.88) 30%,rgba(8,14,28,.55) 62%,rgba(8,14,28,.82));
+ animation:ucin .82s ease-out both}
+.ultcut.out{transition:opacity .18s;opacity:0}
+@keyframes ucin{0%{opacity:0}14%{opacity:1}100%{opacity:1}}
+.uc-band{position:absolute;top:-12%;bottom:-12%;left:26%;width:66%;transform:skewX(-16deg);
+ background:linear-gradient(160deg,var(--uc),var(--uc2));opacity:.92;
+ box-shadow:0 0 60px var(--uc);animation:ucband .82s cubic-bezier(.17,.89,.32,1) both}
+@keyframes ucband{0%{transform:skewX(-16deg) translateX(130%)}30%,78%{transform:skewX(-16deg) translateX(0)}100%{transform:skewX(-16deg) translateX(-24%)}}
+.uc-lines{position:absolute;inset:0;opacity:.5;
+ background:repeating-linear-gradient(105deg,transparent 0 46px,rgba(255,255,255,.32) 46px 49px,transparent 49px 96px);
+ animation:uclines .82s linear both}
+@keyframes uclines{from{background-position:0 0}to{background-position:-260px 0}}
+.uc-hero{position:absolute;left:-3%;bottom:15%;height:70%;z-index:2;filter:drop-shadow(0 10px 22px rgba(0,0,0,.55));
+ animation:uchero .82s cubic-bezier(.17,.89,.32,1.12) both}
+.uc-hero svg{height:100%;width:auto;display:block}
+@keyframes uchero{0%{transform:translateX(-72%) scale(.92);opacity:0}30%,80%{transform:translateX(0) scale(1);opacity:1}100%{transform:translateX(7%) scale(1.03);opacity:1}}
+.uc-txt{position:absolute;right:5%;bottom:5.5%;z-index:3;text-align:right;color:#fff;transform:skewX(-8deg);
+ animation:uctxt .82s cubic-bezier(.17,.89,.32,1.2) both}
+.uc-txt small{display:block;font-weight:900;font-size:15px;letter-spacing:4px;color:#ffe9a8;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.uc-txt b{display:block;font-size:clamp(38px,11vw,58px);font-weight:900;letter-spacing:3px;line-height:1.18;
+ text-shadow:0 3px 0 rgba(0,0,0,.45),0 0 26px var(--uc),0 8px 20px rgba(0,0,0,.5)}
+.uc-txt span{display:inline-block;margin-top:7px;font-size:12px;font-weight:800;letter-spacing:2px;color:rgba(255,255,255,.85);
+ border:1.5px solid rgba(255,255,255,.55);padding:2px 12px;border-radius:999px;background:rgba(0,0,0,.3)}
+@keyframes uctxt{0%{transform:skewX(-8deg) translateX(64px);opacity:0}34%,82%{transform:skewX(-8deg) translateX(0);opacity:1}100%{transform:skewX(-8deg) translateX(-14px);opacity:1}}
+@media (orientation:landscape) and (max-height:520px){
+ .uc-hero{height:112%;left:6%;bottom:-4%}.uc-txt{bottom:16%;right:7%}
+ .uc-band{left:34%;width:56%}
+ .combobig{top:56px;padding:3px 16px 5px}.combobig b{font-size:28px}.combobig span{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+ .scene-bg .rays,.scene-bg .dust circle,.bt .ult:not(:disabled)::after{animation:none!important}
+ .scene-bg .dust{display:none}
+ .bt .scene::after,.stage::after{-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+
 </style></head><body><div id="app"></div>
 <noscript>需要开启 JavaScript 才能玩。</noscript>
-<script>window.APP_VER="1.9";</script>
+<script>window.APP_VER="2.0";</script>
 <script>/* ===== 工具函数 ===== */
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -1829,17 +1937,19 @@ function sceneSVG(cat){
  <rect width="800" height="400" fill="url(#${id})"/>
  ${night?`<circle cx="690" cy="66" r="30" fill="${P.sun}"/><circle cx="676" cy="56" r="26" fill="${P.sky[0]}"/>`:`<circle cx="692" cy="64" r="34" fill="${P.sun}" opacity=".95"/><circle cx="692" cy="64" r="46" fill="${P.sun}" opacity=".25"/>`}
  ${cloud(130,58,1,night?.35:.92)}${cloud(430,40,.72,night?.3:.85)}${cloud(610,104,.58,night?.28:.8)}
- <path d="M0 238 L130 128 L238 214 L348 108 L470 222 L590 138 L800 246 L800 400 L0 400z" fill="${P.far}" opacity=".75"/>
+ <g class="rays"><path d="M692 64 L240 400 L420 400z M692 64 L560 400 L700 400z M692 64 L60 300 L60 400 L140 400z" fill="#fff3b0" opacity=".16"/></g>
+ <g class="far"><path d="M0 238 L130 128 L238 214 L348 108 L470 222 L590 138 L800 246 L800 400 L0 400z" fill="${P.far}" opacity=".75"/>
  <path d="M348 108 L382 142 L348 154 L318 140z M130 128 L156 154 L128 164 L104 150z" fill="#ffffff" opacity="${night?.35:.8}"/>
- ${cat==="数"?castle:""}
- <path d="M0 282 Q170 226 360 268 T800 262 L800 400 L0 400z" fill="${P.hill}"/>
+ ${cat==="数"?castle:""}</g>
+ <g class="mid"><path d="M0 282 Q170 226 360 268 T800 262 L800 400 L0 400z" fill="${P.hill}"/>
  ${tree(52,300,1.05)}${round(118,306,.9)}${tree(716,302,1.1)}${round(650,310,.82)}
  <path d="M0 322 Q220 292 430 316 T800 310 L800 400 L0 400z" fill="${P.ground}"/>
  <path d="M378 400 Q392 352 402 326 Q412 352 428 400z" fill="#e8cf9e" opacity=".65"/>
  <ellipse cx="400" cy="374" rx="318" ry="30" fill="#efdcb2" opacity=".55"/>
- ${deco}
- ${tree(24,392,1.25)}${tree(778,394,1.3)}${round(96,398,.72)}${round(706,400,.7)}
- <g stroke="${night?"#6f63b8":"#4e9e4e"}" stroke-width="3" stroke-linecap="round"><path d="M150 384 l-5 -13 M158 384 l2 -15 M166 384 l7 -12"/><path d="M612 388 l-5 -13 M620 388 l2 -15 M628 388 l7 -12"/><path d="M268 394 l-4 -11 M276 394 l2 -13"/></g>
+ ${deco}</g>
+ <g class="fore">${tree(24,392,1.25)}${tree(778,394,1.3)}${round(96,398,.72)}${round(706,400,.7)}
+ <g stroke="${night?"#6f63b8":"#4e9e4e"}" stroke-width="3" stroke-linecap="round"><path d="M150 384 l-5 -13 M158 384 l2 -15 M166 384 l7 -12"/><path d="M612 388 l-5 -13 M620 388 l2 -15 M628 388 l7 -12"/><path d="M268 394 l-4 -11 M276 394 l2 -13"/></g></g>
+ <g class="dust">${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${90+i*92}" cy="${150+(i*53)%190}" r="${2.4+(i%3)}" fill="#fff8d8" style="animation-delay:${-i*1.7}s"/>`).join("")}</g>
  </svg></div>`;
 }
 
@@ -1881,7 +1991,7 @@ function topbar(title,left){return `<div class="top">${left||""}<h1>${title}</h1
 function rTitle(){
  return `<div class="title">${sceneSVG("数")}<div class="title-inner">
  <div class="sign"><h1>数学大冒险</h1></div>
- <p class="subtitle">人教版 一～六年级 · 打怪升级学数学</p>
+ <p class="subtitle">一～六年级 · 打怪升级学数学 · v2.0</p>
  <div class="title-hero">${heroSVG(S.species,S.gear)}</div>
  <div class="title-card">
  <div class="pick-label">选择英雄</div>
@@ -2091,9 +2201,43 @@ function fxUlt(){
   setTimeout(()=>m.remove(),1100);}
  fxRing(75,69,"#ffe36b");}
 function fxDie(){
- fxBurst(75,70,["#ffd54a","#fff3cf","#ff8fb5","#7ad0ff"],22,104,"star");
- fxBurst(75,72,["#f5b81c"],10,88,"coin");
- fxRing(75,70,"#ffd54a");}
+ fxBurst(75,70,["#ffd54a","#fff3cf","#ff8fb5","#7ad0ff"],30,122,"star");
+ fxBurst(75,72,["#f5b81c"],12,96,"coin");
+ fxBurst(75,58,["#ffffff","#ffe36b"],16,86,"star");
+ fxRing(75,70,"#ffd54a");fxRing(75,70,"#ffffff");}
+
+/* ---------- v2.0 星铁演出：连击大字 / 顿帧 / 大招切入 ---------- */
+const ULT_SKILL=[
+ {n:"星龙破空斩",c:"#12b5a5",c2:"#0b6e8c"},
+ {n:"星辉万卷",c:"#8a6ae0",c2:"#4a3f8c"},
+ {n:"竹影千钧",c:"#2f9e63",c2:"#14532d"},
+ {n:"疾风穿云箭",c:"#f07f2e",c2:"#9c4a12"}];
+function fxCombo(n){
+ const sc=$(".scene");if(!sc||n<2)return;
+ const old=sc.querySelector(".combobig");if(old)old.remove();
+ const d=document.createElement("div");d.className="combobig";
+ d.innerHTML=`<span>连击</span><b>x${n}</b><i>${"★".repeat(Math.min(5,n))}</i>`;
+ sc.appendChild(d);setTimeout(()=>d.remove(),1050);}
+function fxHitStop(crit){
+ if(reducedMotion())return;const sc=$(".scene"),l=fxLayer();if(!sc||!l)return;
+ sc.classList.add("hitstop");setTimeout(()=>sc.classList.remove("hitstop"),crit?150:95);
+ const f=document.createElement("div");f.className="fxflash"+(crit?" crit":"");
+ l.appendChild(f);setTimeout(()=>f.remove(),crit?340:240);}
+function fxUltCutin(done){
+ const bt=$(".bt"),sk=ULT_SKILL[S.species]||ULT_SKILL[0];
+ if(!bt||reducedMotion()){done();return;}
+ const o=document.createElement("div");o.className="ultcut";
+ o.style.setProperty("--uc",sk.c);o.style.setProperty("--uc2",sk.c2);
+ o.innerHTML=`<div class="uc-band"></div><div class="uc-lines"></div>
+  <div class="uc-hero">${heroSVG(S.species,S.gear)}</div>
+  <div class="uc-txt"><small>${SPECIES[S.species].n} · 终结技</small><b>${sk.n}</b><span>点击跳过</span></div>`;
+ bt.appendChild(o);
+ let finished=false;
+ const finish=()=>{if(finished)return;finished=true;clearTimeout(t1);
+  o.classList.add("out");setTimeout(()=>o.remove(),180);done();};
+ const t1=setTimeout(finish,820);
+ o.addEventListener("click",finish);
+}
 
 function answer(i){
  if(!B||B.locked||B.fb||B.over)return;
@@ -2115,8 +2259,8 @@ function answer(i){
 function hit(dmg,crit){
  crit?SND.crit():SND.hit();SND.ok();
  const t=fxDashHit(crit);
- if(B.combo>=2)popup("连击 x"+B.combo,"combo","hero");
- later(()=>{fx("mon","knockR",460);fxFace("mon");fxSlash(crit);
+ if(B.combo>=2)fxCombo(B.combo);
+ later(()=>{fxHitStop(crit);fx("mon","knockR",460);fxFace("mon");fxSlash(crit);
   fxBurst(75,69,crit?["#ffd54a","#ff8a3d","#fff3cf","#e5484d"]:["#ffd54a","#fff3cf","#ffb03a"],crit?24:14,crit?106:74,"star");
   if(crit){fxRing(75,69,"#ffd54a");fxShake();}
   popup((crit?"暴击 ":"")+"-"+dmg,crit?"crit":"dmg","mon");},t.hit);
@@ -2139,13 +2283,16 @@ function afterHit(){
 function ult(){
  if(!B||B.locked||B.fb||B.over||B.energy<100)return;
  B.locked=true;B.energy=0;SND.ult();const dmg=5+(atk()-1),hpBefore=B.hp;
- fxUltJump();fxUlt();fxProj(true);
- later(()=>{fx("mon","knockR",520);fxFace("mon");fxSlash(true);
-  fxBurst(75,68,["#ffe36b","#ff8a3d","#ffffff","#7ad0ff","#ff8fb5"],30,126,"star");
-  fxRing(75,68,"#ffe36b");popup("大招 -"+dmg,"ultpop","mon");},380);
- B.mHP=Math.max(0,B.mHP-dmg);B.hp=Math.min(maxHp(),B.hp+1);
- later(()=>{updHud();if(B.hp>hpBefore){fxHeartGain();popup("+1","heal","hero");}},500);
- later(()=>{if(B.mHP<=0)afterHit();else{B.locked=false;render();}},1020);
+ fxUltCutin(()=>{
+  if(!B)return;
+  fxUltJump();fxUlt();fxProj(true);
+  later(()=>{fxHitStop(true);fx("mon","knockR",520);fxFace("mon");fxSlash(true);
+   fxBurst(75,68,["#ffe36b","#ff8a3d","#ffffff","#7ad0ff","#ff8fb5"],34,134,"star");
+   fxRing(75,68,"#ffe36b");popup("大招 -"+dmg,"ultpop","mon");},380);
+  B.mHP=Math.max(0,B.mHP-dmg);B.hp=Math.min(maxHp(),B.hp+1);
+  later(()=>{updHud();if(B.hp>hpBefore){fxHeartGain();popup("+1","heal","hero");}},500);
+  later(()=>{if(B.mHP<=0)afterHit();else{B.locked=false;render();}},1020);
+ });
 }
 function defeat(){B.over=true;SND.lose();save();render();later(()=>modal(`<h2>勇士倒下了</h2><p class="sub" style="font-size:16px">没关系！答错的题已经放进魔法书了。<br>再来一次，一定行！</p><div class="row"><button class="btn ghost" data-a="map">回地图</button><button class="btn" data-a="retry">再战一次</button></div>`,{sticky:true}),500);}
 function win(){
