@@ -1,7 +1,8 @@
-// 新概念式英语 v2.8 service worker — cache-first navigation, own-prefix cleanup only;
+// 新概念式英语 v2.9 service worker — cache-first navigation, own-prefix cleanup only;
 // four-book AI audio cached separately (nce-audio-v1), never precached, survives upgrades
-var CACHE = "nce-style-v2.8";
+var CACHE = "nce-style-v2.9";
 var ACACHE = "nce-audio-v1";
+var ICACHE = "nce-img-v1";
 var audioFill = {};
 var CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", function (e) {
@@ -73,6 +74,21 @@ self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET") return;
   var url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
+  if (/\/img\/unit\d\d\.webp$/.test(url.pathname)) {
+    e.respondWith(caches.open(ICACHE).then(function (cache) {
+      return cache.match(url.href).then(function (hit) {
+        if (hit) return hit;
+        return fetch(e.request).then(function (resp) {
+          if (resp && resp.status === 200) {
+            var copy = resp.clone();
+            cache.put(url.href, copy).catch(function () {});
+          }
+          return resp;
+        });
+      });
+    }));
+    return;
+  }
   if (/\/audio\/(book[234]-)?unit\d\d\.mp3$/.test(url.pathname)) {
     var doneFill;
     e.waitUntil(new Promise(function (resolve) { doneFill = resolve; }));
