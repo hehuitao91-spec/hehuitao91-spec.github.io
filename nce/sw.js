@@ -1,6 +1,6 @@
-// 新概念式英语 v2.9 service worker — cache-first navigation, own-prefix cleanup only;
+// 新概念式英语 v3.0 service worker — cache-first navigation, own-prefix cleanup only;
 // four-book AI audio cached separately (nce-audio-v1), never precached, survives upgrades
-var CACHE = "nce-style-v2.9";
+var CACHE = "nce-style-v3.0";
 var ACACHE = "nce-audio-v1";
 var ICACHE = "nce-img-v1";
 var audioFill = {};
@@ -74,7 +74,7 @@ self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET") return;
   var url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
-  if (/\/img\/unit\d\d\.webp$/.test(url.pathname)) {
+  if (/\/img\/(book[234]-)?unit\d\d\.webp$/.test(url.pathname)) {
     e.respondWith(caches.open(ICACHE).then(function (cache) {
       return cache.match(url.href).then(function (hit) {
         if (hit) return hit;
