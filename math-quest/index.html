@@ -105,8 +105,8 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .bt .scene{position:relative;height:clamp(232px,34vh,322px);overflow:hidden;border-bottom:4px solid var(--wood);flex:none}
 .bg-数,.bg-算,.bg-形,.bg-量,.bg-统,.bg-思{background:#bfe3f5}
 .hero{position:absolute;left:6%;bottom:16px;height:min(74%,282px);z-index:2;animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 3px 3px rgba(36,51,36,.3))}
-.mon{position:absolute;right:6%;bottom:16px;height:min(64%,244px);z-index:2;animation:bob 2.8s ease-in-out .5s infinite;filter:drop-shadow(0 3px 3px rgba(36,51,36,.3))}
-.mon.boss{height:min(76%,300px)}
+.mon{position:absolute;right:7%;bottom:16px;height:min(53%,202px);z-index:2;animation:bob 2.8s ease-in-out .5s infinite;filter:drop-shadow(0 3px 3px rgba(36,51,36,.3))}
+.mon.boss{height:min(64%,248px)}
 .hero svg,.mon svg{height:100%;width:auto;display:block;overflow:visible}
 .hud{position:absolute;top:9px;left:9px;right:9px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;z-index:3}
 .hud .box{background:rgba(255,250,240,.94);border:2px solid var(--line);border-radius:14px;padding:6px 10px;min-width:118px;box-shadow:0 3px 8px rgba(36,51,36,.22)}
@@ -240,9 +240,9 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .fxring{position:absolute;width:74px;height:74px;margin:-37px;border:6px solid #ffd54a;border-radius:50%;pointer-events:none;animation:fxring .65s ease-out forwards}
 @keyframes fxring{0%{transform:scale(.25);opacity:.95}100%{transform:scale(2.5);opacity:0}}
 .fxproj{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)/-2);border-radius:50%;background:radial-gradient(circle at 38% 35%,#ffffff,var(--c) 58%,transparent 78%);box-shadow:0 0 20px var(--c),-22px 5px 14px var(--c);pointer-events:none;animation:fxproj .34s ease-in forwards}
-@keyframes fxproj{0%{left:25%;top:57%;transform:scale(.65)}55%{top:39%}100%{left:74%;top:50%;transform:scale(1.25)}}
-.fxslash{position:absolute;right:8%;top:26%;width:118px;height:118px;border-radius:50%;border:11px solid transparent;border-top-color:#ffffff;border-right-color:#ffd54a;filter:drop-shadow(0 0 8px rgba(255,180,60,.9));pointer-events:none;animation:fxslash .4s ease-out forwards}
-.fxslash.crit{width:152px;height:152px;border-width:14px;border-top-color:#fff3cf;border-right-color:#ff8a3d}
+@keyframes fxproj{0%{left:25%;top:57%;transform:scale(.65)}55%{top:42%}100%{left:75%;top:56%;transform:scale(1.25)}}
+.fxslash{position:absolute;right:10%;top:34%;width:102px;height:102px;border-radius:50%;border:11px solid transparent;border-top-color:#ffffff;border-right-color:#ffd54a;filter:drop-shadow(0 0 8px rgba(255,180,60,.9));pointer-events:none;animation:fxslash .4s ease-out forwards}
+.fxslash.crit{width:132px;height:132px;border-width:14px;border-top-color:#fff3cf;border-right-color:#ff8a3d}
 @keyframes fxslash{0%{transform:rotate(-75deg) scale(.55);opacity:0}30%{opacity:1}100%{transform:rotate(85deg) scale(1.12);opacity:0}}
 .fxclaw{position:absolute;left:7%;top:27%;width:104px;height:104px;border-radius:50%;border:9px solid transparent;border-top-color:#ff5a5a;border-left-color:#ffb3b3;filter:drop-shadow(0 0 7px rgba(229,72,77,.85));pointer-events:none;animation:fxclaw .42s ease-out forwards}
 @keyframes fxclaw{0%{transform:rotate(70deg) scale(.55);opacity:0}30%{opacity:1}100%{transform:rotate(-80deg) scale(1.1);opacity:0}}
@@ -258,7 +258,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .fxheart .hr{animation:heartR .82s forwards;transform-box:fill-box;transform-origin:center}
 @keyframes heartL{0%{transform:scale(1.25)}100%{transform:translate(-11px,13px) rotate(-24deg) scale(.92);opacity:0}}
 @keyframes heartR{0%{transform:scale(1.25)}100%{transform:translate(11px,13px) rotate(24deg) scale(.92);opacity:0}}
-.fxpillar{position:absolute;right:7%;bottom:5%;width:25%;height:92%;background:linear-gradient(90deg,transparent,rgba(255,224,110,.75) 30%,#ffffff 50%,rgba(255,170,50,.8) 72%,transparent);mix-blend-mode:screen;transform-origin:bottom;pointer-events:none;animation:fxpillar .85s ease-out forwards}
+.fxpillar{position:absolute;right:9%;bottom:5%;width:21%;height:92%;background:linear-gradient(90deg,transparent,rgba(255,224,110,.75) 30%,#ffffff 50%,rgba(255,170,50,.8) 72%,transparent);mix-blend-mode:screen;transform-origin:bottom;pointer-events:none;animation:fxpillar .85s ease-out forwards}
 @keyframes fxpillar{0%{transform:scaleY(0) scaleX(.5);opacity:0}28%{transform:scaleY(1) scaleX(1.15);opacity:1}100%{transform:scaleY(1) scaleX(1.7);opacity:0}}
 .fxmeteor{position:absolute;top:-8%;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#ffffff,#ffd54a 55%,#ff8a3d);box-shadow:-16px -22px 18px rgba(255,170,50,.85),0 0 20px #ffb03a;pointer-events:none;animation:fxmeteor .72s ease-in forwards}
 @keyframes fxmeteor{0%{transform:translate(0,0) scale(.7);opacity:0}18%{opacity:1}100%{transform:translate(52px,300px) scale(1.2);opacity:0}}
@@ -267,7 +267,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fxlayer{display:none!important}}
 </style></head><body><div id="app"></div>
 <noscript>需要开启 JavaScript 才能玩。</noscript>
-<script>window.APP_VER="1.4";</script>
+<script>window.APP_VER="1.5";</script>
 <script>/* ===== 工具函数 ===== */
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -1822,7 +1822,7 @@ function rBattle(){
 }
 function fx(id,cls,ms){const e=$("#"+id);if(!e)return;e.classList.remove(cls);void e.offsetWidth;e.classList.add(cls);if(ms)later(()=>e.classList.remove(cls),ms);}
 function popup(txt,cls,side){
- const sc=$(".scene");if(!sc)return;const p=document.createElement("div");p.className="pop "+(cls||"");p.textContent=txt;p.style.bottom="150px";p.style[side==="hero"?"left":"right"]="16%";sc.appendChild(p);setTimeout(()=>p.remove(),900);
+ const sc=$(".scene");if(!sc)return;const p=document.createElement("div");p.className="pop "+(cls||"");p.textContent=txt;p.style.bottom=side==="hero"?"150px":"124px";p.style[side==="hero"?"left":"right"]="16%";sc.appendChild(p);setTimeout(()=>p.remove(),900);
 }
 function updHud(){const e=$("#en");if(e)e.style.width=Math.min(100,B.energy)+"%";const eb=$("#enbar");if(eb)eb.classList.toggle("full",B.energy>=100);const en=$("#ennum");if(en)en.textContent=Math.min(100,B.energy)+"%";const m=$("#mhp");if(m)m.style.width=Math.max(0,B.mHP/B.mMax*100)+"%";const mn=$("#mhpnum");if(mn)mn.textContent=Math.max(0,B.mHP)+"/"+B.mMax;const h=$("#hearts");if(h)h.innerHTML=heartsHTML();const hn=$("#hpnum");if(hn)hn.textContent="血量 "+Math.max(0,B.hp)+"/"+maxHp();const ub=document.querySelector(".btn.ult");if(ub){ub.textContent=B.energy>=100?"释放大招！（5 点伤害 + 回血）":"能量 "+Math.min(100,B.energy)+"%，满了可以放大招";ub.disabled=B.energy<100;ub.style.animation=B.energy>=100?"":"none";}}
 function saveWrong(q){
@@ -1888,11 +1888,11 @@ function fxUlt(){
  for(let i=0;i<3;i++){const m=document.createElement("div");m.className="fxmeteor";
   m.style.left=(58+i*13)+"%";m.style.animationDelay=(i*110)+"ms";l.appendChild(m);
   setTimeout(()=>m.remove(),1100);}
- fxRing(78,52,"#ffe36b");}
+ fxRing(76,57,"#ffe36b");}
 function fxDie(){
- fxBurst(78,54,["#ffd54a","#fff3cf","#ff8fb5","#7ad0ff"],22,104,"star");
- fxBurst(78,58,["#f5b81c"],10,88,"coin");
- fxRing(78,54,"#ffd54a");}
+ fxBurst(76,59,["#ffd54a","#fff3cf","#ff8fb5","#7ad0ff"],22,104,"star");
+ fxBurst(76,62,["#f5b81c"],10,88,"coin");
+ fxRing(76,59,"#ffd54a");}
 
 function answer(i){
  if(!B||B.locked||B.fb||B.over)return;
@@ -1916,8 +1916,8 @@ function hit(dmg,crit){
  fx("hero","lunge",500);fxProj(crit);
  if(B.combo>=2)popup("连击 x"+B.combo,"combo","hero");
  later(()=>{fx("mon","knockR",460);fxFace("mon");fxSlash(crit);
-  fxBurst(78,52,crit?["#ffd54a","#ff8a3d","#fff3cf","#e5484d"]:["#ffd54a","#fff3cf","#ffb03a"],crit?24:14,crit?106:74,"star");
-  if(crit)fxRing(78,52,"#ffd54a");
+  fxBurst(76,57,crit?["#ffd54a","#ff8a3d","#fff3cf","#e5484d"]:["#ffd54a","#fff3cf","#ffb03a"],crit?24:14,crit?106:74,"star");
+  if(crit)fxRing(76,57,"#ffd54a");
   popup((crit?"暴击 ":"")+"-"+dmg,crit?"crit":"dmg","mon");},300);
  B.mHP=Math.max(0,B.mHP-dmg);later(updHud,320);save();
 }
@@ -1939,8 +1939,8 @@ function ult(){
  B.locked=true;B.energy=0;SND.ult();const dmg=5+(atk()-1),hpBefore=B.hp;
  fx("hero","lunge",500);fxUlt();fxProj(true);
  later(()=>{fx("mon","knockR",520);fxFace("mon");fxSlash(true);
-  fxBurst(78,50,["#ffe36b","#ff8a3d","#ffffff","#7ad0ff","#ff8fb5"],30,126,"star");
-  fxRing(78,50,"#ffe36b");popup("大招 -"+dmg,"ultpop","mon");},380);
+  fxBurst(76,55,["#ffe36b","#ff8a3d","#ffffff","#7ad0ff","#ff8fb5"],30,126,"star");
+  fxRing(76,55,"#ffe36b");popup("大招 -"+dmg,"ultpop","mon");},380);
  B.mHP=Math.max(0,B.mHP-dmg);B.hp=Math.min(maxHp(),B.hp+1);
  later(()=>{updHud();if(B.hp>hpBefore){fxHeartGain();popup("+1","heal","hero");}},500);
  later(()=>{if(B.mHP<=0)afterHit();else{B.locked=false;render();}},1020);
@@ -1963,7 +1963,7 @@ function chapIntro(gi){
  const c=ALL[gi];if(!unlocked(gi)){toast("先通关本年级上一章哦");return;}
  const seed=c.g*13+c.idx;
  modal(`<h2>${esc(c.title)}</h2><div class="sub">${"一二三四五六"[c.g-1]}年级 · 第 ${c.idx+1} 章</div><div class="tags">${c.skills.map(s=>`<span>${esc(s)}</span>`).join("")}</div>
- <div style="width:150px;margin:0 auto">${monSVG(seed,true)}</div><div class="sub" style="font-size:15px">首领：${monName(c,true)}<br>最佳：${[1,2,3].map(n=>n<=stars(c)?"★":"☆").join("")}</div>
+ <div style="width:128px;margin:0 auto">${monSVG(seed,true)}</div><div class="sub" style="font-size:15px">首领：${monName(c,true)}<br>最佳：${[1,2,3].map(n=>n<=stars(c)?"★":"☆").join("")}</div>
  <div class="row"><button class="btn ghost" data-a="close">取消</button><button class="btn" data-a="fight:${gi}">出发！</button></div>`);
 }
 
