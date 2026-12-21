@@ -1,5 +1,5 @@
-// 新概念式英语 v2.5 service worker — cache-first navigation, own-prefix cleanup only
-var CACHE = "nce-style-v2.5";
+// 新概念式英语 v2.6 service worker — cache-first navigation, own-prefix cleanup only
+var CACHE = "nce-style-v2.6";
 var CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
