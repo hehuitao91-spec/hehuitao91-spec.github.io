@@ -1,6 +1,6 @@
-// 新概念式英语 v2.7 service worker — cache-first navigation, own-prefix cleanup only;
-// book-1 AI audio cached separately (nce-audio-v1), never precached, survives upgrades
-var CACHE = "nce-style-v2.7";
+// 新概念式英语 v2.8 service worker — cache-first navigation, own-prefix cleanup only;
+// four-book AI audio cached separately (nce-audio-v1), never precached, survives upgrades
+var CACHE = "nce-style-v2.8";
 var ACACHE = "nce-audio-v1";
 var audioFill = {};
 var CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
@@ -73,7 +73,7 @@ self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET") return;
   var url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
-  if (/\/audio\/unit\d\d\.mp3$/.test(url.pathname)) {
+  if (/\/audio\/(book[234]-)?unit\d\d\.mp3$/.test(url.pathname)) {
     var doneFill;
     e.waitUntil(new Promise(function (resolve) { doneFill = resolve; }));
     e.respondWith(audioFetch(e, url, doneFill));
