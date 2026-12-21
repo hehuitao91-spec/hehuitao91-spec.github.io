@@ -325,9 +325,17 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
  .bt .ult{min-height:40px;padding:7px 14px;margin-top:0}
  .hero{height:min(59%,196px)}.mon{height:min(46%,152px)}.mon.boss{height:min(55%,182px)}
 }
+
+/* ===== v1.7 近身攻击：速度线与尘土 ===== */
+.hero.dashing{will-change:transform}
+.fxspeed{position:absolute;height:5px;filter:drop-shadow(0 1px 2px rgba(31,111,95,.55));border-radius:4px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95));pointer-events:none;animation:fxspeed .52s ease-out forwards}
+@keyframes fxspeed{0%{transform:translateX(0);opacity:0}25%{opacity:.95}100%{transform:translateX(var(--dx));opacity:0}}
+.fxdust{position:absolute;border-radius:50%;background:rgba(214,196,158,.85);pointer-events:none;animation:fxdust .58s ease-out forwards}
+@keyframes fxdust{0%{transform:translate(0,0) scale(.55);opacity:.9}100%{transform:translate(var(--dx),-16px) scale(1.7);opacity:0}}
+@media (prefers-reduced-motion:reduce){.fxspeed,.fxdust{display:none}}
 </style></head><body><div id="app"></div>
 <noscript>需要开启 JavaScript 才能玩。</noscript>
-<script>window.APP_VER="1.6";</script>
+<script>window.APP_VER="1.7";</script>
 <script>/* ===== 工具函数 ===== */
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -1910,11 +1918,14 @@ function fxRing(x,y,color){if(reducedMotion())return;const l=fxLayer();if(!l)ret
  const r=document.createElement("div");r.className="fxring";r.style.left=x+"%";r.style.top=y+"%";
  if(color)r.style.borderColor=color;l.appendChild(r);setTimeout(()=>r.remove(),700);}
 function fxSlash(crit){if(reducedMotion())return;const l=fxLayer();if(!l)return;
- const d=document.createElement("div");d.className="fxslash"+(crit?" crit":"");l.appendChild(d);
- setTimeout(()=>d.remove(),460);
- if(crit)setTimeout(()=>{const l2=fxLayer();if(!l2)return;const d2=document.createElement("div");
-  d2.className="fxslash crit";d2.style.transform="scaleX(-1)";l2.appendChild(d2);
-  setTimeout(()=>d2.remove(),460);},110);}
+ const pal=[["#ffffff","#ffb03a"],["#ffffff","#bcd2f2"],["#eaf7ff","#38b6ff"],["#fff3cf","#ffd54a"]][S.gear.weapon];
+ const mk=(flip)=>{const d=document.createElement("div");d.className="fxslash"+(crit?" crit":"");
+  d.style.borderTopColor=pal[0];d.style.borderRightColor=crit?"#ff8a3d":pal[1];
+  if(S.gear.weapon>=2)d.style.filter="drop-shadow(0 0 11px "+pal[1]+")";
+  if(flip)d.style.transform="scaleX(-1)";return d;};
+ const d=mk(false);l.appendChild(d);setTimeout(()=>d.remove(),460);
+ if(crit)setTimeout(()=>{const l2=fxLayer();if(!l2)return;const d2=mk(true);
+  l2.appendChild(d2);setTimeout(()=>d2.remove(),460);},110);}
 function fxClaw(){if(reducedMotion())return;const l=fxLayer();if(!l)return;
  const d=document.createElement("div");d.className="fxclaw";l.appendChild(d);setTimeout(()=>d.remove(),500);}
 function fxProj(crit){if(reducedMotion())return;const l=fxLayer();if(!l)return;
@@ -1922,6 +1933,59 @@ function fxProj(crit){if(reducedMotion())return;const l=fxLayer();if(!l)return;
  const d=document.createElement("div");d.className="fxproj";
  d.style.setProperty("--c",col);d.style.setProperty("--s",((crit?44:30)+w*7)+"px");
  l.appendChild(d);setTimeout(()=>d.remove(),420);}
+
+/* ---------- v1.7 近身攻击：跑到怪物跟前挥击再跑回 ---------- */
+function fxSpeedLines(hr,sr,dx,crit){const l=fxLayer();if(!l)return;
+ for(let i=0;i<(crit?7:5);i++){const d=document.createElement("div");d.className="fxspeed";
+  d.style.left=(hr.left-sr.left+hr.width*.25)+"px";
+  d.style.top=(hr.top-sr.top+hr.height*(.28+i*.11))+"px";
+  d.style.width=Math.round(dx*(.34+Math.random()*.2))+"px";
+  d.style.setProperty("--dx",Math.round(dx*.62)+"px");
+  d.style.animationDelay=(i*36)+"ms";l.appendChild(d);setTimeout(()=>d.remove(),800);}}
+function fxDust(x,y){if(reducedMotion())return;const l=fxLayer();if(!l)return;
+ for(let i=0;i<6;i++){const d=document.createElement("span");d.className="fxdust";
+  d.style.left=(x+(Math.random()*36-18))+"px";d.style.top=(y-Math.random()*8)+"px";
+  d.style.setProperty("--dx",(Math.random()*44-30).toFixed(0)+"px");
+  const sz=7+Math.random()*9;d.style.width=sz+"px";d.style.height=(sz*.62)+"px";
+  l.appendChild(d);setTimeout(()=>d.remove(),640);}}
+function fxShake(){const sc=$(".scene");if(!sc||reducedMotion())return;
+ sc.classList.remove("sceneshake");void sc.offsetWidth;sc.classList.add("sceneshake");
+ setTimeout(()=>sc.classList.remove("sceneshake"),520);}
+function fxDashHit(crit){
+ const hero=$("#hero"),mon=$("#mon"),sc=$(".scene");
+ if(reducedMotion()||!hero||!mon||!sc||!hero.animate)return{hit:110,total:320};
+ const hr=hero.getBoundingClientRect(),mr=mon.getBoundingClientRect(),sr=sc.getBoundingClientRect();
+ const dx=Math.max(40,Math.round(mr.left-hr.left-hr.width*.52));
+ const dur=crit?800:900;
+ hero.style.animation="none";hero.style.zIndex="6";hero.classList.add("dashing");
+ fxSpeedLines(hr,sr,dx,crit);fxDust(hr.left-sr.left+hr.width*.5,sr.height-14);
+ setTimeout(()=>fxDust(hr.left-sr.left+dx+hr.width*.45,sr.height-14),Math.round(dur*.52));
+ const T=(x,y,r,sc2)=>({transform:"translate("+x+"px,"+y+"px) rotate("+r+"deg) scale("+(sc2||1)+")"});
+ const anim=hero.animate([
+  {...T(0,0,0),offset:0},
+  {...T(dx*.16,-8,3),offset:.13},
+  {...T(dx*.4,0,4),offset:.25},
+  {...T(dx*.64,-8,4),offset:.37},
+  {...T(dx*.86,-1,5),offset:.47},
+  {...T(dx,-4,7),offset:.53},
+  {...T(dx+(crit?16:11),3,crit?13:10,1.04),offset:.59},
+  {...T(dx,0,2),offset:.67},
+  {...T(dx*.58,-7,-3),offset:.79},
+  {...T(dx*.24,-4,-2),offset:.9},
+  {...T(0,0,0),offset:1}
+ ],{duration:dur,easing:"linear",fill:"none"});
+ const done=()=>{if(document.contains(hero)){hero.style.animation="";hero.style.zIndex="";hero.classList.remove("dashing");}};
+ anim.onfinish=done;anim.oncancel=done;
+ return{hit:Math.round(dur*.57),total:dur};
+}
+function fxUltJump(){const hero=$("#hero");if(!hero||reducedMotion()||!hero.animate)return;
+ hero.style.animation="none";
+ const anim=hero.animate([{transform:"translateY(0)"},
+  {transform:"translateY(-30px) rotate(-4deg)",offset:.38},
+  {transform:"translateY(-8px) rotate(3deg)",offset:.62},
+  {transform:"translateY(0)"}],{duration:640,easing:"ease-in-out"});
+ const done=()=>{if(document.contains(hero))hero.style.animation="";};
+ anim.onfinish=done;anim.oncancel=done;}
 function fxFace(side){
  const e=$("#"+side);if(!e||!B)return;
  const hurt=side==="mon"?monSVG(B.c.g*13+B.c.idx,isBoss(),true):heroSVG(S.species,S.gear,{hurt:true});
@@ -1961,9 +2025,9 @@ function answer(i){
  if(ok){
   S.stats.ok++;B.ok++;B.combo++;B.energy+=enGain();
   const fast=Date.now()-B.t0<=4000,crit=B.combo>=3||fast;let dmg=atk()+(crit?1:0);
-  hit(dmg,crit);
+  const wait=hit(dmg,crit);
   S.coins+=2;B.coinsEarned+=2;
-  later(()=>afterHit(),900);
+  later(()=>afterHit(),wait);
  }else{
   B.combo=0;B.mistakes++;SND.bad();saveWrong(q);
   const dmg=isBoss()?2:1;B.hp=Math.max(0,B.hp-dmg);
@@ -1973,13 +2037,14 @@ function answer(i){
 }
 function hit(dmg,crit){
  crit?SND.crit():SND.hit();SND.ok();
- fx("hero","lunge",500);fxProj(crit);
+ const t=fxDashHit(crit);
  if(B.combo>=2)popup("连击 x"+B.combo,"combo","hero");
  later(()=>{fx("mon","knockR",460);fxFace("mon");fxSlash(crit);
   fxBurst(75,69,crit?["#ffd54a","#ff8a3d","#fff3cf","#e5484d"]:["#ffd54a","#fff3cf","#ffb03a"],crit?24:14,crit?106:74,"star");
-  if(crit)fxRing(75,69,"#ffd54a");
-  popup((crit?"暴击 ":"")+"-"+dmg,crit?"crit":"dmg","mon");},300);
- B.mHP=Math.max(0,B.mHP-dmg);later(updHud,320);save();
+  if(crit){fxRing(75,69,"#ffd54a");fxShake();}
+  popup((crit?"暴击 ":"")+"-"+dmg,crit?"crit":"dmg","mon");},t.hit);
+ B.mHP=Math.max(0,B.mHP-dmg);later(updHud,t.hit+20);save();
+ return t.total+70;
 }
 function afterHit(){
  if(B.mHP<=0){
@@ -1997,7 +2062,7 @@ function afterHit(){
 function ult(){
  if(!B||B.locked||B.fb||B.over||B.energy<100)return;
  B.locked=true;B.energy=0;SND.ult();const dmg=5+(atk()-1),hpBefore=B.hp;
- fx("hero","lunge",500);fxUlt();fxProj(true);
+ fxUltJump();fxUlt();fxProj(true);
  later(()=>{fx("mon","knockR",520);fxFace("mon");fxSlash(true);
   fxBurst(75,68,["#ffe36b","#ff8a3d","#ffffff","#7ad0ff","#ff8fb5"],30,126,"star");
   fxRing(75,68,"#ffe36b");popup("大招 -"+dmg,"ultpop","mon");},380);
