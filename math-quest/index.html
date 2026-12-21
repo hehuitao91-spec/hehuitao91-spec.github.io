@@ -265,9 +265,69 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .sceneshake{animation:sceneshake .52s}
 @keyframes sceneshake{0%,100%{transform:translate(0,0)}20%{transform:translate(-7px,3px)}45%{transform:translate(7px,-3px)}70%{transform:translate(-5px,-2px)}88%{transform:translate(3px,2px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fxlayer{display:none!important}}
+
+/* ===== v1.6 战斗页版面修整：HUD 紧凑、一屏放下、头顶留空 ===== */
+.bt{height:calc(100dvh - env(safe-area-inset-bottom));min-height:0}
+.bt .top{padding:calc(7px + env(safe-area-inset-top)) 12px 7px}
+.bt .top .btn{min-height:36px}
+.bt .scene{flex:0 1 auto;min-height:168px;height:clamp(168px,42dvh,356px)}
+.bt .scene+.panel{flex:1 1 auto;min-height:0;padding:10px 12px;gap:8px}
+.hud{top:7px;left:7px;right:7px;align-items:flex-start}
+.hud .box{min-width:0;width:164px;max-width:45%;padding:5px 8px 6px;border-radius:12px}
+.hud .mbox{width:168px}
+.hud .hname{font-size:13px;line-height:1.25;white-space:nowrap}
+.hud .hname>span:first-child{overflow:hidden;text-overflow:ellipsis}
+.hud .hpnum{flex:none}
+.hearts{margin-top:2px;min-height:21px;gap:2px}
+.hearts .heart,.hearts .heart svg{width:21px;height:21px}
+.enrow{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:11px;font-weight:900;color:var(--ink2)}
+.enrow .bar.en{flex:1;height:8px;margin-top:0}
+.enrow #ennum{min-width:30px;text-align:right}
+.hud .mbar{height:10px;margin-top:4px}
+.hero{left:5%;bottom:10px;height:min(58%,196px)}
+.mon{right:6%;bottom:10px;height:min(45%,156px)}
+.mon.boss{height:min(53%,190px)}
+.bt .qtxt{font-size:19px;padding:10px 12px;line-height:1.35}
+.bt .qfig{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:5px}
+.bt .qfig svg{height:clamp(84px,14dvh,124px);width:auto;max-width:100%;max-height:100%}
+.bt .opts{gap:9px}
+.bt .opt{min-height:54px;font-size:21px;padding:9px 8px 9px 38px}
+.bt .ult{min-height:46px;padding:10px 14px;margin-top:2px}
+.bt .panel>.btn{margin-top:2px}
+.bt .fb{padding:10px 12px;font-size:16px;line-height:1.45}
+.fxheart{left:21%;top:40%}
+.fxclaw{left:9%;top:46%;width:96px;height:96px}
+.fxslash{right:9%;top:54%;width:96px;height:96px}
+.fxslash.crit{width:124px;height:124px;top:50%}
+.fxpillar{right:8%;width:20%}
+@keyframes fxproj{0%{left:27%;top:63%;transform:scale(.65)}55%{top:50%}100%{left:74%;top:68%;transform:scale(1.25)}}
+@media (min-width:700px) and (min-height:600px){
+ .bt .scene{flex:none;height:min(42dvh,420px);max-height:none}
+ .bt .scene+.panel{flex:1 1 auto}
+ .bt .qfig{flex:1 1 auto;display:flex;align-items:center;justify-content:center}
+ .bt .ult{margin-top:auto}
+ .hud .box{width:190px}.hud .mbox{width:166px}
+ .hero{height:min(56%,232px)}.mon{height:min(44%,176px)}.mon.boss{height:min(52%,208px)}
+ .bt .qtxt{font-size:23px;padding:12px 14px}
+ .bt .qfig svg{height:clamp(110px,15dvh,150px);max-height:none}
+ .bt .opt{min-height:66px;font-size:25px}
+ .bt .ult{min-height:52px;font-size:18px}
+}
+@media (orientation:landscape) and (max-height:520px){
+ .bt{height:calc(100dvh - env(safe-area-inset-bottom))}
+ .bt .scene{min-height:0;max-height:none;height:auto;align-self:stretch}
+ .bt{grid-template-rows:auto minmax(0,1fr)}
+ .bt .panel{gap:4px;padding:8px 12px;min-height:0;overflow:auto}
+ .bt .qtxt{font-size:19px;padding:7px 12px}
+ .bt .qfig{flex:none}
+ .bt .qfig svg{height:80px;max-height:none}
+ .bt .opt{min-height:42px;font-size:20px;padding:6px 8px 6px 36px}
+ .bt .ult{min-height:40px;padding:7px 14px;margin-top:0}
+ .hero{height:min(59%,196px)}.mon{height:min(46%,152px)}.mon.boss{height:min(55%,182px)}
+}
 </style></head><body><div id="app"></div>
 <noscript>需要开启 JavaScript 才能玩。</noscript>
-<script>window.APP_VER="1.5";</script>
+<script>window.APP_VER="1.6";</script>
 <script>/* ===== 工具函数 ===== */
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -1805,8 +1865,8 @@ function rBattle(){
  const c=B.c,q=B.q,boss=isBoss(),seed=c.g*13+c.idx;
  const dots=[0,1,2].map(i=>i<B.stage?"●":(i===B.stage?"◉":"○")).join(" ");
  let h=`<div class="bt"><div class="top"><button class="btn ghost" style="padding:6px 12px;min-height:38px" data-a="quit">退出</button><h1>${esc(c.title)}</h1><span class="chip">${dots}</span></div>
- <div class="scene bg-${c.cat}">${sceneSVG(c.cat)}<div class="hud"><div class="box"><div class="hname"><span>${esc(S.name)} Lv.${level()}</span><span class="hpnum" id="hpnum">血量 ${B.hp}/${maxHp()}</span></div><div class="hearts" id="hearts">${heartsHTML()}</div><div class="barlab"><span>能量</span><span id="ennum">${Math.min(100,B.energy)}%</span></div><div class="bar en ${B.energy>=100?"full":""}" id="enbar" title="能量"><i id="en" style="width:${Math.min(100,B.energy)}%"></i></div></div>
- <div class="box" style="text-align:right"><div class="mname">${monName(c,boss)}${boss?"（首领）":""}</div><div class="barlab"><span>血量</span><span class="mnum" id="mhpnum">${B.mHP}/${B.mMax}</span></div><div class="bar"><i id="mhp" style="width:${B.mHP/B.mMax*100}%"></i></div></div></div>
+ <div class="scene bg-${c.cat}">${sceneSVG(c.cat)}<div class="hud"><div class="box"><div class="hname"><span>${esc(S.name)} Lv.${level()}</span><span class="hpnum" id="hpnum">血量 ${B.hp}/${maxHp()}</span></div><div class="hearts" id="hearts">${heartsHTML()}</div><div class="enrow"><span>能量</span><div class="bar en ${B.energy>=100?"full":""}" id="enbar" title="能量"><i id="en" style="width:${Math.min(100,B.energy)}%"></i></div><span id="ennum">${Math.min(100,B.energy)}%</span></div></div>
+ <div class="box mbox"><div class="hname"><span>${monName(c,boss)}${boss?"（首领）":""}</span><span class="hpnum" id="mhpnum">${B.mHP}/${B.mMax}</span></div><div class="bar mbar"><i id="mhp" style="width:${B.mHP/B.mMax*100}%"></i></div></div></div>
  <div class="hero" id="hero">${heroSVG(S.species,S.gear)}</div><div class="mon ${boss?"boss":""}" id="mon">${monSVG(seed,boss)}</div></div>
  <div class="panel" id="panel">`;
  if(B.over)h+=`<div class="fb bad">勇士倒下了……</div>`;
@@ -1822,7 +1882,7 @@ function rBattle(){
 }
 function fx(id,cls,ms){const e=$("#"+id);if(!e)return;e.classList.remove(cls);void e.offsetWidth;e.classList.add(cls);if(ms)later(()=>e.classList.remove(cls),ms);}
 function popup(txt,cls,side){
- const sc=$(".scene");if(!sc)return;const p=document.createElement("div");p.className="pop "+(cls||"");p.textContent=txt;p.style.bottom=side==="hero"?"150px":"124px";p.style[side==="hero"?"left":"right"]="16%";sc.appendChild(p);setTimeout(()=>p.remove(),900);
+ const sc=$(".scene");if(!sc)return;const p=document.createElement("div");p.className="pop "+(cls||"");p.textContent=txt;p.style.bottom=side==="hero"?"172px":"148px";p.style[side==="hero"?"left":"right"]="16%";sc.appendChild(p);setTimeout(()=>p.remove(),900);
 }
 function updHud(){const e=$("#en");if(e)e.style.width=Math.min(100,B.energy)+"%";const eb=$("#enbar");if(eb)eb.classList.toggle("full",B.energy>=100);const en=$("#ennum");if(en)en.textContent=Math.min(100,B.energy)+"%";const m=$("#mhp");if(m)m.style.width=Math.max(0,B.mHP/B.mMax*100)+"%";const mn=$("#mhpnum");if(mn)mn.textContent=Math.max(0,B.mHP)+"/"+B.mMax;const h=$("#hearts");if(h)h.innerHTML=heartsHTML();const hn=$("#hpnum");if(hn)hn.textContent="血量 "+Math.max(0,B.hp)+"/"+maxHp();const ub=document.querySelector(".btn.ult");if(ub){ub.textContent=B.energy>=100?"释放大招！（5 点伤害 + 回血）":"能量 "+Math.min(100,B.energy)+"%，满了可以放大招";ub.disabled=B.energy<100;ub.style.animation=B.energy>=100?"":"none";}}
 function saveWrong(q){
@@ -1879,7 +1939,7 @@ function fxHeartLost(dmg){
 function fxHeartGain(){
  const hs=document.querySelectorAll("#hearts .heart");
  if(B.hp>=1&&hs[B.hp-1])hs[B.hp-1].classList.add("gain");
- fxBurst(20,42,["#4ade80","#bbf7d0","#ffd54a"],10,52,"star");}
+ fxBurst(22,60,["#4ade80","#bbf7d0","#ffd54a"],10,52,"star");}
 function fxUlt(){
  if(reducedMotion())return;const sc=$(".scene"),l=fxLayer();if(!sc||!l)return;
  sc.classList.remove("sceneshake");void sc.offsetWidth;sc.classList.add("sceneshake");
@@ -1888,11 +1948,11 @@ function fxUlt(){
  for(let i=0;i<3;i++){const m=document.createElement("div");m.className="fxmeteor";
   m.style.left=(58+i*13)+"%";m.style.animationDelay=(i*110)+"ms";l.appendChild(m);
   setTimeout(()=>m.remove(),1100);}
- fxRing(76,57,"#ffe36b");}
+ fxRing(75,69,"#ffe36b");}
 function fxDie(){
- fxBurst(76,59,["#ffd54a","#fff3cf","#ff8fb5","#7ad0ff"],22,104,"star");
- fxBurst(76,62,["#f5b81c"],10,88,"coin");
- fxRing(76,59,"#ffd54a");}
+ fxBurst(75,70,["#ffd54a","#fff3cf","#ff8fb5","#7ad0ff"],22,104,"star");
+ fxBurst(75,72,["#f5b81c"],10,88,"coin");
+ fxRing(75,70,"#ffd54a");}
 
 function answer(i){
  if(!B||B.locked||B.fb||B.over)return;
@@ -1907,7 +1967,7 @@ function answer(i){
  }else{
   B.combo=0;B.mistakes++;SND.bad();saveWrong(q);
   const dmg=isBoss()?2:1;B.hp=Math.max(0,B.hp-dmg);
-  fx("mon","lungeL",500);updHud();later(()=>{fx("hero","knockL",500);fxFace("hero");fxClaw();fxHeartLost(dmg);fxBurst(20,52,["#e5484d","#ff9aa2","#ffffff"],14,66);popup("-"+dmg,"dmg","hero");},220);
+  fx("mon","lungeL",500);updHud();later(()=>{fx("hero","knockL",500);fxFace("hero");fxClaw();fxHeartLost(dmg);fxBurst(22,66,["#e5484d","#ff9aa2","#ffffff"],14,66);popup("-"+dmg,"dmg","hero");},220);
   B.fb={ok:false};later(()=>{if(B.hp<=0){defeat();}else{render();}},900);
  }
 }
@@ -1916,8 +1976,8 @@ function hit(dmg,crit){
  fx("hero","lunge",500);fxProj(crit);
  if(B.combo>=2)popup("连击 x"+B.combo,"combo","hero");
  later(()=>{fx("mon","knockR",460);fxFace("mon");fxSlash(crit);
-  fxBurst(76,57,crit?["#ffd54a","#ff8a3d","#fff3cf","#e5484d"]:["#ffd54a","#fff3cf","#ffb03a"],crit?24:14,crit?106:74,"star");
-  if(crit)fxRing(76,57,"#ffd54a");
+  fxBurst(75,69,crit?["#ffd54a","#ff8a3d","#fff3cf","#e5484d"]:["#ffd54a","#fff3cf","#ffb03a"],crit?24:14,crit?106:74,"star");
+  if(crit)fxRing(75,69,"#ffd54a");
   popup((crit?"暴击 ":"")+"-"+dmg,crit?"crit":"dmg","mon");},300);
  B.mHP=Math.max(0,B.mHP-dmg);later(updHud,320);save();
 }
@@ -1939,8 +1999,8 @@ function ult(){
  B.locked=true;B.energy=0;SND.ult();const dmg=5+(atk()-1),hpBefore=B.hp;
  fx("hero","lunge",500);fxUlt();fxProj(true);
  later(()=>{fx("mon","knockR",520);fxFace("mon");fxSlash(true);
-  fxBurst(76,55,["#ffe36b","#ff8a3d","#ffffff","#7ad0ff","#ff8fb5"],30,126,"star");
-  fxRing(76,55,"#ffe36b");popup("大招 -"+dmg,"ultpop","mon");},380);
+  fxBurst(75,68,["#ffe36b","#ff8a3d","#ffffff","#7ad0ff","#ff8fb5"],30,126,"star");
+  fxRing(75,68,"#ffe36b");popup("大招 -"+dmg,"ultpop","mon");},380);
  B.mHP=Math.max(0,B.mHP-dmg);B.hp=Math.min(maxHp(),B.hp+1);
  later(()=>{updHud();if(B.hp>hpBefore){fxHeartGain();popup("+1","heal","hero");}},500);
  later(()=>{if(B.mHP<=0)afterHit();else{B.locked=false;render();}},1020);
