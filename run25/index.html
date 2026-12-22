@@ -346,12 +346,35 @@ body.kb button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
  #goBtn small,#goSub{display:block!important;white-space:normal!important;overflow:visible!important;font-size:11px!important;line-height:1.25}.homebody .row>.big{font-size:14px;white-space:nowrap;padding-left:4px;padding-right:4px}
  #cardRow .chip::before{display:none}
 }
+/* ===== 开跑前的准备画面：选中的角色正面站好 ===== */
+#ovReady{position:absolute;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;overflow:hidden;
+ padding:calc(14px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));background:#79c7f2 url("assets/bg.webp") center 68%/cover no-repeat}
+#ovReady.on{display:flex}
+#rdBack{position:absolute;left:14px;top:calc(14px + env(safe-area-inset-top));min-height:42px;padding:0 16px;border:0;border-radius:21px;background:rgba(255,255,255,.92);color:#1d4f86;font:800 15px inherit;font-family:inherit;z-index:2}
+#rdTitle{margin-top:52px;max-width:100%;padding:9px 20px;border-radius:999px;background:rgba(255,255,255,.93);color:#1d4f86;font-weight:800;font-size:15px;text-align:center}
+#rdStage{flex:1;min-height:0;width:100%;display:flex;justify-content:center;align-items:flex-end;margin:10px 0 14px;position:relative}
+#rdStage::after{content:"";position:absolute;bottom:-6px;left:50%;width:170px;height:22px;margin-left:-85px;border-radius:50%;background:rgba(70,45,10,.28);filter:blur(4px)}
+#rdHero{height:88%;max-height:520px;max-width:100%;object-fit:contain;object-position:bottom;position:relative;z-index:1;transform-origin:50% 100%;animation:breathe 2.2s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.012,.985)}}
+#rdPick{display:flex;gap:10px;width:min(320px,100%)}#rdPick .chip{flex:1;min-height:44px;font-size:17px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+#rdGo{width:min(360px,100%);min-height:70px;margin-top:12px;justify-content:center;font-size:28px;flex:none}
+@media (prefers-reduced-motion:reduce){#rdHero{animation:none}}
+@media (orientation:landscape) and (max-height:600px){
+ #ovReady{display:none;grid-template-columns:1fr minmax(240px,340px);grid-template-rows:1fr auto auto auto 1fr;column-gap:20px;justify-items:center;align-items:center}
+ #ovReady.on{display:grid}
+ #rdStage{grid-column:1;grid-row:1/6;height:100%;margin:0 0 6px}#rdHero{height:92%}
+ #rdTitle{grid-column:2;grid-row:2;margin:0 0 12px}#rdPick{grid-column:2;grid-row:3}#rdGo{grid-column:2;grid-row:4;min-height:60px}
+}
+@media (min-width:700px) and (min-height:600px){
+ #rdTitle{font-size:21px;padding:12px 28px}#rdPick{width:420px}#rdPick .chip{min-height:56px;font-size:21px}#rdGo{width:440px;min-height:88px;font-size:36px}
+ #rdBack{min-height:50px;font-size:18px}#rdHero{max-height:620px}#rdStage::after{width:240px;margin-left:-120px;height:30px}
+}
 </style>
 </head>
 <body>
 <div id="app">
  <section class="screen on" id="scrHome">
-  <div class="hero"><div class="sign">单词跑酷</div><p class="ribbon">选对意思，跨过单词！</p><img class="heroBoy" src="assets/boy-win.webp" alt=""></div>
+  <div class="hero"><div class="sign">单词跑酷</div><p class="ribbon">选对意思，跨过单词！</p><img class="heroBoy" src="assets/boy-front.webp" alt=""></div>
   <div class="homebody">
    <div class="stats"><div class="stat"><b id="stCoin"></b><span>金币</span></div><div class="stat"><b id="stStar"></b><span>星星</span></div><div class="stat"><b id="stMast">📘 0</b><span>熟练单词</span></div></div>
    <button class="big b-orange" id="goBtn"><img class="btnimg" src="assets/rocket.webp" alt=""><span>开跑<small id="goSub"></small></span></button>
@@ -364,7 +387,7 @@ body.kb button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
     <div class="set"><div class="lbl">角色</div><div class="row skinRow" id="heroRow"></div></div>
     <div class="set"><div class="lbl">词牌</div><div class="row skinRow" id="cardRow"></div></div>
    </div>
-   <div class="verline"><span>2.5D 版 v5.1</span><span id="offState">离线准备中…</span></div>
+   <div class="verline"><span>2.5D 版 v5.4</span><span id="offState">离线准备中…</span></div>
   </div>
  </section>
  <section class="screen" id="scrLv">
@@ -378,7 +401,8 @@ body.kb button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
  </section>
  <div class="ov" id="ovCard"><div class="panel cardbig"><h2 id="cardTitle">记一记</h2><div class="em" id="cEm"></div><div class="w" id="cW"></div><div class="ph" id="cPh"></div><div class="zh" id="cZh"></div><div class="row"><button class="big b-blue" id="cSay" style="justify-content:center;flex:1">🔊 听一听</button><button class="big b-green" id="cNext" style="justify-content:center;flex:1">继续</button></div></div></div>
  <div class="ov" id="ovSpell"><div class="panel"><h2 id="spTitle">🔓 拼出单词，打开大门</h2><div style="font-size:54px;line-height:1.1" id="spEm"></div><div style="font-size:24px;font-weight:900" id="spZh"></div><div id="slots"></div><div id="tiles"></div><div class="row" style="margin-top:12px"><button class="big b-blue" id="spSay" style="justify-content:center;font-size:17px;padding:10px">🔊 听发音</button></div></div></div>
- <div class="ov" id="ovPause"><div class="panel"><h2>⏸ 暂停</h2><div class="lbl">词牌样式</div><div class="row skinRow" id="pauseCardRow"></div><div class="row" style="margin-top:12px"><button class="big b-green" id="resume" style="justify-content:center">▶ 继续跑</button></div><div class="row" style="margin-top:10px"><button class="big b-gray" id="quit" style="justify-content:center">🏠 回主页</button></div></div></div>
+ <div id="ovReady" role="dialog" aria-label="准备开跑"><button id="rdBack">‹ 返回</button><div id="rdTitle"></div><div id="rdStage"><img id="rdHero" alt=""></div><div class="row skinRow" id="rdPick"></div><button class="big b-orange" id="rdGo">▶ 开始</button></div>
+<div class="ov" id="ovPause"><div class="panel"><h2>⏸ 暂停</h2><div class="lbl">词牌样式</div><div class="row skinRow" id="pauseCardRow"></div><div class="row" style="margin-top:12px"><button class="big b-green" id="resume" style="justify-content:center">▶ 继续跑</button></div><div class="row" style="margin-top:10px"><button class="big b-gray" id="quit" style="justify-content:center">🏠 回主页</button></div></div></div>
  <div class="ov" id="ovRes"><div class="panel"><h2 id="rTitle"></h2><div class="stars" id="rStars"></div><img id="rChest" src="assets/chest.webp" alt=""><div class="res"><div class="stat"><b id="rCust">0</b><span>答对</span></div><div class="stat"><b id="rCoin">0</b><span>金币（含宝箱奖励）</span></div></div><div class="wl" id="rWrong"></div><div class="row"><button class="big b-blue" id="rHome" style="justify-content:center;flex:1;font-size:17px">🏠 主页</button><button class="big b-orange" id="rAgain" style="justify-content:center;flex:1;font-size:17px">↺ 再来</button></div><div class="row" style="margin-top:10px"><button class="big b-green" id="rNext" style="justify-content:center">▶ 下一关</button></div></div></div>
  <div class="ov" id="ovSkin"><div class="panel"><h2>📝 错词本</h2><p id="skCoin" style="margin:0 0 6px;font-weight:800"></p><div id="skList"></div><div class="row" style="margin-top:10px"><button class="big b-green" id="skDone" style="justify-content:center">完成</button></div></div></div>
  <div id="toast" role="status"></div>
@@ -479,13 +503,23 @@ function renderCardStyle(){
 /* ============ 角色 ============ */
 const HEROES=[["boy","男孩","#2e8ff0","#bfe0ff"],["girl","女孩","#ff5fa2","#ffd0e2"]];
 function renderHero(){
-  const cur=skinOf().id,row=$("heroRow");row.innerHTML="";
-  HEROES.forEach(([v,t,bg,bd])=>{
-    const b=document.createElement("button");b.className="chip"+(cur===v?" sel":"");b.textContent=t;b.setAttribute("aria-pressed",cur===v);
-    b.style.setProperty("--sw",bg);b.style.setProperty("--swb",bd);
-    b.onclick=()=>{S.hero=v;save();renderHero();};row.appendChild(b);});
-  document.querySelector(".heroBoy").src="assets/"+cur+"-win.webp";
+  const cur=skinOf().id;
+  ["heroRow","rdPick"].forEach(id=>{const row=$(id);row.innerHTML="";
+    HEROES.forEach(([v,t,bg,bd])=>{
+      const b=document.createElement("button");b.className="chip"+(cur===v?" sel":"");b.textContent=t;b.setAttribute("aria-pressed",cur===v);
+      b.style.setProperty("--sw",bg);b.style.setProperty("--swb",bd);
+      b.onclick=()=>{S.hero=v;save();renderHero();};row.appendChild(b);});});
+  document.querySelector(".heroBoy").src=$("rdHero").src="assets/"+cur+"-front.webp";
 }
+/* ============ 准备画面：点“开始”才开跑 ============ */
+let readyIdx=0;
+function ready(idx){
+  readyIdx=idx;stopSpeak();renderHero();
+  $("rdTitle").textContent=BANK[S.grade][S.book][0]+" · 第"+(idx+1)+"关";
+  $("ovReady").classList.add("on");
+}
+$("rdGo").onclick=()=>{$("ovReady").classList.remove("on");start(readyIdx);};
+$("rdBack").onclick=()=>{$("ovReady").classList.remove("on");G=null;renderHome();show("scrHome");};
 /* ============ 主页 ============ */
 function renderHome(){
   renderCardStyle();renderHero();
@@ -498,7 +532,7 @@ function renderHome(){
   const sz=document.createElement("button");sz.className="chip"+(S.speakZh?" sel":"");sz.textContent="中文题朗读："+(S.speakZh?"开":"关");sz.setAttribute("aria-pressed",S.speakZh);sz.onclick=()=>{S.speakZh=!S.speakZh;save();renderHome();toast(S.speakZh?"中文题开始时会读英文":"中文题不读英文，靠自己想");};q.appendChild(sz);
   const m=$("spellRow");m.innerHTML="";[[false,"只认意思"],[true,"认意思 + 拼写"]].forEach(([v,t])=>{const c=document.createElement("button");c.className="chip"+(S.spell===v?" sel":"");c.textContent=t;c.onclick=()=>{S.spell=v;save();renderHome();};m.appendChild(c);});
 }
-$("goBtn").onclick=()=>{const lv=levelsOf(S.grade,S.book);start(curIdx(lv));};
+$("goBtn").onclick=()=>{const lv=levelsOf(S.grade,S.book);ready(curIdx(lv));};
 $("lvBtn").onclick=()=>{renderLevels();show("scrLv");};
 $("lvBack").onclick=()=>{renderHome();show("scrHome");};
 function renderLevels(){
@@ -506,11 +540,11 @@ function renderLevels(){
   $("lvTitle").textContent=BANK[S.grade][S.book][0];$("lvCoin").innerHTML='<img class="hudimg" src="assets/coin.webp" alt="">'+S.coins;
   lv.forEach((l,i)=>{const ok=unlocked(i),b=document.createElement("button");b.className="lv"+(ok?"":" lock");
     b.innerHTML='<span class="n">'+(ok?i+1:"🔒")+'</span><span class="t">'+l.emoji+" "+l.name+"<small>"+l.words.length+" 个单词</small></span><span>"+"⭐".repeat(starsOf(i))+"</span>";
-    b.onclick=()=>{if(!ok){sfx.bad();toast("先通关上一关");return;}start(i);};box.appendChild(b);});
+    b.onclick=()=>{if(!ok){sfx.bad();toast("先通关上一关");return;}ready(i);};box.appendChild(b);});
 }
 /* ============ 跑道 ============ */
 let G=null,raf=0,last=0,scroll=0;
-const IMG={};["bg","stone","tree","bush","boy-run1","boy-run2","boy-jump","boy-win","boy-hurt","boy-dash","boy-idle","girl-run1","girl-run2","girl-jump","girl-win","girl-hurt","girl-dash","girl-idle","coin","heart","rocket","star","chest"].forEach(n=>{const i=new Image();i.src="assets/"+n+".webp";IMG[n]=i;});
+const IMG={};["bg","stone","tree","bush","boy-run1","boy-run2","boy-run3","boy-run4","boy-jump","boy-win","boy-hurt","boy-dash","boy-idle","girl-run1","girl-run2","girl-run3","girl-run4","girl-jump","girl-win","girl-hurt","girl-dash","girl-idle","boy-front","girl-front","coin","heart","rocket","star","chest"].forEach(n=>{const i=new Image();i.src="assets/"+n+".webp";IMG[n]=i;});
 const imgOk=n=>IMG[n]&&IMG[n].complete&&IMG[n].naturalWidth>0;
 function starBurst(x,y){if(RM)return;for(let i=0;i<10&&parts.length<140;i++)parts.push({x,y,vx:rnd(-190,190),vy:rnd(-260,-40),g:560,t:0,life:rnd(.5,.95),r:rnd(9,17),img:i%3?"star":"heart",c:"#ffd94d"});}
 function coinFly(x,y){if(RM)return;for(let i=0;i<5&&parts.length<140;i++)parts.push({x:x+rnd(-30,30),y,vx:rnd(-60,60),vy:rnd(-300,-200),g:620,t:-i*.05,life:.8,r:13,img:"coin",c:"#ffd94d"});}
@@ -616,7 +650,7 @@ function nextWord(){
   else{$("pw").textContent=disp(e[0]);$("pph").textContent=e[3]||"";$("sayBtn").style.visibility="";$("tip").textContent="👆 点正确的意思；再点一下就直接冲";}
   G.signState="approach";G.signT=0;G.hurdleP=-1;
   /* 长单词缩小字号，不压到朗读按钮 */
-  {const el=$("pw");el.style.fontSize="";el.style.display="inline-block";const max=$("prompt").clientWidth-124,w=el.offsetWidth;
+  {const el=$("pw");el.style.fontSize="";el.style.display="inline-block";const max=$("prompt").clientWidth-(isPad()?176:124),w=el.offsetWidth;
    if(w>max)el.style.fontSize=parseFloat(getComputedStyle(el).fontSize)*max/w+"px";el.style.display="";}
   $("tip").style.display=(S.tipN||0)<5?"":"none";
   /* 平板：提示语跟在题目牌下方 */
@@ -1283,7 +1317,7 @@ function drawRunnerBackCanvas(c,s,t,pose,skinId,ghost){
 function drawRunnerBack(c,s,t,pose,skinId,ghost){
   const mode=pose.mode;
   let name="idle";
-  if(mode==="run")name=pose.dash?"dash":(Math.floor(pose.step!=null?pose.step:t/150)%2?"run2":"run1");
+  if(mode==="run")name=pose.dash?"dash":"run"+(Math.floor((pose.step!=null?pose.step:t/150)*2)%4+1);
   else if(mode==="hurdle"||mode==="jump")name=pose.charge?"dash":"jump";
   else if(mode==="win")name="win";
   else if(mode==="hurt")name="hurt";
@@ -1314,8 +1348,8 @@ function finish(win){
   setTimeout(()=>$("ovRes").classList.add("on"),500);
 }
 $("rHome").onclick=()=>{$("ovRes").classList.remove("on");renderHome();show("scrHome");};
-$("rAgain").onclick=()=>{$("ovRes").classList.remove("on");start(G.idx);};
-$("rNext").onclick=()=>{$("ovRes").classList.remove("on");start(G.idx+1);};
+$("rAgain").onclick=()=>{$("ovRes").classList.remove("on");ready(G.idx);};
+$("rNext").onclick=()=>{$("ovRes").classList.remove("on");ready(G.idx+1);};
 $("pauseBtn").onclick=()=>{if(!G||G.over||G.paused)return;G.paused=true;G.pausedByBtn=true;stopSpeak();$("ovPause").classList.add("on");};
 $("resume").onclick=()=>{$("ovPause").classList.remove("on");G.paused=false;G.pausedByBtn=false;if(G.resume){const f=G.resume;G.resume=null;f();}};
 $("quit").onclick=()=>{$("ovPause").classList.remove("on");$("ovSpell").classList.remove("on");G=null;renderHome();show("scrHome");};
