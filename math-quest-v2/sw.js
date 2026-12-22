@@ -1,5 +1,5 @@
 /* 发新版时：改 VER，并和 index.html 里的 APP_VER 保持一致 */
-const VER = "2.1";
+const VER = "2.2";
 const CACHE = "math-quest-v20-" + VER;
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-192.png", "./icon-maskable-512.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())); });
