@@ -369,12 +369,9 @@ body.kb button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
  #rdTitle{font-size:21px;padding:12px 28px}#rdPick{width:420px}#rdPick .chip{min-height:56px;font-size:21px}#rdGo{width:440px;min-height:88px;font-size:36px}
  #rdBack{min-height:50px;font-size:18px}#rdHero{max-height:620px}#rdStage::after{width:240px;margin-left:-120px;height:30px}
 }
-.hero .logo{width:auto;height:clamp(96px,14vh,190px);max-width:92%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(30,50,90,.3))}
-#scrHome .hero .logo{flex:none}
-@media (max-width:600px) and (orientation:portrait){#scrHome .hero{padding-top:8px}#scrHome .hero .ribbon{display:none}#scrHome .hero .logo{height:10vh}#scrHome .heroBoy{margin-top:2px;margin-bottom:4px;max-height:21vh}}
-@media (max-height:700px){.hero .logo{height:84px}}
-@media (orientation:landscape) and (max-height:600px){#scrHome .hero .logo{height:min(34vh,150px);max-width:100%}}
-@media (min-width:700px) and (min-height:700px){#scrHome .hero .logo{height:clamp(190px,26vh,340px)}}
+@media (max-width:600px) and (orientation:portrait){#scrHome .hero{padding-top:calc(env(safe-area-inset-top) + 10px)}#scrHome .hero .ribbon{display:none}
+ #scrHome .heroBoy{display:block;max-height:min(33vh,300px);margin:auto 0 0}
+ #scrHome .hero::after{content:"";flex:none;width:130px;height:16px;margin:-7px 0 -2px;border-radius:50%;background:radial-gradient(closest-side,rgba(90,55,10,.4),transparent)}}
 /* 木牌：直接用素材图里的木框 + 星星；牌面颜色随状态变化 */
 #app[data-card=wood] .gc{border:10px solid transparent;padding:10px 2px 6px;border-image:url("assets/card.webp") 48 / 19px / 0 stretch;
  border-radius:15px;background:linear-gradient(180deg,#fff9ea,#fdebc9) border-box;color:#24305e;box-shadow:0 6px 12px rgba(40,30,0,.32)}
@@ -392,7 +389,7 @@ body.kb button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
 <body>
 <div id="app">
  <section class="screen on" id="scrHome">
-  <div class="hero"><img class="logo" src="assets/logo.webp" alt="单词跑酷 Word Run"><p class="ribbon">选对意思，跨过单词！</p><img class="heroBoy" src="assets/boy-front.webp" alt=""></div>
+  <div class="hero"><p class="ribbon">选对意思，跨过单词！</p><img class="heroBoy" src="assets/boy-front.webp" alt=""></div>
   <div class="homebody">
    <div class="stats"><div class="stat"><b id="stCoin"></b><span>金币</span></div><div class="stat"><b id="stStar"></b><span>星星</span></div><div class="stat"><b id="stMast">📘 0</b><span>熟练单词</span></div></div>
    <button class="big b-orange" id="goBtn"><img class="btnimg" src="assets/rocket.webp" alt=""><span>开跑<small id="goSub"></small></span></button>
@@ -405,7 +402,7 @@ body.kb button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
     <div class="set"><div class="lbl">角色</div><div class="row skinRow" id="heroRow"></div></div>
     <div class="set"><div class="lbl">词牌</div><div class="row skinRow" id="cardRow"></div></div>
    </div>
-   <div class="verline"><span>2.5D 版 v5.7</span><span id="offState">离线准备中…</span></div>
+   <div class="verline"><span>2.5D 版 v5.9</span><span id="offState">离线准备中…</span></div>
   </div>
  </section>
  <section class="screen" id="scrLv">
@@ -562,7 +559,7 @@ function renderLevels(){
 }
 /* ============ 跑道 ============ */
 let G=null,raf=0,last=0,scroll=0;
-const IMG={};["bg","stone","tree","tree2","pine","bush","bush2","flower","mushroom","flag","arch","logo","card","boy-front","girl-front","coin","heart","rocket","star","chest","boy-idle","boy-dash","boy-run1","boy-run2","boy-run3","boy-run4","boy-jump1","boy-jump2","boy-hurt1","boy-hurt2","boy-hurt3","boy-hurt4","boy-win1","boy-win2","girl-idle","girl-dash","girl-run1","girl-run2","girl-run3","girl-run4","girl-jump1","girl-jump2","girl-hurt1","girl-hurt2","girl-hurt3","girl-hurt4","girl-win1","girl-win2"].forEach(n=>{const i=new Image();i.src="assets/"+n+".webp";IMG[n]=i;});
+const IMG={};["bg","stone","tree","tree2","pine","bush","bush2","flower","mushroom","flag","card","boy-front","girl-front","coin","heart","rocket","star","chest","boy-idle","boy-dash","boy-run1","boy-run2","boy-run3","boy-run4","boy-jump1","boy-jump2","boy-hurt1","boy-hurt2","boy-hurt3","boy-hurt4","boy-win1","boy-win2","girl-idle","girl-dash","girl-run1","girl-run2","girl-run3","girl-run4","girl-jump1","girl-jump2","girl-hurt1","girl-hurt2","girl-hurt3","girl-hurt4","girl-win1","girl-win2"].forEach(n=>{const i=new Image();i.src="assets/"+n+".webp";IMG[n]=i;});
 const imgOk=n=>IMG[n]&&IMG[n].complete&&IMG[n].naturalWidth>0;
 function starBurst(x,y){if(RM)return;for(let i=0;i<10&&parts.length<140;i++)parts.push({x,y,vx:rnd(-190,190),vy:rnd(-260,-40),g:560,t:0,life:rnd(.5,.95),r:rnd(9,17),img:i%3?"star":"heart",c:"#ffd94d"});}
 function coinFly(x,y){if(RM)return;for(let i=0;i<5&&parts.length<140;i++)parts.push({x:x+rnd(-30,30),y,vx:rnd(-60,60),vy:rnd(-300,-200),g:620,t:-i*.05,life:.8,r:13,img:"coin",c:"#ffd94d"});}
@@ -1202,13 +1199,6 @@ function drawScene3D(c,W,H,dist){
     if(k%2===0&&imgOk("star")){const r=19*u/z;c.drawImage(IMG.star,x0-r/2,y0-h*.56/z-r/2,r,r);}
     if(((k%5)+5)%5===0&&imgOk("flag")){const f=IMG.flag,fh=185*u/z,fw=fh*f.naturalWidth/f.naturalHeight;
       c.save();c.translate(x0,y0-h*1.1/z);if(sd>0)c.scale(-1,1);c.drawImage(f,-fw*.42,-fh,fw,fh);c.restore();}});});
-  /* 起点与终点的石拱门 */
-  if(G&&imgOk("arch")){const a=IMG.arch;
-    const arch=z=>{if(z<1.04||z>FAR)return;list.push({z,k:0,fn:()=>{const w=half*2.7/z,h=w*a.naturalHeight/a.naturalWidth;
-      c.save();c.globalAlpha*=Math.min(1,(z-1.04)/.3);c.drawImage(a,cx-w/2,Y(z)-h*.97,w,h);c.restore();}});};
-    if(G.archAt==null)G.archAt=dist+2.6;
-    arch(G.archAt-dist);
-    if(G.words&&G.i>=G.words.length-1){if(G.finAt==null)G.finAt=dist+8;arch(Math.max(2.1,G.finAt-dist));}}
   /* 树与灌木、花丛 */
   const sprite=(name,x,y,h,r=0)=>{if(!imgOk(name))return;
     const im=name==="tree"?treeSet()&&treeSet()[Math.floor(r*97)%3]:IMG[name];if(!im)return;const w=h*(im.naturalWidth||im.width)/(im.naturalHeight||im.height);
