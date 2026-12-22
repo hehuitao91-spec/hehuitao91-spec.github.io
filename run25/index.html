@@ -531,18 +531,20 @@ body{background:#79c7f2}
 /* 立体发光拱门素材，颜色按道位固定 */
 .gc{background:center bottom/contain no-repeat;border-radius:0;overflow:visible;padding:0;
  filter:drop-shadow(0 10px 14px rgba(20,50,20,.35))}
-.gc.lane0{background:url("assets/arch0.webp") center bottom/contain no-repeat;box-shadow:none}
-.gc.lane1{background:url("assets/arch1.webp") center bottom/contain no-repeat;box-shadow:none}
-.gc.lane2{background:url("assets/arch2.webp") center bottom/contain no-repeat;box-shadow:none}
-.gc.lane3{background:url("assets/arch3.webp") center bottom/contain no-repeat;box-shadow:none}
+.gc.lane0,.gc.lane1,.gc.lane2,.gc.lane3{background:url("assets/sign.webp") center/contain no-repeat;box-shadow:none}
+.gc::before{content:"";position:absolute;left:50%;top:1%;transform:translateX(-50%);width:36%;height:9px;border-radius:5px;box-shadow:0 2px 3px rgba(60,35,5,.35),inset 0 2px 2px rgba(255,255,255,.55);z-index:2}
+.gc.lane0::before{background:linear-gradient(180deg,#5ec2ff,#1e7fe0)}
+.gc.lane1::before{background:linear-gradient(180deg,#ffc44d,#f58a07)}
+.gc.lane2::before{background:linear-gradient(180deg,#c084fc,#7c3aed)}
+.gc.lane3::before{background:linear-gradient(180deg,#6ee7a0,#16a34a)}
 .gc::after{display:none}
-.gc span.z{margin-top:min(55%,65px);width:76%;padding:6px 3px;border-radius:13px;color:#173a63;
- box-shadow:0 3px 7px rgba(0,0,0,.28),inset 0 -3px 0 rgba(20,60,120,.14),inset 0 2px 2px #fff}
+.gc span.z{margin-top:7%;width:74%;padding:2px 3px;border-radius:10px;color:#5b3a12;background:transparent;
+ box-shadow:none;text-shadow:0 1px 0 rgba(255,255,255,.7)}
 .gc.sel{outline:none;filter:brightness(1.14) saturate(1.2) drop-shadow(0 0 16px rgba(255,255,255,.95)) drop-shadow(0 12px 16px rgba(20,50,20,.4))}
 .gc.good{outline:none;filter:brightness(1.22) saturate(1.25) drop-shadow(0 0 22px rgba(46,230,110,.95))}
-.gc.good span.z{background:#d9ffe4}
+.gc.good span.z{background:rgba(120,230,150,.45)}
 .gc.bad{outline:none;filter:grayscale(.55) brightness(.88) drop-shadow(0 0 18px rgba(240,60,60,.9))}
-.gc.bad span.z{background:#ffe0e0}
+.gc.bad span.z{background:rgba(255,120,100,.45)}
 #dashBtn{font-size:24px;padding:10px 26px 10px 12px;border:3px solid #fff0b0;
  background:linear-gradient(180deg,#ffe97a,#ffc400 55%,#ff9500);
  box-shadow:0 7px 0 #c46a00,0 14px 26px rgba(120,60,0,.4),inset 0 3px 4px rgba(255,255,255,.85)}
@@ -553,7 +555,7 @@ body{background:#79c7f2}
  #combo{top:calc(158px + env(safe-area-inset-top))}
  #buffs{top:calc(190px + env(safe-area-inset-top))}
  #heroCv{height:120px}
- .gc span.z{margin-top:16%}
+ .gc span.z{margin-top:7%}
  #dashBtn{font-size:19px;padding:7px 18px 7px 9px}#dashBtn img{width:36px;height:36px}
 }
 @media (min-width:700px) and (min-height:900px){
@@ -577,7 +579,7 @@ body{background:#79c7f2}
     <div class="set set-q"><div class="lbl">题型</div><div class="row" id="qRow"></div></div>
     <div class="set"><div class="lbl">拼写挑战</div><div class="row" id="spellRow"></div></div>
    </div>
-   <div class="verline"><span>2.5D 版 v2</span><span id="offState">离线准备中…</span></div>
+   <div class="verline"><span>2.5D 版 v3</span><span id="offState">离线准备中…</span></div>
   </div>
  </section>
  <section class="screen" id="scrLv">
@@ -703,7 +705,7 @@ function renderLevels(){
 }
 /* ============ 跑道 ============ */
 let G=null,raf=0,last=0,scroll=0;
-const IMG={};["bg","stone","arch0","arch1","arch2","arch3","board","boy-run1","boy-run2","boy-jump","boy-win","boy-hurt","boy-dash","boy-idle","coin","heart","rocket","star","chest","shield","magnet"].forEach(n=>{const i=new Image();i.src="assets/"+n+".webp";IMG[n]=i;});
+const IMG={};["bg","stone","sign","tree","fence","bush","cloud","board","boy-run1","boy-run2","boy-jump","boy-win","boy-hurt","boy-dash","boy-idle","coin","heart","rocket","star","chest","shield","magnet"].forEach(n=>{const i=new Image();i.src="assets/"+n+".webp";IMG[n]=i;});
 const imgOk=n=>IMG[n]&&IMG[n].complete&&IMG[n].naturalWidth>0;
 function starBurst(x,y){if(RM)return;for(let i=0;i<10&&parts.length<140;i++)parts.push({x,y,vx:rnd(-190,190),vy:rnd(-260,-40),g:560,t:0,life:rnd(.5,.95),r:rnd(9,17),img:i%3?"star":"heart",c:"#ffd94d"});}
 function coinFly(x,y){if(RM)return;for(let i=0;i<5&&parts.length<140;i++)parts.push({x:x+rnd(-30,30),y,vx:rnd(-60,60),vy:rnd(-300,-200),g:620,t:-i*.05,life:.8,r:13,img:"coin",c:"#ffd94d"});}
@@ -731,7 +733,7 @@ const runnerX=()=>runnerPos().x;
 const runnerSize=()=>CH<500?Math.min(112,CH*.29):Math.max(120,Math.min(248,CH*.31));
 const cardH=()=>CH<500?Math.min(104,CH*.265):Math.max(120,Math.min(205,CH*.215));
 /* 选项卡贴在人物头顶上方（留 8px 缝），不再盖住人物 */
-const cardTop=()=>CH<500?CH*.365:CH*.345;
+const cardTop=()=>CH<500?CH*.40:CH*.415;
 const cardDepthF=()=>CH<340?1.38:1.1;
 /* 单词牌停稳深度：按"牌子底边 = 选项卡顶边上方 10px"反解，保证与选项卡不重叠 */
 let _ss={k:"",d:2.7};
@@ -748,7 +750,7 @@ function layoutGate(){
   const spacing=CW/n*(n===3?.85:.92);
   [...$("gate").children].forEach((c,i)=>{const q=proj(i,cardDepthF());
     const w=Math.max(64,Math.min(spacing-4,cardH()*.9,CH<500?150:190));
-    const h=cardH();
+    const h=w*.78;
     const cx=CW/2+(i-(n-1)/2)*spacing;
     c.style.width=w+"px";c.style.height=h+"px";
     c.style.left=(cx-w/2)+"px";c.style.top=(CH<340?q.y-h/2-CH*.05:cardTop())+"px";
@@ -828,7 +830,7 @@ function floatText(txt,left,top){const f=document.createElement("div");f.classNa
 function good(){
   G.phase="pass";const e=G.e;G.anim=.6;G.anim0="jump";
   G.signState="cross";G.signT=0;G.hurdleP=0;G.styleT=1;sfx.hurdle();
-  burst(CW/2,CH*.42,["#ffd94d","#ffffff","#52b2ff"],18);floatText("穿过单词拱门！","34%","16%");
+  burst(CW/2,CH*.42,["#ffd94d","#ffffff","#52b2ff"],18);floatText("跳过单词牌！","34%","16%");
   G.combo++;if(G.combo>=3&&!G.shield&&!G.shieldUsed){G.shield=true;floatText("🛡 获得护盾！","36%","22%");}if(G.combo>=5&&!G.magnet){G.magnet=true;floatText("🧲 磁铁吸金币！","34%","22%");}const tip=3+Math.min(G.combo,5)+Math.round((1-G.dashGp)*5)+(G.magnet?2:0);G.coins+=tip;S.coins+=tip;G.right++;
   $("gate").children[G.ci].classList.add("good");sfx.good();sfx.coin();floatText("+"+tip+" 🪙");burst(runnerX()+30,groundY()-40,["#ffd94d","#54c96e","#52b2ff","#ff9ecb"],16);starBurst(runnerX(),groundY()-runnerSize()*.7);coinFly(runnerX(),groundY()-runnerSize()*.6);
   if(!S.spell)record(e[0],G.pickBad?"bad":"ok");
@@ -888,7 +890,7 @@ function frame(ts){
   const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
   const run=!G.paused&&!G.over;
   if(run&&G.phase==="run"){G.gp+=dt/G.T*(G.dashGp<1?9:1);if(G.gp>=1){G.gp=1;resolve();}}
-  const spd=G.phase==="run"?260*7/G.T:G.phase==="miss"?40:170;
+  const spd=G.phase==="run"?260*7/G.T*(G.dashGp<1?3.4:1):G.phase==="miss"?40:250;
   if(run){scroll+=dt*spd;G.laneVis+=(G.lane-G.laneVis)*Math.min(1,dt*22);if(G.anim>0)G.anim=Math.max(0,G.anim-dt);
     if(G.styleT>0)G.styleT=Math.max(0,G.styleT-dt);
     /* 跨单词：答对起跳跨过立牌，单词继续向后走；答错撞牌晃动 */
@@ -897,10 +899,10 @@ function frame(ts){
     if(G.hurdleP>=0){G.hurdleP+=dt/G.hurdleDur;if(G.hurdleP>=1){G.hurdleP=-1;
       if(!RM)parts.push({x:rx-14,y:groundY()+4,vx:-60,vy:-30,g:-20,t:0,life:.45,r:5,c:"rgba(255,255,255,.9)"});}}}
   /* 选项卡随单词牌一起从远处迎面放大，到位后停稳可点 */
-  const ap=G.phase==="run"?Math.min(1,G.gp/.38):1;
-  let asc=.8+.2*ap,aty=(1-ap)*34,aop=1,atx=0;
-  if(G.phase==="pass"){const p=Math.min(1,G.signT/.92);asc=1+p*.3;aty=p*54;aop=1-p*.75;}
-  else if(G.phase==="miss"){const p=Math.min(1,G.signT/.8);atx=Math.sin(G.signT*30)*7*(1-p);aop=1-p*.35;}
+  const ap=G.phase==="run"?Math.min(1,G.gp):1;
+  let asc=.78+.3*ap,aty=(ap-.42)*40,aop=1,atx=0;
+  if(G.phase==="pass"){const p=Math.min(1,G.signT/.92);asc=1.08+p*.5;aty=23+p*96;aop=1-p*.8;}
+  else if(G.phase==="miss"){const p=Math.min(1,G.signT/.8);atx=Math.sin(G.signT*30)*7*(1-p);aty=23;aop=1-p*.35;}
   [...$("gate").children].forEach(c=>{c.style.transform="translate("+atx+"px,"+aty+"px) scale("+asc+")";c.style.opacity=aop;});
   draw(ts);
 }
@@ -1160,7 +1162,7 @@ function signDepth(){
 function draw(ts){
   const c=cx;c.setTransform(DPR,0,0,DPR,0,0);c.clearRect(0,0,CW,CH);
   const th=null;
-  drawScene3D(c,CW,CH,th,ts,G.n,scroll/150);
+  drawScene3D(c,CW,CH,th,ts,G.n,scroll/95);
   const sk=skinOf(),rp=runnerPos(),rx=rp.x,gy=groundY();
   const size=runnerSize();
   const hurt=G.anim>0&&G.anim0==="stumble",winJump=(G.anim>0&&G.anim0==="jump")||(G.over&&G.won);
@@ -1211,14 +1213,24 @@ function drawScene3D(c,W,H,th,ts,n,depthOff){
     const iw=IMG.bg.naturalWidth,ih=IMG.bg.naturalHeight;
     const sc=Math.max(W/iw,H/ih),dw=iw*sc,dh=ih*sc;
     const laneOff=G?((G.laneVis-(n-1)/2)*-8):0;
-    let dy=hy-dh*.362;
-    dy=Math.min(0,Math.max(H-dh,dy));
-    c.drawImage(IMG.bg,(W-dw)/2+laneOff,dy,dw,dh);
+    const zoom=1.035+.02*Math.sin(depthOff*.45);
+    const dw2=dw*zoom,dh2=dh*zoom;
+    const panX=Math.sin(depthOff*.3)*Math.min(26,W*.05);
+    let dy=hy-dh2*.362+Math.sin(depthOff*.38)*H*.006;
+    dy=Math.min(0,Math.max(H-dh2,dy));
+    c.drawImage(IMG.bg,(W-dw2)/2+laneOff+panX,dy,dw2,dh2);
   }else{
     const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#2fa9f5");g.addColorStop(.36,"#cdefff");
     g.addColorStop(.37,"#79d84f");g.addColorStop(1,"#43b02a");
     c.fillStyle=g;c.fillRect(0,0,W,H);
   }
+  /* 天空云朵缓慢漂移（随世界速度，暂停即停） */
+  if(imgOk("cloud")){const im=IMG.cloud;
+    for(let k=0;k<5;k++){const cw2=Math.min(W*.34,(105+(k%3)*45)*Math.min(1.15,Math.max(.55,W/430))),ch2=cw2*im.naturalHeight/im.naturalWidth;
+      const span=W+cw2*1.4;
+      const cxk=((k*span/5-depthOff*(10+k*3))%span+span)%span-cw2*.7;
+      const cyk=H*(.015+(k%3)*.05);
+      c.save();c.globalAlpha=H<200?.35:.6;c.drawImage(im,cxk,cyk,cw2,ch2);c.restore();}}
   /* 远景薄雾（景深） */
   const fog=c.createLinearGradient(0,hy-H*.1,0,hy+H*.07);
   fog.addColorStop(0,"rgba(255,255,255,0)");fog.addColorStop(.55,"rgba(255,255,255,.20)");fog.addColorStop(1,"rgba(255,255,255,0)");
@@ -1237,7 +1249,7 @@ function drawScene3D(c,W,H,th,ts,n,depthOff){
       const sF=projScale(Math.max(-.55,dFar)),sN=projScale(Math.max(-.55,dNear));
       const yF=hy+(H-hy)*Math.pow(sF,1.12),yN=hy+(H-hy)*Math.pow(sN,1.12);
       if(yN-yF<1)continue;
-      const uF=-(depthOff+dFar)*.21,uN=-(depthOff+dNear)*.21;
+      const uF=-(depthOff+dFar)*.15,uN=-(depthOff+dNear)*.15;
       let sy=((uF%1)+1)%1*ih;const sh=Math.max(2,(uN-uF)*ih);
       const wdt=2*hw(sN)+8;
       if(sy+sh<=ih)c.drawImage(im,0,sy,iw,sh,cx-wdt/2,yF,wdt,yN-yF+1.5);
@@ -1269,17 +1281,44 @@ function drawScene3D(c,W,H,th,ts,n,depthOff){
     c.beginPath();c.moveTo(cx+sd*halfT,hy);c.lineTo(cx+sd*halfB,H+4);c.stroke();
     c.strokeStyle="rgba(255,255,255,.35)";c.lineWidth=1.6;
     c.beginPath();c.moveTo(cx+sd*(halfT-2),hy);c.lineTo(cx+sd*(halfB-3),H+4);c.stroke();});
+  /* 中景成排景物：栅栏贴路缘、树与灌木在外侧，按透视从远到近放大并向两侧移出 */
+  const rows=[],hf=Math.min(1,H/520+.22);
+  for(let k=0;k<9;k++){let d=((k*1.45-depthOff)%13.05+13.05)%13.05-.9;rows.push({d,k});}
+  rows.sort((a,b)=>b.d-a.d);
+  for(const row of rows){const sc=projScale(Math.max(-.55,row.d));
+    if(sc<.09)continue;
+    const y=hy+(H-hy)*Math.pow(sc,1.12);
+    const alpha=Math.max(0,Math.min(1,(11.7-row.d)/1.6))*Math.max(0,Math.min(1,(row.d+1.15)/.5));
+    if(alpha<=.02)continue;
+    [-1,1].forEach(side=>{
+      c.save();c.globalAlpha=alpha;
+      /* 树 / 灌木（外侧，交替） */
+      if(row.k%2===0&&imgOk("tree")){const th2=Math.min(H*.52,(245*sc+16)*hf),tw=th2*IMG.tree.naturalWidth/IMG.tree.naturalHeight;
+        const tx=cx+side*(hw(sc)+Math.max(34,185*sc));
+        c.fillStyle="rgba(40,90,30,.25)";c.beginPath();c.ellipse(tx,y+3,tw*.34,Math.max(2,9*sc),0,0,7);c.fill();
+        c.drawImage(IMG.tree,tx-tw/2,y-th2,tw,th2);}
+      else if(imgOk("bush")){const bw=Math.min(W*.34,(185*sc+12)*hf),bh=bw*IMG.bush.naturalHeight/IMG.bush.naturalWidth;
+        const bx=cx+side*(hw(sc)+Math.max(30,170*sc));
+        c.fillStyle="rgba(40,90,30,.22)";c.beginPath();c.ellipse(bx,y+3,bw*.4,Math.max(2,8*sc),0,0,7);c.fill();
+        c.drawImage(IMG.bush,bx-bw/2,y-bh,bw,bh);}
+      /* 栅栏（贴路缘） */
+      if(imgOk("fence")){const fw=Math.min(W*.5,(215*sc+12)*hf),fh=fw*IMG.fence.naturalHeight/IMG.fence.naturalWidth;
+        const fx=cx+side*(hw(sc)+fw*.34);
+        c.fillStyle="rgba(40,90,30,.2)";c.beginPath();c.ellipse(fx,y+3,fw*.42,Math.max(2,7*sc),0,0,7);c.fill();
+        c.save();c.translate(fx,y);c.scale(side<0?1:-1,1);
+        c.drawImage(IMG.fence,-fw/2,-fh,fw,fh);c.restore();}
+      c.restore();});}
   /* 路边移动景物：大金币（效果图两侧）/花/石头/草簇，远小近大掠过 */
   const items=[];
   for(let k=0;k<18;k++){let d=((k*.72-depthOff)%12.96+12.96)%12.96;items.push({d,side:k%2?1:-1,k});}
   items.sort((a,b)=>b.d-a.d);
   for(const it of items){const sc=projScale(it.d);
     const y=hy+(H-hy)*Math.pow(sc,1.12);
-    const x=cx+it.side*(hw(sc)+Math.max(16,92*sc));
+    const x=cx+it.side*(hw(sc)+Math.max(20,115*sc));
     if(x<-100||x>W+100||sc<.085)continue;
     const kind=it.k%4;
     if(kind===0&&imgOk("coin")&&sc<.94&&x>34&&x<W-34){
-      const cs=Math.min(78,H*.2,104*sc),flip=Math.abs(Math.cos(ts/330+it.k*1.7))*.85+.15;
+      const cs=Math.min(92,H*.22,128*sc),flip=Math.abs(Math.cos(ts/330+it.k*1.7))*.85+.15;
       c.save();c.globalAlpha=.96;
       c.fillStyle="rgba(40,90,30,.25)";c.beginPath();c.ellipse(x,y+4,cs*.34,cs*.09,0,0,7);c.fill();
       c.translate(x,y-cs*.62+Math.sin(ts/430+it.k)*5*sc);c.scale(flip,1);
@@ -1432,15 +1471,15 @@ function drawHero(ts){
   /* 用全局几何的比例在小画布上复刻纵深（临时借 CW/CH 计算后还原） */
   const saveCW=CW,saveCH=CH,saveG=G;
   CW=w;CH=h;G={n:3,laneVis:1};
-  drawScene3D(c,w,h,th,ts,3,heroScroll/46);
+  drawScene3D(c,w,h,th,ts,3,heroScroll/78);
   const cyc=(heroScroll%460)/460; /* 0远 -> 1近 */
   const sd=6.2-cyc*7.4,q=proj(1,Math.max(-.6,sd));
   const size=Math.max(30,Math.min(72,h*.58));
   const jumpP=(!RM&&sd<1.15&&sd>-.45)?(1.15-sd)/1.6:-1;
   {const aAlpha=sd<-.2?Math.max(0,1-(-.2-sd)/.5):Math.min(1,cyc*4+.2);
-   const aw=Math.max(34,Math.min(w*.3,h*.52)),ah=aw*1.17,ay=h*.16;
+   const aw=Math.max(40,Math.min(w*.3,h*.66)),ah=aw*.75,ay=h*.2;
    c.save();c.globalAlpha=aAlpha;
-   ["arch0","arch1","arch2"].forEach((nm,i)=>{if(imgOk(nm))c.drawImage(IMG[nm],w/2+(i-1)*(aw+4)-aw/2,ay,aw,ah);});
+   [-1,0,1].forEach(i=>{if(imgOk("sign"))c.drawImage(IMG.sign,w/2+i*(aw+4)-aw/2,ay,aw,ah);});
    c.restore();}
   const gy=groundY(),rx=w/2;
   const hdy=jumpP>=0?-Math.sin(Math.PI*jumpP)*size*.8:0;
