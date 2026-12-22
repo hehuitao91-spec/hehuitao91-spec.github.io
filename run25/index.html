@@ -249,6 +249,103 @@ body.kb button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
  .panel{padding:10px 16px}.cardbig .em{font-size:40px}.cardbig .w{font-size:30px}#rChest{display:none!important}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* ===== 词牌样式：wood(默认，见上) / white / candy / board ===== */
+#app:is([data-card=white],[data-card=candy],[data-card=board]) .gc{background:var(--bg);border:var(--bw) solid var(--bd);color:var(--tx);box-shadow:var(--sh);border-radius:var(--rd)}
+#app[data-card=white] .gc{--bg:#fff;--bw:4px;--bd:var(--lane);--tx:#1d3350;--rd:22px;--sh:0 8px 18px rgba(20,50,90,.28)}
+#app[data-card=white] .gc::before,#app[data-card=candy] .gc::before{display:none}
+#app[data-card=white] .gc.sel{--bg:#fff3bf;--bd:#ffb000;--sh:0 0 0 4px #fff,0 0 20px 6px rgba(255,190,40,.8)}
+#app[data-card=candy] .gc{--bg:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0) 48%,rgba(0,0,0,.12)),var(--lane);--bw:4px;--bd:#fff;--tx:#fff;--rd:28px;--sh:0 6px 0 rgba(0,0,0,.25),0 12px 18px rgba(20,50,90,.25);text-shadow:0 2px 3px rgba(0,0,0,.45)}
+#app[data-card=candy] .gc.sel{--bd:#ffe45c;--sh:0 0 0 4px #fff,0 0 22px 8px rgba(255,210,40,.95)}
+#app[data-card=board] .gc{--bg:linear-gradient(160deg,#3b7059,#27503f);--bw:6px;--bd:#b98148;--tx:#fdfcf2;--rd:10px;--sh:0 5px 0 #6f421c,0 12px 18px rgba(20,30,10,.35)}
+#app[data-card=board] .gc::before{height:6px;border-radius:2px 2px 0 0}
+#app[data-card=board] .gc.sel{--tx:#ffe45c;--bd:#ffc933;--sh:0 0 0 4px #fff,0 0 18px 5px rgba(255,200,40,.85)}
+#app:is([data-card=white],[data-card=candy],[data-card=board]) .gc.good{--bg:#23a855;--bd:#d9ffe6;--tx:#fff;--sh:0 0 0 4px #fff,0 0 20px 5px rgba(60,220,110,.8)}
+#app:is([data-card=white],[data-card=candy],[data-card=board]) .gc.bad{--bg:#d9483d;--bd:#ffd9d4;--tx:#fff;--sh:0 0 0 3px #fff,0 0 16px 4px rgba(230,70,60,.7)}
+#app[data-card=white] #prompt{background:#fff;border-color:#fff;box-shadow:0 8px 22px rgba(20,50,90,.28)}
+#app[data-card=white] #pw{color:#1d3350}#app[data-card=white] #pph{color:#5d7590}
+#app[data-card=candy] #prompt{background:#fff;border:5px solid #ff7fb0;border-radius:28px;box-shadow:0 6px 0 #d94f86,0 10px 20px rgba(90,20,60,.25)}
+#app[data-card=candy] #pw{color:#b02a68}#app[data-card=candy] #pph{color:#a45b80}
+#app[data-card=board] #prompt{background:linear-gradient(160deg,#3b7059,#27503f);border:7px solid #b98148;border-radius:12px}
+#app[data-card=board] #pw{color:#fdfcf2}#app[data-card=board] #pph{color:#c9e3d3}
+/* 样式选项里的小色样 */
+.skinRow{flex-wrap:nowrap}
+.skinRow .chip{flex:1;min-width:0;padding:6px 2px}
+.skinRow .chip::before{content:"";display:inline-block;width:11px;height:11px;margin-right:4px;border-radius:3px;background:var(--sw);border:2px solid var(--swb);vertical-align:-2px}
+#ovPause .lbl{margin:12px 0 6px}
+@media (max-height:500px){
+ .homebody{gap:4px!important;padding-top:6px!important;padding-bottom:6px!important}
+ #goBtn{min-height:44px!important;padding:4px 12px;font-size:18px}#goBtn small{font-size:11px;white-space:nowrap}.btnimg{width:28px;height:28px}
+ .homebody .row>.big{min-height:32px!important;padding:3px;font-size:14px}
+ .skinRow .chip{padding:2px 0!important;font-size:12px}.skinRow .chip::before{width:9px;height:9px;margin-right:3px}
+ .settings{gap:4px!important}.settings .row{gap:4px!important}.settings .chip{min-height:27px!important;padding:2px 4px}
+}
+/* ===== 平板（宽≥700 且高≥600）：铺满屏幕、字号放大 ===== */
+@media (min-width:700px) and (min-height:600px){
+ #app{max-width:none;box-shadow:none}
+ #scrHome .hero{min-height:0;padding:3vh 16px 0}
+ #scrHome .hero .sign{font-size:clamp(56px,8.5vmin,92px)}
+ #scrHome .hero .ribbon{font-size:18px;padding:7px 22px;margin-top:12px;display:block}
+ #scrHome .heroBoy{display:block;filter:drop-shadow(0 6px 6px rgba(70,40,0,.25))}
+ #scrHome .hero::after{content:"";flex:none;width:170px;height:22px;margin-top:-6px;border-radius:50%;background:radial-gradient(closest-side,rgba(90,55,10,.42),transparent)}
+ .homebody{gap:12px;padding:20px 28px 14px;border-radius:32px}
+ .stats{font-size:16px}.stat b{font-size:22px}.stat img{width:24px;height:24px}
+ #goBtn{min-height:76px;font-size:28px;border-radius:20px}#goBtn small{font-size:15px}.btnimg{width:52px;height:52px}
+ .homebody .row>.big{min-height:54px;font-size:19px}
+ .settings{gap:10px}.set{gap:10px}.set>.lbl{width:58px;font-size:16px}.set>.row{gap:8px}
+ .chip{min-height:46px;font-size:17px;border-radius:12px}
+ #gradeRow{grid-template-columns:repeat(7,1fr);gap:6px}#gradeRow .chip{padding:4px 0;font-size:16px}
+ .skinRow .chip::before{width:14px;height:14px;margin-right:6px}
+ .verline{font-size:13px}
+ #lvList{display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:14px;padding:18px 24px 28px}
+ .lv{min-height:80px;font-size:19px}
+ .gc.gc{border-radius:20px}
+}
+@media (min-width:700px) and (min-height:600px) and (orientation:portrait){
+ #app{background-position:center 62%}
+ #scrHome .hero{flex:1 1 0!important}
+ #scrHome .heroBoy{flex:1;height:0;max-height:32vh;margin:10px 0 0}
+ .homebody{width:min(680px,calc(100% - 48px));align-self:center;margin-bottom:max(20px,env(safe-area-inset-bottom))}
+}
+@media (min-width:900px) and (min-height:600px) and (orientation:landscape){
+ #app{background-position:center 30%}
+ #scrHome.on{flex-direction:row;align-items:center}
+ #scrHome .hero{flex:1 1 0!important;width:auto;min-width:0;align-self:stretch;padding:7vh 16px 6vh}
+ #scrHome .heroBoy{flex:none;height:min(46vh,430px);max-height:none;margin:auto 0 0}
+ #scrHome .homebody{flex:none!important;width:clamp(500px,48%,620px);max-height:calc(100% - 28px);overflow-y:auto;margin:0 24px 0 0;border-radius:32px}
+}
+@media (min-width:950px) and (min-height:950px){.homebody{zoom:1.18}}
+@media (min-width:900px) and (max-width:1100px) and (min-height:600px) and (orientation:landscape){.homebody{padding-left:20px!important;padding-right:20px!important}#gradeRow{gap:4px}#gradeRow .chip{font-size:14.5px}}
+/* ===== 平板游戏界面：顶栏、题目牌、按钮、弹窗按屏幕放大 ===== */
+@media (min-width:700px) and (min-height:600px){
+ #hud{top:12px;left:16px;right:16px;gap:10px}
+ #lives,#coinBox,#prog{height:46px;padding:0 16px;font-size:18px}
+ #lives img{width:25px;height:25px}#hud .hudimg{width:26px;height:26px}#progTxt{font-size:18px}#progTrack{height:12px}
+ .hb{width:48px;height:48px;font-size:18px}
+ #prompt{top:72px;width:min(84%,clamp(520px,68vmin,700px));min-height:clamp(128px,16vmin,170px);padding:14px 84px 18px;border-width:10px;border-radius:26px}
+ #pw{font-size:clamp(52px,7.4vmin,76px)}#pph{font-size:clamp(17px,2.3vmin,23px)}
+ #prompt button{width:62px;height:62px;margin-top:-31px;font-size:27px;right:14px}
+ #timeBar{left:22px;right:22px;bottom:6px;height:8px}
+ #tip{font-size:clamp(16px,2.1vmin,20px);padding:7px 18px}
+ #combo{top:240px;font-size:20px}
+ #dashBtn{height:clamp(72px,9vmin,92px);padding:0 34px 0 20px;font-size:clamp(26px,3.4vmin,34px);right:22px;bottom:calc(22px + env(safe-area-inset-bottom))}
+ #dashBtn img{width:54px;height:54px}
+ .float{font-size:34px}
+ .panel{zoom:1.35}
+}
+@media (min-width:950px) and (min-height:950px){
+ .panel{zoom:1.6}
+}
+/* 小屏手机横屏：防止右侧面板被撑宽裁掉 */
+@media (orientation:landscape) and (max-width:740px) and (max-height:500px){
+ .homebody{overflow-x:hidden}.homebody,.settings,.set,.set>.row{min-width:0;box-sizing:border-box}
+ .settings{grid-template-columns:minmax(0,1fr)}.set>.lbl{width:30px;flex:none}.set>.row{flex:1;gap:4px}
+ #goSub{font-size:11px}.homebody .row>.big{font-size:15px;min-height:44px}
+ .set .chip{min-width:0;padding-left:3px;padding-right:3px;font-size:12px}
+ #gradeRow{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #goBtn{min-width:0;width:100%;padding-left:6px;padding-right:6px}#goBtn .btnimg{display:none}#goBtn span{min-width:0}
+ #goBtn small,#goSub{display:block!important;white-space:normal!important;overflow:visible!important;font-size:11px!important;line-height:1.25}.homebody .row>.big{font-size:14px;white-space:nowrap;padding-left:4px;padding-right:4px}
+ #cardRow .chip::before{display:none}
+}
 </style>
 </head>
 <body>
@@ -264,8 +361,10 @@ body.kb button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
     <div class="set"><div class="lbl">册别</div><div class="row" id="bookRow"></div></div>
     <div class="set set-q"><div class="lbl">题型</div><div class="row" id="qRow"></div></div>
     <div class="set"><div class="lbl">拼写</div><div class="row" id="spellRow"></div></div>
+    <div class="set"><div class="lbl">角色</div><div class="row skinRow" id="heroRow"></div></div>
+    <div class="set"><div class="lbl">词牌</div><div class="row skinRow" id="cardRow"></div></div>
    </div>
-   <div class="verline"><span>2.5D 版 v4.7</span><span id="offState">离线准备中…</span></div>
+   <div class="verline"><span>2.5D 版 v5.1</span><span id="offState">离线准备中…</span></div>
   </div>
  </section>
  <section class="screen" id="scrLv">
@@ -279,7 +378,7 @@ body.kb button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
  </section>
  <div class="ov" id="ovCard"><div class="panel cardbig"><h2 id="cardTitle">记一记</h2><div class="em" id="cEm"></div><div class="w" id="cW"></div><div class="ph" id="cPh"></div><div class="zh" id="cZh"></div><div class="row"><button class="big b-blue" id="cSay" style="justify-content:center;flex:1">🔊 听一听</button><button class="big b-green" id="cNext" style="justify-content:center;flex:1">继续</button></div></div></div>
  <div class="ov" id="ovSpell"><div class="panel"><h2 id="spTitle">🔓 拼出单词，打开大门</h2><div style="font-size:54px;line-height:1.1" id="spEm"></div><div style="font-size:24px;font-weight:900" id="spZh"></div><div id="slots"></div><div id="tiles"></div><div class="row" style="margin-top:12px"><button class="big b-blue" id="spSay" style="justify-content:center;font-size:17px;padding:10px">🔊 听发音</button></div></div></div>
- <div class="ov" id="ovPause"><div class="panel"><h2>⏸ 暂停</h2><div class="row" style="margin-top:12px"><button class="big b-green" id="resume" style="justify-content:center">▶ 继续跑</button></div><div class="row" style="margin-top:10px"><button class="big b-gray" id="quit" style="justify-content:center">🏠 回主页</button></div></div></div>
+ <div class="ov" id="ovPause"><div class="panel"><h2>⏸ 暂停</h2><div class="lbl">词牌样式</div><div class="row skinRow" id="pauseCardRow"></div><div class="row" style="margin-top:12px"><button class="big b-green" id="resume" style="justify-content:center">▶ 继续跑</button></div><div class="row" style="margin-top:10px"><button class="big b-gray" id="quit" style="justify-content:center">🏠 回主页</button></div></div></div>
  <div class="ov" id="ovRes"><div class="panel"><h2 id="rTitle"></h2><div class="stars" id="rStars"></div><img id="rChest" src="assets/chest.webp" alt=""><div class="res"><div class="stat"><b id="rCust">0</b><span>答对</span></div><div class="stat"><b id="rCoin">0</b><span>金币（含宝箱奖励）</span></div></div><div class="wl" id="rWrong"></div><div class="row"><button class="big b-blue" id="rHome" style="justify-content:center;flex:1;font-size:17px">🏠 主页</button><button class="big b-orange" id="rAgain" style="justify-content:center;flex:1;font-size:17px">↺ 再来</button></div><div class="row" style="margin-top:10px"><button class="big b-green" id="rNext" style="justify-content:center">▶ 下一关</button></div></div></div>
  <div class="ov" id="ovSkin"><div class="panel"><h2>📝 错词本</h2><p id="skCoin" style="margin:0 0 6px;font-weight:800"></p><div id="skList"></div><div class="row" style="margin-top:10px"><button class="big b-green" id="skDone" style="justify-content:center">完成</button></div></div></div>
  <div id="toast" role="status"></div>
@@ -331,7 +430,7 @@ function record(word,status){
   save();
 }
 /* ============ 错词本（独立新版固定主角，不再有皮肤商店） ============ */
-const skinOf=()=>({id:"boy"});
+const skinOf=()=>({id:S.hero==="girl"?"girl":"boy"});
 function renderSkins(){
   const list=Object.entries(S.wrong||{}).sort((a,b)=>b[1]-a[1]);
   $("skCoin").textContent=list.length?("共 "+list.length+" 个词，点一点听发音，答对几次就会自动移出"):"还没有错词，太棒了！";
@@ -367,8 +466,29 @@ const starsOf=i=>S.stars[lkey(S.grade,S.book,i)]||0;
 const unlocked=i=>i===0||starsOf(i-1)>0;
 function curIdx(lv){let i=lv.findIndex((l,k)=>unlocked(k)&&!starsOf(k));if(i<0)i=lv.findIndex((l,k)=>starsOf(k)<3);return i<0?lv.length-1:i;}
 const masteredN=()=>Object.values(S.mastery).filter(m=>m.b>=3).length;
+/* ============ 词牌样式 ============ */
+const CARDS=[["wood","木牌","#fff6df","#a8682f"],["white","白卡","#fff","#2e8ff0"],["candy","糖果","#ff7fb0","#ffd0e2"],["board","黑板","#2f5d4a","#b98148"]];
+function renderCardStyle(){
+  if(!CARDS.some(x=>x[0]===S.card))S.card="wood";
+  $("app").dataset.card=S.card;
+  ["cardRow","pauseCardRow"].forEach(id=>{const row=$(id);row.innerHTML="";CARDS.forEach(([v,t,bg,bd])=>{
+    const b=document.createElement("button");b.className="chip"+(S.card===v?" sel":"");b.textContent=t;b.setAttribute("aria-pressed",S.card===v);
+    b.style.setProperty("--sw",bg);b.style.setProperty("--swb",bd);
+    b.onclick=()=>{S.card=v;save();renderCardStyle();};row.appendChild(b);});});
+}
+/* ============ 角色 ============ */
+const HEROES=[["boy","男孩","#2e8ff0","#bfe0ff"],["girl","女孩","#ff5fa2","#ffd0e2"]];
+function renderHero(){
+  const cur=skinOf().id,row=$("heroRow");row.innerHTML="";
+  HEROES.forEach(([v,t,bg,bd])=>{
+    const b=document.createElement("button");b.className="chip"+(cur===v?" sel":"");b.textContent=t;b.setAttribute("aria-pressed",cur===v);
+    b.style.setProperty("--sw",bg);b.style.setProperty("--swb",bd);
+    b.onclick=()=>{S.hero=v;save();renderHero();};row.appendChild(b);});
+  document.querySelector(".heroBoy").src="assets/"+cur+"-win.webp";
+}
 /* ============ 主页 ============ */
 function renderHome(){
+  renderCardStyle();renderHero();
   const lv=levelsOf(S.grade,S.book),i=curIdx(lv);
   $("stCoin").innerHTML='<img src="assets/coin.webp" alt="">'+S.coins;$("stStar").innerHTML='<img src="assets/star.webp" alt="">'+Object.values(S.stars).reduce((a,b)=>a+b,0);$("stMast").textContent="📘 "+masteredN();
   $("goSub").textContent=BANK[S.grade][S.book][0]+" · 第"+(i+1)+"关 "+lv[i].name;
@@ -390,7 +510,7 @@ function renderLevels(){
 }
 /* ============ 跑道 ============ */
 let G=null,raf=0,last=0,scroll=0;
-const IMG={};["bg","stone","tree","bush","boy-run1","boy-run2","boy-jump","boy-win","boy-hurt","boy-dash","boy-idle","coin","heart","rocket","star","chest"].forEach(n=>{const i=new Image();i.src="assets/"+n+".webp";IMG[n]=i;});
+const IMG={};["bg","stone","tree","bush","boy-run1","boy-run2","boy-jump","boy-win","boy-hurt","boy-dash","boy-idle","girl-run1","girl-run2","girl-jump","girl-win","girl-hurt","girl-dash","girl-idle","coin","heart","rocket","star","chest"].forEach(n=>{const i=new Image();i.src="assets/"+n+".webp";IMG[n]=i;});
 const imgOk=n=>IMG[n]&&IMG[n].complete&&IMG[n].naturalWidth>0;
 function starBurst(x,y){if(RM)return;for(let i=0;i<10&&parts.length<140;i++)parts.push({x,y,vx:rnd(-190,190),vy:rnd(-260,-40),g:560,t:0,life:rnd(.5,.95),r:rnd(9,17),img:i%3?"star":"heart",c:"#ffd94d"});}
 function coinFly(x,y){if(RM)return;for(let i=0;i<5&&parts.length<140;i++)parts.push({x:x+rnd(-30,30),y,vx:rnd(-60,60),vy:rnd(-300,-200),g:620,t:-i*.05,life:.8,r:13,img:"coin",c:"#ffd94d"});}
@@ -411,12 +531,14 @@ const projScale=d=>1/(1+Math.max(-.55,d)*.62);
 function proj(laneF,d){const sc=projScale(d),n=G?G.n:3;
   const half=trackHalfB()*sc,laneW=(half*2)/n;
   return{x:CW/2+(laneF-(n-1)/2)*laneW,y:horizonY()+(groundY()-horizonY())*Math.pow(sc,1.12),sc,laneW,half};}
-const laneGap=n=>Math.min((CW-8)/n,CH<500?155:240);
+const isPad=()=>CW>=700&&CH>=600;
+const isBig=()=>CW>=950&&CH>=950;
+const laneGap=n=>Math.min((CW-8)/n,CH<500?155:isPad()?(n===4?(isBig()?300:250):(isBig()?360:300)):240);
 const runnerPos=()=>{const lv=G?G.laneVis:1,n=G?G.n:3,q=proj(lv,0);
   const spacing=laneGap(n);
   return{x:CW/2+(lv-(n-1)/2)*spacing,y:q.y,sc:1,laneW:spacing,half:q.half};};
 const runnerX=()=>runnerPos().x;
-const runnerSize=()=>CH<500?Math.min(100,CH*.26):Math.max(110,Math.min(230,CH*.23));
+const runnerSize=()=>CH<500?Math.min(100,CH*.26):Math.max(110,Math.min(isPad()?290:230,CH*.23));
 const cardH=()=>CH<500?Math.min(104,CH*.265):Math.max(120,Math.min(205,CH*.215));
 /* 选项卡贴在人物头顶上方（留 8px 缝），不再盖住人物 */
 const cardTop=()=>CH<500?CH*.42:CH*.40;
@@ -433,7 +555,7 @@ function signStopF(){
 }
 function layoutGate(){
   if(!G||!CW)return;const n=G.n,gap=laneGap(n),stag=n===4&&gap<130;
-  const w=stag?Math.min(gap*1.6,170):Math.min(gap-10,190),h=CH<500?(stag?60:78):stag?82:Math.max(96,Math.min(140,w*.95));
+  const w=stag?Math.min(gap*1.6,170):Math.min(gap-(isPad()?24:10),isBig()?290:isPad()?250:190),h=CH<500?(stag?60:78):stag?82:Math.max(96,Math.min(isBig()?205:isPad()?170:140,w*.95));
   [...$("gate").children].forEach((c,i)=>{
     const x=Math.max(5,Math.min(CW-w-5,CW/2+(i-(n-1)/2)*gap-w/2));
     c.style.width=w+"px";c.style.height=h+"px";c.style.left=x+"px";
@@ -441,7 +563,7 @@ function layoutGate(){
     c.style.zIndex=stag&&i%2?2:1;
     /* 字号按实际文字宽度自适应，长词完整显示 */
     const sp=c.firstElementChild;sp.style.fontSize="100px";
-    sp.style.fontSize=Math.max(11,Math.min(w>150?34:28,100*(w-20)/sp.offsetWidth))+"px";});
+    sp.style.fontSize=Math.max(11,Math.min(isBig()?58:isPad()?46:w>150?34:28,100*(w-20)/sp.offsetWidth))+"px";});
 }
 /* 按下即响应：pointerdown 立刻执行，不等手指抬起的 click；
    随后的 click 吞掉防重复触发；键盘回车/空格的 click(detail=0) 不受影响 */
@@ -497,6 +619,8 @@ function nextWord(){
   {const el=$("pw");el.style.fontSize="";el.style.display="inline-block";const max=$("prompt").clientWidth-124,w=el.offsetWidth;
    if(w>max)el.style.fontSize=parseFloat(getComputedStyle(el).fontSize)*max/w+"px";el.style.display="";}
   $("tip").style.display=(S.tipN||0)<5?"":"none";
+  /* 平板：提示语跟在题目牌下方 */
+  $("tip").style.top=isPad()?($("prompt").offsetTop+$("prompt").offsetHeight+18)+"px":"";
   buildGate();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
   $("gate").style.display="";
   const sayAtStart=!G.rev||S.speakZh;
@@ -1158,11 +1282,12 @@ function drawRunnerBackCanvas(c,s,t,pose,skinId,ghost){
 /* 主角精灵：Q 版男孩背影多姿势（AI 生成抠图），未加载完时回退手绘 */
 function drawRunnerBack(c,s,t,pose,skinId,ghost){
   const mode=pose.mode;
-  let name="boy-idle";
-  if(mode==="run")name=pose.dash?"boy-dash":(Math.floor(pose.step!=null?pose.step:t/150)%2?"boy-run2":"boy-run1");
-  else if(mode==="hurdle"||mode==="jump")name=pose.charge?"boy-dash":"boy-jump";
-  else if(mode==="win")name="boy-win";
-  else if(mode==="hurt")name="boy-hurt";
+  let name="idle";
+  if(mode==="run")name=pose.dash?"dash":(Math.floor(pose.step!=null?pose.step:t/150)%2?"run2":"run1");
+  else if(mode==="hurdle"||mode==="jump")name=pose.charge?"dash":"jump";
+  else if(mode==="win")name="win";
+  else if(mode==="hurt")name="hurt";
+  name=(skinId==="girl"?"girl-":"boy-")+name;
   if(!imgOk(name)){drawRunnerBackCanvas(c,s,t,pose,"boy",ghost);return;}
   const im=IMG[name],h=s*1.34,w=h*im.naturalWidth/im.naturalHeight;
   c.save();c.rotate(pose.tilt||0);
