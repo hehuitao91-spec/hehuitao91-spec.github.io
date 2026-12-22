@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
-<title>数学大冒险v2.0旧版</title>
+<title>数学大冒险v2.1旧版</title>
 <meta name="theme-color" content="#2e6b4f">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="数学大冒险旧版">
@@ -476,11 +476,11 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .hud .enrow{color:#cfe2ff}
 .hud .mname{color:#fff}
 .bar{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.35)}
-/* 题目区：斜切边但干净高对比 */
-.bt .qtxt{clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);border-radius:4px}
-.bt .opt{clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);border-radius:4px}
-.bt .qfig{border-radius:4px;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
-.bt .ult{clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);border-radius:4px;position:relative;overflow:hidden}
+/* 题目区：圆角羊皮纸卡片（v2.1 改回） */
+.bt .qtxt{clip-path:none;border-radius:17px}
+.bt .opt{clip-path:none;border-radius:16px}
+.bt .qfig{clip-path:none;border-radius:15px}
+.bt .ult{clip-path:none;border-radius:16px;position:relative;overflow:hidden}
 .bt .ult:not(:disabled)::after{content:"";position:absolute;top:0;bottom:0;width:44%;left:-50%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.75),transparent);animation:ultshine 1.5s ease-in-out infinite}
 @keyframes ultshine{0%{left:-50%}60%,100%{left:115%}}
 /* 暴击大字 / 伤害飘字加强 */
@@ -544,7 +544,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 
 </style></head><body><div id="app"></div>
 <noscript>需要开启 JavaScript 才能玩。</noscript>
-<script>window.APP_VER="2.0";</script>
+<script>window.APP_VER="2.1";</script>
 <script>/* ===== 工具函数 ===== */
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -1991,7 +1991,7 @@ function topbar(title,left){return `<div class="top">${left||""}<h1>${title}</h1
 function rTitle(){
  return `<div class="title">${sceneSVG("数")}<div class="title-inner">
  <div class="sign"><h1>数学大冒险</h1></div>
- <p class="subtitle">一～六年级 · 打怪升级学数学 · v2.0 旧版</p>
+ <p class="subtitle">一～六年级 · 打怪升级学数学 · v2.1 旧版</p>
  <div class="title-hero">${heroSVG(S.species,S.gear)}</div>
  <div class="title-card">
  <div class="pick-label">选择英雄</div>
