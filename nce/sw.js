@@ -1,6 +1,6 @@
-// 新概念式英语 v3.4 service worker — cache-first navigation, own-prefix cleanup only;
+// 新概念式英语 v3.5 service worker — cache-first navigation, own-prefix cleanup only;
 // four-book AI audio cached separately (nce-audio-v1), never precached, survives upgrades
-var CACHE = "nce-style-v3.4";
+var CACHE = "nce-style-v3.5";
 var ACACHE = "nce-audio-v1";
 var ICACHE = "nce-img-v1";
 var audioFill = {};
