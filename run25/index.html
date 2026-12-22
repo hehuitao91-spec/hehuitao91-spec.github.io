@@ -264,7 +264,7 @@ body.kb button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
     <div class="set set-q"><div class="lbl">题型</div><div class="row" id="qRow"></div></div>
     <div class="set"><div class="lbl">拼写</div><div class="row" id="spellRow"></div></div>
    </div>
-   <div class="verline"><span>2.5D 版 v4.1</span><span id="offState">离线准备中…</span></div>
+   <div class="verline"><span>2.5D 版 v4.2</span><span id="offState">离线准备中…</span></div>
   </div>
  </section>
  <section class="screen" id="scrLv">
@@ -389,7 +389,7 @@ function renderLevels(){
 }
 /* ============ 跑道 ============ */
 let G=null,raf=0,last=0,scroll=0;
-const IMG={};["bg","stone","tree","fence","bush","cloud","boy-run1","boy-run2","boy-jump","boy-win","boy-hurt","boy-dash","boy-idle","coin","heart","rocket","star","chest","shield","magnet"].forEach(n=>{const i=new Image();i.src="assets/"+n+".webp";IMG[n]=i;});
+const IMG={};["bg","boy-run1","boy-run2","boy-jump","boy-win","boy-hurt","boy-dash","boy-idle","coin","heart","rocket","star","chest","shield","magnet"].forEach(n=>{const i=new Image();i.src="assets/"+n+".webp";IMG[n]=i;});
 const imgOk=n=>IMG[n]&&IMG[n].complete&&IMG[n].naturalWidth>0;
 function starBurst(x,y){if(RM)return;for(let i=0;i<10&&parts.length<140;i++)parts.push({x,y,vx:rnd(-190,190),vy:rnd(-260,-40),g:560,t:0,life:rnd(.5,.95),r:rnd(9,17),img:i%3?"star":"heart",c:"#ffd94d"});}
 function coinFly(x,y){if(RM)return;for(let i=0;i<5&&parts.length<140;i++)parts.push({x:x+rnd(-30,30),y,vx:rnd(-60,60),vy:rnd(-300,-200),g:620,t:-i*.05,life:.8,r:13,img:"coin",c:"#ffd94d"});}
@@ -882,10 +882,10 @@ function draw(ts){
       else{c.fillStyle=pt.c;c.beginPath();c.arc(pt.x,pt.y,pt.r,0,7);c.fill();}}
     c.globalAlpha=1;}
 }
-/* ============ 场景：整幅底图 + 底图石板路透视滚动 ============ */
+/* ============ 场景：整幅底图（全石板广场）+ 石板地面全宽透视滚动 ============ */
 /* 底图坐标系里路面的消失点 (VX,VY) */
 const VX=453,VY=500,Z0=1/1050,ZP=1/500-1/1050;
-/* 实测底图路面半宽（y 从 650 起每 100 一个值），滚动区按它贴合路沿 */
+/* 实测底图中央路面半宽（y 从 650 起每 100 一个值），滚动条带以它为一块向两侧镜像平铺，铺满全宽 */
 const ROAD=[64,117,162,210,263,313,365,413,478,544,610];
 const roadHalf=y=>{const t=Math.max(0,Math.min(ROAD.length-1.001,(y-650)/100)),i=Math.floor(t);return ROAD[i]+(ROAD[i+1]-ROAD[i])*(t-i);};
 function drawScene3D(c,W,H,depthOff){
@@ -893,17 +893,63 @@ function drawScene3D(c,W,H,depthOff){
   const im=IMG.bg,iw=im.naturalWidth,ih=im.naturalHeight;
   const s=Math.max(W/iw,H/ih),ox=(W-iw*s)/2,oy=Math.min(0,Math.max(H-ih*s,horizonY()-ih*s*.362));
   c.drawImage(im,ox,oy,iw*s,ih*s);
-  if(RM)return;
-  const k=iw/896,STEP=2,phase=(depthOff*.42)%1;
-  for(let y=Math.max(0,Math.floor(oy+(VY+170)*k*s));y<H;y+=STEP){
-    const d=(y-oy)/s/k-VY,z=1/d;
-    let u=((z-Z0)/ZP+phase)%1;if(u<0)u+=1;
-    const ds=1/(Z0+u*ZP),half=roadHalf(VY+d)*.9,hs=roadHalf(VY+ds)*.9,sh=Math.max(1,STEP/s/k*(ds*ds)/(d*d));
-    c.globalAlpha=Math.min(1,(d-170)/120);
-    c.drawImage(im,(VX-hs)*k,Math.min(ih-sh*k,(VY+ds)*k),2*hs*k,sh*k,
-      ox+(VX-half)*k*s,y,2*half*k*s,STEP+.6);
+  const yTop=Math.max(0,Math.floor(oy+(VY+170)*(iw/896)*s));
+  if(!RM){
+    const k=iw/896,STEP=2,phase=(depthOff*.42)%1;
+    for(let y=yTop;y<H;y+=STEP){
+      const d=(y-oy)/s/k-VY,z=1/d;
+      let u=((z-Z0)/ZP+phase)%1;if(u<0)u+=1;
+      const ds=1/(Z0+u*ZP),half=roadHalf(VY+d)*.9,hs=roadHalf(VY+ds)*.9,sh=Math.max(1,STEP/s/k*(ds*ds)/(d*d));
+      const rw=2*half*k*s,x0=ox+(VX-half)*k*s;
+      c.globalAlpha=Math.min(1,(d-170)/260);
+      /* 中央一块 + 两侧镜像平铺：整个地面都是滚动石板，不再有草坪 */
+      for(let o=-3;o<=3;o++){
+        const dx=x0+o*rw;
+        if(dx+rw<0||dx>W)continue;
+        if(o%2===0)c.drawImage(im,(VX-hs)*k,Math.min(ih-sh*k,(VY+ds)*k),2*hs*k,sh*k,dx,y,rw,STEP+.6);
+        else{c.save();c.translate(dx+rw,0);c.scale(-1,1);
+          c.drawImage(im,(VX-hs)*k,Math.min(ih-sh*k,(VY+ds)*k),2*hs*k,sh*k,0,y,rw,STEP+.6);c.restore();}
+      }
+    }
+    c.globalAlpha=1;
   }
-  c.globalAlpha=1;
+  /* 中央跑道边线：全石板广场里区分三道 */
+  const th2=trackHalfB();
+  const lg=c.createLinearGradient(0,yTop,0,H);
+  lg.addColorStop(0,"rgba(146,96,44,0)");lg.addColorStop(.35,"rgba(146,96,44,.45)");lg.addColorStop(1,"rgba(146,96,44,.55)");
+  c.strokeStyle=lg;c.lineWidth=3;c.lineCap="round";
+  [-1,1].forEach(sd=>{c.beginPath();
+    c.moveTo(W/2+sd*th2*.16,yTop+6);c.lineTo(W/2+sd*th2,H);c.stroke();});
+  const fg=c.createLinearGradient(0,yTop,0,H);
+  fg.addColorStop(0,"rgba(255,244,214,0)");fg.addColorStop(.4,"rgba(255,244,214,.10)");fg.addColorStop(1,"rgba(255,244,214,.12)");
+  c.fillStyle=fg;
+  c.beginPath();c.moveTo(W/2-th2*.16,yTop+6);c.lineTo(W/2+th2*.16,yTop+6);
+  c.lineTo(W/2+th2,H);c.lineTo(W/2-th2,H);c.closePath();c.fill();
+  if(RM)return;
+  /* 广场边缘视差：石墩与金币成排向镜头掠过（替代原来的草地栅栏树木） */
+  const rows=7;
+  for(let i=0;i<rows;i++){
+    let t=(i/rows+depthOff*.42)%1; if(t<0)t+=1;
+    const y=yTop+(H-yTop)*Math.pow(t,2.1);
+    const sc=.25+t*1.5, ex=W*.21+t*W*.38;
+    [-1,1].forEach(sd=>{
+      const x=W/2+sd*ex;
+      if(x<-60||x>W+60)return;
+      /* 石墩 */
+      const bw=16*sc,bh=26*sc;
+      c.fillStyle="rgba(90,55,20,.25)";c.beginPath();c.ellipse(x,y+bh*.08,bw*.75,bw*.22,0,0,7);c.fill();
+      const g=c.createLinearGradient(x-bw/2,0,x+bw/2,0);
+      g.addColorStop(0,"#a98a64");g.addColorStop(.5,"#e8d5b0");g.addColorStop(1,"#8f7350");
+      c.fillStyle=g;c.beginPath();c.roundRect(x-bw/2,y-bh,bw,bh,bw*.42);c.fill();
+      c.fillStyle="rgba(255,246,224,.85)";c.beginPath();c.ellipse(x,y-bh+bw*.18,bw*.34,bw*.16,0,0,7);c.fill();
+      c.fillStyle="rgba(120,84,44,.55)";c.fillRect(x-bw/2,y-bh*.34,bw,Math.max(1.5,bh*.07));
+      /* 间隔排金币（靠内侧一点） */
+      if(i%2===0&&imgOk("coin")){
+        const cs=30*sc,cx2=W/2+sd*(ex-W*.055-t*W*.02);
+        c.drawImage(IMG.coin,cx2-cs/2,y-bh-cs*.9+Math.sin(depthOff*6+i)*2*sc,cs,cs);
+      }
+    });
+  }
 }
 /* 背影/侧后方跑酷人物（伪3D视角） */
 function drawRunnerBackCanvas(c,s,t,pose,skinId,ghost){
