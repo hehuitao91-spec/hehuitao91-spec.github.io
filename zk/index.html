@@ -11,8 +11,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="数学zk">
 <meta name="format-detection" content="telephone=no">
-<meta name="description" content="数学公式学习平台 2.21.11：分步解析、公式闪卡、互动测验、错题复习、家长学习报告，支持离线使用。">
-<title>数学公式学习平台 2.21.11 · 小学到高中</title>
+<meta name="description" content="数学公式学习平台 2.21.12：分步解析、公式闪卡、互动测验、错题复习、家长学习报告，支持离线使用。">
+<title>数学公式学习平台 2.21.12 · 小学到高中</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -868,7 +868,7 @@ header .ic:active,.daily .ic:active{background:rgba(0,0,0,.28)}
     <div id="ls"></div>
     <div class="off-foot">
       <button id="ins" style="display:none">安装到桌面</button>
-      <div class="offline-tip">离线可用 · 进度存本机 · v2.21.11</div>
+      <div class="offline-tip">离线可用 · 进度存本机 · v2.21.12</div>
     </div>
   </section>
   <section class="detail" id="dt"></section>
@@ -1619,7 +1619,8 @@ function setKey(s){
   return parts.sort().join(',');
 }
 function stripUnit(s){
-  return s.replace(/(平方厘米|平方分米|平方米|立方厘米|立方分米|立方米|厘米|分米|千米|毫米|千克|克|米|元|个|度|°|cm²|cm³|cm|mm|km|kg|m²|m³|m|g)$/,'');
+  const m=s.match(/^(-?\d+(?:\.\d+)?(?:\/\d+)?)(平方厘米|平方分米|平方米|立方厘米|立方分米|立方米|公顷|厘米|分米|千米|毫米|千克|毫升|小时|分钟|克|米|元|角|分|秒|天|岁|朵|只|本|支|条|张|块|颗|粒|棵|座|辆|台|件|双|对|组|盒|袋|瓶|把|根|片|页|个|人|度|升|吨|斤|两|亩|°|cm²|cm³|cm|mm|km|kg|ml|m²|m³|m|g|l)$/);
+  return m?[m[1],m[2]]:[s,''];
 }
 function sameOne(a,b,strict){
   a=normTxt(a);b=normTxt(b);
@@ -1647,7 +1648,7 @@ function sameOne(a,b,strict){
   if(ca&&cb)return Math.abs(ca[0]-cb[0])<1e-9&&Math.abs(ca[1]-cb[1])<1e-9;
   /* 单位：题干已给单位时只写数字也算对，带正确单位也算对 */
   const ua=stripUnit(a),ub=stripUnit(b);
-  if(ua!==a||ub!==b){if(sameOne(ua,ub,false))return true}
+  if((ua[1]||ub[1])&&!(ua[1]&&ub[1]&&ua[1]!==ub[1])){if(sameOne(ua[0],ub[0],false))return true}
   const val=t=>{const m=t.match(/^(-?\d+)\/(\d+)$/);if(m)return m[1]/m[2];
     return /^-?\d+(\.\d+)?$/.test(t)?parseFloat(t):null};
   /* 百分数宽容：35% 与 35、0.35 都算对 */
@@ -1808,7 +1809,7 @@ const d=dayNo()%Math.max(all.length,1);const x=all[d]||all[0],done=(P.c||[]).inc
 const dq=dailyQ(G);window.__dq=dq;const rec=(P.dq||{})[ymd(new Date())+'|'+G];
 let dqa='';
 if(dq){if(rec!=null)dqa=`<p>✓ 今日一题已完成${rec.ok?'，答对啦！':'，错了也没关系，明天继续。'}</p><p style='font-size:14px;opacity:.95'>${esc(dq.q)}　<b>${esc(ansText(dq))}</b></p><div class='exl'>${expOf(dq)}</div>`;
-else if(dq.f===2)dqa=`<p style='font-size:14px'>${esc(dq.q)}</p>${figHTML(dq)}<div class="fillrow"><input class="fillin" id="dfi" placeholder="输入答案，如 12 或 1/2" autocomplete="off"><button class="main" id="dfis" style="width:auto;padding:12px 18px;flex:none">提交</button></div><p style='font-size:12px;opacity:.9'>答对计入答题统计与打卡</p>`;
+else if(dq.f===2)dqa=`<p style='font-size:14px'>${esc(dq.q)}</p>${figHTML(dq)}<div class="fillrow"><input class="fillin" id="dyfi" placeholder="输入答案，如 12 或 1/2" autocomplete="off"><button class="main" id="dyfs" style="width:auto;padding:12px 18px;flex:none">提交</button></div><p style='font-size:12px;opacity:.9'>答对计入答题统计与打卡</p>`;
 else dqa=`<p style='font-size:14px'>${esc(dq.q)}</p>`+figHTML(dq)+dq.o.map((o,i)=>`<button class='opt' data-dqa='${i}'>${dq.judge?'':"ABCD"[i]+'. '}${esc(o)}</button>`).join('')+`<p style='font-size:12px;opacity:.9'>答对计入答题统计与打卡</p>`}
 $('#dy').innerHTML=`<b>今日公式 · ${G}${P.g?'':' · 默认'}</b><div class="fd">${esc(x[1][0])}：${fx(x[1][1])}</div><p><span>连续 ${streak()} 天 · 累计 ${(P.c||[]).length} 天</span><button class='ic${done?" done":""}' id='ck'>${done?'✓ 今日已打卡':'今日打卡'}</button></p>${dq?`<div class='dqb'><details class='dqd'${window.__dqOpen?' open':''}><summary><span>每日一题 · ${G}</span><em>${rec!=null?(rec.ok?'✓ 已答对':'✓ 已完成'):'点击作答'}</em></summary>${dqa}</details></div>`:''}`;}
 function bodyHTML(q,attr,pre){
@@ -1848,7 +1849,7 @@ function markM(id){const t=D.find(x=>x[0]===id);if(!t)return null;
 function markBtn(){const b=$('#mk');if(!b)return;const m=P[cur]&&P[cur].m;
   b.textContent=m?'✓ 已掌握（点击取消）':'标记为已掌握';b.classList.toggle('done',!!m)}
 function checkDetail(i){const q=CQ;let ok;
-  if(q.f===2){const el=$('#dfi');ok=sameText(el.value,q.a,q);el.classList.add(ok?'ok':'bad');el.disabled=true;$('#dfs').disabled=true;}
+  if(q.f===2){const el=$('#dt #dfi');ok=sameText(el.value,q.a,q);el.classList.add(ok?'ok':'bad');el.disabled=true;$('#dt #dfs').disabled=true;}
   else{ok=i===q.a;document.querySelectorAll('#dt .opt[data-i]').forEach((o,j)=>{o.classList.remove('ok','bad');if(j===q.a)o.classList.add('ok');else if(j===i)o.classList.add('bad')});}
   addStat(q.tid||cur,ok,qtOf(q));
   if(ok){wd(q.q,q.tid||cur);const mt=markM(q.tid||cur);if(mt){markBtn();toast('已掌握：'+mt[3])}}
@@ -2081,7 +2082,7 @@ if(b.id==='nsb'){addStudent(($('#nsn')||{}).value);return}
 if('su' in b.dataset){switchUser(b.dataset.su);return}
 if('rn' in b.dataset){const u=USERS.list.find(x=>x.id===b.dataset.rn);if(!u)return;dlg({title:"修改学生姓名",msg:"请输入新的姓名",promptValue:u.name,okText:"保存"}).then(nm=>{if(typeof nm!=="string")return;nm=nm.trim();if(!nm){toast("姓名不能为空");return}u.name=nm;save();stats();renderStudents();toast("已改名为 "+nm)});return}
 if('du' in b.dataset){delUser(b.dataset.du);return}
-if(b.id==='dfis'){const el=$('#dfi');answerDaily(el?el.value:'');return}
+if(b.id==='dyfs'){const el=$('#dyfi');answerDaily(el?el.value:'');return}
 if(b.dataset.dqa!=null){answerDaily(+b.dataset.dqa);return}
 if(b.dataset.cv){P.cv=b.dataset.cv;save();renderCards();return}
 if(b.id==='wc'){dlg({title:"清空错题本",msg:"将删除当前学生的全部错题记录，清空后 8 秒内可撤销。",okText:"清空",danger:1}).then(ok=>{if(!ok)return;const snap=P.w;P.w={};save();Z.wrong();toast("已清空错题本",()=>{P.w=snap;save();Z.wrong()})});return}
@@ -2136,7 +2137,8 @@ if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
 }
 /* 填空题支持回车提交（外接键盘 / 平板键盘） */
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;
-  if(e.target.id==='dfi'){e.preventDefault();checkDetail(null)}
+  if(e.target.id==='dyfi'){e.preventDefault();answerDaily(e.target.value)}
+  else if(e.target.id==='dfi'){e.preventDefault();checkDetail(null)}
   else if(e.target.id==='zfi'){e.preventDefault();Z.submitFill()}});
 function importBackupText(txt){
   let d;

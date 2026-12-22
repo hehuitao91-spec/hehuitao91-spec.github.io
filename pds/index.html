@@ -196,8 +196,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="数学pds">
 <meta name="format-detection" content="telephone=no">
-<meta name="description" content="数学公式学习平台 2.20.11-ios9：分步解析、公式闪卡、互动测验、错题复习、家长学习报告，支持离线使用。">
-<title>数学公式学习平台 2.20.11-ios9 · 小学到高中</title>
+<meta name="description" content="数学公式学习平台 2.20.12-ios9：分步解析、公式闪卡、互动测验、错题复习、家长学习报告，支持离线使用。">
+<title>数学公式学习平台 2.20.12-ios9 · 小学到高中</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -1140,7 +1140,7 @@ header .ic:active,.daily .ic:active{background:rgba(0,0,0,.28)}
     <div id="ls"></div>
     <div class="off-foot">
       <button id="ins" style="display:none">安装到桌面</button>
-      <div class="offline-tip">离线可用 · 进度存本机 · v2.20.11-ios9</div>
+      <div class="offline-tip">离线可用 · 进度存本机 · v2.20.12-ios9</div>
     </div>
   </section>
   <section class="detail" id="dt"></section>
@@ -5693,7 +5693,8 @@ var __values = (this && this.__values) || function(o) {
         return parts.sort().join(',');
     }
     function stripUnit(s) {
-        return s.replace(/(平方厘米|平方分米|平方米|立方厘米|立方分米|立方米|厘米|分米|千米|毫米|千克|克|米|元|个|度|°|cm²|cm³|cm|mm|km|kg|m²|m³|m|g)$/, '');
+        var m = s.match(/^(-?\d+(?:\.\d+)?(?:\/\d+)?)(平方厘米|平方分米|平方米|立方厘米|立方分米|立方米|公顷|厘米|分米|千米|毫米|千克|毫升|小时|分钟|克|米|元|角|分|秒|天|岁|朵|只|本|支|条|张|块|颗|粒|棵|座|辆|台|件|双|对|组|盒|袋|瓶|把|根|片|页|个|人|度|升|吨|斤|两|亩|°|cm²|cm³|cm|mm|km|kg|ml|m²|m³|m|g|l)$/);
+        return m ? [m[1], m[2]] : [s, ''];
     }
     function sameOne(a, b, strict) {
         a = normTxt(a); b = normTxt(b);
@@ -5721,7 +5722,7 @@ var __values = (this && this.__values) || function(o) {
         if (ca && cb) return Math.abs(ca[0] - cb[0]) < 1e-9 && Math.abs(ca[1] - cb[1]) < 1e-9;
         /* 单位：题干已给单位时只写数字也算对，带正确单位也算对 */
         var ua = stripUnit(a), ub = stripUnit(b);
-        if (ua !== a || ub !== b) { if (sameOne(ua, ub, false)) return true; }
+        if ((ua[1] || ub[1]) && !(ua[1] && ub[1] && ua[1] !== ub[1])) { if (sameOne(ua[0], ub[0], false)) return true; }
         var val = function (t) {
             var m = t.match(/^(-?\d+)\/(\d+)$/);
             if (m) return m[1] / m[2];
@@ -6061,7 +6062,7 @@ var __values = (this && this.__values) || function(o) {
             if (rec != null)
                 dqa = "<p>\u2713 \u4ECA\u65E5\u4E00\u9898\u5DF2\u5B8C\u6210".concat(rec.ok ? '，答对啦！' : '，错了也没关系，明天继续。', "</p><p style='font-size:14px;opacity:.95'>").concat(esc(dq.q), "\u3000<b>").concat(esc(ansText(dq)), "</b></p><div class='exl'>").concat(expOf(dq), "</div>");
             else if (dq.f === 2)
-                dqa = "<p style='font-size:14px'>".concat(esc(dq.q), "</p>").concat(figHTML(dq), "<div class=\"fillrow\"><input class=\"fillin\" id=\"dfi\" placeholder=\"\u8F93\u5165\u7B54\u6848\uFF0C\u5982 12 \u6216 1/2\" autocomplete=\"off\"><button class=\"main\" id=\"dfis\" style=\"width:auto;padding:12px 18px;flex:none\">\u63D0\u4EA4</button></div><p style='font-size:12px;opacity:.9'>\u7B54\u5BF9\u8BA1\u5165\u7B54\u9898\u7EDF\u8BA1\u4E0E\u6253\u5361</p>");
+                dqa = "<p style='font-size:14px'>".concat(esc(dq.q), "</p>").concat(figHTML(dq), "<div class=\"fillrow\"><input class=\"fillin\" id=\"dyfi\" placeholder=\"\u8F93\u5165\u7B54\u6848\uFF0C\u5982 12 \u6216 1/2\" autocomplete=\"off\"><button class=\"main\" id=\"dyfs\" style=\"width:auto;padding:12px 18px;flex:none\">\u63D0\u4EA4</button></div><p style='font-size:12px;opacity:.9'>\u7B54\u5BF9\u8BA1\u5165\u7B54\u9898\u7EDF\u8BA1\u4E0E\u6253\u5361</p>");
             else
                 dqa = "<p style='font-size:14px'>".concat(esc(dq.q), "</p>").concat(figHTML(dq)) + dq.o.map(function (o, i) { return "<button class='opt' data-dqa='".concat(i, "'>").concat(dq.judge ? '' : "ABCD"[i] + '. ').concat(esc(o), "</button>"); }).join('') + "<p style='font-size:12px;opacity:.9'>\u7B54\u5BF9\u8BA1\u5165\u7B54\u9898\u7EDF\u8BA1\u4E0E\u6253\u5361</p>";
         }
@@ -6179,11 +6180,11 @@ var __values = (this && this.__values) || function(o) {
         var q = CQ;
         var ok;
         if (q.f === 2) {
-            var el = $('#dfi');
+            var el = $('#dt #dfi');
             ok = sameText(el.value, q.a, q);
             el.classList.add(ok ? 'ok' : 'bad');
             el.disabled = true;
-            $('#dfs').disabled = true;
+            $('#dt #dfs').disabled = true;
         }
         else {
             ok = i === q.a;
@@ -6820,8 +6821,8 @@ var __values = (this && this.__values) || function(o) {
             delUser(b.dataset.du);
             return;
         }
-        if (b.id === 'dfis') {
-            var el = $('#dfi');
+        if (b.id === 'dyfs') {
+            var el = $('#dyfi');
             answerDaily(el ? el.value : '');
             return;
         }
@@ -7001,7 +7002,11 @@ var __values = (this && this.__values) || function(o) {
     document.addEventListener('keydown', function (e) {
         if (e.key !== 'Enter')
             return;
-        if (e.target.id === 'dfi') {
+        if (e.target.id === 'dyfi') {
+            e.preventDefault();
+            answerDaily(e.target.value);
+        }
+        else if (e.target.id === 'dfi') {
             e.preventDefault();
             checkDetail(null);
         }
