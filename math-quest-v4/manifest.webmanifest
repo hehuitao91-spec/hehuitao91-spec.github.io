@@ -1,0 +1,43 @@
+{
+  "id": "./index.html",
+  "name": "数学大冒险动漫试玩",
+  "short_name": "数学大冒险试玩",
+  "description": "人教版一～六年级数学：回合制冒险打怪升级",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "categories": [
+    "education",
+    "games"
+  ],
+  "background_color": "#f7ecd2",
+  "theme_color": "#2e6b4f",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
