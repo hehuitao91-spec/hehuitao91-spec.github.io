@@ -582,9 +582,62 @@ body{background:linear-gradient(180deg,#101d3d,#1b2c55)}
 .uc-hero .sprite{height:100%;margin:0 auto}
 @media (orientation:landscape){.uc-hero{height:92%!important;bottom:2%!important}}
 @media (max-width:480px){.hero{height:min(70%,215px)}.mon{height:min(50%,165px)}.mon.boss{height:min(60%,200px)}.species .sprite{height:62px}}
+
+/* ===== v4.1 待机帧动画 ===== */
+.sprite-wrap{position:relative;display:inline-block;height:100%;vertical-align:bottom}
+.sprite-wrap>.sprite{height:100%;width:auto}
+.sprite-wrap>.frame-b{position:absolute;left:50%;top:0;transform:translateX(-50%);opacity:0;transition:opacity .24s ease-in-out;pointer-events:none}
+.species .sprite-wrap{height:64px}
+@media (max-width:480px){.species .sprite-wrap{height:62px}}
+.modal .sprite-wrap{height:124px}
+.uc-hero .sprite-wrap{height:100%}
+@keyframes breatheY{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.hero,.mon,.title-hero{animation:breatheY 2.6s ease-in-out infinite}
+.mon{animation-delay:.7s}
+.hero::after,.mon::after{content:"";position:absolute;left:50%;bottom:-4px;width:72%;height:14px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(20,30,20,.38),transparent 70%);border-radius:50%;z-index:-1;animation:shadowBreathe 2.6s ease-in-out infinite;pointer-events:none}
+.mon::after{animation-delay:.7s}
+@keyframes shadowBreathe{0%,100%{transform:translateX(-50%) scaleX(1);opacity:.85}50%{transform:translateX(-50%) scaleX(.9);opacity:.65}}
+.motes{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.motes i{position:absolute;width:5px;height:5px;border-radius:50%;background:rgba(255,244,200,.75);box-shadow:0 0 6px rgba(255,240,180,.8);animation:moteFloat 7s ease-in-out infinite}
+.motes i:nth-child(1){left:14%;top:62%;animation-delay:0s}
+.motes i:nth-child(2){left:32%;top:38%;animation-delay:1.4s;width:4px;height:4px}
+.motes i:nth-child(3){left:55%;top:70%;animation-delay:2.6s}
+.motes i:nth-child(4){left:72%;top:30%;animation-delay:.8s;width:4px;height:4px}
+.motes i:nth-child(5){left:86%;top:58%;animation-delay:3.4s}
+.motes i:nth-child(6){left:44%;top:20%;animation-delay:4.6s;width:3px;height:3px}
+.motes i:nth-child(7){left:24%;top:84%;animation-delay:2s;width:4px;height:4px}
+.motes i:nth-child(8){left:64%;top:52%;animation-delay:5.2s;width:3px;height:3px}
+@keyframes moteFloat{0%,100%{transform:translate(0,0);opacity:.25}50%{transform:translate(14px,-26px);opacity:.9}}
+@media (prefers-reduced-motion:reduce){.hero,.mon,.title-hero,.hero::after,.mon::after,.motes i{animation:none!important}.motes{display:none}}
+/* 手游感：背景视差呼吸 / 入场 / 受击闪白 / 伤害数字弹跳 / 场景粒子配色 */
+.scene-bg>img{transform:scale(1.07);animation:bgParallax 14s ease-in-out infinite alternate}
+@keyframes bgParallax{from{transform:scale(1.07) translate(-.7%,0)}to{transform:scale(1.1) translate(.7%,-.8%)}}
+.hero.enter{animation:enterHero .6s cubic-bezier(.2,.9,.3,1.15),breatheY 2.6s ease-in-out .6s infinite}
+.mon.enter{animation:enterMon .65s cubic-bezier(.2,.9,.3,1.2) .12s backwards,breatheY 2.6s ease-in-out .77s infinite}
+@keyframes enterHero{0%{transform:translateX(-46vw);opacity:0}55%{opacity:1}78%{transform:translateX(10px)}100%{transform:translateX(0);opacity:1}}
+@keyframes enterMon{0%{transform:translate(30vw,-90px) scale(.7);opacity:0}55%{opacity:1}75%{transform:translate(0,4px) scale(1.04,.94)}100%{transform:translate(0,0) scale(1);opacity:1}}
+.sprite.hurt{filter:brightness(2.6) saturate(.15) drop-shadow(0 0 10px rgba(255,255,255,.9))!important}
+.pop{animation:dmgPop .95s cubic-bezier(.2,1.4,.4,1) forwards!important}
+@keyframes dmgPop{0%{transform:translateY(6px) scale(.4);opacity:0}22%{transform:translateY(-16px) scale(1.35);opacity:1}42%{transform:translateY(-26px) scale(1)}100%{transform:translateY(-66px) scale(1.05);opacity:0}}
+.motes-数 i{background:rgba(255,183,213,.85);box-shadow:0 0 6px rgba(255,170,205,.8);border-radius:70% 30% 70% 30%}
+.motes-算 i{background:rgba(190,255,170,.9);box-shadow:0 0 9px rgba(150,255,140,.95)}
+.motes-形 i{background:rgba(255,255,255,.95);box-shadow:0 0 5px rgba(220,240,255,.9)}
+.motes-量 i{background:rgba(170,230,255,.85);box-shadow:0 0 7px rgba(140,220,255,.85)}
+.motes-统 i{background:rgba(210,190,255,.9);box-shadow:0 0 9px rgba(190,160,255,.95)}
+.motes-思 i{background:rgba(255,170,90,.95);box-shadow:0 0 8px rgba(255,140,60,.95)}
+@media (prefers-reduced-motion:reduce){.scene-bg>img,.hero.enter,.mon.enter{animation:none!important}}
+/* 攻击演出：残影 / 武器弧光 / 弹道 */
+.dash-ghost{position:absolute;z-index:5;pointer-events:none;opacity:.42;filter:brightness(1.5) saturate(.6) drop-shadow(0 0 8px rgba(140,200,255,.8));transition:opacity .3s ease-out,transform .3s ease-out}
+.slash-arc{position:absolute;z-index:7;pointer-events:none;border-radius:50%;border:7px solid transparent;border-top-color:var(--arc,#ffe9a8);border-right-color:var(--arc,#ffe9a8);filter:drop-shadow(0 0 9px var(--arc,#ffe9a8));animation:arcSwing .34s ease-out forwards}
+@keyframes arcSwing{0%{transform:rotate(-72deg) scale(.55);opacity:0}35%{opacity:1}100%{transform:rotate(58deg) scale(1.18);opacity:0}}
+.proj{position:absolute;z-index:7;pointer-events:none;border-radius:50%;background:radial-gradient(circle at 38% 35%,#fff,var(--arc,#c9a7ff) 58%,transparent 78%);box-shadow:0 0 18px var(--arc,#c9a7ff),-20px 4px 12px var(--arc,#c9a7ff)}
+.proj.arrow{border-radius:3px;height:5px!important;background:linear-gradient(90deg,transparent,#ffe9a8 45%,#fff);box-shadow:0 0 8px rgba(255,220,140,.9)}
+/* 怪物扑击：蓄力下蹲→腾空扑→落地弹回 */
+.lungeL{animation:lungeL2 .62s cubic-bezier(.3,.8,.4,1)!important}
+@keyframes lungeL2{0%{transform:translate(0,0) scale(1)}18%{transform:translate(14px,5px) scale(1.03,.94)}48%{transform:translate(-72px,-26px) rotate(-5deg) scale(1.05)}62%{transform:translate(-78px,2px) rotate(-3deg)}82%{transform:translate(-18px,-8px)}100%{transform:translate(0,0) scale(1)}}
 </style></head><body><div id="app"></div>
 <noscript>需要开启 JavaScript 才能玩。</noscript>
-<script>window.APP_VER="4.0";</script>
+<script>window.APP_VER="4.1";</script>
 <script>/* ===== 工具函数 ===== */
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -1823,8 +1876,8 @@ function beep(seq){
  try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
   let t=AC.currentTime;for(const [f,d,type,v] of seq){const o=AC.createOscillator(),g=AC.createGain();o.type=type||"square";o.frequency.value=f;g.gain.setValueAtTime(v||.08,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d);t+=d*.85;}}catch(e){}
 }
-["knight","mage","archer","priest"].forEach(id=>["idle","atk"].forEach(p=>{const i=new Image();i.src=`img/hero-${id}-${p}.png`;}));
-["slime","goblin","skeleton","wolf","golem"].forEach(id=>["idle","atk"].forEach(p=>{const i=new Image();i.src=`img/mon-${id}-${p}.png`;}));
+["knight","mage","archer","priest"].forEach(id=>["idle1","idle2","idle3","idle4","atk"].forEach(p=>{const i=new Image();i.src=`img/hero-${id}-${p}.png`;}));
+["slime","goblin","skeleton","wolf","golem"].forEach(id=>["idle1","idle2","idle3","idle4","atk"].forEach(p=>{const i=new Image();i.src=`img/mon-${id}-${p}.png`;}));
 const SND={ok:()=>beep([[660,.09],[880,.14]]),bad:()=>beep([[220,.18,"sawtooth"],[165,.25,"sawtooth"]]),hit:()=>beep([[300,.06,"square",.1],[150,.1,"square",.1]]),crit:()=>beep([[500,.06],[750,.06],[1000,.14]]),ult:()=>beep([[400,.08],[600,.08],[800,.08],[1200,.25,"triangle",.12]]),win:()=>beep([[523,.12],[659,.12],[784,.12],[1046,.3,"triangle",.1]]),lose:()=>beep([[330,.2,"triangle"],[262,.2,"triangle"],[196,.4,"triangle"]]),tap:()=>beep([[520,.05,"square",.04]])};
 
 /* ---------- 图形：英雄 / 怪物 / 图标 ---------- */
@@ -1832,13 +1885,12 @@ const HEART=(f)=>`<svg viewBox="0 0 24 24"><path d="M12 21C5 15.5 2 12 2 8.2 2 5
 const STAR=(f)=>`<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.4 6.7L12 17.4 5.9 20.8l1.4-6.7-5-4.6 6.8-.8z" fill="${f?"#f5b81c":"#e8dfcc"}" stroke="${f?"#b87400":"#b9ad92"}" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
 const HERO_IDS=["knight","mage","archer","priest"];
 function heroSVG(sp,g,o){
- o=o||{};const pose=o.pose||"idle";const w=(g&&g.weapon)||0;
- return `<img class="sprite hero-sprite w${w}${o.hurt?" hurt":""}" src="img/hero-${HERO_IDS[sp]||"knight"}-${pose}.png" alt="${SPECIES[sp].n}" draggable="false">`;
+ o=o||{};const pose=o.pose||"idle";const w=(g&&g.weapon)||0;const id=HERO_IDS[sp]||"knight";  if(pose==="idle"&&!o.hurt)return `<span class="sprite-wrap idle-anim" data-base="img/hero-${id}-idle" data-cur="1"><img class="sprite hero-sprite w${w} frame-a" src="img/hero-${id}-idle1.png" alt="${SPECIES[sp].n}" draggable="false"><img class="sprite hero-sprite w${w} frame-b" src="img/hero-${id}-idle2.png" alt="" draggable="false"></span>`;  return `<img class="sprite hero-sprite w${w}${o.hurt?" hurt":""}" src="img/hero-${id}-${pose==="idle"?"idle1":pose}.png" alt="${SPECIES[sp].n}" draggable="false">`;
 }
 const MON_IDS=["slime","goblin","skeleton","wolf","golem"];
 function monSVG(seed,boss,hurt,pose){
  const id=MON_IDS[Math.abs(seed)%5];
- return `<span class="mon-wrap">${boss?'<span class="boss-crown">👑</span><span class="boss-halo"></span>':""}<img class="sprite mon-sprite${hurt?" hurt":""}" src="img/mon-${id}-${pose||"idle"}.png" alt="" draggable="false"></span>`;
+ const inner=(!pose||pose==="idle")&&!hurt?`<span class="sprite-wrap idle-anim" data-base="img/mon-${id}-idle" data-cur="1"><img class="sprite mon-sprite frame-a" src="img/mon-${id}-idle1.png" alt="" draggable="false"><img class="sprite mon-sprite frame-b" src="img/mon-${id}-idle2.png" alt="" draggable="false"></span>`:`<img class="sprite mon-sprite${hurt?" hurt":""}" src="img/mon-${id}-${!pose||pose==="idle"?"idle1":pose}.png" alt="" draggable="false">`;  return `<span class="mon-wrap">${boss?'<span class="boss-crown">👑</span><span class="boss-halo"></span>':""}${inner}</span>`;
 }
 const MONNAMES=["史莱姆","哥布林","骷髅战士","魔狼","岩石傀儡"],BOSSNAMES=["城堡魔王","森林之王","冰原巨兽","海岛霸主","星空魔君","火焰魔君"];
 function monName(c,boss){return boss?BOSSNAMES["数算形量统思".indexOf(c.cat)]:MONNAMES[(c.g*13+c.idx)%5];}
@@ -1846,7 +1898,7 @@ function monName(c,boss){return boss?BOSSNAMES["数算形量统思".indexOf(c.ca
 /* ---------- 分层场景背景（手绘 SVG） ---------- */
 const BG={数:"castle",算:"forest",形:"snow",量:"beach",统:"star",思:"volcano",home:"home"};
 function sceneSVG(cat){
- return `<div class="scene-bg" aria-hidden="true"><img src="img/bg-${BG[cat]||"castle"}.jpg" alt="" draggable="false"><div class="scene-shade"></div></div>`;
+ return `<div class="scene-bg" aria-hidden="true"><img src="img/bg-${BG[cat]||"castle"}.jpg" alt="" draggable="false"><div class="scene-shade"></div><span class="motes motes-${cat}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>`;
 }
 const ICON={
  home:`<svg viewBox="0 0 32 32"><path d="M23 6h4v7l-4-3z" fill="#c75b39" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 16L16 4l13 12-3 3L16 10 6 19z" fill="#e07a4a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 15v13h18V15l-9-7z" fill="#ffe9c4" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 28v-8a3 3 0 016 0v8z" fill="#a9703a" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="14" r="2.2" fill="#7ad0ff" stroke="currentColor" stroke-width="1.6"/></svg>`,
@@ -1886,7 +1938,7 @@ function topbar(title,left){return `<div class="top">${left||""}<h1>${title}</h1
 function rTitle(){
  return `<div class="title">${sceneSVG("home")}<div class="title-inner">
  <div class="sign"><h1>数学大冒险</h1></div>
- <p class="subtitle">一～六年级 · 打怪升级学数学 · v4.0 动漫试玩</p>
+ <p class="subtitle">一～六年级 · 打怪升级学数学 · v4.1 动漫试玩</p>
  <div class="title-hero">${heroSVG(S.species,S.gear)}</div>
  <div class="title-card">
  <div class="pick-label">选择英雄</div>
@@ -1957,7 +2009,7 @@ function rBattle(){
  let h=`<div class="bt"><div class="top"><button class="btn ghost" style="padding:6px 12px;min-height:38px" data-a="quit">退出</button><h1>${esc(c.title)}</h1><span class="chip">${dots}</span></div>
  <div class="scene bg-${c.cat}">${sceneSVG(c.cat)}<div class="hud"><div class="box"><div class="hname"><span>${esc(S.name)} Lv.${level()}</span><span class="hpnum" id="hpnum">血量 ${B.hp}/${maxHp()}</span></div><div class="hearts" id="hearts">${heartsHTML()}</div><div class="enrow"><span>能量</span><div class="bar en ${B.energy>=100?"full":""}" id="enbar" title="能量"><i id="en" style="width:${Math.min(100,B.energy)}%"></i></div><span id="ennum">${Math.min(100,B.energy)}%</span></div></div>
  <div class="box mbox"><div class="hname"><span>${monName(c,boss)}${boss?"（首领）":""}</span><span class="hpnum" id="mhpnum">${B.mHP}/${B.mMax}</span></div><div class="bar mbar"><i id="mhp" style="width:${B.mHP/B.mMax*100}%"></i></div></div></div>
- <div class="hero" id="hero">${heroSVG(S.species,S.gear)}</div><div class="mon ${boss?"boss":""}" id="mon">${monSVG(seed,boss)}</div></div>
+ <div class="hero${B.entered?"":" enter"}" id="hero">${heroSVG(S.species,S.gear)}</div><div class="mon ${boss?"boss":""}${B.entered?"":" enter"}" id="mon">${monSVG(seed,boss)}</div>${B.entered?"":(B.entered=true,"")}</div>
  <div class="panel" id="panel">`;
  if(B.over)h+=`<div class="fb bad">勇士倒下了……</div>`;
  else{
@@ -2038,27 +2090,60 @@ function fxDashHit(crit){
  if(reducedMotion()||!hero||!mon||!sc||!hero.animate)return{hit:110,total:320};
  const hr=hero.getBoundingClientRect(),mr=mon.getBoundingClientRect(),sr=sc.getBoundingClientRect();
  const dx=Math.max(40,Math.round(mr.left-hr.left-hr.width*.52));
- const dur=crit?800:900;
- hero.style.animation="none";hero.style.zIndex="6";hero.classList.add("dashing");hero.innerHTML=heroSVG(S.species,S.gear,{pose:"atk"});if(crit)hero.classList.add("crit");
- fxSpeedLines(hr,sr,dx,crit);fxDust(hr.left-sr.left+hr.width*.5,sr.height-14);
- setTimeout(()=>fxDust(hr.left-sr.left+dx+hr.width*.45,sr.height-14),Math.round(dur*.52));
+ const dur=crit?820:920, sp=S.species;
+ hero.style.animation="none";hero.style.zIndex="6";hero.classList.add("dashing");
+ hero.innerHTML=heroSVG(sp,S.gear,{pose:"atk"});if(crit)hero.classList.add("crit");
+ fxSpeedLines(hr,sr,dx,crit);
+ const atkSrc="img/hero-"+HERO_IDS[sp]+"-atk.png";
+ [150,225,300,375].forEach(ms=>setTimeout(()=>{
+   if(!document.contains(hero))return;
+   const r=hero.getBoundingClientRect(),g=document.createElement("img");
+   g.src=atkSrc;g.className="dash-ghost";g.alt="";
+   g.style.left=(r.left-sr.left)+"px";g.style.top=(r.top-sr.top)+"px";g.style.height=r.height+"px";
+   sc.appendChild(g);
+   requestAnimationFrame(()=>{g.style.opacity="0";g.style.transform="translateX(-16px) scale(.97)";});
+   setTimeout(()=>g.remove(),340);
+ },ms));
+ const hitMs=Math.round(dur*.58);
+ setTimeout(()=>{ /* 职业弧光/弹道 */
+   if(!document.contains(sc))return;
+   const mx=mr.left-sr.left+mr.width*.42,my=mr.top-sr.top+mr.height*.34;
+   const colors=["#ffe9a8","#c9a7ff","#b8ffb0","#ffd9f2"];
+   if(sp===0||crit){
+     const a=document.createElement("div");a.className="slash-arc";
+     const sz=crit?190:140;a.style.width=sz+"px";a.style.height=sz+"px";
+     a.style.left=(mx-sz/2)+"px";a.style.top=(my-sz/2)+"px";a.style.setProperty("--arc",crit?"#ffb03a":colors[sp]);
+     sc.appendChild(a);setTimeout(()=>a.remove(),380);
+   }
+   if(sp>0){
+     const p=document.createElement("div");p.className="proj"+(sp===2?" arrow":"");
+     const sz=sp===2?64:(crit?44:32);p.style.width=sz+"px";p.style.height=(sp===2?5:sz)+"px";
+     p.style.setProperty("--arc",colors[sp]);
+     const sx=hr.left-sr.left+dx+hr.width*.72,sy=hr.top-sr.top+hr.height*.3;
+     p.style.left=sx+"px";p.style.top=sy+"px";sc.appendChild(p);
+     p.animate([{transform:"translate(0,0)",opacity:1},{transform:"translate("+(mx-sx)+"px,"+(my-sy)+"px)",opacity:.9}],{duration:170,easing:"ease-in",fill:"forwards"});
+     setTimeout(()=>p.remove(),200);
+   }
+   fxDust(mx,sr.height-14);
+ },hitMs-150);
  const T=(x,y,r,sc2)=>({transform:"translate("+x+"px,"+y+"px) rotate("+r+"deg) scale("+(sc2||1)+")"});
  const anim=hero.animate([
   {...T(0,0,0),offset:0},
-  {...T(dx*.16,-8,3),offset:.13},
-  {...T(dx*.4,0,4),offset:.25},
-  {...T(dx*.64,-8,4),offset:.37},
-  {...T(dx*.86,-1,5),offset:.47},
-  {...T(dx,-4,7),offset:.53},
-  {...T(dx+(crit?16:11),3,crit?13:10,1.04),offset:.59},
-  {...T(dx,0,2),offset:.67},
-  {...T(dx*.58,-7,-3),offset:.79},
-  {...T(dx*.24,-4,-2),offset:.9},
+  {...T(-16,3,-3,.96),offset:.11},
+  {...T(dx*.22,-10,3),offset:.24},
+  {...T(dx*.52,-3,4),offset:.36},
+  {...T(dx*.8,crit?-46:-12,crit?8:5),offset:.48},
+  {...T(dx,crit?-14:-4,7),offset:.56},
+  {...T(dx+(crit?18:12),4,crit?14:10,1.05),offset:.62},
+  {...T(dx,-2,2),offset:.7},
+  {...T(dx*.55,-16,-3),offset:.82},
+  {...T(dx*.2,-6,-2),offset:.92},
   {...T(0,0,0),offset:1}
  ],{duration:dur,easing:"linear",fill:"none"});
- const done=()=>{if(document.contains(hero)){hero.style.animation="";hero.style.zIndex="";hero.classList.remove("dashing","crit");hero.innerHTML=heroSVG(S.species,S.gear);}};
+ setTimeout(()=>{try{anim.playbackRate=.18;setTimeout(()=>{try{anim.playbackRate=1;}catch(e){}},65);}catch(e){}},hitMs);
+ const done=()=>{if(document.contains(hero)){hero.style.animation="";hero.style.zIndex="";hero.classList.remove("dashing","crit");hero.innerHTML=heroSVG(sp,S.gear);}};
  anim.onfinish=done;anim.oncancel=done;
- return{hit:Math.round(dur*.57),total:dur};
+ return{hit:hitMs,total:dur};
 }
 function fxUltJump(){const hero=$("#hero");if(!hero||reducedMotion()||!hero.animate)return;
  hero.style.animation="none";hero.classList.add("ulting");hero.innerHTML=heroSVG(S.species,S.gear,{pose:"atk"});
@@ -2308,6 +2393,32 @@ function act(a,el){
 document.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(!t||t.disabled)return;act(t.dataset.a,t);});
 document.addEventListener("keydown",e=>{if(screen==="battle"&&B&&!B.fb&&!B.locked&&/^[1-4]$/.test(e.key))answer(+e.key-1);});
 
+
+/* ===== v4.1 待机帧播放：1-2-3-4-3-2 呼吸循环，慢吸快呼 ===== */
+(function(){
+ if(reducedMotion())return;
+ const SEQ=[1,2,3,4,3,2],DUR=[520,340,520,340,340,340],CYCLE=DUR.reduce((a,b)=>a+b,0);
+ function frameAt(t){let x=((t%CYCLE)+CYCLE)%CYCLE;for(let i=0;i<SEQ.length;i++){if(x<DUR[i])return SEQ[i];x-=DUR[i];}return 1;}
+ let last=0;
+ function tick(now){
+   requestAnimationFrame(tick);
+   if(now-last<90)return;last=now;
+   const els=document.querySelectorAll(".idle-anim");
+   els.forEach((el,i)=>{
+     const phase=(el.dataset.base||"").split("").reduce((a,c)=>a+c.charCodeAt(0),0)*137+i*311;
+     const f=frameAt(now+phase);
+     if(+el.dataset.cur===f)return;
+     el.dataset.cur=f;
+     const a=el.querySelector(".frame-a"),b=el.querySelector(".frame-b");
+     if(!a||!b)return;
+     b.src=el.dataset.base+f+".png";
+     b.style.opacity="1";
+     clearTimeout(el._ft);
+     el._ft=setTimeout(()=>{a.src=b.src;b.style.opacity="0";},260);
+   });
+ }
+ requestAnimationFrame(tick);
+})();
 screen="title";
 render();
 if(/[?&]debug\b/.test(location.search))window.__MQ={get S(){return S;},set S(v){S=v;},BANK,ALL,startBattle,answer,ult,get B(){return B;},go,render,sanitise,safeSvg,level,maxHp,atk,act,get screen(){return screen;}};
