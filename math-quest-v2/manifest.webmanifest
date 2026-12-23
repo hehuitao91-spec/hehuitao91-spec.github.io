@@ -1,7 +1,7 @@
 {
   "id": "./index.html",
-  "name": "数学大冒险v2.2旧版",
-  "short_name": "数学大冒险旧版",
+  "name": "数学大冒险森林绘本版",
+  "short_name": "数学大冒险森林版",
   "description": "人教版一～六年级数学：回合制冒险打怪升级",
   "lang": "zh-CN",
   "start_url": "./index.html",
