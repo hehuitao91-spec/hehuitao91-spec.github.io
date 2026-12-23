@@ -1198,15 +1198,14 @@ function drawScene3D(c,W,H,dist){
     /* 朝路的立面：按屏幕竖条贴图，近大远小 */
     const face=(name,x,h,a,b)=>{const d0=Math.max(NEAR,a),d1=b;if(d1<=d0)return;
       const p0=cx+sd*x/d0,p1=cx+sd*x/d1,lo=Math.max(-2,Math.min(p0,p1)),hi=Math.min(W+2,Math.max(p0,p1));
-      const im=IMG[name],ok=imgOk(name)&&d0<2.6;
+      const im=IMG[name],ok=imgOk(name);
       if(!ok){slab([P(x,0,d0),P(x,h,d0),P(x,h,d1),P(x,0,d1)],"#dcc9ba");return;}
       const quad=[P(x,0,d0),P(x,h,d0),P(x,h,d1),P(x,0,d1)];
       c.save();c.beginPath();quad.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.clip();
       /* 立面上下沿在屏幕上是直线：每条贴图顺着斜率错切，避免锯齿 */
       const sl=sd*(K-h/2)/x;
-      const step=d0<.9?8:d0<1.8?12:16;
-      for(let px=Math.floor(lo);px<hi;px+=step){
-        const q=Math.min(hi,px+step),e0=sd*x/(px-cx),e1=sd*x/(q-cx),m=(px+q)/2,d=sd*x/(m-cx);
+      for(let px=Math.floor(lo);px<hi;px+=3){
+        const q=Math.min(hi,px+3),e0=sd*x/(px-cx),e1=sd*x/(q-cx),m=(px+q)/2,d=sd*x/(m-cx);
         const t=Math.max(0,Math.min(1,(d-a)/(b-a))),tw=Math.max(1,Math.min(1,Math.abs(e1-e0)/(b-a))*im.naturalWidth);
         c.save();c.transform(1,sl,0,1,m,Y(d)-h/d);
         c.drawImage(im,Math.max(0,Math.min(im.naturalWidth-tw,t*im.naturalWidth-tw/2)),0,tw,im.naturalHeight,(px-q)/2-.35,-1.5,q-px+.7,h/d+3);
@@ -1215,10 +1214,6 @@ function drawScene3D(c,W,H,dist){
       c.strokeStyle="rgba(128,98,96,.5)";c.lineWidth=Math.max(.6,1.5*u/d0);c.beginPath();quad.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.stroke();};
     const z=Math.max(NEAR,zr),post=zr+SP*.17,end=zr+SP;
     if(end<=NEAR+.02)return;
-    if(zr>2.6){/* 远处石墙只画整面，省逐段贴图与描边 */
-      poly([...P(X,0,z),...P(X,wh,z),...P(X,wh,end),...P(X,0,end)],"#dcc9ba");
-      poly([...P(X,wh,z),...P(X+th,wh,z),...P(X+th,wh,end),...P(X,wh,end)],"#f4e8dc");
-      return;}
     poly([...P(X-12*u,0,z),...P(X-12*u,0,Math.max(z,end)),...P(X+th+20*u,0,Math.max(z,end)),...P(X+th+20*u,0,z)],"rgba(55,85,20,.22)");
     /* 墙段 */
     const w0=Math.max(z,post);
