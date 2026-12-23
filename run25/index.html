@@ -372,17 +372,36 @@ body.kb button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
 @media (max-width:600px) and (orientation:portrait){#scrHome .hero{padding-top:calc(env(safe-area-inset-top) + 10px)}#scrHome .hero .ribbon{display:none}
  #scrHome .heroBoy{display:block;max-height:min(33vh,300px);margin:auto 0 0}
  #scrHome .hero::after{content:"";flex:none;width:130px;height:16px;margin:-7px 0 -2px;border-radius:50%;background:radial-gradient(closest-side,rgba(90,55,10,.4),transparent)}}
-/* 木牌：直接用素材图里的木框 + 星星；牌面颜色随状态变化 */
-#app[data-card=wood] .gc{border:10px solid transparent;padding:10px 2px 6px;border-image:url("assets/card.webp") 48 / 19px / 0 stretch;
- border-radius:15px;background:linear-gradient(180deg,#fff9ea,#fdebc9) border-box;color:#24305e;box-shadow:0 6px 12px rgba(40,30,0,.32)}
-#app[data-card=wood] .gc::before{display:none}
-#app[data-card=wood] .gc::after{content:"";position:absolute;left:50%;top:-25px;width:38px;height:38px;margin-left:-19px;background:url("assets/star.webp") center/contain no-repeat;pointer-events:none}
-#app[data-card=wood] .gc.sel{background:linear-gradient(180deg,#fff7bd,#ffdf66) border-box;box-shadow:0 0 0 4px #fff,0 0 18px 5px rgba(255,190,40,.85)}
-#app[data-card=wood] .gc.good{background:linear-gradient(180deg,#e4ffea,#a9edbb) border-box;color:#0f5a2a;box-shadow:0 0 0 4px #fff,0 0 20px 5px rgba(60,220,110,.85)}
-#app[data-card=wood] .gc.bad{background:linear-gradient(180deg,#ffe9e4,#ffbcae) border-box;color:#8e1f16;box-shadow:0 0 0 4px #fff,0 0 16px 4px rgba(230,70,60,.75)}
+/* 路牌 / 旗帜：词牌和题卡直接用素材图 */
+#app:is([data-card=sign],[data-card=banner]) .gc{border:0;border-radius:0;box-shadow:none;padding:6px 4px 0;color:#1e2e42;background:var(--art) center/100% 100% no-repeat;filter:drop-shadow(0 5px 5px rgba(40,30,0,.3))}
+#app:is([data-card=sign],[data-card=banner]) .gc::before{display:none}
+#app[data-card=sign] .gc.lane0{--art:url("assets/sign-0.webp")}
+#app[data-card=sign] .gc.lane1{--art:url("assets/sign-1.webp")}
+#app[data-card=sign] .gc.lane2{--art:url("assets/sign-2.webp")}
+#app[data-card=sign] .gc.gc.sel,#app[data-card=sign] .gc.gc.good{--art:url("assets/sign-good.webp")}
+#app[data-card=sign] .gc.gc.bad{--art:url("assets/sign-bad.webp")}
+#app[data-card=banner] .gc.lane0{--art:url("assets/flag-0.webp")}
+#app[data-card=banner] .gc.lane1{--art:url("assets/flag-1.webp")}
+#app[data-card=banner] .gc.lane2{--art:url("assets/flag-2.webp")}
+#app[data-card=banner] .gc.gc.sel,#app[data-card=banner] .gc.gc.good{--art:url("assets/flag-good.webp")}
+#app[data-card=banner] .gc.gc.bad{--art:url("assets/flag-bad.webp")}
+#app:is([data-card=sign],[data-card=banner]) .gc.sel{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 10px #ffc421)}
+#app:is([data-card=sign],[data-card=banner]) .gc.good{color:#0f5a2a;filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 12px #35dc6e)}
+#app:is([data-card=sign],[data-card=banner]) .gc.bad{color:#8e1f16;filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 10px #e6463c)}
+/* 题卡：九宫格拉伸，四角花纹不变形 */
+#app:is([data-card=sign],[data-card=banner]) #prompt{background:none;box-shadow:none;border-radius:0;border-style:solid;border-color:transparent;padding:0 46px 8px;filter:drop-shadow(0 6px 6px rgba(30,40,60,.28))}
+#app[data-card=sign] #prompt{border-width:23px 20px 18px;border-image:url("assets/sign-q.webp") 120 108 96 108 fill / 23px 20px 18px / 0 stretch}
+#app[data-card=banner] #prompt{border-width:23px 22px 17px;border-image:url("assets/flag-q.webp") 122 124 92 124 fill / 27px 28px 19px / 0 stretch}
+#app:is([data-card=sign],[data-card=banner]) #pw,#app:is([data-card=sign],[data-card=banner]) #pph{color:#1e2e42}
+#app:is([data-card=sign],[data-card=banner]) #prompt button{right:-4px}
+#app:is([data-card=sign],[data-card=banner]) #timeBar{left:6px;right:6px;bottom:0}
 @media (min-width:700px) and (min-height:600px){
- #app[data-card=wood] .gc{border-width:14px;border-image-width:26px;border-radius:20px}
- #app[data-card=wood] .gc::after{top:-35px;width:54px;height:54px;margin-left:-27px}
+ #app[data-card=sign] #prompt{border-width:36px 32px 29px;border-image-width:36px 32px 29px;padding:0 66px 12px}
+ #app[data-card=banner] #prompt{border-width:36px 36px 28px;border-image-width:42px 44px 30px;padding:0 66px 12px}
+}
+@media (orientation:landscape) and (max-height:600px){
+ #app[data-card=sign] #prompt{border-width:15px 14px 12px;border-image-width:15px 14px 12px;padding:0 44px 7px;min-height:74px}
+ #app[data-card=banner] #prompt{border-width:14px 16px 11px;border-image-width:17px 18px 12px;padding:0 44px 7px;min-height:74px}
 }
 /* 横屏刘海机型：游戏画面铺满左右两边，按钮仍留在安全区内 */
 #scrPlay{margin-left:calc(-1*env(safe-area-inset-left));margin-right:calc(-1*env(safe-area-inset-right))}
@@ -406,7 +425,7 @@ body.kb button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
     <div class="set"><div class="lbl">角色</div><div class="row skinRow" id="heroRow"></div></div>
     <div class="set"><div class="lbl">词牌</div><div class="row skinRow" id="cardRow"></div></div>
    </div>
-   <div class="verline"><span>2.5D 版 v6.1</span><span id="offState">离线准备中…</span></div>
+   <div class="verline"><span>2.5D 版 v6.3</span><span id="offState">离线准备中…</span></div>
   </div>
  </section>
  <section class="screen" id="scrLv">
@@ -510,14 +529,14 @@ const unlocked=i=>i===0||starsOf(i-1)>0;
 function curIdx(lv){let i=lv.findIndex((l,k)=>unlocked(k)&&!starsOf(k));if(i<0)i=lv.findIndex((l,k)=>starsOf(k)<3);return i<0?lv.length-1:i;}
 const masteredN=()=>Object.values(S.mastery).filter(m=>m.b>=3).length;
 /* ============ 词牌样式 ============ */
-const CARDS=[["wood","木牌","#fff6df","#a8682f"],["white","白卡","#fff","#2e8ff0"],["candy","糖果","#ff7fb0","#ffd0e2"],["board","黑板","#2f5d4a","#b98148"]];
+const CARDS=[["sign","路牌","#fdf3dc","#c57a35"],["banner","旗帜","#fdf3dc","#2f6fd0"],["white","白卡","#fff","#2e8ff0"],["candy","糖果","#ff7fb0","#ffd0e2"],["board","黑板","#2f5d4a","#b98148"]];
 function renderCardStyle(){
-  if(!CARDS.some(x=>x[0]===S.card))S.card="wood";
+  if(!CARDS.some(x=>x[0]===S.card))S.card="sign";
   $("app").dataset.card=S.card;
   ["cardRow","pauseCardRow"].forEach(id=>{const row=$(id);row.innerHTML="";CARDS.forEach(([v,t,bg,bd])=>{
     const b=document.createElement("button");b.className="chip"+(S.card===v?" sel":"");b.textContent=t;b.setAttribute("aria-pressed",S.card===v);
     b.style.setProperty("--sw",bg);b.style.setProperty("--swb",bd);
-    b.onclick=()=>{S.card=v;save();renderCardStyle();};row.appendChild(b);});});
+    b.onclick=()=>{S.card=v;save();renderCardStyle();if(G)layoutGate();};row.appendChild(b);});});
 }
 /* ============ 角色 ============ */
 const HEROES=[["boy","男孩","#2e8ff0","#bfe0ff"],["girl","女孩","#ff5fa2","#ffd0e2"]];
@@ -563,7 +582,7 @@ function renderLevels(){
 }
 /* ============ 跑道 ============ */
 let G=null,raf=0,last=0,scroll=0;
-const IMG={};["bg","stone","tree","tree2","pine","bush","bush2","flower","mushroom","flag","card","wall","post","boy-front","girl-front","coin","heart","rocket","star","chest","boy-idle","boy-dash","boy-run1","boy-run2","boy-run3","boy-run4","boy-jump1","boy-jump2","boy-hurt1","boy-hurt2","boy-hurt3","boy-hurt4","boy-win1","boy-win2","girl-idle","girl-dash","girl-run1","girl-run2","girl-run3","girl-run4","girl-jump1","girl-jump2","girl-hurt1","girl-hurt2","girl-hurt3","girl-hurt4","girl-win1","girl-win2"].forEach(n=>{const i=new Image();i.src="assets/"+n+".webp";IMG[n]=i;});
+const IMG={};["bg","stone","tree","tree2","pine","bush","bush2","flower","mushroom","flag","sign-q","sign-0","sign-1","sign-2","sign-good","sign-bad","flag-q","flag-0","flag-1","flag-2","flag-good","flag-bad","wall","post","boy-front","girl-front","coin","heart","rocket","star","chest","boy-idle","boy-dash","boy-run1","boy-run2","boy-run3","boy-run4","boy-jump1","boy-jump2","boy-hurt1","boy-hurt2","boy-hurt3","boy-hurt4","boy-win1","boy-win2","girl-idle","girl-dash","girl-run1","girl-run2","girl-run3","girl-run4","girl-jump1","girl-jump2","girl-hurt1","girl-hurt2","girl-hurt3","girl-hurt4","girl-win1","girl-win2"].forEach(n=>{const i=new Image();i.src="assets/"+n+".webp";IMG[n]=i;});
 const imgOk=n=>IMG[n]&&IMG[n].complete&&IMG[n].naturalWidth>0;
 function starBurst(x,y){if(RM)return;for(let i=0;i<10&&parts.length<140;i++)parts.push({x,y,vx:rnd(-190,190),vy:rnd(-260,-40),g:560,t:0,life:rnd(.5,.95),r:rnd(9,17),img:i%3?"star":"heart",c:"#ffd94d"});}
 function coinFly(x,y){if(RM)return;for(let i=0;i<5&&parts.length<140;i++)parts.push({x:x+rnd(-30,30),y,vx:rnd(-60,60),vy:rnd(-300,-200),g:620,t:-i*.05,life:.8,r:13,img:"coin",c:"#ffd94d"});}
@@ -571,7 +590,7 @@ const BASE_T={3:10,4:9,5:8.5,6:8,7:7,8:6.5,9:6}; /* 每题秒数（连击 0 时�
 function burst(x,y,cols,n){if(RM)return;for(let i=0;i<(n||18)&&parts.length<140;i++)parts.push({x,y,vx:rnd(-160,220),vy:rnd(-220,40),g:520,t:0,life:rnd(.45,.9),r:rnd(2.5,5.5),c:cols[i%cols.length]});}
 const cv=$("cv"),cx=cv.getContext("2d");
 let CW=0,CH=0,DPR=1;
-const lanesN=()=>S.grade>=7?4:3;
+const lanesN=()=>3;
 function fit(){const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2.3,window.devicePixelRatio||1);
   if(w!==CW||h!==CH||d!==DPR){CW=w;CH=h;DPR=d;cv.width=Math.max(1,w*d);cv.height=Math.max(1,h*d);layoutGate();}}
 const lay=()=>{const n=G?G.n:3,top=CH<320?30:44,bot=6,h=(CH-top-bot)/n;return{h,top,y:i=>top+h*(i+.5)};};
@@ -608,7 +627,12 @@ function signStopF(){
 }
 function layoutGate(){
   if(!G||!CW)return;const n=G.n,gap=laneGap(n),stag=n===4&&gap<130;
-  const w=stag?Math.min(gap*1.6,170):Math.min(gap-(isPad()?24:10),isBig()?290:isPad()?250:190),h=CH<500?(stag?60:78):stag?82:Math.max(96,Math.min(isBig()?205:isPad()?170:140,w*.95));
+  let w=stag?Math.min(gap*1.6,170):Math.min(gap-(isPad()?24:10),isBig()?290:isPad()?250:190);let h=CH<500?(stag?60:78):stag?82:Math.max(96,Math.min(isBig()?205:isPad()?170:140,w*.95));
+  /* 素材词牌按原图比例，别压得太扁或拉得太宽 */
+  const art=S.card==="sign"||S.card==="banner";
+  if(S.card==="sign")w=Math.min(w,h*1.3);
+  if(S.card==="banner"){h=Math.round(h*(CH<500?1.25:1.28));w=Math.min(w,h*1.02);}
+  const inner=S.card==="sign"?.7:S.card==="banner"?.62:0;
   [...$("gate").children].forEach((c,i)=>{
     const x=Math.max(5,Math.min(CW-w-5,CW/2+(i-(n-1)/2)*gap-w/2));
     c.style.width=w+"px";c.style.height=h+"px";c.style.left=x+"px";
@@ -616,7 +640,7 @@ function layoutGate(){
     c.style.zIndex=stag&&i%2?2:1;
     /* 字号按实际文字宽度自适应，长词完整显示 */
     const sp=c.firstElementChild;sp.style.fontSize="100px";
-    sp.style.fontSize=Math.max(11,Math.min(isBig()?58:isPad()?46:w>150?34:28,100*(w-20)/sp.offsetWidth))+"px";});
+    sp.style.fontSize=Math.max(11,Math.min(isBig()?58:isPad()?46:w>150?34:28,100*(art?w*inner:w-20)/sp.offsetWidth))+"px";});
 }
 /* 按下即响应：pointerdown 立刻执行，不等手指抬起的 click；
    随后的 click 吞掉防重复触发；键盘回车/空格的 click(detail=0) 不受影响 */
