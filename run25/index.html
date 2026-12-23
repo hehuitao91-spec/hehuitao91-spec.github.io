@@ -384,6 +384,10 @@ body.kb button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
  #app[data-card=wood] .gc{border-width:14px;border-image-width:26px;border-radius:20px}
  #app[data-card=wood] .gc::after{top:-35px;width:54px;height:54px;margin-left:-27px}
 }
+/* 横屏刘海机型：游戏画面铺满左右两边，按钮仍留在安全区内 */
+#scrPlay{margin-left:calc(-1*env(safe-area-inset-left));margin-right:calc(-1*env(safe-area-inset-right))}
+#scrPlay #hud{margin-left:env(safe-area-inset-left);margin-right:env(safe-area-inset-right)}
+#scrPlay #dashBtn{margin-right:env(safe-area-inset-right)}
 </style>
 </head>
 <body>
@@ -402,7 +406,7 @@ body.kb button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
     <div class="set"><div class="lbl">角色</div><div class="row skinRow" id="heroRow"></div></div>
     <div class="set"><div class="lbl">词牌</div><div class="row skinRow" id="cardRow"></div></div>
    </div>
-   <div class="verline"><span>2.5D 版 v5.9</span><span id="offState">离线准备中…</span></div>
+   <div class="verline"><span>2.5D 版 v6.1</span><span id="offState">离线准备中…</span></div>
   </div>
  </section>
  <section class="screen" id="scrLv">
@@ -559,7 +563,7 @@ function renderLevels(){
 }
 /* ============ 跑道 ============ */
 let G=null,raf=0,last=0,scroll=0;
-const IMG={};["bg","stone","tree","tree2","pine","bush","bush2","flower","mushroom","flag","card","boy-front","girl-front","coin","heart","rocket","star","chest","boy-idle","boy-dash","boy-run1","boy-run2","boy-run3","boy-run4","boy-jump1","boy-jump2","boy-hurt1","boy-hurt2","boy-hurt3","boy-hurt4","boy-win1","boy-win2","girl-idle","girl-dash","girl-run1","girl-run2","girl-run3","girl-run4","girl-jump1","girl-jump2","girl-hurt1","girl-hurt2","girl-hurt3","girl-hurt4","girl-win1","girl-win2"].forEach(n=>{const i=new Image();i.src="assets/"+n+".webp";IMG[n]=i;});
+const IMG={};["bg","stone","tree","tree2","pine","bush","bush2","flower","mushroom","flag","card","wall","post","boy-front","girl-front","coin","heart","rocket","star","chest","boy-idle","boy-dash","boy-run1","boy-run2","boy-run3","boy-run4","boy-jump1","boy-jump2","boy-hurt1","boy-hurt2","boy-hurt3","boy-hurt4","boy-win1","boy-win2","girl-idle","girl-dash","girl-run1","girl-run2","girl-run3","girl-run4","girl-jump1","girl-jump2","girl-hurt1","girl-hurt2","girl-hurt3","girl-hurt4","girl-win1","girl-win2"].forEach(n=>{const i=new Image();i.src="assets/"+n+".webp";IMG[n]=i;});
 const imgOk=n=>IMG[n]&&IMG[n].complete&&IMG[n].naturalWidth>0;
 function starBurst(x,y){if(RM)return;for(let i=0;i<10&&parts.length<140;i++)parts.push({x,y,vx:rnd(-190,190),vy:rnd(-260,-40),g:560,t:0,life:rnd(.5,.95),r:rnd(9,17),img:i%3?"star":"heart",c:"#ffd94d"});}
 function coinFly(x,y){if(RM)return;for(let i=0;i<5&&parts.length<140;i++)parts.push({x:x+rnd(-30,30),y,vx:rnd(-60,60),vy:rnd(-300,-200),g:620,t:-i*.05,life:.8,r:13,img:"coin",c:"#ffd94d"});}
@@ -1096,12 +1100,9 @@ function turfMips(){
   for(let i=0;i<46;i++){const x=hash(i)*N,y=hash(i+90)*N,r=14+hash(i+180)*26;
     g.fillStyle=i%2?"rgba(196,232,92,.20)":"rgba(52,130,44,.16)";wrap(x,y,(a,b)=>{g.beginPath();g.ellipse(a,b,r,r*.7,0,0,7);g.fill();});}
   g.lineCap="round";g.lineWidth=3;
-  for(let i=0;i<150;i++){const x=hash(i+300)*N,y=hash(i+500)*N,h=7+hash(i+700)*9;
-    g.strokeStyle=i%3?"rgba(58,128,32,.55)":"rgba(214,242,112,.75)";
+  for(let i=0;i<90;i++){const x=hash(i+300)*N,y=hash(i+500)*N,h=7+hash(i+700)*9;
+    g.strokeStyle=i%3?"rgba(58,128,32,.22)":"rgba(214,242,112,.34)";
     wrap(x,y,(a,b)=>{g.beginPath();g.moveTo(a-4,b-h*.6);g.lineTo(a,b);g.lineTo(a+1,b-h);g.moveTo(a,b);g.lineTo(a+5,b-h*.55);g.stroke();});}
-  for(let i=0;i<9;i++){const x=hash(i+900)*N,y=hash(i+950)*N;
-    wrap(x,y,(a,b)=>{g.fillStyle=i%3?"#fffdf0":"#ffd94d";for(let k=0;k<5;k++){g.beginPath();g.arc(a+Math.cos(k*1.256)*3.6,b+Math.sin(k*1.256)*3.6,2.8,0,7);g.fill();}
-      g.fillStyle="#f39c12";g.beginPath();g.arc(a,b,2,0,7);g.fill();});}
   turf=[t];for(const n of[128,64,32]){const m=mk(n,n);m.getContext("2d").drawImage(turf[turf.length-1],0,0,n,n);turf.push(m);}
   return turf;
 }
@@ -1153,12 +1154,13 @@ function drawScene3D(c,W,H,dist){
   gg.addColorStop(0,"#9fcf86");gg.addColorStop(.12,"#93cc5c");gg.addColorStop(.4,"#86c83e");gg.addColorStop(1,"#72b833");
   c.fillStyle=gg;c.fillRect(0,hy,W,H-hy);
   const T=turfMips(),GW=240*u,GL=.9;
-  for(let y=Math.ceil(hy+K/7);y<H;y+=3){
-    const z=zOf(y+1.5),tw=GW/z,dv=(zOf(y)-zOf(y+3))/GL;
+  for(let y=Math.ceil(hy+K/7),st=3;y<H;y+=st){
+    st=y-hy>70?1.5:3;
+    const z=zOf(y+st/2),tw=GW/z,dv=(zOf(y)-zOf(y+st))/GL;
     let lv=0;while(lv<T.length-1&&(T[lv].width>tw*1.6||dv*T[lv].height>8))lv++;
     const t=T[lv],n0=t.height,sh=Math.min(n0,Math.max(1,dv*n0));let v=(-(z+dist)/GL)%1;if(v<0)v+=1;
     c.globalAlpha=Math.min(1,(7-z)/3);
-    for(let x=cx-Math.ceil(cx/tw)*tw;x<W;x+=tw)c.drawImage(t,0,Math.min(n0-sh,v*n0),t.width,sh,x,y,tw+.6,3.6);
+    for(let x=cx-Math.ceil(cx/tw)*tw;x<W;x+=tw)c.drawImage(t,0,Math.min(n0-sh,v*n0),t.width,sh,x,y,tw+.6,st+.6);
   }
   c.globalAlpha=1;
 
@@ -1186,19 +1188,63 @@ function drawScene3D(c,W,H,dist){
   /* 5. 立体景物：由远到近排序绘制 */
   const list=[],zMin=K/(H-hy+160*u),FAR=11;
   const spread=(sp,off,fn)=>{for(let k=Math.floor((dist+zMin-off)/sp)+1;k*sp+off-dist<FAR;k++)list.push({z:k*sp+off-dist,k,fn});};
-  /* 石栏：方石立柱 + 矮墙，每隔一根柱子嵌一颗星 */
-  const SP=.5;
-  spread(SP,0,(k,z)=>{[-1,1].forEach(sd=>{
-    const X=sd*half*1.2,x0=cx+X/z,y0=Y(z),z1=z+SP,x1=cx+X/z1,y1=Y(z1),h=54*u,pw=30*u;
-    const rail=(t,b,col)=>poly([x0,y0-h*t/z,x1,y1-h*t/z1,x1,y1-h*b/z1,x0,y0-h*b/z],col);
-    rail(.66,0,"#cdbdbb");rail(.66,.52,"#efe6e0");rail(.14,0,"#a8969c");
-    c.fillStyle="rgba(40,70,15,.28)";c.beginPath();c.ellipse(x0,y0,pw*.7/z,pw*.22/z,0,0,7);c.fill();
-    const box=(w,top,bot,col)=>{c.fillStyle=col;c.fillRect(x0-w/2/z,y0-top/z,w/z,(top-bot)/z);};
-    box(pw,h,0,"#cbbab9");c.fillStyle="#e6dad6";c.fillRect(x0-pw/2/z,y0-h/z,pw*.6/z,h/z);
-    box(pw*1.2,h*.16,0,"#b3a1a6");box(pw*1.24,h*1.16,h*.96,"#d9ccc9");box(pw*1.24,h*1.16,h*1.08,"#f3ece8");
-    if(k%2===0&&imgOk("star")){const r=19*u/z;c.drawImage(IMG.star,x0-r/2,y0-h*.56/z-r/2,r,r);}
-    if(((k%5)+5)%5===0&&imgOk("flag")){const f=IMG.flag,fh=185*u/z,fw=fh*f.naturalWidth/f.naturalHeight;
-      c.save();c.translate(x0,y0-h*1.1/z);if(sd>0)c.scale(-1,1);c.drawImage(f,-fw*.42,-fh,fw,fh);c.restore();}});});
+  /* 石栏：石墩 + 带星徽的石墙，墙面和墩面贴素材图里的石头 */
+  const SP=.7,NEAR=.42;
+  const wall=(k,zr)=>{[-1,1].forEach(sd=>{
+    const X=half*1.2,th=24*u,wh=54*u,ph=82*u,bulge=10*u;
+    const P=(x,y,d)=>[cx+sd*x/d,Y(d)-y/d];
+    const slab=(pts,col)=>{const r=Math.min(5,5*u/z);poly(pts.flat(),col);
+      c.lineJoin="round";c.lineWidth=r;c.strokeStyle=col;c.stroke();};
+    /* 朝路的立面：按屏幕竖条贴图，近大远小 */
+    const face=(name,x,h,a,b)=>{const d0=Math.max(NEAR,a),d1=b;if(d1<=d0)return;
+      const p0=cx+sd*x/d0,p1=cx+sd*x/d1,lo=Math.max(-2,Math.min(p0,p1)),hi=Math.min(W+2,Math.max(p0,p1));
+      const im=IMG[name],ok=imgOk(name)&&d0<2.6;
+      if(!ok){slab([P(x,0,d0),P(x,h,d0),P(x,h,d1),P(x,0,d1)],"#dcc9ba");return;}
+      const quad=[P(x,0,d0),P(x,h,d0),P(x,h,d1),P(x,0,d1)];
+      c.save();c.beginPath();quad.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.clip();
+      /* 立面上下沿在屏幕上是直线：每条贴图顺着斜率错切，避免锯齿 */
+      const sl=sd*(K-h/2)/x;
+      const step=d0<.9?8:d0<1.8?12:16;
+      for(let px=Math.floor(lo);px<hi;px+=step){
+        const q=Math.min(hi,px+step),e0=sd*x/(px-cx),e1=sd*x/(q-cx),m=(px+q)/2,d=sd*x/(m-cx);
+        const t=Math.max(0,Math.min(1,(d-a)/(b-a))),tw=Math.max(1,Math.min(1,Math.abs(e1-e0)/(b-a))*im.naturalWidth);
+        c.save();c.transform(1,sl,0,1,m,Y(d)-h/d);
+        c.drawImage(im,Math.max(0,Math.min(im.naturalWidth-tw,t*im.naturalWidth-tw/2)),0,tw,im.naturalHeight,(px-q)/2-.35,-1.5,q-px+.7,h/d+3);
+        c.restore();}
+      c.restore();
+      c.strokeStyle="rgba(128,98,96,.5)";c.lineWidth=Math.max(.6,1.5*u/d0);c.beginPath();quad.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.stroke();};
+    const z=Math.max(NEAR,zr),post=zr+SP*.17,end=zr+SP;
+    if(end<=NEAR+.02)return;
+    if(zr>2.6){/* 远处石墙只画整面，省逐段贴图与描边 */
+      poly([...P(X,0,z),...P(X,wh,z),...P(X,wh,end),...P(X,0,end)],"#dcc9ba");
+      poly([...P(X,wh,z),...P(X+th,wh,z),...P(X+th,wh,end),...P(X,wh,end)],"#f4e8dc");
+      return;}
+    poly([...P(X-12*u,0,z),...P(X-12*u,0,Math.max(z,end)),...P(X+th+20*u,0,Math.max(z,end)),...P(X+th+20*u,0,z)],"rgba(55,85,20,.22)");
+    /* 墙段 */
+    const w0=Math.max(z,post);
+    slab([P(X,wh,w0),P(X+th,wh,w0),P(X+th,wh,end),P(X,wh,end)],"#f4e8dc");
+    face("wall",X,wh,post,end);
+    /* 石墩 */
+    if(post>NEAR){
+      const x0=X-bulge,x1=X+th+bulge;
+      face("post",x0,ph,zr,post);
+      if(zr>NEAR){const f=[P(x0,0,zr),P(x0,ph,zr),P(x1,ph,zr),P(x1,0,zr)];
+        if(imgOk("post"))c.drawImage(IMG.post,f[sd>0?1:2][0],f[1][1],(x1-x0)/zr,ph/zr);
+        slab(f,"rgba(118,100,128,.34)");}
+      const o=5*u,y0=ph,y1=ph+17*u,a=Math.max(NEAR,zr-.012),b=post+.012;
+      slab([P(x0-o,y0,a),P(x0-o,y1,a),P(x0-o,y1,b),P(x0-o,y0,b)],"#e3d0c1");
+      slab([P(x0-o,y1,a),P(x1+o,y1,a),P(x1+o,y1,b),P(x0-o,y1,b)],"#fbf1e6");
+      slab([P(x0-o,y0,a),P(x0-o,y1,a),P(x1+o,y1,a),P(x1+o,y0,a)],"#c4b2b4");
+      if(((k%3)+3)%3===0&&imgOk("flag")){const f=IMG.flag,fh=175*u/zr,fw=fh*f.naturalWidth/f.naturalHeight,q=P(X+th/2,y1,zr+SP*.1);
+        if(zr>NEAR){c.save();c.translate(q[0],q[1]);if(sd>0)c.scale(-1,1);c.drawImage(f,-fw*.42,-fh*.97,fw,fh);c.restore();}}
+    }
+    /* 墙根的小草 */
+    c.fillStyle="#6fb52f";
+    for(let j=0;j<9;j++){const d=zr+SP*(j+hash(k*7+j))/9;if(d<NEAR)continue;
+      const q=P(X-bulge-2*u,0,d),r=(5+hash(k*3+j*11)*6)*u/d;
+      poly([q[0]-r*1.3,q[1]+r*.3,q[0]-r*.5,q[1]-r,q[0],q[1]-r*.1,q[0]+r*.5,q[1]-r*1.2,q[0]+r*1.3,q[1]+r*.3],"#6fb52f");}
+  });};
+  for(let k=Math.floor((dist+NEAR)/SP)-1;k*SP-dist<FAR;k++)list.push({z:Math.max(NEAR,k*SP-dist),k,fn:()=>wall(k,k*SP-dist)});
   /* 树与灌木、花丛 */
   const sprite=(name,x,y,h,r=0)=>{if(!imgOk(name))return;
     const im=name==="tree"?treeSet()&&treeSet()[Math.floor(r*97)%3]:IMG[name];if(!im)return;const w=h*(im.naturalWidth||im.width)/(im.naturalHeight||im.height);

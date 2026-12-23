@@ -2,12 +2,14 @@
    缓存名用独立前缀 word-run25-，只清理自身前缀，绝不清同站其他平台/旧版的缓存；
    永不缓存、永不返回带重定向的响应（Safari 导航会报错）。
    发布到正式目录时如需与旧版衔接，再改缓存名（见 REPORT.md）。 */
-const VER = "word-run25-v59";
+const VER = "word-run25-v61";
 const CORE = [
   "./", "words.js", "manifest.webmanifest",
   "icon-192.png", "icon-512.png", "apple-touch-icon.png",
   "assets/bg.webp",
   "assets/card.webp",
+  "assets/wall.webp",
+  "assets/post.webp",
   "assets/boy-dash.webp",
   "assets/boy-front.webp",
   "assets/boy-hurt1.webp",
