@@ -145,7 +145,7 @@ pre.license{white-space:pre-wrap;font-size:11px;line-height:1.5;color:var(--mute
  <button id="backBtn" aria-label="返回">‹ 返回</button>
  <h1 id="pageTitle">汉字笔顺练习</h1>
  <span id="offlineBadge"></span>
- <span class="ver">v1.1</span>
+ <span class="ver">v1.2</span>
 </header>
 <main id="app"></main>
 <nav class="bottomnav" id="bottomNav">
@@ -1313,6 +1313,7 @@ function renderSearch(){
 
 /* ============ 打印字帖 ============ */
 let printSource='today',printBook='6a',printSel=new Set();
+let lastSheetChars=[],lastSheetTitle='汉字笔顺字帖';
 function charPathsSVG(c,fill,upTo){
  const d=STROKES[c];
  const grid=`<g stroke="#e8b4ac" stroke-width="3" stroke-dasharray="18 14">
@@ -1355,6 +1356,83 @@ async function buildSheets(chars,title){
  </div>`).join('');
  return {html,missing,usable:usable.length};
 }
+
+function drawSheetCanvas(chars,title,pageIdx,pageCount){
+ const W=1654,H=2339,cv=document.createElement('canvas');
+ cv.width=W;cv.height=H;
+ const x=cv.getContext('2d');
+ x.fillStyle='#ffffff';x.fillRect(0,0,W,H);
+ x.fillStyle='#222';x.textAlign='center';
+ x.font='bold 54px "PingFang SC","Microsoft YaHei",sans-serif';
+ x.fillText(title,W/2,96);
+ x.font='34px "PingFang SC","Microsoft YaHei",sans-serif';x.fillStyle='#777';
+ x.fillText('姓名：__________　日期：__________　第 '+(pageIdx+1)+' 页 / 共 '+pageCount+' 页',W/2,158);
+ const margin=70,labelW=120,gap=26,top=210;
+ const cell=(W-margin*2-labelW)/8;
+ chars.forEach((c,ri)=>{
+   const y=top+ri*(cell+gap),m=meta(c),d=STROKES[c];
+   x.fillStyle='#222';x.font='40px "PingFang SC","Microsoft YaHei",sans-serif';
+   x.fillText(m?m.pinyin:'',margin+labelW/2,y+cell/2-6);
+   x.font='34px "PingFang SC","Microsoft YaHei",sans-serif';x.fillStyle='#555';
+   x.fillText(m&&m.words&&m.words[0]?m.words[0]:c,margin+labelW/2,y+cell/2+44);
+   const half=d?Math.ceil(d.strokes.length/2):0;
+   const fills=[['#26221c',null],['#cfcfcf',null],['#cfcfcf',half],['#000',0],['#000',0],['#000',0],['#000',0],['#000',0]];
+   fills.forEach((f,ci)=>{
+     const cx=margin+labelW+ci*cell;
+     x.save();x.translate(cx,y);
+     x.strokeStyle='#d98a7e';x.lineWidth=2;x.strokeRect(0,0,cell,cell);
+     x.beginPath();x.rect(0,0,cell,cell);x.clip();
+     x.strokeStyle='#e8b4ac';x.lineWidth=2;x.setLineDash([9,7]);
+     x.beginPath();
+     x.moveTo(cell/2,0);x.lineTo(cell/2,cell);
+     x.moveTo(0,cell/2);x.lineTo(cell,cell/2);
+     x.moveTo(0,0);x.lineTo(cell,cell);
+     x.moveTo(cell,0);x.lineTo(0,cell);
+     x.stroke();x.setLineDash([]);
+     if(d&&f[1]!==0){
+       const n=f[1]==null?d.strokes.length:Math.min(f[1],d.strokes.length);
+       x.scale(cell/1072,cell/1072);x.translate(24,24);
+       x.translate(0,900);x.scale(1,-1);
+       x.fillStyle=f[0];
+       d.strokes.slice(0,n).forEach(p=>x.fill(new Path2D(p)));
+     }
+     x.restore();
+   });
+ });
+ return cv;
+}
+async function sheetPNGFiles(){
+ const pages=[];
+ for(let i=0;i<lastSheetChars.length;i+=10) pages.push(lastSheetChars.slice(i,i+10));
+ const files=[];
+ for(let i=0;i<pages.length;i++){
+   const cv=drawSheetCanvas(pages[i],lastSheetTitle,i,pages.length);
+   const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+   if(blob) files.push(new File([blob],'汉字笔顺字帖-第'+(i+1)+'页.png',{type:'image/png'}));
+ }
+ return files;
+}
+async function shareSheets(){
+ if(!lastSheetChars.length) return false;
+ try{
+   const files=await sheetPNGFiles();
+   if(files.length&&navigator.canShare&&navigator.canShare({files})){
+     await navigator.share({files,title:lastSheetTitle});
+     return true;
+   }
+ }catch(e){ if(e&&e.name==='AbortError') return true; }
+ return false;
+}
+async function showSheetImages(){
+ if(!lastSheetChars.length) return;
+ const msg=$('#printMsg'); if(msg) msg.textContent='正在生成图片…';
+ const files=await sheetPNGFiles();
+ const slot=$('#sheetSlot');
+ slot.innerHTML='<div class="note no-print" style="margin:12px 0">字帖图片已生成：长按图片可以保存到相册或分享打印；电脑上右键另存为。</div>'
+   +files.map(f=>'<img alt="字帖" style="width:100%;border:1px solid var(--border);border-radius:6px;margin-bottom:14px" src="'+URL.createObjectURL(f)+'">').join('');
+ if(msg) msg.textContent='已生成 '+files.length+' 页字帖图片。';
+ slot.scrollIntoView({behavior:'smooth'});
+}
 function renderPrint(){
  setTitle('打印字帖');
  app.innerHTML=`
@@ -1370,7 +1448,8 @@ function renderPrint(){
    <div id="printPicker" style="margin-top:14px"></div>
    <div class="controls" style="justify-content:flex-start;margin-top:16px">
      <button class="btn" id="genSheet">生成字帖预览</button>
-     <button class="btn ghost" id="doPrint" disabled>打印</button>
+     <button class="btn" id="doPrint" disabled>打印 / 分享字帖</button>
+     <button class="btn ghost" id="saveSheet" disabled>保存字帖图片</button>
    </div>
    <div id="printMsg" class="note" style="margin-top:10px"></div>
  </div>
@@ -1388,13 +1467,20 @@ function renderPrint(){
    $('#printMsg').textContent='正在生成…';
    const r=await buildSheets(chars,title);
    $('#sheetSlot').innerHTML=r.html;
+   lastSheetChars=chars.filter(c=>STROKES[c]); lastSheetTitle=title;
    $('#doPrint').disabled=!r.usable;
+   $('#saveSheet').disabled=!r.usable;
    $('#printMsg').textContent='已生成 '+r.usable+' 个字'
      +(r.missing.length?('；'+r.missing.join('、')+' 没有笔顺数据，已跳过'):'')
-     +'。点「打印」用 A4 纸打出来。';
+     +'。点「打印 / 分享字帖」选打印机，或点「保存字帖图片」存到相册再打印。';
    $('#sheetSlot').scrollIntoView({behavior:'smooth'});
  });
- $('#doPrint').addEventListener('click',()=>window.print());
+ $('#doPrint').addEventListener('click',async()=>{
+   // iOS 主屏幕/内置浏览器里 window.print() 经常没反应，优先走系统分享（可选 AirPrint 打印）
+   const ok=await shareSheets();
+   if(!ok) window.print();
+ });
+ $('#saveSheet').addEventListener('click',()=>showSheetImages());
 }
 function renderPrintPicker(){
  const slot=$('#printPicker'); if(!slot) return;

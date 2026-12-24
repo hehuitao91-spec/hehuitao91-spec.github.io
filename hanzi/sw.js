@@ -1,7 +1,7 @@
 // 汉字笔顺练习 service worker
 // 缓存只清自身前缀 hanzi-stroke-，绝不影响同站其他平台
 // 每次发布改动任何文件，都要把版本号加一，否则老用户继续用旧缓存
-const CACHE = 'hanzi-stroke-v3';
+const CACHE = 'hanzi-stroke-v4';
 const CORE = [
   './',
   'index.html',
