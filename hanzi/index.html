@@ -145,7 +145,7 @@ pre.license{white-space:pre-wrap;font-size:11px;line-height:1.5;color:var(--mute
  <button id="backBtn" aria-label="返回">‹ 返回</button>
  <h1 id="pageTitle">汉字笔顺练习</h1>
  <span id="offlineBadge"></span>
- <span class="ver">v1.0</span>
+ <span class="ver">v1.1</span>
 </header>
 <main id="app"></main>
 <nav class="bottomnav" id="bottomNav">
@@ -724,14 +724,14 @@ async function backgroundFillChunks(){
 }
 
 /* ============ 学习记录与间隔复习 ============ */
-function recordResult(c,mode,mistakes){
+function recordResult(c,mode,mistakes,assisted){
  const r=ensureRec(c); r.last=todayStr(); r.mistakes+=mistakes;
  S.days[todayStr()]=1;
  if(mode==='trace'&&mistakes===0) r.traced=1;
- if(mode==='blind'&&mistakes===0){ r.blind=1; r.traced=1; }
+ if(mode==='blind'&&mistakes===0&&!assisted){ r.blind=1; r.traced=1; }
  if(mistakes>0){
    r.wrong=true; r.stage=0; r.due=addDays(SRS_DAYS[0]);
- }else if(r.wrong && r.due && r.due<=todayStr()){
+ }else if(mode==='blind' && !assisted && r.wrong && r.due && r.due<=todayStr()){
    // 到期复习整轮无错：推进一档，走完最后一档清账
    if(r.stage>=SRS_DAYS.length-1){ r.wrong=false; r.due=null; r.stage=0; }
    else{ r.stage+=1; r.due=addDays(SRS_DAYS[r.stage]); }
@@ -757,11 +757,12 @@ function bookProgress(b){
  return {traced,blind,total:b.chars.length};
 }
 function newCharsForToday(count){
- const order=['6a','6b','5b','5a','4b','4a','3b','3a','2b','2a','1b','1a'];
+ const books=currentBooks();
  const out=[];
- for(const id of order){ const b=bookById(id); if(!b) continue;
+ // 从当前选中的册开始，练完往高年级走
+ for(const b of books.slice(Math.max(0,books.findIndex(x=>x.id===curBook)))){
    for(const c of b.chars){ const r=S.chars[c];
-     if(!r||!r.traced){ if(!out.includes(c)) out.push(c); if(out.length>=count) return out; } } }
+     if(!r||(!r.traced&&!r.wrong)){ if(!out.includes(c)) out.push(c); if(out.length>=count) return out; } } }
  return out;
 }
 
@@ -829,7 +830,7 @@ function renderHome(){
  <div class="card today-card">
    <div style="flex:1;min-width:200px">
      <div class="big">今日练习</div>
-     <div class="sub">${due?('到期复习 '+due+' 字 · '):''}新字 ${fresh} 个，一轮练完有小结</div>
+     <div class="sub">${due?('到期复习 '+due+' 字 · '):''}新字 ${fresh} 个（从${esc((bookById(curBook)||{}).name)}起），一轮练完有小结</div>
    </div>
    <button class="btn" id="startToday">开始练习</button>
  </div>
@@ -951,7 +952,7 @@ function renderWrong(){
 
 /* ============ 练习页（三步） ============ */
 let writer=null,totalStrokes=0,shownStrokes=0,playing=false,paused=false,chainWaiting=false;
-let quizMistakes=0,practiceDone=false,stageSize=0,writerChar=null;
+let quizMistakes=0,practiceDone=false,stageSize=0,stageWinWidth=0,writerChar=null,hintUsed=false;
 function openPractice(c,mode){
  curChar=c; curMode=mode||'watch'; go('practice');
 }
@@ -978,19 +979,22 @@ function sessionNext(){
 function renderSessionSummary(){
  const s=session; session=null; view='summary';
  $('#backBtn').style.display='block'; setTitle(s.label+'小结');
- const clean=s.results.filter(r=>r.mistakes===0).length;
+ const results=s.results.filter(Boolean);
+ const clean=results.filter(r=>r.mistakes===0&&!r.assisted).length;
+ const wrongCount=results.filter(r=>r.mistakes>0).length;
+ const hinted=results.length-clean-wrongCount;
  app.innerHTML=`
  <div class="card result-bar">
-   <div class="stars">${clean===s.results.length?'★★★':(clean>=s.results.length/2?'★★☆':'★☆☆')}</div>
-   <div class="msg">这一轮练了 ${s.results.length} 个字，${clean} 个一次写对${s.results.length-clean?('，'+(s.results.length-clean)+' 个进了错字本，明天复习'):''}。</div>
+   <div class="stars">${clean===results.length?'★★★':(clean>=results.length/2?'★★☆':'★☆☆')}</div>
+   <div class="msg">这一轮练了 ${results.length} 个字，${clean} 个一次写对${wrongCount?('，'+wrongCount+' 个进了错字本，明天复习'):''}${hinted?('，'+hinted+' 个用了提示'):''}。</div>
    <div class="controls">
      <button class="btn" id="sumHome">回首页</button>
      <button class="btn ghost" id="sumAgain">再来一轮今日练习</button>
    </div>
  </div>
- <div class="char-grid">${s.results.map(r=>`<div class="char-cell">
+ <div class="char-grid">${results.map(r=>`<div class="char-cell">
    <div class="ch">${esc(r.char)}</div>
-   <div class="py">${r.mistakes===0?'一次写对':'错 '+r.mistakes+' 笔'}</div></div>`).join('')}</div>`;
+   <div class="py">${r.mistakes?'错 '+r.mistakes+' 次':(r.assisted?'用了提示':'一次写对')}</div></div>`).join('')}</div>`;
  $('#sumHome').addEventListener('click',()=>{navStack=[];go('home',false);});
  $('#sumAgain').addEventListener('click',startToday);
 }
@@ -1068,9 +1072,29 @@ function gridSVG(size){
  </svg>`;
 }
 function cssVar(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+function calcStageSize(stage){
+ let size=Math.min(stage.parentElement.clientWidth-4,540);
+ if(window.innerWidth>window.innerHeight) size=Math.min(size,Math.max(280,window.innerHeight-295));
+ else size=Math.min(size,Math.max(280,window.innerHeight-430));
+ return Math.max(260,Math.floor(size));
+}
+function resizeStage(){
+ const stage=$('#stage'); if(!stage||!writer||writerChar!==curChar) return;
+ // 只有高度变化（手机地址栏收起/弹出）时不动
+ if(window.innerWidth===stageWinWidth) return;
+ stageWinWidth=window.innerWidth;
+ const size=calcStageSize(stage);
+ if(Math.abs(size-stageSize)<=24) return;
+ stageSize=size;
+ stage.style.width=stage.style.height=size+'px';
+ const grid=stage.querySelector('.gridbg'); if(grid) grid.outerHTML=gridSVG(size);
+ const st=$('#staticStrokes');
+ if(st){ st.setAttribute('width',size); st.setAttribute('height',size); if(st.innerHTML) renderStaticStrokes(shownStrokes); }
+ writer.updateDimensions({width:size,height:size,padding:Math.round(size*0.045)});
+}
 async function initWriter(){
  const c=curChar,mode=curMode;
- practiceDone=false; quizMistakes=0; playing=false; paused=false; chainWaiting=false;
+ practiceDone=false; quizMistakes=0; hintUsed=false; playing=false; paused=false; chainWaiting=false;
  const ok=await ensureStroke(c);
  if(curChar!==c||curMode!==mode||view!=='practice') return;
  const info=$('#strokeInfo'),stage=$('#stage');
@@ -1081,12 +1105,8 @@ async function initWriter(){
  }
  const data=STROKES[c];
  totalStrokes=data.strokes.length;
- const wrap=stage.parentElement;
- let size=Math.min(wrap.clientWidth-4,540);
- if(window.innerWidth>window.innerHeight) size=Math.min(size,Math.max(280,window.innerHeight-295));
- else size=Math.min(size,Math.max(280,window.innerHeight-430));
- size=Math.max(260,Math.floor(size));
- stageSize=size; writerChar=c;
+ const size=calcStageSize(stage);
+ stageSize=size; stageWinWidth=window.innerWidth; writerChar=c;
  stage.style.width=size+'px'; stage.style.height=size+'px';
  stage.innerHTML=gridSVG(size)+'<div class="writer-host" id="writerHost"></div>'
    +'<svg class="static-strokes" id="staticStrokes" width="'+size+'" height="'+size+'"></svg>';
@@ -1190,8 +1210,10 @@ function setupQuiz(mode){
  $('#quizRestart').addEventListener('click',()=>initWriter());
  let hintStroke=0;
  $('#quizHint').addEventListener('click',()=>{
+   if(practiceDone) return;
+   hintUsed=true;
    try{ writer.highlightStroke(hintStroke); }catch(e){}
-   setInfo('看好了，亮起来的就是下一笔的位置');
+   setInfo(blind?'看好了，亮起来的就是下一笔（用了提示，这次不算过关）':'看好了，亮起来的就是下一笔的位置');
  });
  writer.quiz({
    leniency:S.settings.leniency==='standard'?1.0:1.35,
@@ -1208,16 +1230,21 @@ function setupQuiz(mode){
    onComplete:(d)=>{
      if(practiceDone) return; practiceDone=true;
      quizMistakes=d.totalMistakes;
-     recordResult(curChar,mode==='blind'?'blind':'trace',d.totalMistakes);
-     if(session) session.results.push({char:curChar,mistakes:d.totalMistakes});
-     showResult(mode,d.totalMistakes);
+     const assisted=blind&&hintUsed;
+     recordResult(curChar,mode,d.totalMistakes,assisted);
+     // 5 每个题位只记一条，重练时保留最差的一次
+     if(session){ const old=session.results[session.idx];
+       session.results[session.idx]={char:curChar,
+         mistakes:Math.max(d.totalMistakes,old?old.mistakes:0),
+         assisted:assisted||!!(old&&old.assisted)}; }
+     showResult(mode,d.totalMistakes,assisted);
    }
  });
 }
-function showResult(mode,mistakes){
- const stars=mistakes===0?3:(mistakes<=2?2:1);
+function showResult(mode,mistakes,assisted){
+ const stars=mistakes===0?(assisted?2:3):(mistakes<=2?2:1);
  const starStr='★★★'.slice(0,stars)+'☆☆☆'.slice(0,3-stars);
- setInfo(mistakes===0?'<span class="ok">全部写对，笔顺正确！</span>':'写完了，错了 '+mistakes+' 次，已记入错字本');
+ setInfo(mistakes===0?(assisted?'写完了，用了提示，这次不算过关':'<span class="ok">全部写对，笔顺正确！</span>'):'写完了，错了 '+mistakes+' 次，已记入错字本');
  const tip=$('#tipCard'); if(tip) tip.style.display='';
  let primary='';
  if(session){
@@ -1232,7 +1259,7 @@ function showResult(mode,mistakes){
  }
  $('#resultSlot').innerHTML=`<div class="card result-bar">
    <div class="stars">${starStr}</div>
-   <div class="msg">${mistakes===0?'一次写对，很稳！':'错的字明天会在今日练习里复习'}</div>
+   <div class="msg">${mistakes===0?(assisted?'不看提示再写一次，才算过关':'一次写对，很稳！'):'错的字明天会在今日练习里复习'}</div>
    <div class="controls">${primary}
      <button class="btn ghost" id="resAgain">再练一次</button>
      ${mode==='blind'?'<button class="btn ghost" id="resWatch">看笔顺</button>':''}
@@ -1250,11 +1277,7 @@ let resizeTimer=null;
 window.addEventListener('resize',()=>{
  if(view!=='practice') return;
  clearTimeout(resizeTimer);
- resizeTimer=setTimeout(()=>{
-   const stage=$('#stage'); if(!stage||!stage.parentElement) return;
-   const w=Math.min(stage.parentElement.clientWidth-4,540);
-   if(Math.abs(w-stageSize)>24) initWriter();
- },350);
+ resizeTimer=setTimeout(resizeStage,350);
 });
 
 /* ============ 查任意字 ============ */

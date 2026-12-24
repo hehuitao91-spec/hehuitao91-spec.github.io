@@ -1,6 +1,7 @@
 // 汉字笔顺练习 service worker
 // 缓存只清自身前缀 hanzi-stroke-，绝不影响同站其他平台
-const CACHE = 'hanzi-stroke-v1';
+// 每次发布改动任何文件，都要把版本号加一，否则老用户继续用旧缓存
+const CACHE = 'hanzi-stroke-v2';
 const CORE = [
   './',
   'index.html',
@@ -15,7 +16,7 @@ self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE)
       // 逐个缓存、单个失败不拖垮整个离线（图标晚到也能先离线）
-      .then(cache => Promise.allSettled(CORE.map(u => cache.add(u))))
+      .then(cache => Promise.allSettled(CORE.map(u => cache.add(new Request(u, { cache: 'reload' })))))
       .then(() => self.skipWaiting())
   );
 });
