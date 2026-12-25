@@ -1334,6 +1334,7 @@ function resetMore() {
     Q = null;
 }
 function openMod(id) {
+    if (id === 'p:nce') { openNce(); return; }
     if (id === 'p:review') { resetMore(); RV.open = true; go('test'); return; }
     if (id.indexOf('p:') === 0) {
         if (id === 'p:test') { Q = null; RV.open = false; }
@@ -1353,12 +1354,25 @@ function openMod(id) {
     go('more');
 }
 
-/* 新概念式英语模块：内嵌独立版，记录键 nceStyleV1 不变 */
-function vNce() {
-    return '<button type="button" class="back" onclick="backToHub()">◀ 返回快乐英语</button>'
-        + '<div class="card muted" style="margin:6px 0 10px">四册 348 课 · 课文跟读 · 句型操练。语音与插画联网加载，播过/看过的会缓存。</div>'
-        + '<iframe title="新概念式英语" src="../nce/" style="width:100%;height:calc(100dvh - 300px);min-height:420px;border:0;border-radius:16px;background:#fff" allow="autoplay"></iframe>';
+/* 新概念式英语模块：全屏覆盖打开，与独立版一致，记录键 nceStyleV1 不变 */
+function openNce() {
+    try { speechSynthesis.cancel(); } catch (e) { }
+    playTok++;
+    if (document.getElementById('nceFull')) return;
+    var d = document.createElement('div');
+    d.id = 'nceFull';
+    d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#eef6f1';
+    d.innerHTML = '<iframe title="新概念式英语" src="../nce/" allow="autoplay" style="position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#eef6f1"></iframe>'
+        + '<button type="button" aria-label="返回快乐英语" onclick="closeNce()" style="position:absolute;left:calc(10px + env(safe-area-inset-left));bottom:calc(96px + env(safe-area-inset-bottom));z-index:2;border:0;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;color:#0b5a43;background:rgba(255,255,255,.88);box-shadow:0 4px 16px rgba(0,0,0,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)">◀ 返回</button>';
+    document.body.appendChild(d);
+    document.body.style.overflow = 'hidden';
 }
+function closeNce() {
+    var d = document.getElementById('nceFull');
+    if (d) d.parentNode.removeChild(d);
+    document.body.style.overflow = '';
+}
+function vNce() { return ''; }
 function entryBtn(ic, t, sub, onclick) {
     return '<button type="button" class="entry" onclick="' + onclick + '"><span class="eic">' + ic + '</span><span class="etx"><b>' + t + '</b><small>' + sub + '</small></span><span class="earr">›</span></button>';
 }
