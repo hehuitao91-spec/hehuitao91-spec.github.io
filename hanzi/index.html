@@ -145,7 +145,7 @@ pre.license{white-space:pre-wrap;font-size:11px;line-height:1.5;color:var(--mute
  <button id="backBtn" aria-label="返回">‹ 返回</button>
  <h1 id="pageTitle">汉字笔顺练习</h1>
  <span id="offlineBadge"></span>
- <span class="ver">v1.2</span>
+ <span class="ver">v1.3</span>
 </header>
 <main id="app"></main>
 <nav class="bottomnav" id="bottomNav">
@@ -1313,7 +1313,7 @@ function renderSearch(){
 
 /* ============ 打印字帖 ============ */
 let printSource='today',printBook='6a',printSel=new Set();
-let lastSheetChars=[],lastSheetTitle='汉字笔顺字帖';
+let lastSheetChars=[],lastSheetTitle='汉字笔顺字帖',lastSheetFiles=[];
 function charPathsSVG(c,fill,upTo){
  const d=STROKES[c];
  const grid=`<g stroke="#e8b4ac" stroke-width="3" stroke-dasharray="18 14">
@@ -1412,21 +1412,17 @@ async function sheetPNGFiles(){
  }
  return files;
 }
-async function shareSheets(){
- if(!lastSheetChars.length) return false;
- try{
-   const files=await sheetPNGFiles();
-   if(files.length&&navigator.canShare&&navigator.canShare({files})){
-     await navigator.share({files,title:lastSheetTitle});
-     return true;
-   }
- }catch(e){ if(e&&e.name==='AbortError') return true; }
- return false;
+function shareSheets(){
+ // 必须在点击手势内同步调用 navigator.share：先 await 生成图片会丢手势，iOS 可能拒绝
+ const files=lastSheetFiles;
+ if(!files.length||!navigator.canShare||!navigator.canShare({files})) return Promise.resolve(false);
+ return navigator.share({files,title:lastSheetTitle}).then(()=>true)
+   .catch(e=>!!(e&&e.name==='AbortError'));
 }
 async function showSheetImages(){
  if(!lastSheetChars.length) return;
  const msg=$('#printMsg'); if(msg) msg.textContent='正在生成图片…';
- const files=await sheetPNGFiles();
+ const files=lastSheetFiles.length?lastSheetFiles:await sheetPNGFiles();
  const slot=$('#sheetSlot');
  slot.innerHTML='<div class="note no-print" style="margin:12px 0">字帖图片已生成：长按图片可以保存到相册或分享打印；电脑上右键另存为。</div>'
    +files.map(f=>'<img alt="字帖" style="width:100%;border:1px solid var(--border);border-radius:6px;margin-bottom:14px" src="'+URL.createObjectURL(f)+'">').join('');
@@ -1468,6 +1464,7 @@ function renderPrint(){
    const r=await buildSheets(chars,title);
    $('#sheetSlot').innerHTML=r.html;
    lastSheetChars=chars.filter(c=>STROKES[c]); lastSheetTitle=title;
+   lastSheetFiles=await sheetPNGFiles();
    $('#doPrint').disabled=!r.usable;
    $('#saveSheet').disabled=!r.usable;
    $('#printMsg').textContent='已生成 '+r.usable+' 个字'
@@ -1478,7 +1475,7 @@ function renderPrint(){
  $('#doPrint').addEventListener('click',async()=>{
    // iOS 主屏幕/内置浏览器里 window.print() 经常没反应，优先走系统分享（可选 AirPrint 打印）
    const ok=await shareSheets();
-   if(!ok) window.print();
+   if(!ok){ $('#printMsg').textContent='分享菜单没弹出来，已把字帖图片显示在下面，长按保存到相册再打印。'; await showSheetImages(); }
  });
  $('#saveSheet').addEventListener('click',()=>showSheetImages());
 }
