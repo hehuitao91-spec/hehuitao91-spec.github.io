@@ -1362,8 +1362,7 @@ function openNce() {
     var d = document.createElement('div');
     d.id = 'nceFull';
     d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#eef6f1';
-    d.innerHTML = '<iframe title="新概念式英语" src="../nce/" allow="autoplay" style="position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#eef6f1"></iframe>'
-        + '<button type="button" aria-label="返回快乐英语" onclick="closeNce()" style="position:absolute;left:calc(10px + env(safe-area-inset-left));bottom:calc(96px + env(safe-area-inset-bottom));z-index:2;border:0;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;color:#0b5a43;background:rgba(255,255,255,.88);box-shadow:0 4px 16px rgba(0,0,0,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)">◀ 返回</button>';
+    d.innerHTML = '<iframe title="新概念式英语" src="../nce/" allow="autoplay" style="position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#eef6f1"></iframe>';
     document.body.appendChild(d);
     document.body.style.overflow = 'hidden';
 }
@@ -1372,6 +1371,10 @@ function closeNce() {
     if (d) d.parentNode.removeChild(d);
     document.body.style.overflow = '';
 }
+/* 新概念模块内顶栏「返回」按钮经 postMessage 通知关闭（跨站闪卡版亦可） */
+window.addEventListener('message', function (e) {
+    if (e && e.data && e.data.type === 'nce-close') closeNce();
+});
 function vNce() { return ''; }
 function entryBtn(ic, t, sub, onclick) {
     return '<button type="button" class="entry" onclick="' + onclick + '"><span class="eic">' + ic + '</span><span class="etx"><b>' + t + '</b><small>' + sub + '</small></span><span class="earr">›</span></button>';
