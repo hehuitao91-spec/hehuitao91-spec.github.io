@@ -1302,7 +1302,8 @@ var HUBS = {
         ['玩一玩', [['game', '🎮', '单词小游戏', '连连看 · 拼词 · 听音找图'], ['arcade', '🏰', '单词游戏厅', '单词塔防 · 闯关大冒险']]]] },
     hls: { t: '听说', s: '先听懂，再开口', sec: [
         ['听', [['listen', '🎧', '听力短对话', '听后选答案'], ['song', '🎵', '歌谣与故事', '歌谣 · 故事 · 寓言']]],
-        ['说', [['p:talk', '💬', '日常口语', '场景对话 · 常用表达'], ['theatre', '🎭', '场景对话剧场', '看表演 · 节奏跟读 · 小测']]]] },
+        ['说', [['p:talk', '💬', '日常口语', '场景对话 · 常用表达'], ['theatre', '🎭', '场景对话剧场', '看表演 · 节奏跟读 · 小测']]],
+        ['成体系学', [['p:nce', '📗', '新概念式英语', '四册348课 · 课文跟读 · 句型操练']]]] },
     hrw: { t: '读写', s: '阅读 · 语法句型 · 写作', sec: [
         ['读', [['read', '📖', '阅读短文', '分级阅读 · 理解小测']]],
         ['语法和句型', [['p:pat', '🧩', '万能句型', '从主谓宾到复合句'], ['trans', '🔀', '句型转换', '否定 · 疑问 · 被动 · 从句'], ['gram', '📐', '语法小讲解', '核心语法点，一次讲一个'], ['kit', '📚', '语法宝典', '时态 · 介词 · 动词 · 易混词'], ['wf', '🔤', '词形变化', '讲解 + 练习']]],
@@ -1350,6 +1351,13 @@ function openMod(id) {
         MO.sec = id;
     }
     go('more');
+}
+
+/* 新概念式英语模块：内嵌独立版，记录键 nceStyleV1 不变 */
+function vNce() {
+    return '<button type="button" class="back" onclick="backToHub()">◀ 返回快乐英语</button>'
+        + '<div class="card muted" style="margin:6px 0 10px">四册 348 课 · 课文跟读 · 句型操练。语音与插画联网加载，播过/看过的会缓存。</div>'
+        + '<iframe title="新概念式英语" src="../nce/" style="width:100%;height:calc(100dvh - 300px);min-height:420px;border:0;border-radius:16px;background:#fff" allow="autoplay"></iframe>';
 }
 function entryBtn(ic, t, sub, onclick) {
     return '<button type="button" class="entry" onclick="' + onclick + '"><span class="eic">' + ic + '</span><span class="etx"><b>' + t + '</b><small>' + sub + '</small></span><span class="earr">›</span></button>';
@@ -1401,7 +1409,7 @@ function render() {
         tab = 'hw';
     var on = curHub();
     $('#tabs').innerHTML = TABS.map(function (t) { return '<button class="' + (on === t[0] ? 'on' : '') + '"' + (on === t[0] ? ' aria-current="page"' : '') + ' onclick="go(\'' + t[0] + '\')"><b>' + tabIc(t[2]) + '</b>' + t[1] + '</button>'; }).join('');
-    var f = { home: vHome, rec: vRec, hw: vHub, hls: vHub, hrw: vHub, ht: vHub, words: vWords, phonics: vPhonics, talk: vTalk, pat: vPat, test: vTest, more: vMore }[tab];
+    var f = { home: vHome, rec: vRec, hw: vHub, hls: vHub, hrw: vHub, ht: vHub, words: vWords, phonics: vPhonics, talk: vTalk, pat: vPat, test: vTest, more: vMore, nce: vNce }[tab];
     $('#app').innerHTML = header() + hubBack() + f();
     if (tab === 'words')
         afterWords();
