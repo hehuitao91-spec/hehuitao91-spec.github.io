@@ -145,7 +145,7 @@ pre.license{white-space:pre-wrap;font-size:11px;line-height:1.5;color:var(--mute
  <button id="backBtn" aria-label="返回">‹ 返回</button>
  <h1 id="pageTitle">汉字笔顺练习</h1>
  <span id="offlineBadge"></span>
- <span class="ver">v1.3</span>
+ <span class="ver">v1.4</span>
 </header>
 <main id="app"></main>
 <nav class="bottomnav" id="bottomNav">
@@ -1564,11 +1564,25 @@ function renderSettings(){
  app.querySelectorAll('#leniencySeg button').forEach(b=>b.addEventListener('click',()=>{
    S.settings.leniency=b.dataset.len; save(); renderSettings(); toast('判定已切换为'+(b.dataset.len==='standard'?'标准':'宽松')); }));
  $('#exportBtn').addEventListener('click',()=>{
+   const name='汉字笔顺练习记录-'+todayStr()+'.json';
    const blob=new Blob([JSON.stringify({app:'hanziStroke1',exportedAt:new Date().toISOString(),data:S},null,1)],{type:'application/json'});
-   const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
-   a.download='汉字笔顺练习记录-'+todayStr()+'.json'; a.click();
-   setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+   // iOS 主屏幕打开时 a.download 常被忽略、点了没反应；优先在点击手势内同步走系统分享存文件
+   try{
+     const file=new File([blob],name,{type:'application/json'});
+     if(navigator.canShare&&navigator.canShare({files:[file]})){
+       navigator.share({files:[file],title:name}).then(()=>toast('记录已导出'))
+         .catch(err=>{ if(!err||err.name!=='AbortError') downloadExport(blob,name); });
+       return;
+     }
+   }catch(e){}
+   downloadExport(blob,name);
  });
+ function downloadExport(blob,name){
+   const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+   a.download=name; document.body.appendChild(a); a.click(); a.remove();
+   setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+   toast('记录已导出');
+ }
  $('#importBtn').addEventListener('click',()=>$('#importFile').click());
  $('#importFile').addEventListener('change',e=>{
    const f=e.target.files[0]; if(!f) return;
