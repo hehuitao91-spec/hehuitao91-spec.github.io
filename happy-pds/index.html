@@ -9890,8 +9890,8 @@ render();
       d.body.style.overflow = 'hidden';
     }
     enhance(sheet);
-    var f = sheet.querySelector('input,select,textarea,button,[tabindex]');
-    try { (f || sheet).focus(); } catch (e) {}
+    /* 只聚焦弹窗本身：聚焦第一个 select 会让 iOS 自动弹出下拉 */
+    try { sheet.focus({ preventScroll: true }); } catch (e) { try { sheet.focus(); } catch (e2) {} }
   };
   if (typeof closeSet === 'function') {
     var _close = closeSet;
