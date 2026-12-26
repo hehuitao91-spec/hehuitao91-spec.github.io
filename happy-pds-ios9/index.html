@@ -183,7 +183,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" href="../happy-pds/icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-title" content="快乐英语9.3">
 <title>快乐英语 · 小学到高中</title>
 <style>
@@ -9706,8 +9706,8 @@ render();
       d.body.style.overflow = 'hidden';
     }
     enhance(sheet);
-    var f = sheet.querySelector('input,select,textarea,button,[tabindex]');
-    try { (f || sheet).focus(); } catch (e) {}
+    /* 只聚焦弹窗本身：聚焦第一个 select 会让 iOS 自动弹出下拉 */
+    try { sheet.focus({ preventScroll: true }); } catch (e) { try { sheet.focus(); } catch (e2) {} }
   };
   if (typeof closeSet === 'function') {
     var _close = closeSet;
