@@ -1,27 +1,40 @@
 /* 快乐英语 happy-zk · Service Worker（GitHub Pages 部署版）
    缓存优先 + 后台更新；只清理自己前缀的旧缓存，不影响同站其他平台；
    永不缓存/返回重定向响应（防 Safari 导航报错）。 */
-const V = 'happy-zk-v15';
+const V = 'happy-zk-v16';
 const PREFIX = 'happy-zk-';
-const CORE = ['./', 'emoji-img.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const CORE = ['./', 'emoji-img.js', 'audio/words-map.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+/* AI 单词发音 sprite：核心先行，32 块后台填充，不阻塞首屏 */
+const AUDIO = [];
+['aria','guy','sonia','ryan'].forEach(v => { for (let i = 0; i < 8; i++) AUDIO.push('audio/words/' + v + '-' + i + '.mp3'); });
+function precacheAudio() {
+  return caches.open(V).then(c => c.keys()).then(reqs => {
+    const paths = reqs.map(r => new URL(r.url).pathname);
+    const missing = AUDIO.filter(u => !paths.some(p => p.endsWith('/' + u)));
+    if (!missing.length) return null;
+    return caches.open(V).then(c => Promise.all(missing.map(u => c.add(u).catch(() => {}))));
+  }).catch(() => {});
+}
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).catch(() => {}).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
     .then(ks => Promise.all(ks.filter(k => k.indexOf(PREFIX) === 0 && k !== V).map(k => caches.delete(k))))
-    .then(() => self.clients.claim()));
+    .then(() => self.clients.claim())
+    .then(() => precacheAudio()));
 });
 self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET') return;
   let u; try { u = new URL(r.url); } catch (err) { return; }
   if (u.origin !== location.origin) return;
-  e.respondWith(caches.match(r, { ignoreSearch: true }).then(hit => {
-    const net = fetch(r).then(res => {
+  const req = u.pathname.endsWith('.mp3') ? new Request(u.href) : r;
+  e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => {
+    const net = fetch(req).then(res => {
       if (res && res.ok && !res.redirected) {
         const cp = res.clone();
-        caches.open(V).then(c => c.put(r, cp)).catch(() => {});
+        caches.open(V).then(c => c.put(req, cp)).catch(() => {});
       }
       return res;
     }).catch(() => hit || (r.mode === 'navigate' ? caches.match('./') : undefined));

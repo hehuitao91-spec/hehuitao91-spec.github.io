@@ -447,6 +447,7 @@ body.mech-printing #mech-print{display:block;position:fixed;top:0;right:0;bottom
 <div class="vh" id="live" role="status" aria-live="polite"></div>
 <div class="modal" id="modal" onclick="if(event.target===this)closeSet()"><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1"></div></div>
 
+<script src="audio/words-map.js"></script>
 <script>
 "use strict";
 var __read = (this && this.__read) || function (o, n) {
@@ -1153,7 +1154,7 @@ var GRM2 = {
     12: [["___ she said made me angry.", "What|That|Which|Whether", 0, "What 引导主语从句，作句子的主语。"], ["He is not as ___ as he looks.", "old|older|oldest|more old", 0, "as 原级比较，as 加形容词原级 old。"], ["Were I you, I ___ the offer.", "would accept|will accept|accepted|have accepted", 0, "Were I you 倒装虚拟语气，省略 if。"], ["He failed again, ___ was a great disappointment to us.", "which|that|what|it", 0, "which 引导非限制性定语从句，指代整句。"], ["There being no bus, we ___ home.", "had to walk|walking|walked to|to walk", 0, "There being 独立主格，表原因，没车只好走路。"], ["Little ___ that danger was near.", "did he know|he knew|had he known|he did know", 0, "Little 句首倒装，did he know 提前。"], ["The harder you work, ___ progress you'll make.", "the more|more|most|the most", 0, "the harder 越越，后接比较级 the more。"], ["___ he was a child, he has been interested in science.", "Since|Until|While|After", 0, "Since 引导时间状语从句，表自从小时候。"], ["Everything ___ he said turned out to be true.", "that|which|what|who", 0, "that 引导定语从句，修饰先行词 everything。"], ["The price of the goods ___ risen by 10%.", "has|have|are|were", 0, "The price of 作主语，谓语用单数 has。"], ["___ is important is that we should keep trying.", "What|That|Which|It", 0, "What 引导主语从句，作句子的主语。"], ["He denied ___ the window.", "having broken|to break|break|breaking of", 0, "deny 后接动名词完成式 having broken。"], ['By the end of this year, he ___ in this school for ten years.', 'will have worked|will work|works|has worked', 0, 'By the end of this year 将来完成时。'], ['The work ___ by the time you come back tomorrow.', 'will finish|will have been finished|has finished|is finishing', 1, 'by the time 将来完成被动语态，工作将被完成。'], ['He ___ to Shanghai three times since 2020.', 'went|has gone|has been|is going', 2, 'has been to 表去过上海三次，用现在完成时。'], ['The door ___ by someone when I got home.', 'locked|is locked|has locked|was locked', 3, 'was locked 表过去被动，门被人锁上了。'], ['___ we need is more time.', 'What|That|Which|Whether', 0, 'What 引导主语从句，作句子的主语。'], ['He is such a good teacher ___ we all love him.', 'which|that|who|as', 1, 'such that 固定句型，表如此好以至于大家爱他。'], ['___ hard you try, you can\'t finish it in an hour.', 'Whatever|Whenever|However|Wherever', 2, 'However 引导让步状语从句，表无论多努力。'], ['___ is mentioned above, the plan is workable.', 'It|That|What|As', 3, 'As is mentioned above 固定句型，作状语。'], ['He would have come if he ___ the message.', 'had received|received|receives|would receive', 0, '与过去事实相反，if 从句用过去完成时。'], ['It\'s time that the children ___ to bed.', 'go|went|will go|have gone', 1, 'It is time that 后用过去式 went。'], ['But for the rain, we ___ the match yesterday.', 'would win|would have won|will win|won', 1, 'But for 表虚拟条件，过去用 would have won。'], ['___ the letter, she hurried to the post office.', 'Writing|Written|To write|Having written', 3, 'Having written 表动作先完成，作时间状语。'], ['The house ___ in the 1980s is now a museum.', 'built|building|being built|to build', 0, 'built 表被动完成，房子建于上世纪八十年代。'], ['He went to bed early, ___ to get up early the next morning.', 'hoped|hoping|to hope|hope', 1, 'hoping 表目的，希望第二天能早起。'], ['With so much homework ___, he couldn\'t go out to play.', 'do|to be done|doing|done', 1, 'with 复合结构，作业待做，用 to be done。'], ['No sooner ___ home than it began to rain.', 'I had got|did I get|I got|had I got', 3, 'No sooner 句首倒装，had I got 提前。'], ['He is the only one of the students who ___ been to Beijing.', 'has|have|had|is', 0, 'only one of 后定语从句谓语与 one 一致。'], ['I can\'t decide ___ to go by bus or by train.', 'if|whether|that|what', 1, 'whether or not 结构，表坐公交还是火车。']]
 };
 /* ================= 状态与工具 ================= */
-var DEFS = function () { return ({ known: {}, best: {}, acc: 'US', rate: 0.9, auto: true, theme: 'deepblue', days: {}, mode: 'light', fs: 'm', snd: true, anim: true, miss: {}, exd: {}, wdx: {} }); };
+var DEFS = function () { return ({ known: {}, best: {}, acc: 'US', rate: 0.9, auto: true, theme: 'deepblue', days: {}, mode: 'light', fs: 'm', snd: true, anim: true, aiVoice: true, wvoice: 'aria', miss: {}, exd: {}, wdx: {} }); };
 var META = { cur: 'p0', list: [{ id: 'p0', name: '小同学', av: '🐼' }] };
 try {
     var m = JSON.parse(localStorage.getItem('happyEngZKMeta') || 'null');
@@ -1203,7 +1204,147 @@ function pickV() { var L = S.acc === 'GB' ? 'en-GB' : 'en-US'; var n = function 
 function mk(t, r, p) { var u = new SpeechSynthesisUtterance(t); u.lang = S.acc === 'GB' ? 'en-GB' : 'en-US'; var v = pickV(); if (v)
     u.voice = v; u.rate = r || S.rate; u.pitch = p || 1; return u; }
 var __utt = null;
+/* ===== AI 单词发音（Edge 神经语音录音，4 音色可选；整句朗读仍走系统 TTS） ===== */
+var WA_WORDS = {};
+var WA_LIST = ("a cold|a decision|a film|a mistake|a party|a photo|a rest|a walk|ability|above|abroad|abstract|accept|accident|accommodation|accomplish|according|account|achieve|achievement|acquire|act|actor|actress|adapt|add|addicted|address|adjust|admirable|admire|adult|advantage|adventure|adversity|advertisement|advice|aesthetic|afford|afraid|africa|afternoon|age|ago|agree|agreement|agriculture|air|airport|alien|allow|alone|along|alphabet|alternative|always|ambition|ambulance|america|amuse|analyse|ancestor|ancient|angry|animal|anniversary|answer|ant|anxiety|apologize|appetite|applause|apple|application|apply|appreciate|april|architecture|argue|argument|arm|arrange|arrive|arrive at|art|art room|art show|article|artificial|artist|asia|assessment|assign|assignment|assist|assistant|assume|astronaut|ate|athlete|attitude|attract|attraction|audience|august|aunt|australia|author|automatic|autumn|awareness|baby|bad|badly|badminton|bag|bake|balanced|ball|balloon|banana|band|bandage|bank|banquet|baseball|basketball|bath|bathroom|be|be afraid of|be good at|be interested in|be proud of|beach|bear|beautiful|beauty|became|because|become|bed|bedroom|bee|beef|been|before|began|begin|begun|behind|believe|belong|benefit|berry|beside|between|bias|bicycle|big|bike|bilingual|bill|biodiversity|biology|bird|birthday|biscuit|black|blackboard|bleed|blend|blessing|blew|blind|blouse|blow|blown|blue|boat|body|boil|bond|bone|book|books|bookstore|bored|boring|born|borrow|boss|bottle|bought|boundary|bow|box|boy|brain|brave|bread|break|breakfast|breakthrough|breathtaking|bridge|bright|brilliant|bring|broadcast|broke|broken|brother|brought|brown|browse|brush|budget|build|building|built|burn|bus|business|businessman|busy|buy|buzz|bye|cake|calm|came|camera|camp|campaign|can|canada|candidate|candle|candy|cap|capital|car|carbon|card|care|career|careful|carrot|carry|cartoon|castle|cat|catch|caught|ceasefire|celebrate|celebration|cell|cent|century|ceremony|certain|chair|challenge|champion|change|chapter|character|charity|cheap|cheese|chemistry|cherish|chess|chick|chicken|china|chinese|chips|choke|choose|chopsticks|chose|chosen|christmas|cinema|circle|citizen|city|civilization|class|classic|classmate|classroom|clean|clean my room|cleaned|cleaning|clever|click|clickbait|climate|climb|climbing|clock|clone|close|clothes|cloud|cloudy|coach|coat|coin|cola|cold|colleague|collect|colour|come|come back|comedian|comedy|comic|communicate|communication|community|company|compare|competence|competition|composer|compromise|computer|computer game|computer room|concentrate|concentration|concert|conclude|conclusion|condition|confidence|confident|conflict|confusing|connect|connection|consequence|conservation|conserve|consider|considerate|constantly|consume|consumer|contact|content|continent|contribute|contribution|control|controversial|convenient|convince|cook|cooked|cookie|cool|cooperate|cooperation|coral|corn|correct|cost|costume|cotton|cough|could|couldn't|country|courage|courageous|cousin|cow|crab|craft|crayon|creative|creativity|crime|critic|critical|criticize|crop|cross|crowd|cry|cube|cuisine|culture|cup|cure|curiosity|curious|current|curriculum|custom|customer|cut|cute|cutting-edge|cycle|dad|daily|dance|dancer|dancing|danger|dangerous|dark|darkness|data|date|day|deadline|deaf|debate|debt|december|decide|decision|decorate|dedicate|deer|defeat|degree|delicious|delighted|demonstrate|dentist|depend on|depth|descendant|describe|desert|design|desk|destination|destroy|determination|determine|develop|development|device|devoted|dialect|dictionary|did|diet|difference|different|difficult|dig|digital|dinner|diplomat|direction|director|dirty|disaster|discipline|discover|discovery|discuss|disease|dish|display|dispute|distance|distant|distinguish|diversity|do|do homework|doctor|documentary|dog|dogs|doll|dollar|dolphin|donate|donation|done|door|dormitory|download|dragon boat|drank|draw|drawn|dress|drew|drink|drive|driven|driver|dropped|drought|drove|drum|drunk|dry|duck|dug|dumpling|during|duty|dynasty|ear|early|earn|earth|earthquake|east|easter|easy|eat|eat breakfast|eat dinner|eaten|eating|eco-friendly|economic|economy|ecosystem|edition|editor|educate|education|effect|effective|efficient|effort|egg|eight|eighteen|election|electricity|elephant|eleven|email|embarrassed|emergency|emission|emotion|emotional|empathy|emperor|emphasize|empire|employee|employer|empty|encourage|end|endangered|ending|endure|energetic|energy|engine|engineer|england|english|enhance|enjoy|enough|enroll|entertain|entertainment|entrepreneur|environment|epidemic|eq|equal|eraser|estimate|ethics|ethnic|europe|evening|every|evidence|exaggerate|example|exchange|excited|exciting|exclude|excuse me|exercise|exhausted|exhibit|exhibition|exist|expedition|expensive|experience|experiment|explore|express|expression|extinct|extinction|extra-curricular|eye|face|facial|facility|factory|factory worker|faculty|failure|fall|fallen|false|fame|family|famine|famous|fan|fantastic|fantasy|far|farm|farmer|farming|fashion|fast|fat|father|favourite|feast|february|feed|feedback|feel|feeling|fell|felt|fertilizer|festival|fever|fiction|fifteen|fight|fill|film|finally|find|fine|finger|finish|fire|firefighter|firework|first|first floor|fish|fisherman|fishery|fit|fitness|five|flag|flavour|flew|flexible|flight|flood|floor|flower|flown|fly|focus|foggy|food|foot|football|footprint|foreign|forest|forever|forget|forgive|forgot|forgotten|fork|fought|found|four|fourteen|fox|fraud|free|frequently|fresh|friday|fridge|friend|friendly|friends|friendship|frog|from|front|frontier|fruit|frustrated|fry|full|fun|fund|funny|future|futuristic|gallery|garden|gather|gave|gene|generation|generosity|generous|genetic|genius|geography|gesture|get|get up|gift|giraffe|girl|give|given|glad|glass|glasses|global|global warming|globalization|glove|gloves|go|go for a walk|go home|go straight on|go swimming|go to bed|go to school|goal|goat|gone|good|goodbye|got|government|grade|graduate|graduate from|graduation|grammar|grandchildren|grandfather|grandma|grandpa|grape|grass|gratitude|gravity|great|green|green beans|greeting|grew|grow|grown|guess|guest|guide|guidebook|guilty|guitar|gym|habit|habitat|had|had a cold|hair|hall|hamburger|hand|happiness|happy|harbour|hard|hard-working|harmful|harmony|harvest|hat|hate|have|have class|head|headache|headline|health|healthy|hear|heard|heart|heavy|held|hello|helmet|help|helped|helpful|hen|heritage|hers|hi|high|hiking|hill|his|historic|historical|history|hit|hobby|hold|holiday|home|homesick|hometown|homework|honest|honour|hope|hopeful|horse|hospital|host|hot|hot dog|hotel|hour|house|housework|how many|how much|hug|humanitarian|humble|humorous|humour|hunger|hungry|hurry|hurt|hypothesis|ice|ice cream|iconic|idea|identity|ill|illness|imagery|imagination|imagine|immigrant|immune|implication|importance|important|impression|impressive|improve|in|in a hurry|include|income|independent|industry|inequality|infection|influence|information|ingredient|inherit|injure|injury|innovate|innovation|insect|inspiration|inspire|instrument|integrity|intelligence|intelligent|interact|interaction|intercultural|interested|interesting|international|internet|internship|interview|introduce|invent|invention|inventive|inventor|invest|invite|iq|irony|irrigation|island|isolated|itinerary|jacket|jam|january|japan|jealous|jeans|jeep|job|joke|journalist|journey|judge|juice|july|jump|jumping|june|junk food|justice|justify|keep|keep in touch|kept|key|kick|kid|kilo|kilogram|kilometre|kind|kindness|king|kingdom|kitchen|kite|knee|knew|knife|know|knowledge|known|kung fu|lab|laboratory|lady|laid|lain|lake|lamp|landmark|landscape|language|lantern|large|last|late|laugh|laughter|launch|law|lay|lazy|leadership|leaf|learn|learnt|leather|leave|lecture|left|leg|legend|lemon|lend|lent|less|lesson|let|letter|library|lie|life|lifelong|lifestyle|light|like|link|lion|listen|listen to|literacy|literary|literature|litter|little|live|living|living room|load|logical|london|lonely|long|longer|look|look after|look at|lose|lost|loud|love|low|loyal|luggage|lunch|lyrics|machine|mad|made|magazine|mail|maintain|make|make a snowman|man|mango|map|marathon|march|marine|marine biology|market|masterpiece|match|math|maths|maths book|matter|may|maybe|meal|meaning|meat|medal|media|mediate|medicine|meet|melody|melt|member|memorable|memorize|memory|men|mental|mention|menu|message|messy|met|metal|metaphor|method|metre|microscope|middle|middle school|migrant|migrate|milk|million|millions|mine|minority|mirror|miss|mission|mistake|misunderstand|mix|model|modern|modest|molecule|monday|money|monitor|monkey|month|monument|mood|moon|moon cake|moral|more|more than|morning|mother|motivate|motivated|motivation|mountain|mouse|mouth|movie|multicultural|mum|museum|music|music room|musician|mutual|my sister|name|narrative|nation|national|native|nature|naughty|near|neck|need|needy|negotiate|negotiation|neighbour|neighbourhood|nervous|net|network|never|new|newspaper|next to|next week|nice|night|nine|nineteen|nod|noisy|noodles|north|nose|notes|nothing|novel|november|now|number|nurse|nutrition|o'clock|obesity|objective|ocean|october|of course|office|often|old|older|on|on foot|one|online|open|opinion|opponent|opportunity|oppose|optimistic|orange|orbit|orchestra|order|organ|organic|organization|our school|ours|ourselves|outdoors|overcome|overseas|oxygen|packaging|paid|paint|painted|painting|palace|pan|panda|panorama|paper|parade|parents|park|participate|party|pass|passport|password|past|patent|patience|patient|pavement|pay|pay attention to|pe|peace|peaceful|peach|pear|pen|pen friend|pencil|pencil-box|penguin|perceive|perform|performance|perhaps|perseverance|persist|perspective|persuade|pharmacy|phenomenon|phone|photo|photograph|physical|piano|pick|pick apples|picnic|picture|pig|pill|pilot|pink|pioneer|pipa|place|plan|plane|planet|plant|plastic|platform|play|play sports|played|player|playful|playground|playing|plot|poach|pocket|poem|poet|poetry|police officer|policeman|policy|polite|politics|pollute|pollution|poor|popular|population|portrait|post|post office|postcard|postman|posture|potato|potential|pottery|poverty|practice|praise|predict|prefer|prepare|prescription|present|preserve|pressure|pretty|price|privacy|probably|problem|profession|progress|promotion|pronunciation|properly|protect|prototype|proud|prove|provide|province|publish|punchline|punish|purchase|purple|purpose|pursue|put|qualification|qualify|quarrel|queen|quick|quickly|quiet|rabbit|race|radio|railway|rain|rainbow|rainforest|rainy|ran|rang|ranger|rare|read|reading|ready|really|receive|recipe|recite|recommend|reconciliation|recover|recycle|recycling|red|reduce|reflect|reform|refugee|refuse|regret|regular|regulation|reinforce|relationship|relax|relaxed|reliable|relic|remarkable|remember|remote|renewable|reply|reputation|require|rescue|research|reserve|resilient|resolve|resource|respect|responsibility|responsible|rest|restaurant|restore|resume|retain|return|reunion|reuse|review|revise|revolution|reward|rhyme|rhythm|rice|rich|ridden|ride|right|rights|ring|rise|risen|risk|river|road|roast|robot|rocket|rode|rode a horse|role|role model|room|rose|round|route|routine|rubbish|rule|ruler|rumour|run|rung|rural|sacrifice|sad|sadness|safe|safety|said|salad|salary|salty|same|sanction|sanctuary|sandwich|sang|sarcasm|sat|satellite|saturday|sausage|save|saw|saw a film|say|scared|scarf|scene|scenery|scenic|schedule|scholarship|school|schoolbag|science|scientist|scissors|score|screen|sculpture|sea|season|seat|second floor|secret|security|see|see a film|seed|seen|select|selfless|sell|seminar|send|sense of humour|sent|sentence|september|serious|set|setback|setting|seven|seventeen|share|sheep|shelf|shelter|shine|ship|shirt|shoe|shoes|shoot|shop|shopping|short|shorter|shorts|shot|should|shout|show|showed|shown|shrug|shut|shy|sick|sightseeing|signal|significant|silent|silk|simple|sincere|sing|singer|singing|sister|sit|site|six|sixteen|size|skate|skill|skirt|sky|sleep|sleeping|sleepy|slept|slice|slow|slowly|small|smart|smile|snack|snake|snow|snowy|so|society|sock|socks|sofa|software|soil|solar|sold|solution|solve|sometimes|song|sorry|soup|sour|source|south|souvenir|space|spacecraft|spaceship|speak|speaker|special|species|spend|spent|spice|spicy|spirit|spoke|spoken|spoon|sport|spring|stage|stairs|stamina|stamp|stand|standard|stanza|star|start|starving|station|stay up|stayed at home|steal|steam|stimulate|stole|stolen|stomachache|stone|stood|stop|storm|story|storybook|straight|strategy|strawberry|street|strength|stress|stretch|strict|string|strong|stronger|struggle|stubborn|student|studied|study|style|subject|submarine|subscribe|suburb|subway|success|successful|suddenly|suggest|suitable|suitcase|summer|sun|sunday|sung|sunglasses|sunny|suona|supermarket|support|supportive|sure|surprise|surprised|survive|survivor|sustainable|swam|sweater|sweep|sweet|sweets|swept|swim|swum|symbol|sympathy|symptom|t-shirt|table|table tennis|take|take care of|taken|tale|talent|talk|talked|tall|taller|taste|tasty|taught|taxi|tea|teach|teacher|teachers office|team|teamwork|tease|technology|teenager|telephone|telescope|television|tell|temperature|temple|ten|tendency|tennis|tension|tent|terrible|terrorism|than|thank|that|the baby|the bus|the lesson|the map|the piano|the teacher|theatre|theirs|theme|then|theory|there|these|thesis|thick|thin|think|thirsty|thirteen|this|thought|thousand|threat|threaten|three|threw|thrive|throw|thrown|thunder|thursday|ticket|tidy|tied|tiger|time|timetable|tired|today|together|told|tolerance|tolerate|tomato|tomorrow|tonight|took|took photos|tooth|toothache|tourism|tourist|tournament|tower|toy|trade|tradition|traditional|traffic|traffic lights|train|training|transform|translate|translation|transplant|transport|travel|treasure|treat|treaty|tree|trend|trial|trip|trouble|trousers|true|trust|trustworthy|try|try on|tsunami|tube|tuesday|tuition|tune|turn|turn left|turn right|turtle|tutor|tv|twelve|twenty|twin|two|uk|umbrella|uncle|under|undergraduate|understand|understanding|understood|underwater|unemployment|uniform|unite|universe|university|upgrade|upload|urban|urgent|usa|use|useful|usually|vacation|vaccine|valley|valuable|van|vast|vegetable|verify|verse|very|victim|viewer|village|violation|violence|violent|violin|virtual|virtue|virus|visit|visitor|vitamin|vocabulary|vocational|volcano|volleyball|volunteer|voyage|wait|wait for|waiter|wake|walk|walked|wall|wander|warm|was|wash|washed|waste|watch|watch tv|watched|water|waterfall|watermelon|weak|weakness|wealth|wealthy|wear|weather|website|wednesday|week|weekend|welcome|welfare|well|well-known|wellbeing|went|were|west|wet|what|wheel|when|where|white|who|why|wide|wild|wilderness|wildlife|will|win|wind|window|windy|winter|wish|witness|witty|woke|woken|woman|won|wonder|wonderful|wool|wore|work|worker|workout|workplace|world|worn|worried|worry|wound|wrist|write|writer|written|wrong|wrote|year|yellow|yes|yesterday|yield|young|younger|yours|zebra|zero|zoo").split('|');
+WA_LIST.forEach(function (w) { WA_WORDS[w] = 1; });
+function waHash(s) { var h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (var i = 0; i < s.length; i++) { var ch = s.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return ('0000000' + (h2 >>> 0).toString(16)).slice(-8) + ('0000000' + (h1 >>> 0).toString(16)).slice(-8); }
+function waNorm(t) { return String(t == null ? '' : t).trim().toLowerCase().replace(/[\u2019\u2018]/g, "'").replace(/\s+/g, ' ').replace(/^["'\u201c\u201d]+|["'\u201c\u201d.!?,;:]+$/g, '').trim(); }
+/* 逗号连读（如拼读连读3词、搭配卡两词、不规则动词三形）：每段都命中词表才走录音队列，整句不误伤 */
+function waParts(t) {
+    if (S.aiVoice === false || typeof t !== 'string' || t.indexOf(',') < 0) return null;
+    var parts = [];
+    t.split(',').forEach(function (p) { p.split(/\s+or\s+/i).forEach(function (q) { q = q.trim(); if (q) parts.push(q); }); });
+    if (parts.length < 2 || parts.length > 6) return null;
+    for (var i = 0; i < parts.length; i++) if (!WA_WORDS[waNorm(parts[i])]) return null;
+    return parts;
+}
+function waVoice() { return ['aria', 'guy', 'sonia', 'ryan'].indexOf(S.wvoice) >= 0 ? S.wvoice : 'aria'; }
+function waOn(t) { return S.aiVoice !== false && !!WA_WORDS[waNorm(t)]; }
+var WA_IDX = null, waStarts = {};
+function waSeg(t) {
+    try {
+        var v = waVoice(), sp = (typeof WA_SPRITE !== 'undefined') && WA_SPRITE[v];
+        if (!sp) return null;
+        if (!WA_IDX) { WA_IDX = {}; for (var i = 0; i < WA_LIST.length; i++) WA_IDX[WA_LIST[i]] = i; }
+        var idx = WA_IDX[waNorm(t)];
+        if (idx == null || idx >= sp.d.length) return null;
+        if (!waStarts[v]) {
+            var arr = [], pos = 0, ci = 0, inChunk = 0;
+            for (var j = 0; j < sp.d.length; j++) {
+                if (inChunk >= sp.n[ci]) { ci++; inChunk = 0; pos = 0; }
+                arr.push([ci, pos / 100, sp.d[j] / 100]);
+                pos += sp.d[j] + 35; inChunk++;
+            }
+            waStarts[v] = arr;
+        }
+        var s = waStarts[v][idx];
+        return { src: 'audio/words/' + v + '-' + s[0] + '.mp3', start: s[1], dur: s[2] };
+    } catch (e) { return null; }
+}
+var waAudio = null, waQueue = [], waPlaying = false, waTok = 0, waTimer = null;
+function waStop() {
+    waTok++; waQueue = []; waPlaying = false;
+    if (waTimer) { clearTimeout(waTimer); waTimer = null; }
+    if (waAudio) { try { waAudio.pause(); } catch (e) { } }
+}
+function waPlay(t, r, done) {
+    var seg = waSeg(t);
+    if (!seg) return false;
+    try {
+        if (!waAudio) { waAudio = new Audio(); waAudio.preload = 'auto'; }
+        var a = waAudio, tok = ++waTok, settled = false, started = false, poll = null;
+        var rate = Math.max(.5, Math.min(1.5, r || S.rate || .9));
+        /* 词头前留 60ms、词尾后留 100ms（段间静音 350ms，停播点距下一词词头约270ms，iOS停播延迟也串不到下一词头）：
+           MP3 编码延迟会让语音整体后移约 46ms，余量要盖住它 */
+        var beginAt = Math.max(0, seg.start - 0.06), endAt = seg.start + seg.dur + 0.10;
+        var clearTimers = function () {
+            if (waTimer) { clearTimeout(waTimer); waTimer = null; }
+            if (poll) { clearInterval(poll); poll = null; }
+        };
+        clearTimers();
+        var finish = function () {
+            if (settled || tok !== waTok) return; settled = true;
+            clearTimers();
+            a.ontimeupdate = null;
+            try { a.pause(); } catch (e) { }
+            waPlaying = false; if (done) done();
+        };
+        var fallback = function () {
+            if (settled || tok !== waTok) return; settled = true;
+            clearTimers();
+            waPlaying = false; sayTTS(t, r); if (done) setTimeout(done, 700);
+        };
+        /* 停播只认媒体时钟 currentTime：墙钟定时器会因 iOS 起播延迟/时钟滞后
+           在词尾播完前到点，把词尾切掉（闪卡读不全）。20ms 轮询 + timeupdate 双查，
+           且必须真正开始出声（playing）且位置已进入本段后才允许停，
+           防 seek 未完成时旧位置误触发 finish。墙钟只作宽松兜底。 */
+        var checkEnd = function () {
+            if (settled || tok !== waTok || !started) return;
+            if (a.currentTime >= endAt) finish();
+        };
+        var began = false;
+        var begin = function () {
+            if (settled || tok !== waTok || began) return; began = true;
+            var startPlay = function () {
+                if (settled || tok !== waTok) return;
+                a.playbackRate = rate;
+                waPlaying = true;
+                var onPlaying = function () {
+                    try { a.removeEventListener('playing', onPlaying); } catch (e) { }
+                    if (settled || tok !== waTok) return;
+                    started = true;
+                    if (poll) clearInterval(poll);
+                    poll = setInterval(checkEnd, 15);
+                    if (waTimer) clearTimeout(waTimer);
+                    waTimer = setTimeout(finish, (endAt - beginAt) / rate * 1000 + 1500);
+                };
+                try { a.addEventListener('playing', onPlaying); } catch (e) { }
+                var p = a.play();
+                if (p && p.catch) p.catch(function () {
+                    try { a.removeEventListener('playing', onPlaying); } catch (e) { }
+                    fallback();
+                });
+                /* playing 事件万一不来，600ms 后按已开始处理，靠媒体时钟轮询停播 */
+                setTimeout(function () { if (!started && !settled && tok === waTok && !a.paused) onPlaying(); }, 600);
+            };
+            /* 先暂停再 seek，等 seeked 才播：iOS 上 seek 未完成就 play 会先出上一段的声音（游戏厅答对后读到上一个词） */
+            try { a.pause(); } catch (e) { }
+            if (Math.abs((a.currentTime || 0) - beginAt) <= 0.04) { startPlay(); return; }
+            var seekDone = false;
+            var onSeeked = function () {
+                if (seekDone) return; seekDone = true;
+                try { a.removeEventListener('seeked', onSeeked); } catch (e) { }
+                startPlay();
+            };
+            try { a.addEventListener('seeked', onSeeked); } catch (e) { }
+            try { a.currentTime = beginAt; } catch (e) { onSeeked(); return; }
+            setTimeout(onSeeked, 400);
+        };
+        a.onerror = fallback;
+        a.ontimeupdate = checkEnd;
+        waPlaying = true;
+        if (a.src && a.src.slice(-seg.src.length) === seg.src && a.readyState >= 1) {
+            a.oncanplay = null;
+            begin();
+        } else {
+            a.oncanplay = function () { a.oncanplay = null; begin(); };
+            a.src = seg.src;
+            a.load();
+            waTimer = setTimeout(function () { if (!settled && tok === waTok && a.readyState < 2) fallback(); }, 8000);
+        }
+        return true;
+    } catch (e) { waPlaying = false; return false; }
+}
+function waNext() {
+    if (waPlaying || !waQueue.length) return;
+    var it = waQueue.shift();
+    if (!waPlay(it.t, it.r, function () { setTimeout(waNext, 250); })) { sayTTS(it.t, it.r); setTimeout(waNext, 700); }
+}
 function sayQ(t, d) {
+    if (waOn(t)) { waQueue.push({ t: t }); setTimeout(waNext, d == null ? 60 : d); return; }
+    var qp = waParts(t);
+    if (qp) { qp.forEach(function (p) { waQueue.push({ t: p }); }); setTimeout(waNext, d == null ? 60 : d); return; }
     if (!('speechSynthesis' in window))
         return;
     var tok = ++playTok;
@@ -1233,6 +1374,24 @@ function sayQ(t, d) {
     setTimeout(go, d == null ? 120 : d);
 }
 function say(t, r) {
+    if (waOn(t)) {
+        playTok++;
+        try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) { }
+        waStop();
+        if (waPlay(t, r)) return;
+    }
+    var parts = waParts(t);
+    if (parts) {
+        playTok++;
+        try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) { }
+        waStop();
+        parts.forEach(function (p) { waQueue.push({ t: p, r: r }); });
+        waNext();
+        return;
+    }
+    sayTTS(t, r);
+}
+function sayTTS(t, r) {
     if (!('speechSynthesis' in window)) {
         toast('此浏览器不支持发音，请换用 Chrome / Safari');
         return;
@@ -2486,7 +2645,7 @@ function lsAns(i) { LS.ans = i; LS.show = true; fx(i === LISTEN[LS.i][4] ? 'ok' 
 /* ================= 设置 / 家长中心 ================= */
 function openSet() {
     var chip = function (on, fn, t) { return "<button class=\"chip ".concat(on ? 'on' : '', "\" onclick=\"").concat(fn, "\">").concat(t, "</button>"); };
-    $('#sheet').innerHTML = "<h2>\u2699\uFE0F \u8BBE\u7F6E</h2>\n  <div class=\"setrow\"><span>\u53D1\u97F3\u53E3\u97F3</span><select onchange=\"S.acc=this.value;save()\"><option value=\"US\" ".concat(S.acc === 'US' ? 'selected' : '', ">\u7F8E\u5F0F</option><option value=\"GB\" ").concat(S.acc === 'GB' ? 'selected' : '', ">\u82F1\u5F0F</option></select></div>\n  <div class=\"setrow\"><span>\u6717\u8BFB\u8BED\u901F</span><input type=\"range\" min=\".5\" max=\"1.2\" step=\".05\" value=\"").concat(S.rate, "\" oninput=\"S.rate=+this.value;save()\"></div>\n  <div class=\"setrow\"><span>\u5207\u6362\u5355\u8BCD\u65F6\u81EA\u52A8\u53D1\u97F3</span><input type=\"checkbox\" ").concat(S.auto ? 'checked' : '', " onchange=\"S.auto=this.checked;save()\"></div>\n  <div class=\"setrow\" style=\"align-items:flex-start\"><span>\u754C\u9762\u914D\u8272</span><div class=\"row\" style=\"gap:8px;justify-content:flex-end;max-width:240px\">").concat(THEMES.map(function (t) { return "<button class=\"th-btn\" aria-label=\"\u914D\u8272\uFF1A".concat(t[1], "\" onclick=\"setTheme('").concat(t[0], "')\" style=\"display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;cursor:pointer;color:var(--sub);font-size:12px;padding:2px\"><span class=\"th-dot").concat((S.theme || 'deepblue') === t[0] ? ' on' : '', "\" style=\"background:").concat(t[2], "\"></span>").concat(t[1], "</button>"); }).join(''), "</div></div>\n  <div class=\"muted\" style=\"font-size:12px;margin:-4px 0 4px\">\u70B9\u4E00\u4E2A\u989C\u8272\uFF0C\u6574\u7AD9\u914D\u8272\u7ACB\u5373\u5207\u6362\u3002</div>\n  <div class=\"setrow\"><span>\u663E\u793A\u6A21\u5F0F</span><div class=\"row\" style=\"gap:6px\">").concat([['light', '☀️ 日间'], ['warm', '🌙 护眼'], ['dark', '🌑 夜间']].map(function (m) { return chip((S.mode || 'light') === m[0], "S.mode='".concat(m[0], "';save();render();openSet()"), m[1]); }).join(''), "</div></div>\n  <div class=\"setrow\"><span>\u5B57\u53F7</span><div class=\"row\" style=\"gap:6px\">").concat([['s', '小'], ['m', '标准'], ['l', '大']].map(function (m) { return chip((S.fs || 'm') === m[0], "S.fs='".concat(m[0], "';save();render();openSet()"), m[1]); }).join(''), "</div></div>\n  <div class=\"setrow\"><span>\u7B54\u9898\u97F3\u6548\u4E0E\u9707\u52A8</span><input type=\"checkbox\" ").concat(S.snd !== false ? 'checked' : '', " onchange=\"S.snd=this.checked;save();if(this.checked)sfx('ok')\"></div>\n  <div class=\"setrow\"><span>\u5E86\u795D\u52A8\u753B</span><input type=\"checkbox\" ").concat(S.anim !== false ? 'checked' : '', " onchange=\"S.anim=this.checked;save();render();if(this.checked)confetti(10)\"></div>\n  <div class=\"setrow\"><span>\u5B66\u4E60\u8005\uFF1A").concat(curP().av, " ").concat(esc(curP().name), "</span><button class=\"chip\" onclick=\"profSheet()\">\u5207\u6362 / \u7BA1\u7406</button></div>\n  <div class=\"setrow\" style=\"display:block\"><div style=\"margin-bottom:6px\">\u5B66\u4E60\u8BB0\u5F55\u5907\u4EFD <span class=\"muted\" style=\"font-size:12px\">\uFF08\u5355\u8BCD\u8FDB\u5EA6\u3001\u6210\u7EE9\u3001\u9519\u9898\u3001\u8DDF\u8BFB\u8BB0\u5F55\uFF09</span></div><div class=\"row\" style=\"gap:8px;flex-wrap:wrap\"><button class=\"btn alt\" onclick=\"bkExport()\">\u2B07\uFE0F \u5BFC\u51FA\u5907\u4EFD</button><label class=\"btn alt\" style=\"cursor:pointer\">\u2B06\uFE0F \u5BFC\u5165\u5907\u4EFD<input type=\"file\" accept=\".json,application/json\" style=\"display:none\" onchange=\"bkFile(this)\"></label><button class=\"btn alt\" onclick=\"bkText()\">\uD83E\uDDFE \u5907\u4EFD\u7801</button></div></div>\n  <div class=\"setrow\"><span>\u79BB\u7EBF\u4E0E\u5B89\u88C5<br><span class=\"muted\" style=\"font-size:12px\">").concat(pwaState(), "</span></span><button class=\"chip\" onclick=\"pwaInstall()\">\u5B89\u88C5\u5230\u684C\u9762</button></div>\n  <div class=\"row\" style=\"margin:12px 0\"><button class=\"btn alt\" onclick=\"say('Hello! Nice to meet you.')\">\uD83D\uDD0A \u8BD5\u542C\u53D1\u97F3</button><button class=\"btn alt\" onclick=\"parentGate()\">\uD83D\uDC68\u200D\uD83D\uDC69\u200D\uD83D\uDC67 \u5BB6\u957F\u4E2D\u5FC3</button></div>\n  <div class=\"muted\">\u5DF2\u68C0\u6D4B\u5230 ").concat(voices.filter(function (v) { return v.lang.toLowerCase().startsWith('en'); }).length, " \u4E2A\u82F1\u8BED\u8BED\u97F3\u3002\u82E5\u8BD5\u542C\u65E0\u58F0\uFF1A\u5B89\u5353\u8BF7\u5728\u300C\u8BBE\u7F6E\u2192\u7CFB\u7EDF\u2192\u8BED\u8A00\u2192\u6587\u5B57\u8F6C\u8BED\u97F3\u300D\u4E0B\u8F7D\u82F1\u8BED\u8BED\u97F3\uFF1BiOS \u8BF7\u5728\u300C\u8BBE\u7F6E\u2192\u8F85\u52A9\u529F\u80FD\u2192\u6717\u8BFB\u5185\u5BB9\u2192\u58F0\u97F3\u300D\u4E0B\u8F7D\u3002</div>\n  <div class=\"row c\" style=\"margin-top:14px\"><button class=\"btn\" onclick=\"closeSet()\">\u5B8C\u6210</button></div>");
+    $('#sheet').innerHTML = "<h2>\u2699\uFE0F \u8BBE\u7F6E</h2>\n  <div class=\"setrow\"><span>\u53D1\u97F3\u53E3\u97F3</span><select onchange=\"S.acc=this.value;save()\"><option value=\"US\" ".concat(S.acc === 'US' ? 'selected' : '', ">\u7F8E\u5F0F</option><option value=\"GB\" ").concat(S.acc === 'GB' ? 'selected' : '', ">\u82F1\u5F0F</option></select></div>\n  <div class=\"setrow\"><span>\u6717\u8BFB\u8BED\u901F</span><input type=\"range\" min=\".5\" max=\"1.2\" step=\".05\" value=\"").concat(S.rate, "\" oninput=\"S.rate=+this.value;save()\"></div>\n  <div class=\"setrow\"><span>单词发音</span><select onchange=\"S.aiVoice=this.value==='1';save()\"><option value=\"1\" ").concat(S.aiVoice !== false ? 'selected' : '', ">AI真人发音</option><option value=\"0\" ").concat(S.aiVoice === false ? 'selected' : '', ">系统发音</option></select></div>\n  <div class=\"setrow\"><span>单词音色</span><select onchange=\"S.wvoice=this.value;save()\"><option value=\"aria\" ").concat(waVoice() === 'aria' ? 'selected' : '', ">美音女声</option><option value=\"guy\" ").concat(waVoice() === 'guy' ? 'selected' : '', ">美音男声</option><option value=\"sonia\" ").concat(waVoice() === 'sonia' ? 'selected' : '', ">英音女声</option><option value=\"ryan\" ").concat(waVoice() === 'ryan' ? 'selected' : '', ">英音男声</option></select></div>").concat("\n  <div class=\"setrow\"><span>\u5207\u6362\u5355\u8BCD\u65F6\u81EA\u52A8\u53D1\u97F3</span><input type=\"checkbox\" ").concat(S.auto ? 'checked' : '', " onchange=\"S.auto=this.checked;save()\"></div>\n  <div class=\"setrow\" style=\"align-items:flex-start\"><span>\u754C\u9762\u914D\u8272</span><div class=\"row\" style=\"gap:8px;justify-content:flex-end;max-width:240px\">").concat(THEMES.map(function (t) { return "<button class=\"th-btn\" aria-label=\"\u914D\u8272\uFF1A".concat(t[1], "\" onclick=\"setTheme('").concat(t[0], "')\" style=\"display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;cursor:pointer;color:var(--sub);font-size:12px;padding:2px\"><span class=\"th-dot").concat((S.theme || 'deepblue') === t[0] ? ' on' : '', "\" style=\"background:").concat(t[2], "\"></span>").concat(t[1], "</button>"); }).join(''), "</div></div>\n  <div class=\"muted\" style=\"font-size:12px;margin:-4px 0 4px\">\u70B9\u4E00\u4E2A\u989C\u8272\uFF0C\u6574\u7AD9\u914D\u8272\u7ACB\u5373\u5207\u6362\u3002</div>\n  <div class=\"setrow\"><span>\u663E\u793A\u6A21\u5F0F</span><div class=\"row\" style=\"gap:6px\">").concat([['light', '☀️ 日间'], ['warm', '🌙 护眼'], ['dark', '🌑 夜间']].map(function (m) { return chip((S.mode || 'light') === m[0], "S.mode='".concat(m[0], "';save();render();openSet()"), m[1]); }).join(''), "</div></div>\n  <div class=\"setrow\"><span>\u5B57\u53F7</span><div class=\"row\" style=\"gap:6px\">").concat([['s', '小'], ['m', '标准'], ['l', '大']].map(function (m) { return chip((S.fs || 'm') === m[0], "S.fs='".concat(m[0], "';save();render();openSet()"), m[1]); }).join(''), "</div></div>\n  <div class=\"setrow\"><span>\u7B54\u9898\u97F3\u6548\u4E0E\u9707\u52A8</span><input type=\"checkbox\" ").concat(S.snd !== false ? 'checked' : '', " onchange=\"S.snd=this.checked;save();if(this.checked)sfx('ok')\"></div>\n  <div class=\"setrow\"><span>\u5E86\u795D\u52A8\u753B</span><input type=\"checkbox\" ").concat(S.anim !== false ? 'checked' : '', " onchange=\"S.anim=this.checked;save();render();if(this.checked)confetti(10)\"></div>\n  <div class=\"setrow\"><span>\u5B66\u4E60\u8005\uFF1A").concat(curP().av, " ").concat(esc(curP().name), "</span><button class=\"chip\" onclick=\"profSheet()\">\u5207\u6362 / \u7BA1\u7406</button></div>\n  <div class=\"setrow\" style=\"display:block\"><div style=\"margin-bottom:6px\">\u5B66\u4E60\u8BB0\u5F55\u5907\u4EFD <span class=\"muted\" style=\"font-size:12px\">\uFF08\u5355\u8BCD\u8FDB\u5EA6\u3001\u6210\u7EE9\u3001\u9519\u9898\u3001\u8DDF\u8BFB\u8BB0\u5F55\uFF09</span></div><div class=\"row\" style=\"gap:8px;flex-wrap:wrap\"><button class=\"btn alt\" onclick=\"bkExport()\">\u2B07\uFE0F \u5BFC\u51FA\u5907\u4EFD</button><label class=\"btn alt\" style=\"cursor:pointer\">\u2B06\uFE0F \u5BFC\u5165\u5907\u4EFD<input type=\"file\" accept=\".json,application/json\" style=\"display:none\" onchange=\"bkFile(this)\"></label><button class=\"btn alt\" onclick=\"bkText()\">\uD83E\uDDFE \u5907\u4EFD\u7801</button></div></div>\n  <div class=\"setrow\"><span>\u79BB\u7EBF\u4E0E\u5B89\u88C5<br><span class=\"muted\" style=\"font-size:12px\">").concat(pwaState(), "</span></span><button class=\"chip\" onclick=\"pwaInstall()\">\u5B89\u88C5\u5230\u684C\u9762</button></div>\n  <div class=\"row\" style=\"margin:12px 0\"><button class=\"btn alt\" onclick=\"say('Hello! Nice to meet you.')\">\uD83D\uDD0A \u8BD5\u542C\u53D1\u97F3</button><button class=\"btn alt\" onclick=\"parentGate()\">\uD83D\uDC68\u200D\uD83D\uDC69\u200D\uD83D\uDC67 \u5BB6\u957F\u4E2D\u5FC3</button></div>\n  <div class=\"muted\">\u5DF2\u68C0\u6D4B\u5230 ").concat(voices.filter(function (v) { return v.lang.toLowerCase().startsWith('en'); }).length, " \u4E2A\u82F1\u8BED\u8BED\u97F3\u3002\u82E5\u8BD5\u542C\u65E0\u58F0\uFF1A\u5B89\u5353\u8BF7\u5728\u300C\u8BBE\u7F6E\u2192\u7CFB\u7EDF\u2192\u8BED\u8A00\u2192\u6587\u5B57\u8F6C\u8BED\u97F3\u300D\u4E0B\u8F7D\u82F1\u8BED\u8BED\u97F3\uFF1BiOS \u8BF7\u5728\u300C\u8BBE\u7F6E\u2192\u8F85\u52A9\u529F\u80FD\u2192\u6717\u8BFB\u5185\u5BB9\u2192\u58F0\u97F3\u300D\u4E0B\u8F7D\u3002</div>\n  <div class=\"row c\" style=\"margin-top:14px\"><button class=\"btn\" onclick=\"closeSet()\">\u5B8C\u6210</button></div>");
     showSheet();
 }
 /* ---- 进度备份 ---- */
