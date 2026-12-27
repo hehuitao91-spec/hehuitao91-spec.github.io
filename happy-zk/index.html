@@ -1456,7 +1456,7 @@ catch (e) {
 var HUBS = {
     hw: { t: '单词', s: '认读 · 记忆 · 默写 · 游戏', sec: [
         ['认读入门', [['p:phonics', '🔤', '自然拼读', '字母 · 拆音 · 拼读规则'], ['phonx', '🔡', '拼读解码', '解码短文 · 听音辨词']]],
-        ['记单词', [['p:words', '🃏', '单词闪卡', '3–12 年级 · 音标 · 例句'], ['wdx', '🎯', '单词三遍', '打对 3 次才算过'], ['cards', '🗂️', '词义搭配卡', '同义 · 反义 · 词族 · 搭配']]],
+        ['记单词', [['p:words', '🃏', '单词闪卡', '3–12 年级 · 音标 · 例句'], ['wdx', '🎯', '单词三遍', '打对 3 次才算过'], ['cards', '🗂️', '词义搭配卡', '同义 · 反义 · 词族 · 搭配'], ['roots', '🧩', '词根词缀', '前缀 · 后缀 · 词根，拆词记词']]],
         ['默写', [['dict', '📻', '听写', '听发音，拼单词'], ['exs', '⌨️', '例句默写', '小学单词 · 照例句打']]],
         ['玩一玩', [['game', '🎮', '单词小游戏', '连连看 · 拼词 · 听音找图'], ['arcade', '🏰', '单词游戏厅', '单词塔防 · 闯关大冒险']]]] },
     hls: { t: '听说', s: '先听懂，再开口', sec: [
@@ -2931,9 +2931,246 @@ function vMore() {
     if ((MO.sec === 'kit' || MO.sec === 'dict') && Q)
         return vQuiz();
     var back = '<button class="back" onclick="moBack()">◀ 返回</button>';
-    var f = { game: vGame, read: function () { return vTexts('read'); }, song: function () { return vTexts('song'); }, listen: vListen, gram: vGram, kit: vKit, write: vWrite, dict: vDict, exs: vExs, wdx: vWdx, cloze: vCloze, wf: vWF, pw: vPW, phonx: vPhonX, trans: vTrans, cards: vCards, exams: vExams, arcade: function () { return vArcade(); }, theatre: function () { return vTheatre(); } }[MO.sec];
+    var f = { game: vGame, read: function () { return vTexts('read'); }, song: function () { return vTexts('song'); }, listen: vListen, gram: vGram, kit: vKit, write: vWrite, dict: vDict, exs: vExs, wdx: vWdx, cloze: vCloze, wf: vWF, pw: vPW, phonx: vPhonX, trans: vTrans, cards: vCards, exams: vExams, arcade: function () { return vArcade(); }, theatre: function () { return vTheatre(); }, roots: vRoots }[MO.sec];
     return back + f();
 }
+/* ================= 词根词缀 =================
+   前缀 / 后缀 / 核心词根：拆词记词。例词点按发音走 say()。
+   记录存 S.roots（只追加字段，旧记录不丢）。 */
+var RT_DATA = {
+pre: [
+['un-','不；相反',[['unhappy','un 不 + happy 快乐','不快乐的'],['unhealthy','un 不 + healthy 健康的','不健康的'],['unfair','un 不 + fair 公平的','不公平的'],['unlock','un 解开 + lock 锁','开锁']]],
+['re-','再；重新',[['review','re 再 + view 看','复习；回顾'],['rewrite','re 再 + write 写','重写'],['return','re 回 + turn 转','返回'],['recycle','re 再 + cycle 循环','回收利用']]],
+['pre-','在……之前；预先',[['preview','pre 预先 + view 看','预习；预看'],['prepare','pre 预先 + pare 准备','准备'],['predict','pre 预先 + dict 说','预测'],['preschool','pre 之前 + school 学校','学前班']]],
+['dis-','不；分开',[['dislike','dis 不 + like 喜欢','不喜欢'],['disagree','dis 不 + agree 同意','不同意'],['disappear','dis 不 + appear 出现','消失'],['dishonest','dis 不 + honest 诚实的','不诚实的']]],
+['mis-','错误地',[['mistake','mis 错 + take 拿','错误'],['misunderstand','mis 错 + understand 理解','误解'],['mislead','mis 错 + lead 带领','误导'],['misspell','mis 错 + spell 拼写','拼错']]],
+['over-','过度；超过',[['overwork','over 过度 + work 工作','过度劳累'],['overcome','over 超过 + come 来','克服'],['oversleep','over 过度 + sleep 睡','睡过头'],['overweight','over 超过 + weight 重量','超重的']]],
+['under-','在……下面；不足',[['underground','under 下面 + ground 地面','地下的；地铁'],['understand','under 下面 + stand 站','理解'],['underline','under 下面 + line 线','下划线'],['underwear','under 里面 + wear 穿','内衣']]],
+['out-','向外；超过',[['outside','out 外 + side 边','外面'],['outdoor','out 外 + door 门','户外的'],['outstanding','out 超出 + standing 站着','杰出的'],['outcome','out 出 + come 来','结果']]],
+['in- / im-','不；向内',[['inside','in 内 + side 边','里面'],['incorrect','in 不 + correct 正确的','不正确的'],['impossible','im 不 + possible 可能的','不可能的'],['import','im 内 + port 带','进口']]],
+['ex-','向外；前任的',[['export','ex 出 + port 带','出口'],['exit','ex 出 + it 走','出口；出去'],['express','ex 出 + press 压','表达；快车'],['examine','ex 出 + amine 检查','检查；考试']]],
+['inter-','在……之间；相互',[['international','inter 之间 + national 国家的','国际的'],['internet','inter 之间 + net 网','互联网'],['interview','inter 之间 + view 看','面试；采访'],['interact','inter 相互 + act 行动','互动']]],
+['trans-','穿过；转变',[['transport','trans 穿过 + port 带','运输；交通'],['translate','trans 转变 + late 搬','翻译'],['transform','trans 转变 + form 形状','改变；变形'],['transfer','trans 穿过 + fer 拿','转移；转学']]],
+['sub-','在……下面；次一等',[['subway','sub 下面 + way 路','地铁'],['subtitle','sub 下面 + title 标题','字幕'],['subject','sub 下面 + ject 扔','科目；主题'],['submarine','sub 下面 + marine 海的','潜水艇']]],
+['super-','超级；超过',[['supermarket','super 超级 + market 市场','超市'],['superstar','super 超级 + star 明星','超级明星'],['superman','super 超级 + man 人','超人'],['superior','super 超过 + ior 比较','优越的']]],
+['anti-','反对；防止',[['antivirus','anti 防 + virus 病毒','杀毒软件'],['antibiotic','anti 抗 + biotic 生命的','抗生素'],['antisocial','anti 反 + social 社交的','不爱社交的'],['antifreeze','anti 防 + freeze 冻','防冻液']]],
+['auto-','自动；自己',[['automatic','auto 自动 + matic …的','自动的'],['autobiography','auto 自己 + biography 传记','自传'],['autograph','auto 自己 + graph 写','亲笔签名'],['automobile','auto 自己 + mobile 移动的','汽车']]],
+['bi-','二；双',[['bicycle','bi 二 + cycle 轮子','自行车'],['bilingual','bi 二 + lingual 语言的','双语的'],['biology','bi 生命 + logy 学科','生物学'],['biscuit','bi 二次 + cuit 烤','饼干']]],
+['tri-','三',[['triangle','tri 三 + angle 角','三角形'],['tricycle','tri 三 + cycle 轮子','三轮车'],['tripod','tri 三 + pod 脚','三脚架'],['triple','tri 三 + ple 倍','三倍的']]],
+['tele-','远',[['telephone','tele 远 + phone 声音','电话'],['television','tele 远 + vision 看','电视'],['telescope','tele 远 + scope 看','望远镜'],['telegram','tele 远 + gram 写','电报']]],
+['micro-','微小',[['microphone','micro 小 + phone 声音','麦克风'],['microscope','micro 小 + scope 看','显微镜'],['microwave','micro 微 + wave 波','微波炉'],['microchip','micro 微 + chip 芯片','芯片']]],
+['multi-','多',[['multimedia','multi 多 + media 媒体','多媒体'],['multicultural','multi 多 + cultural 文化的','多元文化的'],['multicolour','multi 多 + colour 颜色','多彩的'],['multipurpose','multi 多 + purpose 用途','多用途的']]],
+['fore-','在前；预先',[['forecast','fore 预先 + cast 扔','预报'],['forehead','fore 前 + head 头','额头'],['foreign','fore 外 + eign …的','外国的'],['foresee','fore 预先 + see 看见','预见']]],
+['mid-','中间',[['middle','mid 中间 + dle','中间'],['midnight','mid 中间 + night 夜','午夜'],['midday','mid 中间 + day 天','正午'],['midterm','mid 中间 + term 学期','期中']]],
+['post-','在……之后',[['postcard','post 邮寄 + card 卡片','明信片'],['postpone','post 后 + pone 放','推迟'],['postgraduate','post 后 + graduate 毕业','研究生'],['postman','post 邮寄 + man 人','邮递员']]],
+['pro-','向前；支持',[['progress','pro 向前 + gress 走','进步'],['produce','pro 向前 + duce 带','生产'],['protect','pro 前面 + tect 盖','保护'],['program','pro 前 + gram 写','节目；程序']]],
+['de-','向下；去掉',[['decrease','de 向下 + crease 增长','减少'],['develop','de 去掉 + velop 包','发展'],['describe','de 向下 + scribe 写','描述'],['depend','de 向下 + pend 挂','依靠']]],
+['co- / com-','共同；一起',[['cooperate','co 共同 + operate 做','合作'],['classmate','class 班 + mate 伙伴','同班同学'],['combine','com 一起 + bine 绑','结合'],['communicate','com 一起 + municate 分享','交流']]],
+['en-','使成为；进入',[['enjoy','en 使 + joy 快乐','享受'],['encourage','en 使 + courage 勇气','鼓励'],['enlarge','en 使 + large 大','扩大'],['endangered','en 使 + danger 危险 + ed','濒危的']]],
+['non-','不；非',[['nonsense','non 不 + sense 意义','胡说'],['nonstop','non 不 + stop 停','不停的；直达的'],['nonfiction','non 非 + fiction 小说','非虚构作品'],['non-smoking','non 不 + smoking 吸烟','禁烟的']]],
+['semi-','半',[['semicircle','semi 半 + circle 圆','半圆'],['semifinal','semi 半 + final 决赛','半决赛'],['semiconductor','semi 半 + conductor 导体','半导体'],['semi-automatic','semi 半 + automatic 自动的','半自动的']]]
+],
+suf: [
+['-er / -or','做……的人；……器',[['teacher','teach 教 + er 人','老师'],['actor','act 表演 + or 人','演员'],['visitor','visit 参观 + or 人','参观者'],['computer','compute 计算 + er 器','电脑']]],
+['-est / -ist','最……；……家',[['biggest','big 大 + gest 最','最大的'],['artist','art 艺术 + ist 家','艺术家'],['scientist','science 科学 + ist 家','科学家'],['pianist','piano 钢琴 + ist 家','钢琴家']]],
+['-ful','充满……的',[['careful','care 小心 + ful 充满','小心的'],['helpful','help 帮助 + ful 充满','有帮助的'],['beautiful','beauty 美 + ful 充满','美丽的'],['useful','use 用 + ful 充满','有用的']]],
+['-less','没有……的',[['careless','care 小心 + less 没有','粗心的'],['homeless','home 家 + less 没有','无家可归的'],['useless','use 用 + less 没有','没用的'],['endless','end 尽头 + less 没有','无尽的']]],
+['-ly','……地（副词）',[['quickly','quick 快 + ly 地','快速地'],['carefully','careful 小心 + ly 地','小心地'],['slowly','slow 慢 + ly 地','慢慢地'],['friendly','friend 朋友 + ly 的','友好的']]],
+['-ness','……性；状态',[['happiness','happy 快乐 + ness 性','幸福'],['kindness','kind 善良 + ness 性','善良'],['illness','ill 生病 + ness 状态','疾病'],['darkness','dark 黑暗 + ness 状态','黑暗']]],
+['-tion / -sion','……（名词）',[['education','educate 教育 + tion','教育'],['invention','invent 发明 + tion','发明'],['determination','determine 决定 + ation','决心'],['imagination','imagine 想象 + ation','想象力']]],
+['-ment','……（名词）',[['development','develop 发展 + ment','发展'],['government','govern 统治 + ment','政府'],['agreement','agree 同意 + ment','协议'],['movement','move 移动 + ment','运动；移动']]],
+['-able / -ible','能……的',[['comfortable','comfort 舒服 + able 能','舒服的'],['enjoyable','enjoy 享受 + able 能','令人愉快的'],['possible','poss 能 + ible','可能的'],['visible','vis 看 + ible 能','看得见的']]],
+['-ous','充满……的',[['dangerous','danger 危险 + ous 充满','危险的'],['famous','fame 名声 + ous 充满','著名的'],['delicious','delici 美味 + ous','美味的'],['nervous','nerve 神经 + ous','紧张的']]],
+['-ive','有……倾向的',[['active','act 行动 + ive','积极的；活跃的'],['creative','create 创造 + ive','有创造力的'],['expensive','expense 花费 + ive','昂贵的'],['attractive','attract 吸引 + ive','有吸引力的']]],
+['-al','……的（形容词）',[['natural','nature 自然 + al 的','自然的'],['national','nation 国家 + al 的','国家的'],['traditional','tradition 传统 + al 的','传统的'],['medical','medic 医 + al 的','医疗的']]],
+['-y','多……的；……的',[['sunny','sun 太阳 + ny 多','晴朗的'],['rainy','rain 雨 + ny 多','多雨的'],['healthy','health 健康 + y 的','健康的'],['lucky','luck 运气 + y 的','幸运的']]],
+['-ish','有点……的',[['childish','child 孩子 + ish 有点','孩子气的'],['selfish','self 自己 + ish','自私的'],['foolish','fool 傻瓜 + ish','愚蠢的'],['English','Engl 英格兰 + ish 的','英语；英国的']]],
+['-ship','……关系；身份',[['friendship','friend 朋友 + ship 关系','友谊'],['membership','member 成员 + ship 身份','会员资格'],['leadership','leader 领导 + ship','领导力'],['scholarship','scholar 学者 + ship','奖学金']]],
+['-hood','……时期；状态',[['childhood','child 孩子 + hood 时期','童年'],['neighbourhood','neighbour 邻居 + hood','街区'],['brotherhood','brother 兄弟 + hood','兄弟情谊'],['adulthood','adult 成人 + hood 时期','成年期']]],
+['-dom','……领域；状态',[['freedom','free 自由 + dom 状态','自由'],['kingdom','king 国王 + dom 领域','王国'],['wisdom','wise 明智 + dom','智慧'],['boredom','bore 无聊 + dom 状态','无聊']]],
+['-age','……（名词）',[['village','vill 村 + age','村庄'],['message','mess 送 + age','信息'],['language','langu 舌头 + age','语言'],['package','pack 包 + age','包裹']]],
+['-ance / -ence','……（名词）',[['importance','important 重要 + ance','重要性'],['difference','different 不同 + ence','不同'],['silence','silent 安静 + ence','沉默'],['performance','perform 表演 + ance','表演']]],
+['-ity','……性',[['activity','active 活跃 + ity 性','活动'],['ability','able 能 + ity 性','能力'],['safety','safe 安全 + ty 性','安全'],['creativity','creative 创造 + ity 性','创造力']]],
+['-ize / -ise','使成为……',[['realize','real 真实 + ize 使','意识到'],['organize','organ 组织 + ize 使','组织'],['memorize','memory 记忆 + ize','记住'],['modernize','modern 现代 + ize 使','现代化']]],
+['-ify','使……化',[['beautify','beauty 美 + ify 使','美化'],['simplify','simple 简单 + ify 使','简化'],['identify','identity 身份 + ify','认出；识别'],['classify','class 类别 + ify','分类']]],
+['-en','使变得……',[['widen','wide 宽 + en 使','加宽'],['strengthen','strength 力量 + en 使','加强'],['shorten','short 短 + en 使','缩短'],['darken','dark 黑暗 + en 使','变暗']]],
+['-ward','向……方向',[['forward','for 向前 + ward 方向','向前'],['backward','back 向后 + ward 方向','向后'],['upward','up 上 + ward 方向','向上'],['homeward','home 家 + ward 方向','回家的']]],
+['-wise','以……方式；关于',[['clockwise','clock 时钟 + wise 方式','顺时针'],['otherwise','other 其他 + wise 方式','否则'],['likewise','like 像 + wise 方式','同样地'],['weather-wise','weather 天气 + wise 关于','懂天气的']]],
+['-proof','防……的',[['waterproof','water 水 + proof 防','防水的'],['fireproof','fire 火 + proof 防','防火的'],['soundproof','sound 声音 + proof 防','隔音的'],['bulletproof','bullet 子弹 + proof 防','防弹的']]],
+['-free','无……的；免费的',[['sugar-free','sugar 糖 + free 无','无糖的'],['tax-free','tax 税 + free 无','免税的'],['duty-free','duty 税 + free 无','免税的'],['carefree','care 忧虑 + free 无','无忧无虑的']]],
+['-like','像……的',[['childlike','child 孩子 + like 像','天真的'],['lifelike','life 生活 + like 像','逼真的'],['dreamlike','dream 梦 + like 像','梦幻的'],['businesslike','business 生意 + like 像','务实的']]],
+['-teen / -ty','十几；几十',[['thirteen','thir 三 + teen 十','十三'],['fourteen','four 四 + teen 十','十四'],['thirty','thir 三 + ty 十','三十'],['forty','for 四 + ty 十','四十']]],
+['-th','第……；……度',[['fourth','four 四 + th 第','第四'],['fifth','five 五 + th 第','第五'],['growth','grow 生长 + th 度','生长'],['length','long 长 + th 度','长度']]]
+],
+root: [
+['port','带；运',[['export','ex 出 + port 带','出口'],['import','im 内 + port 带','进口'],['transport','trans 穿过 + port 带','运输'],['portable','port 带 + able 能','便携的']]],
+['dict','说',[['dictionary','dict 说 + ionary','词典'],['predict','pre 预先 + dict 说','预测'],['dictation','dict 说 + ation','听写'],['contradict','contra 反 + dict 说','反驳；矛盾']]],
+['spect','看',[['inspect','in 内 + spect 看','检查'],['respect','re 再 + spect 看','尊重'],['expect','ex 出 + pect 看','期待'],['spectator','spect 看 + ator 人','观众']]],
+['vis / vid','看',[['visit','vis 看 + it','参观；拜访'],['vision','vis 看 + ion','视力；眼界'],['video','vid 看 + eo','视频'],['visible','vis 看 + ible 能','看得见的']]],
+['aud','听',[['audio','aud 听 + io','音频'],['audience','aud 听 + ience 人群','观众；听众'],['auditorium','aud 听 + itorium 场所','礼堂'],['audible','aud 听 + ible 能','听得见的']]],
+['scrib / script','写',[['describe','de 向下 + scribe 写','描述'],['prescribe','pre 预先 + scribe 写','开药方'],['script','script 写','剧本；手稿'],['subscribe','sub 下面 + scribe 写','订阅']]],
+['graph / gram','写；画',[['photograph','photo 光 + graph 画','照片'],['geography','geo 地球 + graphy 学科','地理'],['paragraph','para 旁 + graph 写','段落'],['program','pro 前 + gram 写','节目；程序']]],
+['phon','声音',[['telephone','tele 远 + phone 声音','电话'],['microphone','micro 小 + phone 声音','麦克风'],['phonics','phon 声音 + ics 学','自然拼读'],['symphony','sym 一起 + phony 声音','交响乐']]],
+['bio','生命',[['biology','bio 生命 + logy 学科','生物学'],['biography','bio 生命 + graphy 写','传记'],['biological','bio 生命 + logical 学的','生物的'],['antibiotic','anti 抗 + biotic 生命的','抗生素']]],
+['geo','地球；土地',[['geography','geo 地球 + graphy 学科','地理'],['geology','geo 地球 + logy 学科','地质学'],['geometry','geo 土地 + metry 测量','几何'],['geothermal','geo 地球 + thermal 热的','地热的']]],
+['therm','热',[['thermometer','therm 热 + meter 测量','温度计'],['thermal','therm 热 + al 的','热的；保暖的'],['thermos','therm 热 + os','保温瓶'],['geothermal','geo 地球 + thermal 热的','地热的']]],
+['meter / metr','测量',[['kilometer','kilo 千 + meter 米','千米'],['centimeter','centi 百分之一 + meter 米','厘米'],['thermometer','therm 热 + meter 测量','温度计'],['diameter','dia 穿过 + meter 测量','直径']]],
+['log / logy','学说；学科',[['biology','bio 生命 + logy 学科','生物学'],['dialogue','dia 之间 + logue 说','对话'],['apology','apo 离开 + logy 说','道歉'],['technology','techno 技艺 + logy 学科','科技']]],
+['struct','建造',[['structure','struct 建造 + ure','结构'],['construct','con 一起 + struct 建造','建造'],['instruction','in 内 + struct 建造 + ion','指示；说明'],['destruct','de 破坏 + struct 建造','毁灭']]],
+['form','形状；形成',[['information','in 内 + form 形成 + ation','信息'],['transform','trans 转变 + form 形状','改变；变形'],['uniform','uni 一 + form 形状','制服；统一的'],['perform','per 完全 + form 做','表演；执行']]],
+['press','压',[['express','ex 出 + press 压','表达；快车'],['impress','im 内 + press 压','使印象深刻'],['pressure','press 压 + ure','压力'],['depress','de 向下 + press 压','使沮丧']]],
+['ject','扔',[['project','pro 向前 + ject 扔','项目；工程'],['subject','sub 下面 + ject 扔','科目；主题'],['reject','re 回 + ject 扔','拒绝'],['inject','in 内 + ject 扔','注射']]],
+['tract','拉',[['attract','at 向 + tract 拉','吸引'],['attraction','attract 吸引 + ion','吸引力；景点'],['contract','con 一起 + tract 拉','合同'],['distract','dis 分开 + tract 拉','使分心']]],
+['duc / duct','带；引导',[['produce','pro 向前 + duce 带','生产'],['educate','e 出 + ducate 带','教育'],['introduce','intro 内 + duce 带','介绍'],['conductor','con 一起 + ductor 带的人','指挥；售票员']]],
+['fer','拿；带',[['transfer','trans 穿过 + fer 拿','转移；转学'],['prefer','pre 前 + fer 拿','更喜欢'],['refer','re 回 + fer 拿','提到；参考'],['suffer','suf 下面 + fer 拿','遭受']]],
+['mit / miss','送',[['admit','ad 向 + mit 送','承认；准许进入'],['permit','per 通过 + mit 送','允许'],['mission','miss 送 + ion','任务'],['dismiss','dis 分开 + miss 送','解散；解雇']]],
+['pos','放',[['position','pos 放 + ition','位置'],['compose','com 一起 + pose 放','组成；作曲'],['suppose','sup 下面 + pose 放','假设；认为'],['opposite','op 对面 + posite 放','相反的']]],
+['rupt','破',[['interrupt','inter 之间 + rupt 破','打断'],['erupt','e 出 + rupt 破','喷发'],['corrupt','cor 一起 + rupt 破','腐败的'],['bankrupt','bank 银行 + rupt 破','破产的']]],
+['voc / vok','喊；声音',[['voice','voc 声音 + e','嗓音；声音'],['vocabulary','voc 词 + abulary','词汇'],['advocate','ad 向 + vocate 喊','提倡'],['provoke','pro 向前 + voke 喊','激怒；引起']]],
+['man / manu','手',[['manual','manu 手 + al 的','手动的；手册'],['manufacture','manu 手 + facture 做','制造'],['manage','man 手 + age','管理；设法'],['manner','man 手 + ner','方式；礼貌']]],
+['ped','脚',[['pedestrian','ped 脚 + estrian 人','行人'],['pedal','ped 脚 + al','踏板'],['expedition','ex 出 + pedition 脚行','探险'],['pedicure','ped 脚 + icure 修','修脚']]],
+['cap / capt','拿；头',[['capture','capt 拿 + ure','捕获'],['capital','cap 头 + ital','首都；资本'],['captain','capt 头 + ain 人','队长；船长'],['capable','cap 拿 + able 能','有能力的']]],
+['mort','死',[['mortal','mort 死 + al 的','必死的；凡人'],['immortal','im 不 + mortal 死的','不朽的'],['mortgage','mort 死 + gage 抵押','房贷'],['mortality','mort 死 + ality 性','死亡率']]],
+['viv / vit','活；生命',[['vivid','viv 活 + id 的','生动的'],['survive','sur 超过 + vive 活','幸存'],['vital','vit 生命 + al 的','至关重要的'],['vitamin','vit 生命 + amin','维生素']]],
+['chron','时间',[['chronic','chron 时间 + ic 的','慢性的；长期的'],['chronology','chron 时间 + ology 学','年代学'],['synchronize','syn 一起 + chron 时间 + ize','同步'],['chronicle','chron 时间 + icle','编年史']]],
+['path','感情；疾病',[['sympathy','sym 一起 + pathy 感情','同情'],['telepathy','tele 远 + pathy 感情','心灵感应'],['pathology','path 疾病 + ology 学','病理学'],['empathy','em 内 + pathy 感情','共情']]],
+['photo','光',[['photograph','photo 光 + graph 画','照片'],['photosynthesis','photo 光 + synthesis 合成','光合作用'],['photocopy','photo 光 + copy 复制','复印'],['photographer','photo 光 + grapher 画的人','摄影师']]],
+['hydro','水',[['hydrogen','hydro 水 + gen 生','氢'],['hydropower','hydro 水 + power 力','水力发电'],['dehydrate','de 去掉 + hydrate 水','脱水'],['hydraulic','hydro 水 + aulic','液压的']]],
+['cycl','圆；轮',[['bicycle','bi 二 + cycle 轮子','自行车'],['recycle','re 再 + cycle 循环','回收利用'],['cyclist','cycl 轮 + ist 人','骑行者'],['encyclopedia','en 内 + cycl 圆 + pedia 教育','百科全书']]],
+['uni','一',[['uniform','uni 一 + form 形状','制服；统一的'],['universe','uni 一 + verse 转','宇宙'],['university','uni 一 + versity','大学'],['unite','uni 一 + ite','团结；联合']]],
+['omni','全部',[['omnivore','omni 全部 + vore 吃','杂食动物'],['omnipotent','omni 全部 + potent 有力的','全能的'],['omnipresent','omni 全部 + present 在场','无处不在的'],['omnibus','omni 全部 + bus 车','公共汽车（旧称）']]],
+['bene','好',[['benefit','bene 好 + fit 做','好处；受益'],['beneficial','bene 好 + ficial 的','有益的'],['benevolent','bene 好 + volent 愿意','仁慈的'],['benediction','bene 好 + diction 说','祝福']]],
+['mal','坏',[['malfunction','mal 坏 + function 功能','故障'],['malnutrition','mal 坏 + nutrition 营养','营养不良'],['malware','mal 坏 + ware 件','恶意软件'],['malpractice','mal 坏 + practice 做法','失职；渎职']]],
+['grad / gress','走；步',[['graduate','grad 步 + uate','毕业'],['progress','pro 向前 + gress 走','进步'],['degree','de 向下 + gree 步','度；学位'],['gradual','grad 步 + ual 的','逐渐的']]],
+['astro','星星',[['astronaut','astro 星 + naut 航行者','宇航员'],['astronomy','astro 星 + nomy 学','天文学'],['astrology','astro 星 + logy 学','占星术'],['asterisk','aster 星 + isk 小','星号 *']]]
+]
+};
+var RT = { cat: 'pre', q: '', open: {}, quiz: null };
+function rtDone() { S.roots = S.roots || {}; S.roots.done = S.roots.done || {}; return S.roots.done; }
+function rtId(cat, i) { return cat + i; }
+function rtToggle(cat, i) { var d = rtDone(), id = rtId(cat, i); if (d[id]) delete d[id]; else d[id] = 1; save(); render(); }
+function rtOpen(cat, i) { var id = rtId(cat, i); RT.open[id] = !RT.open[id]; render(); }
+function rtCat(c) { RT.cat = c; RT.quiz = null; render(); }
+function rtSearch(v) { RT.q = v; var el = document.getElementById('rtlist'); if (el) el.innerHTML = rtListHTML(); }
+function rtListHTML() {
+    var q = (RT.q || '').trim().toLowerCase(), d = rtDone(), list = RT_DATA[RT.cat];
+    var html = '', shown = 0;
+    list.forEach(function (it, i) {
+        if (q) {
+            var hay = (it[0] + ' ' + it[1] + ' ' + it[2].map(function (e) { return e[0] + e[2]; }).join(' ')).toLowerCase();
+            if (hay.indexOf(q) < 0) return;
+        }
+        shown++;
+        var id = rtId(RT.cat, i), open = !!RT.open[id], done = !!d[id];
+        html += '<div class="card" style="padding:12px 14px;margin-bottom:10px">'
+            + '<div class="row" style="justify-content:space-between;flex-wrap:nowrap">'
+            + '<button type="button" onclick="rtOpen(\'' + RT.cat + '\',' + i + ')" style="flex:1;min-width:0;text-align:left;background:none;border:0;cursor:pointer;color:var(--ink);font-family:inherit;padding:4px 0">'
+            + '<span style="font-size:21px;font-weight:800;color:var(--pri-txt)">' + esc(it[0]) + '</span> '
+            + '<span style="font-size:16px;font-weight:700">' + esc(it[1]) + '</span> '
+            + '<span class="muted">' + (open ? '▾' : '▸') + ' ' + it[2].length + ' 个例词</span></button>'
+            + '<button type="button" class="chip' + (done ? ' on' : '') + '" onclick="rtToggle(\'' + RT.cat + '\',' + i + ')" aria-label="标记已学">' + (done ? '✓ 已学' : '标已学') + '</button></div>';
+        if (open) {
+            html += '<div style="margin-top:6px">' + it[2].map(function (e) {
+                return '<button type="button" class="tl" style="display:block;width:100%;text-align:left;font-family:inherit;color:var(--ink)" onclick="say(' + esc(JSON.stringify(e[0])) + ')">'
+                    + '<b style="font-size:18px">' + esc(e[0]) + '</b> <span class="muted">🔊</span> '
+                    + '<span class="muted">' + esc(e[1]) + '</span><div style="font-size:15px">' + esc(e[2]) + '</div></button>';
+            }).join('') + '</div>';
+        }
+        html += '</div>';
+    });
+    if (!shown) html = '<div class="card muted" style="text-align:center">没找到，换个词试试</div>';
+    return html;
+}
+function vRoots() {
+    if (RT.quiz) return vRtQuiz();
+    var cats = [['pre', '常见前缀'], ['suf', '常见后缀'], ['root', '核心词根']];
+    var d = rtDone(), tot = 0, dn = 0;
+    cats.forEach(function (c) { RT_DATA[c[0]].forEach(function (it, i) { tot++; if (d[rtId(c[0], i)]) dn++; }); });
+    var pct = tot ? Math.round(dn / tot * 100) : 0;
+    return '<div class="card"><div class="row" style="justify-content:space-between"><b>拆词记词</b><span class="muted">已学 ' + dn + ' / ' + tot + '</span></div>'
+        + '<div class="bar" style="margin:8px 0"><i style="transform:scaleX(' + (pct / 100) + ')"></i></div>'
+        + '<div class="muted">单词大多是「前缀 + 词根 + 后缀」拼出来的。点开每条看例词怎么拆，点例词听发音，学会了点「标已学」。</div>'
+        + '<div class="row" style="margin-top:10px"><button class="btn" onclick="rtQuizStart()">🎯 小测验（10 题）</button>'
+        + (S.roots && S.roots.best ? '<span class="muted">最好成绩 ' + S.roots.best + ' / 10</span>' : '') + '</div></div>'
+        + '<div class="seg-ctl">' + cats.map(function (c) {
+            return '<button class="chip' + (RT.cat === c[0] ? ' on' : '') + '" onclick="rtCat(\'' + c[0] + '\')">' + c[1] + ' ' + RT_DATA[c[0]].length + '</button>';
+        }).join('') + '</div>'
+        + '<input value="' + esc(RT.q) + '" placeholder="🔍 搜词根词缀或例词，如 port / 出口" autocomplete="off" oninput="rtSearch(this.value)" style="width:100%;margin-bottom:12px;padding:12px 14px;font-size:16px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)">'
+        + '<div id="rtlist">' + rtListHTML() + '</div>';
+}
+/* ---- 词根词缀小测验 ---- */
+function rtQuizStart() {
+    var pool = [];
+    ['pre', 'suf', 'root'].forEach(function (c) { RT_DATA[c].forEach(function (it, i) { pool.push({ cat: c, i: i, it: it }); }); });
+    var qs = sh(pool.slice()).slice(0, 10).map(function (p, k) {
+        var type = k % 3, ex = p.it[2][Math.floor(Math.random() * p.it[2].length)];
+        var others = sh(pool.filter(function (x) { return x.it !== p.it; })).slice(0, 3);
+        var q, opts, a, e;
+        if (type === 0) {
+            q = '🧩 <b>' + esc(ex[0]) + '</b> 里「' + esc(p.it[0]) + '」的意思是？';
+            opts = sh([p.it[1]].concat(others.map(function (x) { return x.it[1]; })));
+            a = opts.indexOf(p.it[1]);
+            e = ex[0] + ' = ' + ex[1] + ' → ' + ex[2];
+        } else if (type === 1) {
+            q = '🧩 哪个' + (p.cat === 'pre' ? '前缀' : p.cat === 'suf' ? '后缀' : '词根') + '表示「' + esc(p.it[1]) + '」？';
+            opts = sh([p.it[0]].concat(others.map(function (x) { return x.it[0]; })));
+            a = opts.indexOf(p.it[0]);
+            e = p.it[0] + ' = ' + p.it[1] + '，如 ' + ex[0] + '（' + ex[2] + '）';
+        } else {
+            q = '🧩 看拆解猜意思：<b>' + esc(ex[0]) + '</b><div class="muted">' + esc(ex[1]) + '</div>';
+            var exOthers = sh(pool.filter(function (x) { return x.it !== p.it; })).slice(0, 3).map(function (x) { return x.it[2][0][2]; });
+            opts = sh([ex[2]].concat(exOthers));
+            a = opts.indexOf(ex[2]);
+            e = ex[0] + ' = ' + ex[1] + ' → ' + ex[2];
+        }
+        return { q: q, o: opts, a: a, e: e, say: ex[0], src: '词根词缀' };
+    });
+    RT.quiz = { qs: qs, i: 0, ok: 0, picked: -1 };
+    render(); window.scrollTo(0, 0);
+}
+function rtQuizPick(k) {
+    var z = RT.quiz; if (!z || z.picked >= 0) return;
+    z.picked = k;
+    var q = z.qs[z.i];
+    if (k === q.a) { z.ok++; if (typeof fx === 'function') fx('ok'); }
+    else { if (typeof fx === 'function') fx('bad'); addWrong({ q: q.q, o: q.o, a: q.a, e: q.e, src: q.src }); }
+    render();
+}
+function rtQuizNext() {
+    var z = RT.quiz; if (!z) return;
+    z.i++; z.picked = -1;
+    if (z.i >= z.qs.length) {
+        S.roots = S.roots || {};
+        if (!S.roots.best || z.ok > S.roots.best) S.roots.best = z.ok;
+        save();
+    }
+    render(); window.scrollTo(0, 0);
+}
+function vRtQuiz() {
+    var z = RT.quiz;
+    if (z.i >= z.qs.length) {
+        return '<div class="card" style="text-align:center"><div class="big">' + (z.ok >= 8 ? '🏆' : z.ok >= 5 ? '👍' : '💪') + '</div>'
+            + '<div class="q">答对 ' + z.ok + ' / ' + z.qs.length + ' 题</div>'
+            + '<div class="muted">答错的题已进错题本，按遗忘曲线复习。</div>'
+            + '<div class="row c" style="margin-top:12px"><button class="btn" onclick="rtQuizStart()">再来一组</button>'
+            + '<button class="btn alt" onclick="RT.quiz=null;render()">回词根词缀</button></div></div>';
+    }
+    var q = z.qs[z.i];
+    return '<div class="card"><div class="row" style="justify-content:space-between"><span class="muted">第 ' + (z.i + 1) + ' / ' + z.qs.length + ' 题</span><span class="muted">答对 ' + z.ok + '</span></div>'
+        + '<div class="q">' + q.q + '</div>'
+        + q.o.map(function (o, k) {
+            var cls = 'opt';
+            if (z.picked >= 0) { if (k === q.a) cls += ' right'; else if (k === z.picked) cls += ' wrong'; }
+            return '<button type="button" class="' + cls + '" onclick="rtQuizPick(' + k + ')">' + esc(o) + '</button>';
+        }).join('')
+        + (z.picked >= 0
+            ? '<div style="margin-top:8px;font-weight:700;color:' + (z.picked === q.a ? 'var(--ok)' : 'var(--bad)') + '">' + (z.picked === q.a ? '✅ 答对了' : '❌ 答错了，已进错题本') + '</div>'
+                + '<div class="muted" style="margin-top:4px">' + esc(q.e) + ' <button type="button" class="chip" onclick="say(' + esc(JSON.stringify(q.say)) + ')">🔊 ' + esc(q.say) + '</button></div>'
+                + '<div class="row" style="margin-top:10px"><button class="btn" onclick="rtQuizNext()">' + (z.i + 1 >= z.qs.length ? '看结果' : '下一题 ▶') + '</button></div>'
+            : '')
+        + '<div class="row" style="margin-top:10px"><button class="btn alt" onclick="RT.quiz=null;render()">退出测验</button></div></div>';
+}
+
 /* ---- 例句默写（小学单词） ---- */
 var EXD = { g: 3, vol: '', list: [], i: 0, res: null, typed: '', ok: 0, tried: 0, show: false };
 function exPick() { var L = WORDS[EXD.g].filter(function (w) { return w.ex && w.ex[0] && w.ex[0].trim().split(/\s+/).length >= 3; }); if (EXD.vol)

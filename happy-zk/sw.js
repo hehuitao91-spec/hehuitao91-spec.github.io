@@ -1,7 +1,7 @@
 /* 快乐英语 happy-zk · Service Worker（GitHub Pages 部署版）
    缓存优先 + 后台更新；只清理自己前缀的旧缓存，不影响同站其他平台；
    永不缓存/返回重定向响应（防 Safari 导航报错）。 */
-const V = 'happy-zk-v18';
+const V = 'happy-zk-v19';
 const PREFIX = 'happy-zk-';
 const AUDIO_CACHE = 'happy-zk-audio-v1'; // 音频独立缓存，升级不清
 const CORE = ['./', 'emoji-img.js', 'audio/words-map.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
