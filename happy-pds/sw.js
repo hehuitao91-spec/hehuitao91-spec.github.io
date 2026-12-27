@@ -1,13 +1,13 @@
 /* 快乐英语 happy-pds · Service Worker（GitHub Pages 部署版）
    缓存优先 + 后台更新；只清理自己前缀的旧缓存，不影响同站其他平台；
    永不缓存/返回重定向响应（防 Safari 导航报错）。 */
-const V = 'happy-pds-v19';
+const V = 'happy-pds-v20';
 const PREFIX = 'happy-pds-';
 const AUDIO_CACHE = 'happy-pds-audio-v1'; // 音频独立缓存，升级不清
 const CORE = ['./', 'emoji-img.js', 'audio/words-map.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 /* AI 单词发音 sprite：核心先行，32 块后台填充，不阻塞首屏 */
 const AUDIO = [];
-['aria','guy','sonia','ryan'].forEach(v => { for (let i = 0; i < 8; i++) AUDIO.push('audio/words/' + v + '-' + i + '.mp3'); });
+['aria','guy','sonia','ryan'].forEach(v => { for (let i = 0; i < 9; i++) AUDIO.push('audio/words/' + v + '-' + i + '.mp3'); });
 function precacheAudio() {
   return caches.open(AUDIO_CACHE).then(c => c.keys()).then(reqs => {
     const paths = reqs.map(r => new URL(r.url).pathname);
