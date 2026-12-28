@@ -45,11 +45,12 @@ function equip(state,id){
   return {ok:true,car};
 }
 // 传给 makeKart 的造型参数。
-function style(state){
-  const car=byId(state.car);
+function styleOf(id){
+  const car=byId(id);
   return {id:car.id,color:car.color,accent:car.accent,hubColor:car.hubColor,hubScale:car.hubScale||1,wing:car.wing,decor:car.decor};
 }
-const api={CARS,byId,normalize,settle,buy,equip,style,REWARD_PER_WORD:5};
+function style(state){return styleOf(state.car)}
+const api={CARS,byId,normalize,settle,buy,equip,style,styleOf,REWARD_PER_WORD:5};
 root.KartGarage=api;
 if(typeof module!=='undefined')module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
