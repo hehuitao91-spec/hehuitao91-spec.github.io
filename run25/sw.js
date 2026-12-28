@@ -2,7 +2,7 @@
    缓存名用独立前缀 word-run25-，只清理自身前缀，绝不清同站其他平台/旧版的缓存；
    永不缓存、永不返回带重定向的响应（Safari 导航会报错）。
    发布到正式目录时如需与旧版衔接，再改缓存名（见 REPORT.md）。 */
-const VER = "word-run25-v64";
+const VER = "word-run25-v65";
 const CORE = [
   "./", "words.js", "manifest.webmanifest",
   "icon-192.png", "icon-512.png", "apple-touch-icon.png",
@@ -79,10 +79,13 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const r = e.request;
   if (r.method !== "GET" || new URL(r.url).origin !== location.origin) return;
+  const _u = new URL(r.url), _scope = new URL(self.registration.scope).pathname;
+  const _isHome = _u.pathname === _scope || _u.pathname === _scope + "index.html";
+  if (r.mode === "navigate" && !_isHome) return;
   e.respondWith(caches.open(VER).then(async c => {
     const hit = await c.match(r, { ignoreSearch: true }) || (r.mode === "navigate" ? await c.match("./") : null);
     const net = fetch(r).then(res => {
-      if (res && res.ok && !res.redirected) c.put(r.mode === "navigate" ? "./" : r, res.clone());
+      if (res && res.ok && !res.redirected && (r.mode !== "navigate" || (res.headers.get("content-type") || "").includes("text/html"))) c.put(r.mode === "navigate" ? "./" : r, res.clone());
       return res;
     }).catch(() => null);
     if (hit) { e.waitUntil(net); return hit; }
