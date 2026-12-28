@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN" data-season="christmas" data-look="A">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+if (parent === window && (navigator.maxTouchPoints > 0 || matchMedia('(any-pointer: coarse)').matches)) {
+  location.replace('../index.html')
+}
+</script>
+<meta name="theme-color" content="#f8f7ff">
+<title>单词飞车</title>
+<link rel="icon" href="../site/assets/logo.svg">
+<script src="../site/theme.js"></script>
+<link rel="stylesheet" href="src/kart-game.css?v=game-only-1">
+<link rel="stylesheet" href="../site/theme.css">
+</head>
+<body>
+<canvas id="winter" aria-hidden="true"></canvas>
+<canvas id="coast" aria-label="圣诞雪湾雪橇赛道"></canvas>
+<main id="home">
+  <header class="topbar">
+    <div class="logo"><img src="../site/assets/logo.svg" alt=""><span>听页 Tingye</span></div>
+    <nav aria-label="学习与帮助">
+      <button data-a="words"><i data-i="book"></i>单词本</button>
+      <button data-a="review"><i data-i="review"></i>错词复习<b id="badge" hidden></b></button>
+      <button data-a="progress"><i data-i="trophy"></i>学习记录</button>
+      <button data-a="help"><i data-i="game"></i>玩法说明</button>
+    </nav>
+    <div class="tools"><div id="looks" role="group" aria-label="切换主题">
+<button type="button" data-theme="D" title="日光"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>日光</button>
+<button type="button" data-theme="A" title="夜幕"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.6 14a9 9 0 0 1-10.7-11 9 9 0 1 0 10.7 11Z"/></svg>夜幕</button>
+</div>
+      <button data-a="sound" title="音效"></button><button data-a="full" title="全屏" data-i="full"></button>
+    </div>
+  </header>
+  <div class="launch">
+    <section class="intro">
+      <div class="location"><i data-i="pin"></i><strong id="trackName" aria-live="polite">圣诞雪湾</strong><span></span><b id="miles"></b></div>
+      <h1>单词<span>飞车<svg viewBox="0 0 205 19" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15Q85 -3 200 10Q94 5 32 17" fill="#b29bff" stroke="#b29bff" stroke-width="3"/></svg></span></h1>
+      <p>边开边选车道门，开对就双喷。小学到高中单词，按册选词书。</p>
+      <div id="seasons" role="group" aria-label="切换比赛模式">
+        <button type="button" data-a="season" data-id="normal" aria-pressed="false"><i data-i="race"></i>普通模式</button>
+        <button type="button" data-a="season" data-id="christmas" aria-pressed="true"><i data-i="snow"></i>圣诞模式</button>
+      </div>
+    </section>
+    <section class="choices">
+      <button id="selectpack" data-a="packs" title="切换或导入词书"><span class="packart"></span><span class="packlabel"><b></b><small></small></span><span data-i="down"></span></button>
+      <div class="starts">
+        <button class="go" data-a="go">开始比赛<span data-i="arrow"></span></button>
+        <button class="prefs" data-a="settings"><span data-i="settings"></span>比赛设置</button>
+      </div>
+    </section>
+  </div>
+  <div id="artwork" aria-hidden="true">
+   <svg viewBox="0 0 600 560" fill="none">
+      <defs>
+        <linearGradient id="notes" x2="0.8" y2="1"><stop stop-color="#baaaff"/><stop offset="1" stop-color="#7653e9"/></linearGradient>
+        <linearGradient id="star" x2="0.8" y2="1"><stop stop-color="#ffdb73"/><stop offset="1" stop-color="#ffa427"/></linearGradient>
+        <path id="twinkle" d="M0-22Q2.4-3.5 18 0Q2.6 3 0 22Q-3 3-18 0Q-3-3 0-22Z"/>
+      </defs>
+      <g class="noteFloat" fill="url(#notes)" transform="translate(95 191) rotate(-13) scale(.76)">
+        <path d="M10 0Q10-3 14-4L45-14Q49-15 49-12V28H42V.5L17 8V38H10Z"/>
+        <ellipse cx="4" cy="38" rx="13" ry="10" transform="rotate(-15 4 38)"/>
+        <ellipse cx="36" cy="28" rx="13" ry="10" transform="rotate(-15 36 28)"/>
+      </g>
+      <g fill="url(#star)" class="glints">
+        <use href="#twinkle" transform="translate(142 109) rotate(-6) scale(.9)"/>
+        <use href="#twinkle" transform="translate(163 81) scale(.42)"/>
+        <use href="#twinkle" transform="translate(427 85) scale(.63)"/>
+      </g>
+      <g stroke="url(#notes)" stroke-linecap="round" stroke-width="6" transform="translate(175 151) rotate(-65) scale(.7)">
+        <path d="M7 24 11 6M19 30 37 13M26 41 44 36"/>
+      </g>
+    </svg>
+    <div class="love">♥</div>
+  </div>
+  <button id="greet" data-a="greet" aria-label="和听页打卡小熊打招呼"></button>
+  <div class="homefoot">
+    <button class="profile" data-a="progress" title="查看学习记录">
+       <i data-i="today"></i><span>今日学习</span><span class="trackbar"><u id="dayBar"></u></span><b id="daily"></b> 词<i data-i="next"></i>
+    </button>
+    <button id="musicToggle" type="button" aria-pressed="false" hidden>
+      <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-3v13M9 10l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.7"/><ellipse cx="18" cy="15" rx="3" ry="2.7"/></svg><span>播放配乐</span>
+    </button>
+    <div class="shortcuts"><span><kbd>←</kbd> <kbd>→</kbd> 转向</span><span><kbd>Shift</kbd> 漂移</span><span><kbd>空格</kbd> 冲刺</span></div>
+  </div>
+</main>
+<template id="mascot"><span class="bear"><svg viewBox="0 -24 160 128" aria-hidden="true">
+        <path class="sparkle" fill="#ffae32" d="M15 23l2 7 7 2-7 2-2 7-2-7-7-2 7-2zM140 53l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+        <g class="bear-head"><g transform="rotate(9 80 60)">
+          <path d="M33 55C31 -11 132 -11 130 55" fill="none" stroke="#5951b7" stroke-width="9"/>
+          <g fill="white"><circle cx="53" cy="27" r="14"/><circle cx="111" cy="27" r="14"/>
+          <path d="M28 118Q32 85 42 76C8 -6 151 -13 122 73Q135 85 141 118"/></g>
+          <path d="M32 47v18m97-18v18" stroke="#7065db" stroke-width="17" stroke-linecap="round"/>
+          <path d="M27 48v12m107-12v12" stroke="#b4aaff" stroke-width="6" stroke-linecap="round"/>
+          <g class="santa-cap" transform="rotate(-5 80 10)">
+            <path d="M46 20Q68-34 43-4L32-4C52-36 104-22 116 19Z" fill="#c82047"/>
+            <path d="M46 20C51-16 74-12 65-16Q97-23 117 19Z" fill="#fb3351"/>
+            <path d="M48 17Q77 11 114 18" stroke="#deddfa" stroke-width="15" stroke-linecap="round" fill="none"/>
+            <path d="M48 15Q77 9 114 16" stroke="#fffaf1" stroke-width="14" stroke-linecap="round" fill="none"/>
+            <circle cx="37" cy="-4" r="10" fill="#fffaf1" stroke="#f9e3ed" stroke-width="1.1"/>
+            <path fill="#009472" d="M96 13Q81 13 81 4Q94 3 96 13Q100 2 111 5Q105 14 96 13Z"/>
+            <circle cx="95" cy="13" r="4.7" fill="#f52c48"/>
+          </g>
+          <g class="bear-face"><g fill="#272251"><ellipse class="bear-eye left" cx="56" cy="52" rx="3" ry="5"/><ellipse cx="78" cy="54" rx="9" ry="6"/><path d="M72 64h19Q83 82 72 64"/></g>
+          <ellipse class="bear-eye right" fill="#272251" cx="102" cy="52" rx="3" ry="5"/>
+          <path class="wink" d="M105 48l-7 5 8 1" stroke="#272251" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M49 61h5m50 0h5" stroke="#ffb1b4" stroke-width="4" stroke-linecap="round"/>
+        </g></g></g>
+        <path fill="#6656bc" d="M18 74Q51 70 75 87Q98 71 131 75L127 110H23Z"/>
+        <path fill="#9586ee" d="M21 71Q53 69 75 85V109H26Z"/>
+        <ellipse class="bear-paw" fill="white" cx="25" cy="92" rx="11" ry="10"/><ellipse fill="white" cx="127" cy="92" rx="11" ry="10"/>
+        <g class="music-note"><path d="M144 17v16" stroke="#7862da" stroke-width="3"/><path d="M143 15l11-3v6l-11 3" fill="#7862da"/><ellipse cx="140" cy="33" rx="5" ry="4" fill="#7862da"/></g>
+        <path class="little-heart" fill="#ff739d" d="M119 9C102 -3 116 -9 119 -3C125 -10 135 0 119 9"/>
+</svg></span></template>
+<section id="drive" hidden>
+  <div id="air" aria-hidden="true"></div>
+  <header class="bar">
+    <div class="raceStats"><div id="place"><strong></strong> / 4</div><div id="clock"><span id="elapsed">00:00.0</span><small id="margin"></small></div></div>
+    <div id="progress"><div><i data-i="book"></i><b id="answered"></b><i class="goldStar" data-i="star"></i><b id="collected">0</b></div><div class="line"><u></u></div></div>
+    <div class="tools"><button data-a="sound" title="音效"></button><button data-a="pause" title="暂停" data-i="pause"></button></div>
+  </header>
+  <canvas id="map" width="346" height="390"></canvas>
+  <div id="action" hidden><b></b><span></span></div>
+  <div class="speedbox"><div class="boostMeter" hidden><b></b><i></i></div><span><strong id="speed">0</strong> km/h</span><button id="nitro" data-a="turbo"><u></u><span data-i="bolt"></span><b>冲刺</b><kbd>空格</kbd></button></div>
+  <div class="steering" role="group" aria-label="左右转向">
+    <button data-key="ArrowLeft" data-i="left" title="左转"></button>
+    <span class="stick" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <circle cx="16" cy="16" r="12.5"/><circle cx="16" cy="16" r="3"/>
+        <path d="M4 13q5-1 9 2m6 0q4-3 9-2M16 19v9"/>
+      </svg>
+    </span>
+    <button data-key="ArrowRight" data-i="right" title="右转"></button>
+    <span class="stickHelp" aria-hidden="true">左右拖动转向</span>
+  </div>
+  <button id="drift" data-key="ShiftLeft"><i data-i="skid"></i><span>漂移</span><kbd>Shift</kbd></button>
+  <div id="gatePrompt" hidden></div>
+  <div id="upcoming" hidden></div><div id="hint"></div><div id="count" hidden></div>
+</section>
+<dialog id="panel" aria-labelledby="title">
+  <header><span id="companion"></span><h2 id="title" tabindex="-1"></h2><button data-i="close" data-a="close" title="关闭"></button></header>
+  <div id="content"></div>
+</dialog>
+<input type="file" id="upload" accept=".csv,.txt,.tsv,.xlsx,.json" hidden>
+<div id="toast" hidden role="status"></div>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/sheetjs.full.min.js"></script>
+<script src="src/banks.js"></script>
+<script src="src/courses.js"></script>
+<script src="src/extra-questions.js"></script>
+<script src="src/stages.js"></script>
+<script src="src/game-logic.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/kart-music.js"></script>
+<script src="src/kart-audio.js?v=auto-1"></script>
+<script src="src/kart-words.js"></script>
+<script src="src/kart-advanced.js"></script>
+<script src="src/kart-christmas.js"></script>
+<script src="src/kart-textbook-pds.js"></script>
+<script src="src/kart-winter.js?v=auto-1"></script>
+<script src="src/kart-model.js"></script>
+<script src="src/kart-car.js"></script>
+<script src="src/kart-coast.js"></script>
+<script src="src/kart-summer.js"></script>
+<script src="src/kart-race.js?v=jet-2"></script>
+<script src="src/kart-trail.js"></script>
+<script src="src/kart-jumps.js"></script>
+<script src="src/kart-scene.js?v=auto-1"></script>
+<script src="src/kart-game.js?v=game-only-1"></script>
+<script src="src/kart-lobby.js"></script>
+</body></html>
