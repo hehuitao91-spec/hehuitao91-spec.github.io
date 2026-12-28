@@ -63,5 +63,5 @@
         break
     }
   })
-  frame.src = 'racing/index.html?v=game-only-1'
+  frame.src = 'racing/index.html?v=laps-1'
 })()

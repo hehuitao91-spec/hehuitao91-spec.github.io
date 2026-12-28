@@ -29,14 +29,20 @@ function road(){
   // 起跳点沿线路的弧长固定，弯道和坡高用于物理、镜头和路面网格。
   const ramps=[[74,15,3.05],[455,16,3.75],[750,17,4.1],[1118,15,3.46],[1488,17,4.32]]
     .map(([d,run,height],id)=>({id,d,run,height}));
-  const rampAt=d=>ramps.find(r=>d>=r.d-r.run&&d<=r.d);
+  const rampAt=d=>{const m=(d%length+length)%length;return ramps.find(r=>m>=r.d-r.run&&m<=r.d)};
   const rise=d=>{
     const r=rampAt(d);
     if(!r)return 0;
-    const f=(d-r.d+r.run)/r.run;
+    const f=((d%length+length)%length-r.d+r.run)/r.run;
     return r.height*f*f*(1.62-.62*f);
   };
   return {at,length,turn,width:7.6,finish:length+14,scale,ramps,rise,rampAt};
+}
+// 多圈比赛：赛道画面仍是一圈，终点和起跳点按圈数展开。
+function lapped(road,laps){
+  if(laps<=1)return road;
+  const ramps=Array.from({length:laps},(_,n)=>road.ramps.map(r=>({...r,d:r.d+n*road.length}))).flat();
+  return {...road,ramps,finish:road.length*laps+14};
 }
 const shuffle=list=>{
   let a=[...list];for(let i=a.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[a[k],a[i]]=[a[i],a[k]]}return a;
@@ -98,9 +104,13 @@ const gravity=24;
 const takeoff=(r,v)=>10.5+(r.height-3)*1.35+clamp((v-38)*.118,0,3.74);
 const cruise=s=>s.hard?34:30;
 // 车道门答题：四道门横跨赛道，题目提前 approach 米出现，开进哪道算选哪道，不停车。
-const laneCenters=[-4.8,-1.6,1.6,4.8],approach=170;
+const laneCenters=[-4.8,-1.6,1.6,4.8],approach=130;
+// 对手按玩家的答题正确率决定追多紧：每项是[全错时对手落后玩家的米数, 正确率从 0 到 1 增加的米数]。
+// 负数表示对手要跑在前面。全对时三个对手都在身后，全错时都在前面。
+const chaseLine=[[-60,100],[-35,95],[-10,95]];
 const laneOf=x=>clamp(Math.floor((x+6.4)/3.2),0,3);
-function start(track,qs,hard=false){
+function start(road,qs,hard=false,laps=1){
+  const track=lapped(road,laps);
   const pack=R.Stages.prepare({id:'kart',questions:qs},{stage:hard?5:2,goal:0,seconds:0});
   const level=R.Stages.course(pack);
   spaceGates(track,level);
@@ -129,6 +139,7 @@ function start(track,qs,hard=false){
     }
   }
   put('pad',track.finish-47,-.6);
+  for(let i=items.length-1;i>=0;i--)if(items[i].type==='cone'&&level.gates.some(g=>items[i].d<g.z+6&&items[i].d>g.z-approach-10))items.splice(i,1);
   for(const r of track.ramps){
     const x=[0,-2.2,2.3,-1.7,1.8][r.id],v=49;
     for(let j=0;j<6;j++){
@@ -137,7 +148,7 @@ function start(track,qs,hard=false){
     }
   }
   return Object.assign(race,flightState(),{track,hard,ai,items,d:0,x:0,speed:0,vx:0,steer:0,drift:0,charge:0,spin:0,hit:0,kick:0,
-    safe:0,shake:0,nitro:65,rank:3,time:0,coins:0,collisions:0,events:[],elapsedMs:0,peak:0,manual:0,passes:0,promptGate:-1,promptTime:0});
+    safe:0,shake:0,nitro:65,rank:3,laps,time:0,coins:0,collisions:0,events:[],elapsedMs:0,peak:0,manual:0,passes:0,promptGate:-1,promptTime:0,acted:false,rush:-1});
 }
 function pulse(s,type,val){s.events.push({type,val})}
 function turbo(s,duration,source,jet=0){
@@ -175,10 +186,10 @@ function flight(s,a,old,dt,trick){
     if(!ramp){
       const r=t.rampAt(a.d);
       a.lift=t.rise(a.d);
-      a.tilt=r?Math.atan((a.lift-t.rise(Math.max(r.d-r.run,a.d-.25)))*4):0;
+      a.tilt=r?Math.atan((a.lift-t.rise(Math.max(a.d-a.d%t.length+r.d-r.run,a.d-.25)))*4):0;
       if(r){
         const min=player?43:44;
-        a.speed=Math.max(a.speed,mix(24,min,(a.d-r.d+r.run)/r.run));
+        a.speed=Math.max(a.speed,mix(24,min,(a.d%t.length-r.d+r.run)/r.run));
       }
       return;
     }
@@ -262,17 +273,18 @@ function rival(s,a,dt,edge){
     a.wait=(s.hard?4.86:5.43)+.65*Math.cos(a.bursts*2.3+i)-clamp(gap*.012,-.26,.86);
   }
   const bend=Math.min(1,Math.abs(s.track.turn(a.d+12))*47);
-  // 冲线前逐渐取消追赶补偿，让最后一组弯道的走线和喷气时机决定胜负。
-  const chase=clamp((s.track.finish-s.d-45)/200,0,1);
-  const gain=gap>0?Math.max(0,gap-5)*(s.hard?.53:.39):Math.min(0,gap+9)*.286;
-  const pacing=clamp(gain,-16,s.hard?21.4:18.2)*chase;
+  // 还没答题时按七成正确率对待，开局不会被甩开。
+  const acc=s.attempts.length?s.correct/s.attempts.length:.7;
+  const [behind,span]=chaseLine[i];
+  const error=s.d-(behind+span*acc-(s.hard?10:0))-a.d;
+  const pacing=clamp(error*(s.hard?.5:.42),-18,s.hard?24:21);
   const rhythm=clamp((s.level.gates.length-8)*.63,-2.65,2.52);
   const base=cruise(s)+rhythm+(s.hard?5.16:2.73)+[1.47,.17,-1.46][i];
   // 近距离跟随可借尾流，随后切出超越，领跑时不再享受这部分增益。
   const slip=gap>2&&gap<27&&Math.abs(s.x-a.x)<3.3?3.2:0;
   const aim=base+slip+pacing+(a.jet?24:a.boost?19.1:0)-bend*(i===0?1.36:2.64);
   let take=Math.min(s.hard?72:68,a.air?Math.max(43,aim):a.stun?16:aim);
-  if(s.promptGate===s.gate&&!a.air)take=Math.min(take,21);
+  if(s.promptGate===s.gate&&!a.air&&!s.air)take=Math.min(take,s.rush>=0?32:21);
   a.speed=mix(a.speed,take,1-Math.exp(-dt*(a.air?1:a.boost?6:2.9)));
   a.d+=a.speed*dt;
   if(a.d>=s.track.finish){
@@ -303,14 +315,9 @@ function rival(s,a,dt,edge){
 function tick(s,dt,input){
   if(s.phase!=='running')return;
   const nextGate=s.level.gates[s.gate],gateDist=nextGate?nextGate.z-s.d:Infinity;
-  if(nextGate&&s.promptGate!==s.gate&&gateDist<=approach&&gateDist>0&&!s.air){
-    // 出题瞬间把正确答案挪出玩家当前车道：不转向必错，不能蒙对。
-    const correctLane=nextGate.laneOptions.indexOf(nextGate.question.correctIndex),here=laneOf(s.x);
-    if(correctLane===here){
-      const swap=(here+1+Math.floor(Math.random()*3))%4;
-      [nextGate.laneOptions[here],nextGate.laneOptions[swap]]=[nextGate.laneOptions[swap],nextGate.laneOptions[here]];
-    }
-    s.promptGate=s.gate;s.promptTime=s.time;pulse(s,'prompt',s.gate);
+  if(nextGate&&s.promptGate!==s.gate&&gateDist<=approach&&gateDist>0){
+    // 正确答案位置完全随机；整个出题过程没有转向也没有确认，才算没作答。
+    s.acted=false;s.rush=-1;s.promptGate=s.gate;s.promptTime=s.time;pulse(s,'prompt',s.gate);
   }
   const prompting=s.promptGate===s.gate;
   const {track}=s,edge=track.width-1.04-Math.abs(s.drift)*.22;
@@ -318,7 +325,13 @@ function tick(s,dt,input){
   for(const key of ['boost','jet','safe','hit','shake'])s[key]=Math.max(0,s[key]-dt);
   const trick=(input.drift&&!s.held)||input.trick;
   s.held=!!input.drift;
-  s.steer=mix(s.steer,input.steer,1-Math.exp(-dt*12));
+  // 出题后可按 ↑ / W /「冲门」锁定当前车道加速过门。开头半秒多不受理，防止误触。
+  if(prompting){
+    if(Math.abs(input.steer)>.2)s.acted=true;
+    if(s.rush<0&&s.time-s.promptTime>.6&&(input.go||(trick&&!s.air))){s.rush=laneOf(s.x);s.acted=true;pulse(s,'rush')}
+  }
+  const rushing=prompting&&s.rush>=0;
+  s.steer=mix(s.steer,rushing?0:input.steer,1-Math.exp(-dt*12));
   const turn=track.turn(s.d+3);
   const drift=!prompting&&!s.air&&input.drift&&Math.abs(s.steer)>.23&&s.speed>11&&!s.hit;
   if(drift){
@@ -332,16 +345,17 @@ function tick(s,dt,input){
   const max=cruise(s)+(s.jet?38:s.boost?24:0)-(drift?1:0);
   let target=s.air?Math.max(43,max):input.brake?12:s.hit?16:max;
   // 接近车道门时自动收油，给足读题转向时间；刹车还能再放慢。
-  if(prompting&&!s.air)target=Math.min(target,gateDist>110?24:gateDist>60?19:16.5);
-  s.speed=mix(s.speed,target,1-Math.exp(-dt*(s.air?1.35:input.brake?3:prompting&&target<s.speed?3.6:s.boost?8.8:2.26)));
+  if(rushing&&!s.air)target=Math.max(target,s.hit?16:42);
+  else if(prompting&&!s.air)target=Math.min(target,gateDist>75?24:gateDist>40?20:17.5);
+  s.speed=mix(s.speed,target,1-Math.exp(-dt*(s.air?1.35:rushing?5:input.brake?3:prompting&&target<s.speed?3.6:s.boost?8.8:2.26)));
   const push=clamp(turn*s.speed*s.speed*(s.hard?.123:.087),-5.1,5.1);
   const slide=s.air?.6:drift?.63:1;
   const lateral=(s.steer*(s.hard?13.2:12.2)*slide-push*(s.air?0:drift?.27:s.boost?.68:1))*Math.min(1,s.speed/12);
   if(!s.hit)s.vx=mix(s.vx,lateral,1-Math.exp(-dt*(s.air?3.6:drift?6.5:11)));
   else s.vx*=Math.exp(-dt*3.5);
   // 出题时不转向就稳在当前车道中心，弯道不会把车甩进正确答案蒙对。
-  if(prompting&&Math.abs(input.steer)<.08&&!s.hit&&!s.air){
-    const center=laneCenters[clamp(Math.round((s.x+4.8)/3.2),0,3)];
+  if(prompting&&(rushing||Math.abs(input.steer)<.08)&&!s.hit&&!s.air){
+    const center=laneCenters[rushing?s.rush:clamp(Math.round((s.x+4.8)/3.2),0,3)];
     s.vx=mix(s.vx,clamp((center-s.x)*2.4,-4.2,4.2),1-Math.exp(-dt*6));
   }
   s.x+=s.vx*dt;
@@ -387,19 +401,20 @@ function driveAnswer(s){
   const gate=s.level.gates[s.gate],q=gate.question,lane=laneOf(s.x),chosen=gate.laneOptions[lane];
   const seconds=Math.max(0,s.time-(s.promptTime||s.time));
   s.phase='question';s.removed=[];s.quizLimit=0;s.left=Infinity;s.askMs=s.elapsedMs-seconds*1000;
-  R.answer(s,chosen);
+  const acted=s.acted,early=s.rush>=0?clamp(1-seconds/5,0,1):0;
+  R.answer(s,acted?chosen:-1,acted?'answer':'timeout');
   const a=s.attempts.at(-1);a.lane=lane;a.requiresReading=false;a.score=null;a.seconds=seconds;
-  s.phase='running';const gateIndex=s.gate;s.gate++;s.promptGate=-1;s.drift=s.charge=0;
+  s.phase='running';const gateIndex=s.gate;s.gate++;s.promptGate=-1;s.rush=-1;s.drift=s.charge=0;
   R.Stages.advance(s);
   s.boost=s.jet=0;
   if(a.ok){
-    s.nitro=Math.min(100,s.nitro+25);
+    s.nitro=Math.min(100,s.nitro+25+Math.round(15*early));
     turbo(s,jetDuration+Math.min(2,s.combo-1)*.24+(s.correct%3===0?.29:0),'answer',jetDuration);
     s.speed=Math.min(s.speed,42);
   }else{
     s.speed*=.55;s.safe=Math.max(s.safe,.6);s.shake=.18;s.hit=Math.max(s.hit,.25);
   }
-  pulse(s,'gateanswer',{gate:gateIndex,chosen,lane,ok:a.ok,word:q.word,kind:q.kind});
+  pulse(s,'gateanswer',{gate:gateIndex,chosen,lane,ok:a.ok,word:q.word,kind:q.kind,acted,combo:s.combo});
   return a;
 }
 const passScore=70;

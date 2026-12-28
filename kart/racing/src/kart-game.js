@@ -48,11 +48,11 @@ function cancelSpeech(){
 }
 $('#companion').append($('#mascot').content.cloneNode(true));
 let scene=null,s=null,paused=false,count=0,view='',timer,deadline=0,t=0,last=0,lastDraw=-1,started=0,reviewing=false;
-let selected=0,library=[],lastList=[],lastPool=[],summary=[],flashUntil=0;
+let lap=1,selected=0,library=[],lastList=[],lastPool=[],summary=[],flashUntil=0;
 const keys=new Set(),touches=new Map();
 const currentDay=()=>{const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')};
 const storeKey='knowledgeEscape.kart.v1';
-let state={season:'christmas',id:'pds-g6a',amount:8,kind:'mix',steering:'auto',sound:true,music:true,effects:true,speak:true,hard:false,reduce:!!matchMedia('(prefers-reduced-motion: reduce)').matches,
+let state={season:'christmas',id:'pds-g6a',amount:8,laps:2,kind:'mix',steering:'auto',sound:true,music:true,effects:true,speak:true,hard:false,reduce:!!matchMedia('(prefers-reduced-motion: reduce)').matches,
   stats:{},history:[],custom:[],today:[],day:currentDay()};
 const seasons={
   normal:{name:'晴空海岸',vehicle:'卡丁车',book:'pds-g6a',color:'#7654eb',opponent:'#ff657b'},
@@ -141,9 +141,9 @@ function refresh(){
   $('#dayBar').style.width=Math.min(100,state.today.length/state.amount*100)+'%';
 
   $('#badge').hidden=n===0;$('#badge').textContent=n;
-  $('.packlabel b').textContent=p.title;$('.packlabel small').textContent=(p.group?p.group+'教材 · ':'')+kinds[kindFor(p)]+'  ·  '+Math.min(p.words.length,state.amount)+' 词 / 圈  ·  '+(state.hard?'挑战':'竞速');
+  $('.packlabel b').textContent=p.title;$('.packlabel small').textContent=(p.group?p.group+'教材 · ':'')+kinds[kindFor(p)]+'  ·  '+Math.min(p.words.length,state.amount)+' 词 · '+state.laps+' 圈  ·  '+(state.hard?'挑战':'竞速');
   $('.packart').innerHTML=packArt(p);
-  $('#miles').textContent=(track.length/1000).toFixed(2)+' km';
+  $('#miles').textContent=(track.length*state.laps/1000).toFixed(2)+' km';
   for(const el of $$('[data-a=sound]')){el.innerHTML=icon(state.sound?'sound':'mute');el.title=state.sound?'关闭声音':'开启声音';el.setAttribute('aria-label',el.title)}
   document.dispatchEvent(new Event('kart-settings'));
 }
@@ -164,7 +164,8 @@ function settings(){
   const modes=picture(pack())?kinds:{cn:'看词选义',en:'看义选词',mix:'混合练习'};
   const practice=segment('kind',modes,kindFor(pack()));
   show('settings',icon('settings')+'比赛设置',`<h3>练习方式</h3>${practice}
-    <h3>每圈词量</h3>${segment('amount',{4:'4 词',8:'8 词',12:'12 词'})}
+    <h3>比赛圈数</h3>${segment('laps',{1:'1 圈',2:'2 圈',3:'3 圈'})}
+    <h3>每场词量</h3>${segment('amount',{4:'4 词',8:'8 词',12:'12 词'})}
     <h3>对手强度</h3>${segment('hard',{false:'竞速',true:'挑战'})}
     <h3>转向方式</h3>${segment('steering',{auto:'自动',stick:'触摸摇杆',arrows:'方向键'})}
     <h3>声音和画面</h3><div class="checks">${[['sound','声音总开关'],['music','背景音乐'],['effects','游戏音效'],['speak','自动读单词'],['reduce','减少晃动']].map(([k,v])=>`<label><input type="checkbox" data-pref="${k}" ${state[k]?'checked':''}>${v}</label>`).join('')}</div>
@@ -266,12 +267,12 @@ function chooseCar(id){
 }
 function help(){
   show('help',icon('game')+'玩法说明',`<div class="guide">
-    <h3>边开边选车道门</h3><p>题目会提前出现在赛道前方并读出单词，四个选项就是四道彩色车道门。车会自动收油，给你读题转向的时间；开进哪道门就算选哪道，不用停车。选对双喷加速，选错撞门减速，错词收入错词本，屏幕上方会显示正确答案。出题时正确答案不在你当前车道，不转向必错。想多想一会儿就按住 ↓ 或 S 刹车放慢。</p>
-    <h3>教材词书</h3><p>小学、初中、高中单词按册拆成 21 本词书，默认六年级上册。在「选择词书」里按学段换册，每圈 4、8 或 12 词，答对后按 1、3、7、14、30 天间隔复习。趣味词书带插画，可以看图选车道。</p>
+    <h3>边开边选车道门</h3><p>题目会提前出现在赛道前方并读出单词，四个选项就是四道彩色车道门。车会自动收油，给你读题转向的时间；开进哪道门就算选哪道，不用停车。选好车道后按 ↑ / W 或点「冲门」，会锁定车道加速过门，答得快还多得星光。整个过程没有转向也没有确认，算没作答。选对双喷加速，选错撞门减速，错词收入错词本，屏幕上方会显示正确答案。想多想一会儿就按住 ↓ 或 S 刹车放慢。</p>
+    <h3>教材词书</h3><p>小学、初中、高中单词按册拆成 21 本词书，默认六年级上册。在「选择词书」里按学段换册，每场 4、8 或 12 词，默认跑 2 圈（可在比赛设置里改成 1 或 3 圈），单词分散在各圈；答对后按 1、3、7、14、30 天间隔复习。趣味词书带插画，可以看图选车道。</p>
     <h3>驾驶</h3><p>按 ← → 或 A、D 转向，↓ 或 S 减速。冲上紫色跳台就会起飞，腾空后再按一次 Shift 或点「转体」，完成空中转体即可获得落地喷射。转向时按住 Shift 漂移蓄星光，蓄满后按空格或点「冲刺」开启双喷；接近车道门时不能冲刺，先专心答题。触屏用左手摇杆转向，右手点漂移和冲刺。</p>
     <h3>切换跑道</h3><p>回到首页点跑道名就能换：晴空海岸、圣诞雪湾、樱花小镇、沙漠绿洲、星空夜市、秋日枫林。选好的词书和学习记录各跑道通用，也能分别搭配日光和夜幕。记录只存在这台设备的浏览器里，和快乐英语不互通。</p>
     <h3>星币与车库</h3><p>比赛里捡到的星币会存进钱包，答对每个单词再奖励 5 枚，结算页会写清构成。攒够星币到首页「车库」买新卡丁车，买下自动换上；除圣诞雪湾开雪橇外，其他跑道都开你选的车。</p>
-    <p>点右上角暂停或按 Esc 暂停。单词飞车 v1.0</p></div>
+    <p>点右上角暂停或按 Esc 暂停。单词飞车 v1.1</p></div>
     <div class="row">${btn('settings','比赛设置','secondary')}${btn('go','开始比赛','primary')}</div>`);
 }
 function importMenu(){
@@ -305,11 +306,11 @@ $('#upload').onchange=async e=>{
 };
 
 
-const input={steer:0,drift:false,brake:false,trick:false};
+const input={steer:0,drift:false,brake:false,trick:false,go:false};
 function release(){
   resetStick();
   keys.clear();touches.clear();$$('.down').forEach(b=>b.classList.remove('down'));
-  input.steer=0;input.drift=input.brake=input.trick=false;
+  input.steer=0;input.drift=input.brake=input.trick=input.go=false;
 }
 function home(){
   hideGatePrompt();release();shut();A.idle(true);cancelSpeech();
@@ -337,7 +338,7 @@ function begin(which='go'){
   });
   if(!state.bookChosen){state.bookChosen=true;save()}
   hideGatePrompt();
-  s=K.start(track,list,state.hard);release();shut();paused=false;count=2.55;
+  s=K.start(track,list,state.hard,[1,2,3].includes(state.laps)?state.laps:2);lap=1;release();shut();paused=false;count=2.55;
   cancelSpeech();A.idle();A.race(winter(),true);A.cue('count');scene.mount(s);
   $('#winter').hidden=true;$('#home').hidden=true;$('#drive').hidden=false;
   steering.classList.toggle('showHelp',useStick);
@@ -373,7 +374,7 @@ function showGatePrompt(){
      const o=q.options[optIdx];
      return `<div class="gateChip" style="--lane:${laneCss[lane]}"><b>${lane+1}</b><span>${pic?W.art(o.en):esc(cn?o.en:o.zh)}</span></div>`;
    }).join('')}</div>
-   <div class="gateTip">转向开进对应车道门 · 按住刹车可放慢想一想</div>`;
+   <div class="gateTip">转向选车道 · 选好按 ↑ 或点「冲门」加速 · ↓ 放慢</div>`;
   el.hidden=false;
   if(!cn)speak(w.en);
 }
@@ -382,8 +383,8 @@ function gateFeedback(val){
   clearTimeout(gateFeedbackTimer);
   el.className=val.ok?'good':'bad';el.dataset.gate='';
   el.innerHTML=val.ok
-    ?`<div class="gateResult">✓ ${esc(w.en)}　${esc(w.zh)}　双喷！</div>`
-    :`<div class="gateResult">✗ 正确答案：${esc(w.en)} ${esc(w.ipa||'')}　${esc(w.zh)}</div><div class="gateExample">${esc(w.example||'')} ${esc(w.translation||'')}</div>`;
+    ?`<div class="gateResult">✓ ${esc(w.en)}　${esc(w.zh)}　${val.combo>1?'连对 ×'+val.combo+'　':''}双喷！</div>`
+    :`<div class="gateResult">${val.acted?'✗':'没有选车道 ·'} 正确答案：${esc(w.en)} ${esc(w.ipa||'')}　${esc(w.zh)}</div><div class="gateExample">${esc(w.example||'')} ${esc(w.translation||'')}</div>`;
   el.hidden=false;
   gateFeedbackTimer=setTimeout(()=>{if(!s||s.promptGate!==s.gate)el.hidden=true},val.ok?1600:3400);
 }
@@ -395,7 +396,7 @@ function finish(){
   state.history.length=Math.min(20,state.history.length);save();
   show('result',icon('trophy')+'冲线成绩',`<div class="metrics"><div>名次<b>第 ${s.rank} 名</b></div><div>答对<b>${s.correct} / ${n}</b></div><div>比赛用时<b>${format(s.time)}</b></div></div>
     <div class="highlights"><span>极速 <b>${Math.round(s.peak*3.6)} km/h</b></span><span>最远飞跃 <b>${s.longest.toFixed(1)} m</b></span><span>空中转体 <b>${s.tricks} / ${s.jumps}</b></span></div>
-    <p class="note">星币：捡到 ${earn.picked} + 答对奖励 ${earn.reward} = 本圈得 ${earn.total}，余额共 ${earn.balance} 枚　·　${s.collisions} 次碰撞　·　${summary.length?'本圈 '+summary.length+' 个错词':'本圈全部答对！'}</p>${entries(s.attempts.map(a=>a.question.word),s.attempts)}
+    <p class="note">星币：捡到 ${earn.picked} + 答对奖励 ${earn.reward} = 本场得 ${earn.total}，余额共 ${earn.balance} 枚　·　${s.collisions} 次碰撞　·　${summary.length?'本场 '+summary.length+' 个错词':'本场全部答对！'}</p>${entries(s.attempts.map(a=>a.question.word),s.attempts)}
     <div class="row sticky">${btn('home','回首页','secondary')}${btn('restart','再跑一次','secondary')}${summary.length?btn('miss','重练错词','primary'):btn('go','下一组','primary')}</div>`);
 }
 function close(){
@@ -490,7 +491,7 @@ document.addEventListener('click',e=>{
     case 'season':switchSeason(id);break;
     case 'pack':chooseBook(id);packsMenu();break;
     case 'set':{
-      const [k,v]=id.split('|');state[k]=k==='amount'?+v:k==='hard'?v==='true':v;
+      const [k,v]=id.split('|');state[k]=k==='amount'||k==='laps'?+v:k==='hard'?v==='true':v;
       save();refresh();settings();break;
     }
     case 'sound':toggleAudio(!state.sound);if(state.sound)A.cue('click');break;
@@ -523,7 +524,7 @@ document.addEventListener('click',e=>{
 });
 function ignite(){
   if(!s||paused||count||s.phase!=='running')return;
-  if(!K.nitro(s)&&!s.jet)hint(s.hit?'稳住方向再冲刺！':'蓄满星光后冲刺',.74);
+  if(!K.nitro(s)&&!s.jet)hint(s.promptGate===s.gate?'过门后才能冲刺':s.hit?'稳住方向再冲刺！':'蓄满星光后冲刺',.74);
 }
 const steering=$('.steering'),knob=$('.stick');
 const touchLayout=matchMedia('(any-pointer:coarse), (max-width:700px)');
@@ -587,6 +588,7 @@ function controls(){
   input.steer=stickId!==null?stickValue:Number(down('ArrowRight')||down('KeyD'))-Number(down('ArrowLeft')||down('KeyA'));
   const shift=down('ShiftLeft')||down('ShiftRight');
   if(shift&&!input.drift&&s?.air)input.trick=true;
+  input.go=down('ArrowUp')||down('KeyW');
   input.drift=shift;input.brake=down('ArrowDown')||down('KeyS');
   for(const b of $$('[data-key]'))b.classList.toggle('down',b.id==='drift'?input.drift:input.steer===(b.dataset.key==='ArrowLeft'?-1:1));
 }
@@ -620,7 +622,7 @@ document.addEventListener('keydown',e=>{
   if(k==='Escape'||c==='KeyP'){
     if(!panel.open&&!e.repeat){e.preventDefault();pause()}return;
   }
-  if(['ArrowLeft','ArrowRight','KeyA','KeyD','ArrowDown','KeyS','ShiftLeft','ShiftRight','Space'].includes(c)){
+  if(['ArrowLeft','ArrowRight','KeyA','KeyD','ArrowUp','KeyW','ArrowDown','KeyS','ShiftLeft','ShiftRight','Space'].includes(c)){
     e.preventDefault();if(e.repeat)return;
     if(c==='Space'){ignite()}
     else{keys.add(c);controls()}
@@ -656,11 +658,12 @@ function hud(){
   const margin=$('#margin');
   margin.textContent=s.phase==='done'?'已冲线':gap<1?'并驾齐驱':(front?'领先 ':'距前车 ')+Math.round(gap)+' m';
   margin.classList.toggle('leading',front);
-  $('#answered').textContent=s.attempts.length+' / '+s.level.gates.length;
-  $('#progress u').style.width=Math.min(100,s.d/track.finish*100)+'%';
+  $('#answered').textContent=s.attempts.length+' / '+s.level.gates.length+(s.laps>1?' · 第 '+lap+'/'+s.laps+' 圈':'');
+  $('#progress u').style.width=Math.min(100,s.d/s.track.finish*100)+'%';
   $('#collected').textContent=s.coins;
   $('#nitro u').style.width=s.nitro+'%';
-  const available=s.nitro>=100&&s.jet<=.25&&!s.hit;
+  const prompting=s.promptGate===s.gate;
+  const available=s.nitro>=100&&s.jet<=.25&&!s.hit&&!prompting;
   $('#nitro').classList.toggle('ready',available);
   $('#air').classList.toggle('on',!!s.boost&&!state.reduce);
   const drive=$('#drive'),jet=s.jet>0,boost=s.boost>0;
@@ -673,11 +676,14 @@ function hud(){
   }
   const ready=s.air&&!s.stunt&&s.hang-s.flightTime>.32;
   $('#drift').classList.toggle('canSpin',ready);
-  $('#drift span').textContent=ready?'转体':s.air?'腾空':'漂移';
+  const canRush=prompting&&!s.air;
+  $('#drift').classList.toggle('canSpin',ready||(canRush&&s.rush<0));
+  $('#drift span').textContent=ready?'转体':s.air?'腾空':canRush?(s.rush<0?'冲门':'冲刺中'):'漂移';
+  $('#drift kbd').textContent=canRush?'↑':'Shift';
   $('#nitro b').textContent=available&&boost?'双喷':jet?'双喷中':'冲刺';
-  const action=$('#action'),onPad=track.rampAt(s.d);
-  const nextRamp=track.ramps.find(r=>r.d>s.d&&r.d-s.d<51);
-  const showFlight=s.air||s.land>0||!!nextRamp;
+  const action=$('#action'),onPad=s.track.rampAt(s.d);
+  const nextRamp=s.track.ramps.find(r=>r.d>s.d&&r.d-s.d<51);
+  const showFlight=!prompting&&(s.air||s.land>0||!!nextRamp);
   action.hidden=!showFlight;
   if(showFlight){
     let line,aux;
@@ -700,8 +706,8 @@ function hud(){
   if(t>flashUntil&&$('#hint').textContent)$('#hint').textContent='';
   const left=s.level.gates[s.gate]?.z-s.d;
   const upcoming=$('#upcoming');
-  upcoming.hidden=showFlight||s.promptGate===s.gate||!((left>0&&left<59)||(s.gate===s.level.gates.length&&track.finish-s.d<98));
-  if(!upcoming.hidden)upcoming.textContent=left>0?'车道门  '+Math.ceil(left)+' m':'冲线  '+Math.ceil(Math.max(0,track.finish-s.d))+' m';
+  upcoming.hidden=showFlight||s.promptGate===s.gate||!((left>0&&left<59)||(s.gate===s.level.gates.length&&s.track.finish-s.d<98));
+  if(!upcoming.hidden)upcoming.textContent=left>0?'车道门  '+Math.ceil(left)+' m':'冲线  '+Math.ceil(Math.max(0,s.track.finish-s.d))+' m';
   if(s.promptGate===s.gate){
     const el=$('#gatePrompt'),dist=el.querySelector('.gateDist');
     if(dist)dist.textContent=' · '+Math.max(0,Math.ceil(left))+' m';
@@ -711,11 +717,11 @@ function hud(){
   map.clearRect(0,0,mapBase.width,mapBase.height);
   map.drawImage(mapBase,0,0);
   for(const r of rampDots){
-    const [x,y]=r.point;map.fillStyle=r.d>s.d?'#ffbe3e':'#a08eda';
+    const [x,y]=r.point;map.fillStyle=r.d>s.d-(lap-1)*track.length?'#ffbe3e':'#a08eda';
     map.lineWidth=3;map.beginPath();map.moveTo(x,y-12);map.lineTo(x+10,y+8);map.lineTo(x-10,y+8);map.closePath();map.fill();map.stroke();
   }
   for(const [i,car] of [...s.ai,s].entries()){
-    map.beginPath();map.arc(...xy(Math.min(track.finish,car.d)),i===3?16:10,0,Math.PI*2);
+    map.beginPath();map.arc(...xy(Math.min(s.track.finish,car.d)),i===3?16:10,0,Math.PI*2);
     map.fillStyle=['#05b8bf','#f49827',route().opponent,route().color][i];map.fill();map.lineWidth=4;map.stroke();
   }
 }
@@ -726,6 +732,8 @@ function events(){
       hint(type==='pass'?'冲开对手！':val.type==='cone'?'撞到路锥！':val.type==='kart'?route().vehicle+'碰撞！':'护栏反弹！',.73);
     }else if(type==='land'){
       if(val.stunt)hint('转体成功 · 落地双喷！',.98);
+    }else if(type==='rush'){
+      A.cue('drift');
     }else if(type==='trick'){
       A.cue('drift');
     }else if(type==='prompt'){
@@ -760,9 +768,10 @@ function frame(now){
       const prev=s.nitro;
       for(let left=dt;left>0;left-=1/120)K.tick(s,Math.min(left,1/120),input);
       input.trick=false;
-      if(prev<100&&s.nitro>=100){A.cue('ready');hint('星光已满，可以冲刺！',1)}
+      if(prev<100&&s.nitro>=100&&s.promptGate!==s.gate){A.cue('ready');hint('星光已满，可以冲刺！',1)}
       const changed=s.events.length>0;
       events();
+      if(s&&lap<s.laps&&s.d>=lap*track.length){lap++;A.cue('ready');hint(lap===s.laps?'最后一圈！':'第 '+lap+' 圈！',1.6);hud()}
       // 控件和物理每帧更新，触屏仪表盘及地图最多每 50 ms 刷新一次，事件即时刷新。
       if(changed||!touchLayout.matches||now-lastHud>=50){hud();lastHud=now}
     }

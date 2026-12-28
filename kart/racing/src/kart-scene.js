@@ -872,7 +872,7 @@ window.KartScene=function(canvas,track,initialTheme='christmas',initialCar=null)
       for(const a of s.ai){
         const rival=course.bots[a.id];
         // 身后的对手离开视野后跳过姿态和动画更新。
-        rival.base.visible=a.d>s.d-(Math.abs(a.x-s.x)<2.1?2.3:3.4)&&a.d<s.d+160&&a.d<track.finish+34;
+        rival.base.visible=a.d>s.d-(Math.abs(a.x-s.x)<2.1?2.3:3.4)&&a.d<s.d+160&&a.d<s.track.finish+34;
         if(!rival.base.visible)continue;
         locate(rival.base,track.at(a.d,a.x));
         pose(rival,a);
