@@ -664,3 +664,55 @@ nav{gap:clamp(16px,2.4vw,44px)}
 .carCard button:disabled{background:#b9b3d9}
 .carCard.using{outline:2px solid var(--p)}
 @media(max-width:560px){.carGrid{grid-template-columns:repeat(2,1fr)}}
+
+/* 手机适配（竖屏可玩）：触控区、安全区与 HUD 不遮挡。横屏规则只在矮屏手机生效。 */
+@media(pointer:coarse){
+  dialog header button{width:40px;height:40px;flex:none}
+  .seg button{min-height:44px}
+  .carCard button{min-height:44px}
+  .row button{min-height:44px}
+  .profile{min-height:44px}
+  #drive .tools>button{width:44px;height:44px}
+  .tools>button{width:40px;height:40px}
+  nav button{min-width:44px}
+}
+@media(max-aspect-ratio:6/5){
+  /* 地点行与顶栏 logo/主题按钮重叠，竖屏隐藏（跑道名在选中按钮上已有） */
+  .location{display:none}
+  #seasons button{min-height:44px}
+  .wallet{flex-wrap:wrap}
+  .wallet small{flex-basis:100%}
+  /* 题目卡避开顶部栏；小地图移到题目卡下方左侧，不被选项芯片盖住 */
+  #gatePrompt{top:calc(max(env(safe-area-inset-top),1.6vh) + 6.15em)}
+  #map{top:max(29%,calc(env(safe-area-inset-top) + 15.2em));width:18vw}
+  #progress{width:38vw}
+  #upcoming{top:calc(max(env(safe-area-inset-top),2.3vh) + 4.6em)}
+}
+@media(max-height:575px) and (min-aspect-ratio:6/5) and (pointer:coarse){
+  #seasons button{min-height:38px}
+  #seasons{margin-bottom:.55em}
+  .starts button{height:44px}
+  .starts{margin-top:.7em}
+  #selectpack{min-height:3.9em}
+  .choices{margin-top:.4em}
+}
+@media(max-height:540px) and (min-aspect-ratio:1/1){
+  #gatePrompt{top:calc(max(env(safe-area-inset-top),1vh) + 3.75em)}
+  #map{top:44%;width:16vh}
+}
+@media(pointer:coarse){
+  #home #looks button[data-theme]{height:36px}
+  .paused button{min-height:44px}
+}
+@media(max-aspect-ratio:6/5){
+  .intro{bottom:calc(100% - var(--cy) + var(--hero)*.355)}
+  #map{top:max(33%,calc(env(safe-area-inset-top) + 17.6em))}
+  #progress{font-size:11px;padding:.45em .35em}
+  #progress .goldStar{margin-left:.25em}
+  .gateChip{font-size:13px;min-height:2.7em;padding:.38em .35em}
+}
+@media(max-height:575px) and (min-aspect-ratio:6/5) and (pointer:coarse){
+  .launch{top:47.5%}
+  .homefoot{bottom:2.2vh}
+}
+@media(max-aspect-ratio:6/5) and (max-width:380px){h1{font-size:3.05em}}

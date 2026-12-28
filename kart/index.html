@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="单词飞车">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,13 +14,12 @@
 <script src="site/theme.js"></script>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#f8f7ff;color:#372d64;font:500 16px/1.6 system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+html,body{margin:0;height:100%;background:#f8f7ff;color:#372d64;font:500 16px/1.6 system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;touch-action:none}
 [data-look=A] body{background:#161525;color:#f5f3ff}
 #racingStage{position:fixed;inset:0;background:inherit;overflow:hidden}
 #racingFrame{display:block;width:100%;height:100%;border:0}
 #loading{position:absolute;inset:0;display:grid;justify-items:center;align-content:center;gap:12px;background:inherit}
 #loading[hidden]{display:none}a{color:inherit}
-#racingFrame.sideways{position:absolute;top:0;left:100%;transform-origin:top left;transform:rotate(90deg)}
 </style>
 </head>
 <body>

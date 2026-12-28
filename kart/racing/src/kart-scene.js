@@ -906,14 +906,14 @@ window.KartScene=function(canvas,track,initialTheme='christmas',initialCar=null)
       const rise=s.lift;
       // 镜头跟随起跳，前视落点。
       take+=(rise-take)*(1-Math.exp(-dt*(reduce?22:9)));
-      const follow=(portrait?9:7.22)+.61*punch+.128*rise;
+      const follow=(portrait?10.4:7.22)+.61*punch+.128*rise;
       const sink=reduce?0:Math.sin(PI*s.land/.36)*.24;
-      const behind=track.at(s.d-follow,s.x*.845,(portrait?4.7:3.88)+.46*take+.54*rise-.25*punch-sink);
-      const ahead=track.at(s.d+6.7+punch*2.9,s.x*.72,.79+.556*rise+.145*take+.23*track.rise(s.d+5));
+      const behind=track.at(s.d-follow,s.x*.845,(portrait?5.6:3.88)+.46*take+.54*rise-.25*punch-sink);
+      const ahead=track.at(s.d+(portrait?7.6:6.7)+punch*2.9,s.x*.72,.79+.556*rise+.145*take+.23*track.rise(s.d+5));
       eye.set(behind.x,behind.y,behind.z);
       target.set(ahead.x,ahead.y,ahead.z);
       if(!reduce&&s.shake>0){eye.x+=(Math.random()-.5)*s.shake;eye.y+=(Math.random()-.5)*s.shake}
-      camera.position.copy(eye);camera.fov=(portrait?68:57)+punch*(portrait?12.5:16.5)+(reduce?0:Math.min(3,s.lift*.5));
+      camera.position.copy(eye);camera.fov=(portrait?70:57)+punch*(portrait?12.5:16.5)+(reduce?0:Math.min(3,s.lift*.5));
       camera.lookAt(target);
       if(!reduce)camera.rotateZ(s.drift*.042+s.steer*.014+s.shake*.063*Math.sin(t*63));
       camera.updateProjectionMatrix();
