@@ -458,28 +458,23 @@ textarea{margin-top:.78em;resize:vertical}
 @media (max-aspect-ratio:99/100){#action{top:max(12vh,76px);font-size:13px}.highlights b{display:block}}
 
 /* 两种比赛外观独立于顶部的日夜切换。 */
-[data-season=normal] .santa-cap{display:none}
+html:not([data-season=christmas]) .santa-cap{display:none}
 .location strong{font:inherit}
 .intro p{margin:1.36em 0 1.22em}
 #seasons{
-  --rail:linear-gradient(106deg,#8060f6,#6743e3);
-  display:flex;align-items:stretch;width:100%;gap:.26em;
+  display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:.26em;
   font-size:max(.88em,14px);padding:.26em;margin:0 0 1.02em;
   border:1px solid var(--edge);border-radius:1.03em;
   background:#e8e7faeb;box-shadow:inset 0 1px 3px #49478618,0 0 0 1px #9285dc24;
   pointer-events:auto;position:relative;isolation:isolate
 }
-#seasons::before{
-  content:'';position:absolute;z-index:-1;left:.26em;top:.26em;bottom:.26em;
-  width:calc(50% - .39em);background:var(--rail);border-radius:.8em;
-  box-shadow:0 3px 9px #51469435,inset 0 1px 1px #ffffff4d;
-  transition:transform .27s cubic-bezier(.24,.77,.23,1),background .18s
-}
-[data-season=christmas] #seasons::before{
-  transform:translateX(calc(100% + .26em));background:linear-gradient(111deg,#db325a,#b31340);
-  box-shadow:0 3px 9px #8c163f31,inset 0 1px 1px #ffcae361
-}
-#seasons button{flex:1;min-width:0;min-height:2.62em;color:#525276;border-radius:.8em;font-weight:640;white-space:nowrap;gap:.52em}
+#seasons button[aria-pressed=true]{background:linear-gradient(106deg,#8060f6,#6743e3);box-shadow:0 3px 9px #51469435,inset 0 1px 1px #ffffff4d}
+#seasons button[data-id=christmas][aria-pressed=true]{background:linear-gradient(111deg,#db325a,#b31340)}
+#seasons button[data-id=sakura][aria-pressed=true]{background:linear-gradient(111deg,#f78fb8,#e85d94)}
+#seasons button[data-id=desert][aria-pressed=true]{background:linear-gradient(111deg,#f0a13e,#d97a1e)}
+#seasons button[data-id=night][aria-pressed=true]{background:linear-gradient(111deg,#4a4fd8,#2c2a72)}
+#seasons button[data-id=maple][aria-pressed=true]{background:linear-gradient(111deg,#e8763a,#c94f1e)}
+#seasons button{min-width:0;min-height:2.62em;color:#525276;border-radius:.8em;font-weight:640;white-space:nowrap;gap:.52em}
 #seasons svg{width:1.25em;height:1.25em}
 [data-look=A] #seasons{background:#1f203dd9;border-color:#dcd6ff38}
 [data-look=A] #seasons button{color:#d7d6f2}
@@ -507,7 +502,11 @@ textarea{margin-top:.78em;resize:vertical}
   .launch{top:51%}
   #seasons{margin-top:1.18em}
 }
-@media(prefers-reduced-motion:reduce){#seasons::before{transition:none}}
+[data-season=sakura] body{background:radial-gradient(ellipse 47% 47% at 76% 46%,#fff5f9 0%,transparent 82%),linear-gradient(#eef4ff 0%,#fbe3ee 55%,#fff2f2 100%)}
+[data-season=desert] body{background:radial-gradient(ellipse 47% 47% at 76% 46%,#fff6e0 0%,transparent 82%),linear-gradient(#fdeeda 0%,#fbd9ae 55%,#f7c98b 100%)}
+[data-season=night] body{background:radial-gradient(ellipse 47% 47% at 76% 46%,#3a3670 0%,transparent 82%),linear-gradient(#141233 0%,#26225e 55%,#3d2a6e 100%)}
+[data-season=night] .intro h1,[data-season=night] .location{color:#f2efff}
+[data-season=maple] body{background:radial-gradient(ellipse 47% 47% at 76% 46%,#fff4e0 0%,transparent 82%),linear-gradient(#fdf0dc 0%,#f9dcae 55%,#f5c48d 100%)}
 /* 大厅配乐按钮只在精细指针设备上由 kart-lobby 显示。 */
 #musicToggle{font-size:1em;min-height:2.7em;padding:0 1em;white-space:nowrap;color:var(--p);background:var(--glass);border:1px solid var(--stroke);border-radius:2em;box-shadow:var(--cast)}
 #musicToggle[aria-pressed=true]{color:white;background:var(--purple);border-color:transparent}
@@ -648,3 +647,18 @@ textarea{margin-top:.78em;resize:vertical}
 .packGroup:first-child{margin-top:.1em}
 .gradeBadge{font-size:1.35em;font-weight:900;color:var(--p)}
 .unitTag{color:var(--soft);font-size:.82em;font-weight:600}
+
+/* 车库与星币钱包 */
+nav{gap:clamp(16px,2.4vw,44px)}
+.wallet{display:flex;align-items:baseline;gap:.5em;font-size:1.05em;margin:.2em 0 1em}
+.wallet b{color:var(--p);font-size:1.5em;font-weight:900}
+.wallet small{color:var(--soft);font-size:.82em}
+.carGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em}
+.carCard{border:1px solid var(--line);border-radius:1em;padding:.7em;display:flex;flex-direction:column;gap:.3em;background:var(--pale)}
+.carCard svg{width:100%;height:auto;display:block}
+.carCard b{font-size:1em}
+.carCard small{color:var(--soft);font-size:.82em;flex:1}
+.carCard button{min-height:2.5em;border-radius:.7em;font-weight:700;color:white;background:linear-gradient(106deg,#8060f6,#6743e3)}
+.carCard button:disabled{background:#b9b3d9}
+.carCard.using{outline:2px solid var(--p)}
+@media(max-width:560px){.carGrid{grid-template-columns:repeat(2,1fr)}}

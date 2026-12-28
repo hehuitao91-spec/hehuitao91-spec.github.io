@@ -5,6 +5,16 @@ const T=THREE,V=T.Vector3,PI=Math.PI,TAU=2*PI;
 const basic=(color,options)=>new T.MeshBasicMaterial({color,...options});
 const lit=(color,options)=>new T.MeshLambertMaterial({color,...options});
 const cube=new T.BoxGeometry(),plane=new T.PlaneGeometry();
+// 六条跑道配色。normal/christmas 数值与原有 winter 分支逐项一致，新跑道只换配色与景物。
+const THEMES={
+ normal:{winter:false,sky:[[.87,.974,1],[.52,.807,1],[.365,.425,.98]],moon:[[.58,.414,.78],[.09,.067,.26]],tile:[123,122,156],curb:'#f6af32',rail:'#8666ee',railEdge:'#544399',railInner:'#543eba',railSide:0x5645aa,bands:[0x95d87e,0x77b378,0xf1bf7e,0xd3915f],sign:'#7353eb',signCheck:'#302661',sea:'#20d4eb',peaks:[0x65c8a5,0x58b5b9,0x67ced1,0x77d0bd],hill:[0xffe7b3,0x67bd97],fog:[0xc4e4ff,0x65559a],seaTint:[0xcfffff,0x6b50a7],player:0x7654eb,bot3:0xff657b,arch:0x6247dc},
+ christmas:{winter:true,aurora:1,lamps:true,sky:[[1,.91,.884],[.70,.843,.999],[.324,.481,.95]],moon:[[.72,.462,.68],[.048,.076,.245]],curb:'#ed2546',rail:'#dd2447',railEdge:'#efe5fa',railInner:'#8c4268',railSide:0xb94765,bands:[0xe1eefa,0xeafaff,0xacc8ec,0x7495c4],sign:'#6242d5',signCheck:'#ca163d',sea:'#58bde8',peaks:[0xa3bfed,0x95b6eb,0xd7e8ff,0xbdd7ff],hill:[0x9ac3ea,0xf5fcff],fog:[0xd5dcff,0x60569a],seaTint:[0xdbf7ff,0x5b60b1],player:0xe20d32,bot3:0x7654eb,arch:0x6247dc},
+ sakura:{winter:false,sky:[[1,.90,.93],[.80,.87,1],[.45,.62,.98]],moon:[[.78,.55,.75],[.10,.08,.28]],tile:[172,160,184],curb:'#f78fb8',rail:'#e85d94',railEdge:'#fff0f6',railInner:'#b95f8a',railSide:0xb95f8a,bands:[0xf6c9d8,0xe8b7cc,0xf3d9c8,0xd9a8bc],sign:'#e85d94',signCheck:'#8a2a52',sea:'#bfe3f2',peaks:[0xf2b8cc,0xe89bb8,0xf7d3e0,0xdfa8c4],hill:[0xfde8f0,0xf2b8cc],fog:[0xf6dcea,0x6a5a9a],seaTint:[0xffeef6,0x8a6ab0],player:0xf27ba7,bot3:0xff657b,arch:0xe85d94,greenHue:.93},
+ desert:{winter:false,sky:[[1,.80,.55],[1,.64,.40],[.55,.46,.86]],moon:[[.85,.50,.45],[.12,.07,.25]],tile:[178,152,130],curb:'#f0a13e',rail:'#d97a1e',railEdge:'#fff3dd',railInner:'#a85f2e',railSide:0xa85f2e,bands:[0xf2cf9a,0xeab877,0x3fb6d9,0xc9853f],sign:'#d97a1e',signCheck:'#7a4416',sea:'#e8c188',peaks:[0xe0aa6a,0xd99a52,0xecc088,0xcf8f4a],hill:[0xf7dcb0,0xeab877],fog:[0xf7d9ae,0x7a5a6a],seaTint:[0xffe8c8,0x9a7a8a],player:0xe08a2e,bot3:0x2e9e8f,arch:0xd97a1e,greenHue:.24},
+ night:{winter:false,forceNight:true,lamps:true,sky:[[.20,.16,.45],[.12,.12,.38],[.05,.05,.22]],moon:[[.30,.22,.55],[.03,.03,.14]],tile:[88,86,124],curb:'#ffcf4d',rail:'#7a4fd0',railEdge:'#2c2a72',railInner:'#4a3f8f',railSide:0x7a4fd0,bands:[0x3d3a6e,0x322f5e,0x2a2750,0x1e1c3d],sign:'#4a4fd8',signCheck:'#ffcf4d',sea:'#1d2a5e',peaks:[0x3a3670,0x322f5e,0x453f80,0x2a2750],hill:[0x4a4580,0x3d3a6e],fog:[0x2c2a5e,0x2c2a5e],seaTint:[0x5b60b1,0x5b60b1],player:0x4a4fd8,bot3:0xffcf4d,arch:0x4a4fd8,dim:.62},
+ maple:{winter:false,sky:[[1,.86,.64],[.98,.69,.46],[.50,.56,.92]],moon:[[.82,.52,.48],[.11,.07,.26]],tile:[164,140,122],curb:'#e8763a',rail:'#c94f1e',railEdge:'#fff0dd',railInner:'#9a4a2a',railSide:0x9a4a2a,bands:[0xe8a860,0xd98a4a,0xc9743a,0xa85a30],sign:'#c94f1e',signCheck:'#6e3410',sea:'#7fb8c9',peaks:[0xd98a5a,0xc9744a,0xe8aa72,0xbf6a3e],hill:[0xf7dcb0,0xe8a860],fog:[0xf7dcb4,0x7a5a72],seaTint:[0xffe4c4,0x9a7a8a],player:0xd95f2e,bot3:0x7a9e3f,arch:0xc94f1e,greenHue:.06}
+};
+const themeOf=name=>THEMES[name]||THEMES.christmas;
 function mesh(parent,geo,mat,x=0,y=0,z=0){
   const m=new T.Mesh(geo,mat);
   m.position.set(x,y,z);parent.add(m);return m;
@@ -54,24 +64,20 @@ function batch(parent,models,instances=0){
 }
 function sky(scene){
   const dome=mesh(scene,new T.SphereGeometry(470,38,24),new T.ShaderMaterial({
-    side:T.BackSide,depthWrite:false,uniforms:{night:{value:0},winter:{value:0}},
+    side:T.BackSide,depthWrite:false,uniforms:{night:{value:0},aurora:{value:0},horizon:{value:new T.Vector3()},mid:{value:new T.Vector3()},top:{value:new T.Vector3()},moonA:{value:new T.Vector3()},moonB:{value:new T.Vector3()}},
     vertexShader:'varying vec3 dir; void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-    fragmentShader:`varying vec3 dir; uniform float night,winter;
+    fragmentShader:`varying vec3 dir; uniform float night,aurora;
+      uniform vec3 horizon,mid,top,moonA,moonB;
       void main(){
         float y=normalize(dir).y;
-        vec3 c=mix(vec3(1.,.91,.884),vec3(.70,.843,.999),smoothstep(-.06,.125,y));
-        c=mix(c,vec3(.324,.481,.95),smoothstep(.04,.42,y));
-        vec3 moonlight=mix(vec3(.72,.462,.68),vec3(.048,.076,.245),smoothstep(-.08,.23,y));
-        if(winter<.5){
-          c=mix(vec3(.87,.974,1.),vec3(.52,.807,1.),smoothstep(-.06,.125,y));
-          c=mix(c,vec3(.365,.425,.98),smoothstep(.04,.42,y));
-          moonlight=mix(vec3(.58,.414,.78),vec3(.09,.067,.26),smoothstep(-.09,.28,y));
-        }
+        vec3 c=mix(horizon,mid,smoothstep(-.06,.125,y));
+        c=mix(c,top,smoothstep(.04,.42,y));
+        vec3 moonlight=mix(moonA,moonB,smoothstep(-.08,.23,y));
         if(night<.5){gl_FragColor=vec4(c,1.);return;}
         vec2 st=vec2(atan(dir.x,dir.z),asin(y))*53.;
         float star=fract(sin(dot(floor(st),vec2(12.9898,78.233)))*43758.5453);
         float wave=.23+.04*sin(dir.x*.008+dir.z*.01);
-        moonlight+=winter*vec3(.01,.21,.22)*(1.-smoothstep(.01,.48,abs(y-wave)*4.))*smoothstep(.08,.21,y);
+        moonlight+=aurora*vec3(.01,.21,.22)*(1.-smoothstep(.01,.48,abs(y-wave)*4.))*smoothstep(.08,.21,y);
         float sparkle=1.-smoothstep(.018,.113,length(fract(st)-.5));
         moonlight+=step(.955,star)*sparkle*smoothstep(.025,.23,y)*.86;
         gl_FragColor=vec4(mix(c,moonlight,night),1.);
@@ -100,15 +106,19 @@ function sky(scene){
     cloud.position.set(Math.cos(a)*285,8+Math.pow(Math.random(),1.9)*95,Math.sin(a)*285);
     cloud.scale.set(s,s*.3125,1);cloud.renderOrder=-1;cloudGroup.add(cloud);
   }
-  return (camera,t,night,winter)=>{
-    dome.material.uniforms.winter.value=Number(winter);
+  return (camera,t,night,cfg)=>{
+    const u=dome.material.uniforms;
+    u.aurora.value=cfg.aurora||0;
+    u.horizon.value.set(...cfg.sky[0]);u.mid.value.set(...cfg.sky[1]);u.top.value.set(...cfg.sky[2]);
+    u.moonA.value.set(...cfg.moon[0]);u.moonB.value.set(...cfg.moon[1]);
     if(dome.material.uniforms.night.value!==Number(night)){
       dome.material.uniforms.night.value=Number(night);
       for(const mat of patches){mat.color.set(night?0x8870ce:0xffffff);mat.opacity=night?.27:.96}
     }
     dome.position.copy(camera.position);cloudGroup.position.copy(camera.position);cloudGroup.rotation.y=t*.0016};
 }
-function buildRoad(scene,track,winter=true){
+function buildRoad(scene,track,theme='christmas'){
+  const cfg=themeOf(theme),winter=cfg.winter;
   const {at,length}=track;
   const tile=texture(1024,1024,(c,w,h)=>{
     let seed=12024;
@@ -117,7 +127,7 @@ function buildRoad(scene,track,winter=true){
       const z=c.createImageData(w,h),data=z.data;
       for(let i=0;i<data.length;i+=4){
         const v=(random()-.5)*19;
-        data[i]=123+v;data[i+1]=122+v;data[i+2]=156+v;data[i+3]=255;
+        data[i]=cfg.tile[0]+v;data[i+1]=cfg.tile[1]+v;data[i+2]=cfg.tile[2]+v;data[i+3]=255;
       }
       c.putImageData(z,0,0);
       for(let i=0;i<1100;i++){
@@ -169,8 +179,8 @@ function buildRoad(scene,track,winter=true){
       c.restore();
     }
   });
-  const red=texture(64,256,(c,w,h)=>{c.fillStyle='#fffdf4';c.fillRect(0,0,w,h);c.fillStyle=winter?'#ed2546':'#f6af32';c.fillRect(0,0,w,h/2)});
-  const rails=texture(64,256,(c,w,h)=>{c.fillStyle='#fafcff';c.fillRect(0,0,w,h);c.fillStyle=winter?'#dd2447':'#8666ee';c.fillRect(0,0,w,h/2);c.fillStyle=winter?'#efe5fa':'#544399';c.fillRect(0,0,9,h);c.fillStyle=winter?'#8c4268':'#543eba';c.fillRect(53,0,11,h)});
+  const red=texture(64,256,(c,w,h)=>{c.fillStyle='#fffdf4';c.fillRect(0,0,w,h);c.fillStyle=cfg.curb;c.fillRect(0,0,w,h/2)});
+  const rails=texture(64,256,(c,w,h)=>{c.fillStyle='#fafcff';c.fillRect(0,0,w,h);c.fillStyle=cfg.rail;c.fillRect(0,0,w,h/2);c.fillStyle=cfg.railEdge;c.fillRect(0,0,9,h);c.fillStyle=cfg.railInner;c.fillRect(53,0,11,h)});
   for(const tex of [tile,red,rails])tex.wrapT=T.RepeatWrapping;
   function band(a,b,y1,y2,color,map=null,repeat=8,cast=false){
     const p=[],uv=[],indices=[],N=Math.ceil(length/1.5);
@@ -192,11 +202,11 @@ function buildRoad(scene,track,winter=true){
     band(dir*7.25,dir*7.96,.01,.09,0xffffff,red,4.4);
     band(dir*7.94,dir*7.94,-.04,.79,0xffffff,rails,8,true);
     band(dir*7.94,dir*8.31,.79,.79,0xf8fcff);
-    band(dir*8.31,dir*8.31,-.1,.79,winter?0xb94765:0x5645aa);
-    band(dir*7.51,dir*14,-.06,-.1,winter?0xe1eefa:0x95d87e);
-    band(dir*14,dir*17,-.1,-.84,winter?0xeafaff:0x77b378);
-    band(dir*17,dir*20,-.84,-3,winter?0xacc8ec:0xf1bf7e);
-    band(dir*20,dir*20,-3,-11,winter?0x7495c4:0xd3915f);
+    band(dir*8.31,dir*8.31,-.1,.79,cfg.railSide);
+    band(dir*7.51,dir*14,-.06,-.1,cfg.bands[0]);
+    band(dir*14,dir*17,-.1,-.84,cfg.bands[1]);
+    band(dir*17,dir*20,-.84,-3,cfg.bands[2]);
+    band(dir*20,dir*20,-3,-11,cfg.bands[3]);
   }
   const checker=texture(1024,128,(c,w,h)=>{
     for(let i=0;i<32;i++)for(let j=0;j<4;j++){
@@ -211,7 +221,7 @@ function buildRoad(scene,track,winter=true){
   const box=(parent,w,h,d,mat,x,y,z)=>{
     const m=mesh(parent,cube,mat,x,y,z);m.scale.set(w,h,d);m.castShadow=true;return m;
   };
-  const blue=lit(0x6247dc),white=lit(0xffffff),gold=lit(0xffc128);
+  const blue=lit(cfg.arch),white=lit(0xffffff),gold=lit(0xffc128);
   for(const dir of [-1,1]){
     box(arch,.88,7.1,.95,blue,dir*8.5,3.55,0);
     box(arch,1.09,2.55,1.1,white,dir*8.5,1.27,0);
@@ -223,8 +233,8 @@ function buildRoad(scene,track,winter=true){
   box(arch,18.4,2.15,.9,blue,0,7,0);
   box(arch,18.5,.16,1,gold,0,8.1,0);
   let illuminate=()=>{};
-  if(winter){
-    box(arch,18.66,.27,1.07,white,0,8.29,0);
+  if(cfg.lamps){
+    if(winter)box(arch,18.66,.27,1.07,white,0,8.29,0);
     const lamps=[],cord=[];
     for(let i=-36;i<=36;i++){
       const x=i*.25, y=5.89-.46*Math.abs(Math.sin(x*PI/4.5));
@@ -240,9 +250,9 @@ function buildRoad(scene,track,winter=true){
   }
   box(arch,18.6,.15,1,white,0,5.96,0);
   const sign=texture(2048,256,(c,w,h)=>{
-    c.fillStyle=winter?'#6242d5':'#7353eb';c.fillRect(0,0,w,h);
+    c.fillStyle=cfg.sign;c.fillRect(0,0,w,h);
     for(let i=0;i<7;i++)for(let j=0;j<4;j++){
-      c.fillStyle=(i+j)%2?'#fff':winter?'#ca163d':'#302661';c.fillRect(i*64,j*64,64,64);c.fillRect(w-(i+1)*64,j*64,64,64);
+      c.fillStyle=(i+j)%2?'#fff':cfg.signCheck;c.fillRect(i*64,j*64,64,64);c.fillRect(w-(i+1)*64,j*64,64,64);
     }
     c.font='bold 131px Arial,"PingFang SC",sans-serif';c.textAlign='left';c.fillStyle='#fff';c.fillText('听页 Tingye',w/2-288,171);
     c.save();c.translate(w/2-469,45);c.scale(4,4);
@@ -297,8 +307,29 @@ function sceneryInstances(scene,props,placements){
     }
   };
 }
-function world(scene,track,winter,mobile){
-  const props=winter?makeCoastProps():makeSummerProps(),data=new Map(),glow=[];
+function recolorProps(props,cfg){
+  if(cfg.greenHue===undefined&&!cfg.dim)return props;
+  const out={},cache=new Map(),col=new T.Color(),hsl={};
+  for(const name in props){
+    const copy=props[name].clone();
+    copy.traverse(m=>{
+      if(!m.isMesh||!m.material.color)return;
+      const hex=m.material.color.getHex();
+      if(!cache.has(hex)){
+        col.setHex(hex);col.getHSL(hsl);
+        if(cfg.greenHue!==undefined&&hsl.s>.22&&hsl.h>.16&&hsl.h<.5)col.setHSL(cfg.greenHue,hsl.s,hsl.l);
+        if(cfg.dim)col.multiplyScalar(cfg.dim);
+        cache.set(hex,lit(col.getHex()));
+      }
+      m.material=cache.get(hex);
+    });
+    copy.updateMatrixWorld(true);out[name]=copy;
+  }
+  return out;
+}
+function world(scene,track,theme,mobile){
+  const cfg=themeOf(theme),winter=cfg.winter;
+  const props=recolorProps(winter?makeCoastProps():makeSummerProps(),cfg),data=new Map(),glow=[];
   const placements=new Map(),transform=new T.Object3D();
   let seed=2027,landmarks=true;
   const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
@@ -326,10 +357,10 @@ function world(scene,track,winter,mobile){
   }
   const stone=new T.IcosahedronGeometry(1,1);
   function hill(x,z,s,y=-4){
-    add(new T.Mesh(stone,lit(winter?0x9ac3ea:0xffe7b3)),x,y,z,[s*1.09,s*.42,s*.88]);
-    add(new T.Mesh(stone,lit(winter?0xf5fcff:0x67bd97)),x,y+s*.08,z,[s,s*.42,s*.82]);
+    add(new T.Mesh(stone,lit(cfg.hill[0])),x,y,z,[s*1.09,s*.42,s*.88]);
+    add(new T.Mesh(stone,lit(cfg.hill[1])),x,y+s*.08,z,[s,s*.42,s*.82]);
   }
-  const peaks=winter?[0xa3bfed,0x95b6eb,0xd7e8ff,0xbdd7ff]:[0x65c8a5,0x58b5b9,0x67ced1,0x77d0bd];
+  const peaks=cfg.peaks;
   for(let i=0;i<44;i++){
     const a=i*TAU/44,x=136+Math.cos(a)*(300+rand()*76),z=-115+Math.sin(a)*(315+rand()*100),s=26+rand()*54;
     add(new T.Mesh(stone,lit(peaks[i%4])),x,-13,z,[s,27+rand()*52,s*.94],a);
@@ -377,12 +408,53 @@ function world(scene,track,winter,mobile){
       if(d%198===72&&d>135&&side===1)put('windmill',13.4,1.2,-.8);
     }
   }
+  if(theme==='sakura'||theme==='maple'||theme==='desert'||theme==='night'){
+    const disc=new T.CircleGeometry(1,10),ball=new T.SphereGeometry(1,10,8),post=new T.CylinderGeometry(.07,.09,1,6);
+    const leafCol=theme==='sakura'?0xf9c6da:theme==='maple'?0xe8763a:0x3fb6d9;
+    for(let d=10;d<track.length;d+=12){
+      for(const side of [-1,1]){
+        const p=track.at(d,side*9.6,-.04);
+        if(theme==='night'){
+          if(d%24===10){
+            const pole=new T.Group();
+            mesh(pole,post,lit(0x2c2a5e),0,1.5,0).scale.y=3;
+            mesh(pole,ball,basic(0xffda6b),0,3.25,0).scale.set(.42,.52,.42);
+            mesh(pole,ball,basic(side<0?0xff6b9d:0x51d8ff),0,2.45,0).scale.set(.3,.36,.3);
+            add(pole,p.x,p.y,p.z,1,-p.yaw);
+            glow.push([p.x,p.y+3.25,p.z,.5]);
+          }
+        }else if(theme==='desert'){
+          if(d%36===10){
+            const cactus=new T.Group(),green=lit(0x3e9e5f);
+            mesh(cactus,new T.CylinderGeometry(.34,.42,2.6,8),green,0,1.3,0);
+            mesh(cactus,new T.CylinderGeometry(.2,.24,1.1,8),green,.62,1.7,0);
+            mesh(cactus,new T.CylinderGeometry(.18,.22,.9,8),green,-.58,1.45,0);
+            add(cactus,p.x,p.y,p.z,.9+rand()*.5,rand()*TAU);
+          }
+          if(side===1&&d%96===46){
+            const pond=new T.Mesh(disc,basic(leafCol));
+            pond.rotation.x=-PI/2;add(pond,p.x,p.y+.02,p.z,[3.4,1,2.2],-p.yaw);
+          }
+        }else{
+          const petal=new T.Mesh(disc,lit(leafCol));
+          petal.rotation.x=-PI/2;add(petal,p.x,p.y+.03,p.z,[1.5+rand(),1,1+rand()*.7],rand()*TAU);
+          if(d%36===22){
+            const canopy=new T.Group();
+            mesh(canopy,post,lit(0x7a5230),0,1.6,0).scale.y=3.2;
+            mesh(canopy,ball,lit(theme==='sakura'?0xf7a8c4:0xe8763a),0,3.9,0).scale.set(1.7,1.35,1.7);
+            mesh(canopy,ball,lit(theme==='sakura'?0xfbd0e0:0xf0a13e),.9,3.3,.4).scale.set(1.1,.9,1.1);
+            const q=track.at(d,side*11.4,-.1);add(canopy,q.x,q.y,q.z,1+rand()*.4,rand()*TAU);
+          }
+        }
+      }
+    }
+  }
   for(const [d,x,name,scale] of [[29,-11,'palm',1.1],[52,-13,'light',.55],[34,12,'palm',1.18],[64,12,'house',1.06],[83,12,'house',1],[102,12,'palm',1.1]]){
     const p=track.at(d,x);add(name,p.x,p.y-.14,p.z,scale,-p.yaw-(name==='house'?.75:.05));
   }
   for(const a of data.values())batch(scene,a);
   const seaTex=texture(1024,1024,(c,w,h)=>{
-    c.fillStyle=winter?'#58bde8':'#20d4eb';c.fillRect(0,0,w,h);
+    c.fillStyle=cfg.sea;c.fillRect(0,0,w,h);
     for(let i=0;i<340;i++){
       c.fillStyle=['#62ecf7','#86f2f7','#29bde6','#3adeeb','#e4ffff'][i%5];
       const x=rand()*w,y=rand()*h,d=9+rand()*43;
@@ -391,7 +463,7 @@ function world(scene,track,winter,mobile){
   });
   seaTex.wrapS=seaTex.wrapT=T.RepeatWrapping;seaTex.repeat.set(22,22);
   const sea=mesh(scene,plane,basic(0xffffff,{map:seaTex}),135,-2.64,-113);sea.scale.set(1300,1300,1);sea.rotation.x=-PI/2;
-  return {sea,villageLights:winter?TingyeWinter.lights(scene,glow,.87):()=>{},
+  return {sea,villageLights:cfg.lamps?TingyeWinter.lights(scene,glow,.87):()=>{},
     updateScenery:mobile?sceneryInstances(scene,props,placements):null};
 }
 
@@ -450,7 +522,7 @@ function effects(scene,track,camera){
     }
   };
 }
-window.KartScene=function(canvas,track,initialWinter=true){
+window.KartScene=function(canvas,track,initialTheme='christmas',initialCar=null){
   const mobile=window.navigator?.maxTouchPoints>0||!!window.matchMedia?.('(any-pointer:coarse)').matches;
   const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(54,1,.1,540);
@@ -471,16 +543,18 @@ window.KartScene=function(canvas,track,initialWinter=true){
     const g=c.createRadialGradient(64,64,10,64,64,64);g.addColorStop(0,'#0b152eeb');g.addColorStop(.65,'#15213aba');g.addColorStop(1,'#18283d00');
     c.fillStyle=g;c.fillRect(0,0,128,128);
   });
-  function vehicle(winter,color,number,lowDetail=false){
-    const body=(winter?makeSleigh:makeKart)({color,number,lowDetail});
+  function vehicle(winter,color,number,lowDetail=false,style=null){
+    const body=winter?makeSleigh({color,number,lowDetail}):makeKart({color,number,lowDetail,...style});
     body.traverse(m=>{if(m.isMesh&&!m.material.transparent)m.castShadow=true});
     const base=new T.Group();base.add(body);
     const shade=mesh(base,plane,basic(0xffffff,{map:shadow,transparent:true,depthWrite:false}),0,.027);
     shade.rotation.x=-PI*.5;shade.scale.set(winter?2.63:3.03,winter?3.85:3.72,1);
     return {base,body,shade};
   }
-  function playerVehicle(winter,lowDetail){
-    const actor=vehicle(winter,winter?0xe20d32:0x7654eb,7,lowDetail);
+  function playerVehicle(theme,lowDetail){
+    const cfg=themeOf(theme),winter=cfg.winter;
+    const actor=winter?vehicle(true,cfg.player,7,lowDetail)
+      :vehicle(false,carStyle.color,7,lowDetail,carStyle);
     if(winter)actor.fairyLights=TingyeWinter.lights(actor.body,actor.body.userData.lights,.76);
     return actor;
   }
@@ -494,11 +568,12 @@ window.KartScene=function(canvas,track,initialWinter=true){
   });
   const jetMat=basic(0xffffff,{map:plumes,transparent:true,depthWrite:false,side:T.DoubleSide});
   // 首次进入相应赛道才建立道路、对手和粒子池。两套外观共用镜头和渲染器。
-  function makeCourse(winter){
+  function makeCourse(theme){
+    const cfg=themeOf(theme),winter=cfg.winter;
     const group=new T.Group();
     // 追车视角下用精简车模，车库近景仍保留高清细节和表情。
-    const driver=mobile?playerVehicle(winter,true):kit.player;
-    const bots=[vehicle(winter,0x05b8bf,2,true),vehicle(winter,0xf9a325,5,true),vehicle(winter,winter?0x7654eb:0xff657b,9,true)];
+    const driver=mobile?playerVehicle(theme,true):kit.player;
+    const bots=[vehicle(winter,0x05b8bf,2,true),vehicle(winter,0xf9a325,5,true),vehicle(winter,cfg.bot3,9,true)];
     for(const b of bots){
       group.add(b.base);
       b.exhaust=new T.Group();b.body.add(b.exhaust);
@@ -507,8 +582,8 @@ window.KartScene=function(canvas,track,initialWinter=true){
         fan.rotation.x=-PI*.5;fan.scale.set(winter?1.04:.72,2.74,1);
       }
     }
-    const scenery=world(group,track,winter,mobile);
-    const archLights=buildRoad(group,track,winter);
+    const scenery=world(group,track,theme,mobile);
+    const archLights=buildRoad(group,track,theme);
     const snow=winter?TingyeWinter.flakes(group,true,mobile):null;
     const trail=makeSleighTrail(group,track,winter);
     return {group,bots,driver,...scenery,archLights,snow,trail};
@@ -636,32 +711,42 @@ window.KartScene=function(canvas,track,initialWinter=true){
   }
   let race=null,zoom=0,take=0,screen={w:0,h:0},greetAt=-100,lighting;
   const kits=new Map();
-  let winter,kit,player,course=null;
+  let theme,winter,kit,player,course=null;
+  let carStyle=initialCar||{id:'default',color:0x7654eb};
+  const kitKey=()=>winter?'christmas':theme+'|'+carStyle.id;
   function setSeason(next){
-    if(race||winter===next)return;
+    if(typeof next==='boolean')next=next?'christmas':'normal';
+    if(!THEMES[next])next='christmas';
+    if(race||theme===next&&kit&&kitKey()===kit.key)return;
     if(kit){
       gallery.remove(kit.display,kit.player.base);
       if(course)scene.remove(course.group);
     }
-    winter=next;
-    if(!kits.has(winter)){
-      const actor=playerVehicle(winter,false);
+    theme=next;winter=themeOf(theme).winter;
+    const key=kitKey();
+    if(!kits.has(key)){
+      const actor=playerVehicle(theme,false);
       const display=new T.Group();
-      const props={player:actor,display};
+      const props={player:actor,display,key};
       if(winter){
         props.flurry=TingyeWinter.flakes(display,false);
         props.displayLights=TingyeWinter.lights(display,makeSnowDisplay(display));
       }
-      kits.set(winter,props);
+      kits.set(key,props);
     }
-    kit=kits.get(winter);player=kit.player;
+    kit=kits.get(key);player=kit.player;
     course=kit.course;
     player.base.add(stars);stars.visible=false;
     stars.position.y=0;
     gallery.add(kit.display,player.base);
     greetAt=-100;lighting=undefined;
   }
-  setSeason(initialWinter);
+  function setCar(style){
+    if(!style||style.id===carStyle.id)return;
+    carStyle=style;
+    if(!race&&theme)setSeason(theme);
+  }
+  setSeason(initialTheme);
   function setTheme(night){
     if(lighting===night)return;lighting=night;
     top.material.color.set(winter?(night?0xb2b8f4:0xe5edff):(night?0x453976:0xe5deff));
@@ -674,8 +759,8 @@ window.KartScene=function(canvas,track,initialWinter=true){
     sun.color.set(night?0xd0c7ff:0xfff5ef);sun.intensity=night?1.08:2.08;
     ambient.color.set(night?0xb2bafa:0xf8fbff);ambient.groundColor.set(night?0xcfabed:0xf5eaff);
     ambient.intensity=night?(winter?1.82:1.55):2.02;tailLight.intensity=night?(winter?5.6:5):0;
-    scene.fog.color.set(winter?(night?0x60569a:0xd5dcff):(night?0x65559a:0xc4e4ff));
-    course?.sea.material.color.set(winter?(night?0x5b60b1:0xdbf7ff):(night?0x6b50a7:0xcfffff));
+    scene.fog.color.set(themeOf(theme).fog[night?1:0]);
+    course?.sea.material.color.set(themeOf(theme).seaTint[night?1:0]);
   }
   // 比赛时 HUD 频繁变化。只在画布实际变化或主动刷新时读取布局。
   let sizeDirty=true,compact=false,sampleTime=0,sampleFrames=0;
@@ -705,7 +790,7 @@ window.KartScene=function(canvas,track,initialWinter=true){
     sampleTime=sampleFrames=0;
     if(compact){compact=false;sizeDirty=true}
     if(s){
-      if(!kit.course)kit.course=makeCourse(winter);
+      if(!kit.course)kit.course=makeCourse(theme);
       course=kit.course;
       if(!course.group.parent)scene.add(course.group);
       lighting=undefined;
@@ -737,7 +822,7 @@ window.KartScene=function(canvas,track,initialWinter=true){
     if(sizeDirty||!sizeObserver||!dt)resize();
     if(!screen.w)return;
     const s=race,aspect=camera.aspect,portrait=aspect<.99;
-    const night=document.documentElement.dataset.look==='A';
+    const night=document.documentElement.dataset.look==='A'||themeOf(theme).forceNight;
     setTheme(night);
     pieces.visible=!!s;
 
@@ -837,7 +922,7 @@ window.KartScene=function(canvas,track,initialWinter=true){
     }
     sun.position.copy(sun.target.position).add(sunOffset.set(18,36,s?-21:23));
     const {sea,villageLights,archLights,snow}=course;
-    skyAt(camera,t,night,winter);sea.material.map.offset.x=t*.007;
+    skyAt(camera,t,night,themeOf(theme));sea.material.map.offset.x=t*.007;
     player.fairyLights?.(reduce?0:t,night,canvas.height);
     villageLights(reduce?0:t,night,canvas.height);
     snow?.(t,reduce,renderer.getPixelRatio(),screen.w,screen.h);
@@ -846,6 +931,6 @@ window.KartScene=function(canvas,track,initialWinter=true){
     course.updateScenery?.(camera,scene.fog);
     renderer.render(scene,camera);
   }
-  return {mount,render,setSeason,greet:time=>{greetAt=time},hit:(s,side)=>fx.hit(s,side)};
+  return {mount,render,setSeason,setCar,greet:time=>{greetAt=time},hit:(s,side)=>fx.hit(s,side)};
 };
 })();

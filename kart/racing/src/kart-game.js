@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
-const K=KartRace,W=KartWords,A=KartAudio,track=K.road();
+const K=KartRace,W=KartWords,A=KartAudio,G=KartGarage,track=K.road();
 const panel=$('#panel'),content=$('#content');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const symbols={
@@ -15,6 +15,10 @@ const symbols={
   review:'M3 12a9 9 0 1 1 2 6M3 5v7h7M12 7v5l3 2',game:'M6 6h12q2 0 3 4l1 7q-1 4-4 1l-2-3H8l-2 3q-3 3-4-1l1-7q1-4 3-4ZM8 9v4m-2-2h4m5 1h.2m2.5-2h.3',
   pin:'M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 0 1 15 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
   race:'M3.5 22V3m0 1Q8 2 13 4t8 0v11q-4 2-8 0t-9.5 0M8 3.2v11.1M12.5 4v10.9M17 5v11M4 9.5q4-2 9 0t8 0',
+  flower:'M12 12a2.2 2.2 0 1 0 .01 0M12 9.8C10 7 10.5 3.5 12 2c1.5 1.5 2 5 0 7.8M14.2 12c2.8-2 6.3-1.5 7.8 0-1.5 1.5-5 2-7.8 0M12 14.2c2 2.8 1.5 6.3 0 7.8-1.5-1.5-2-5 0-7.8M9.8 12C7 14 3.5 13.5 2 12c1.5-1.5 5-2 7.8 0',
+  sun:'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10ZM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8',
+  moon:'M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z',
+  leaf:'M5 19C5 10 11 4 20 4c0 9-6 15-15 15Zm0 0c2-5 5-8 9-10',
   snow:'M12 2v20m-3-18 3 3 3-3M9 20l3-3 3 3M3.34 7l17.32 10M3.6 10.6l4.08-1.1L6.59 5.4M17.4 18.6l-1.08-4.1 4.08-1.1M3.34 17 20.66 7M3.6 13.4l4.08 1.1-1.09 4.1M17.4 5.4l-1.08 4.1 4.08 1.1',
   flag:'M5 22V3m0 1q4-3 8 0t8 0v10q-4 3-8 0t-8 0',next:'M9 5l7 7-7 7',fast:'M4 5l7 7-7 7M13 5l7 7-7 7',left:'M11 5l-7 7 7 7M20 5l-7 7 7 7',right:'M4 5l7 7-7 7M13 5l7 7-7 7',
   bolt:'M14 1L3 14h8l-1 9 11-14h-8z',close:'M6 6l12 12M18 6L6 18',pause:'M6 4h3v16H6zM15 4h3v16h-3z',
@@ -52,10 +56,15 @@ let state={season:'christmas',id:'pds-g6a',amount:8,kind:'mix',steering:'auto',s
   stats:{},history:[],custom:[],today:[],day:currentDay()};
 const seasons={
   normal:{name:'晴空海岸',vehicle:'卡丁车',book:'pds-g6a',color:'#7654eb',opponent:'#ff657b'},
-  christmas:{name:'圣诞雪湾',vehicle:'雪橇',book:'pds-g6a',color:'#e20d32',opponent:'#7654eb'}
+  christmas:{name:'圣诞雪湾',vehicle:'雪橇',book:'pds-g6a',color:'#e20d32',opponent:'#7654eb'},
+  sakura:{name:'樱花小镇',vehicle:'卡丁车',book:'pds-g6a',color:'#f27ba7',opponent:'#7a5fd0'},
+  desert:{name:'沙漠绿洲',vehicle:'卡丁车',book:'pds-g6a',color:'#e08a2e',opponent:'#2e9e8f'},
+  night:{name:'星空夜市',vehicle:'卡丁车',book:'pds-g6a',color:'#4a4fd8',opponent:'#ffcf4d'},
+  maple:{name:'秋日枫林',vehicle:'卡丁车',book:'pds-g6a',color:'#d95f2e',opponent:'#7a9e3f'}
 };
 try{Object.assign(state,JSON.parse(localStorage.getItem(storeKey))||{})}catch{}
 if(!Object.hasOwn(seasons,state.season))state.season='christmas';
+G.normalize(state);
 // 旧版已有存档的词书也保留。只有初次体验、尚未选书或开赛时才推荐对应主题词书。
 if(state.bookChosen===undefined)state.bookChosen=!!state.history.length||state.id!==seasons[state.season].book;
 const winter=()=>state.season==='christmas',route=()=>seasons[state.season];
@@ -71,7 +80,7 @@ function switchSeason(id){
   if(s||panel.open||id===state.season||!Object.hasOwn(seasons,id))return;
   state.season=id;
   if(!state.bookChosen)state.id=route().book;
-  scene?.setSeason(winter());
+  scene?.setSeason(state.season);
   showSeason();refresh();save();
   scene?.greet(t);scene?.render(t,0,state.reduce);
 }
@@ -204,12 +213,50 @@ function history(){
   <h3>最近比赛</h3>${state.history.map(r=>`<div class="record"><div>${esc(r.title)}<small>${esc(r.date)}${Object.hasOwn(seasons,r.season)?' · '+seasons[r.season].name:''}</small></div><span>第 ${r.rank} 名</span><b>${r.correct} / ${r.n} 词</b></div>`).join('')||'<div class="empty">完成比赛后，记录会保存在此设备上。</div>'}
   <div class="row">${btn('review','错词复习','secondary')}${toReview.length?btn('due','复习到期词','primary'):btn('go','开始比赛','primary')}</div>`);
 }
+let pendingBuy='';
+function carArt(car){
+  const crown=car.decor==='crown'?'<path d="M52 14l4 7 6-9 6 9 4-7 2 12H50z" fill="#ffc21e"/>':'';
+  const flame=car.decor==='flame'?'<path d="M14 52q10-4 16 2-8 1-10 5 8-1 12 3-10 4-18-2z" fill="#ffb616"/>':'';
+  const stars=car.decor==='stars'?'<circle cx="42" cy="46" r="2.4" fill="#ffdf6b"/><circle cx="66" cy="40" r="2" fill="#ffdf6b"/><circle cx="84" cy="50" r="2.4" fill="#ffdf6b"/>':'';
+  return `<svg viewBox="0 0 120 78" aria-hidden="true"><rect width="120" height="78" rx="12" fill="${car.css}22"/>${crown}
+  <path d="M16 56q2-14 20-16l10-12q3-4 10-4h14q7 0 11 6l7 10q14 2 16 12l1 6q0 4-5 4H20q-5 0-4-6z" fill="${car.css}"/>
+  <path d="M48 40l8-11h13l8 11z" fill="${car.accentCss}"/><rect x="14" y="54" width="92" height="6" rx="3" fill="${car.accentCss}"/>
+  ${flame}${stars}
+  <circle cx="36" cy="64" r="9" fill="#222638"/><circle cx="36" cy="64" r="4" fill="${car.css}"/>
+  <circle cx="86" cy="64" r="9" fill="#222638"/><circle cx="86" cy="64" r="4" fill="${car.css}"/></svg>`;
+}
+function garage(){
+  const cards=G.CARS.map(car=>{
+    const owned=state.garage.includes(car.id),using=state.car===car.id;
+    const label=using?'使用中':owned?'换上这辆':pendingBuy===car.id?`确认购买 ${car.price} 星币`:`${car.price} 星币购买`;
+    return `<div class="carCard${using?' using':''}">${carArt(car)}<b>${car.name}</b><small>${car.desc}</small>
+      <button data-a="car" data-id="${car.id}" ${using?'disabled':''}>${label}</button></div>`;
+  }).join('');
+  show('garage',icon('star')+'卡丁车车库',`
+    <p class="wallet">星币余额 <b>${state.coins}</b> 枚<small>捡星币和答对单词都能赚，圣诞雪湾仍开雪橇</small></p>
+    <div class="carGrid">${cards}</div>
+    <div class="row sticky">${btn('close','回首页','secondary')}${btn('go','开始比赛','primary')}</div>`);
+}
+function chooseCar(id){
+  const car=G.byId(id);
+  if(state.garage.includes(car.id)){
+    G.equip(state,car.id);pendingBuy='';save();
+    scene?.setCar(G.style(state));scene?.render(t,0,state.reduce);
+    notice('已换上「'+car.name+'」');garage();return;
+  }
+  if(state.coins<car.price){pendingBuy='';notice('星币不够，还差 '+(car.price-state.coins)+' 枚');garage();return}
+  if(pendingBuy!==car.id){pendingBuy=car.id;garage();return}
+  const r=G.buy(state,car.id);pendingBuy='';
+  if(r.ok){save();scene?.setCar(G.style(state));scene?.render(t,0,state.reduce);A.cue('coin');notice('买下并换上「'+car.name+'」，余额 '+state.coins+' 枚')}
+  garage();
+}
 function help(){
   show('help',icon('game')+'玩法说明',`<div class="guide">
     <h3>边开边选车道门</h3><p>题目会提前出现在赛道前方并读出单词，四个选项就是四道彩色车道门。车会自动收油，给你读题转向的时间；开进哪道门就算选哪道，不用停车。选对双喷加速，选错撞门减速，错词收入错词本，屏幕上方会显示正确答案。出题时正确答案不在你当前车道，不转向必错。想多想一会儿就按住 ↓ 或 S 刹车放慢。</p>
     <h3>教材词书</h3><p>小学、初中、高中单词按册拆成 21 本词书，默认六年级上册。在「选择词书」里按学段换册，每圈 4、8 或 12 词，答对后按 1、3、7、14、30 天间隔复习。趣味词书带插画，可以看图选车道。</p>
     <h3>驾驶</h3><p>按 ← → 或 A、D 转向，↓ 或 S 减速。冲上紫色跳台就会起飞，腾空后再按一次 Shift 或点「转体」，完成空中转体即可获得落地喷射。转向时按住 Shift 漂移蓄星光，蓄满后按空格或点「冲刺」开启双喷；接近车道门时不能冲刺，先专心答题。触屏用左手摇杆转向，右手点漂移和冲刺。</p>
-    <h3>切换模式</h3><p>回到首页，点「普通模式」或「圣诞模式」就能换赛道。选好的词书和学习记录两边通用，也能分别搭配日光和夜幕。记录只存在这台设备的浏览器里，和快乐英语不互通。</p>
+    <h3>切换跑道</h3><p>回到首页点跑道名就能换：晴空海岸、圣诞雪湾、樱花小镇、沙漠绿洲、星空夜市、秋日枫林。选好的词书和学习记录各跑道通用，也能分别搭配日光和夜幕。记录只存在这台设备的浏览器里，和快乐英语不互通。</p>
+    <h3>星币与车库</h3><p>比赛里捡到的星币会存进钱包，答对每个单词再奖励 5 枚，结算页会写清构成。攒够星币到首页「车库」买新卡丁车，买下自动换上；除圣诞雪湾开雪橇外，其他跑道都开你选的车。</p>
     <p>点右上角暂停或按 Esc 暂停。单词飞车 v1.0</p></div>
     <div class="row">${btn('settings','比赛设置','secondary')}${btn('go','开始比赛','primary')}</div>`);
 }
@@ -328,13 +375,13 @@ function gateFeedback(val){
 }
 function finish(){
   hideGatePrompt();A.idle();A.cue('finish');release();
-  const n=s.attempts.length;
+  const n=s.attempts.length,earn=G.settle(state,s);
   summary=s.attempts.filter(a=>!a.ok).map(a=>a.question.word);
   state.history.unshift({season:state.season,title:reviewing?'复习赛':pack().title,date:new Date().toLocaleDateString(),rank:s.rank,correct:s.correct,n});
   state.history.length=Math.min(20,state.history.length);save();
   show('result',icon('trophy')+'冲线成绩',`<div class="metrics"><div>名次<b>第 ${s.rank} 名</b></div><div>答对<b>${s.correct} / ${n}</b></div><div>比赛用时<b>${format(s.time)}</b></div></div>
     <div class="highlights"><span>极速 <b>${Math.round(s.peak*3.6)} km/h</b></span><span>最远飞跃 <b>${s.longest.toFixed(1)} m</b></span><span>空中转体 <b>${s.tricks} / ${s.jumps}</b></span></div>
-    <p class="note">${s.coins} 枚星币　·　${s.collisions} 次碰撞　·　${summary.length?'本圈 '+summary.length+' 个错词':'本圈全部答对！'}</p>${entries(s.attempts.map(a=>a.question.word),s.attempts)}
+    <p class="note">星币：捡到 ${earn.picked} + 答对奖励 ${earn.reward} = 本圈得 ${earn.total}，余额共 ${earn.balance} 枚　·　${s.collisions} 次碰撞　·　${summary.length?'本圈 '+summary.length+' 个错词':'本圈全部答对！'}</p>${entries(s.attempts.map(a=>a.question.word),s.attempts)}
     <div class="row sticky">${btn('home','回首页','secondary')}${btn('restart','再跑一次','secondary')}${summary.length?btn('miss','重练错词','primary'):btn('go','下一组','primary')}</div>`);
 }
 function close(){
@@ -415,6 +462,8 @@ document.addEventListener('click',e=>{
       break;
     }
     case 'help':help();break;
+    case 'garage':pendingBuy='';garage();break;
+    case 'car':chooseCar(id);break;
     case 'turbo':ignite();break;
     case 'say':{
       speak(library[id].en,true);break;
@@ -686,7 +735,7 @@ function frame(now){
 showSeason();applyTheme();
 refresh();A.configure(state);
 try{
-  scene=KartScene($('#coast'),track,winter());scene.render(t,0,state.reduce);
+  scene=KartScene($('#coast'),track,state.season,G.style(state));scene.render(t,0,state.reduce);
   window.addEventListener('resize',()=>scene.render(t,0,state.reduce));
   requestAnimationFrame(frame);
 }catch(e){console.error(e);notice('3D 加载失败，请开启浏览器硬件加速并刷新。')}

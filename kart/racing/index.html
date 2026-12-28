@@ -25,6 +25,7 @@ if (parent === window && (navigator.maxTouchPoints > 0 || matchMedia('(any-point
       <button data-a="words"><i data-i="book"></i>单词本</button>
       <button data-a="review"><i data-i="review"></i>错词复习<b id="badge" hidden></b></button>
       <button data-a="progress"><i data-i="trophy"></i>学习记录</button>
+      <button data-a="garage"><i data-i="star"></i>车库</button>
       <button data-a="help"><i data-i="game"></i>玩法说明</button>
     </nav>
     <div class="tools"><div id="looks" role="group" aria-label="切换主题">
@@ -39,9 +40,13 @@ if (parent === window && (navigator.maxTouchPoints > 0 || matchMedia('(any-point
       <div class="location"><i data-i="pin"></i><strong id="trackName" aria-live="polite">圣诞雪湾</strong><span></span><b id="miles"></b></div>
       <h1>单词<span>飞车<svg viewBox="0 0 205 19" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15Q85 -3 200 10Q94 5 32 17" fill="#b29bff" stroke="#b29bff" stroke-width="3"/></svg></span></h1>
       <p>边开边选车道门，开对就双喷。小学到高中单词，按册选词书。</p>
-      <div id="seasons" role="group" aria-label="切换比赛模式">
-        <button type="button" data-a="season" data-id="normal" aria-pressed="false"><i data-i="race"></i>普通模式</button>
-        <button type="button" data-a="season" data-id="christmas" aria-pressed="true"><i data-i="snow"></i>圣诞模式</button>
+      <div id="seasons" role="group" aria-label="切换跑道">
+        <button type="button" data-a="season" data-id="normal" aria-pressed="false"><i data-i="race"></i>晴空海岸</button>
+        <button type="button" data-a="season" data-id="christmas" aria-pressed="true"><i data-i="snow"></i>圣诞雪湾</button>
+        <button type="button" data-a="season" data-id="sakura" aria-pressed="false"><i data-i="flower"></i>樱花小镇</button>
+        <button type="button" data-a="season" data-id="desert" aria-pressed="false"><i data-i="sun"></i>沙漠绿洲</button>
+        <button type="button" data-a="season" data-id="night" aria-pressed="false"><i data-i="moon"></i>星空夜市</button>
+        <button type="button" data-a="season" data-id="maple" aria-pressed="false"><i data-i="leaf"></i>秋日枫林</button>
       </div>
     </section>
     <section class="choices">
@@ -168,6 +173,7 @@ if (parent === window && (navigator.maxTouchPoints > 0 || matchMedia('(any-point
 <script src="src/kart-trail.js"></script>
 <script src="src/kart-jumps.js"></script>
 <script src="src/kart-scene.js?v=auto-1"></script>
+<script src="src/kart-garage.js"></script>
 <script src="src/kart-game.js?v=game-only-1"></script>
 <script src="src/kart-lobby.js"></script>
 </body></html>

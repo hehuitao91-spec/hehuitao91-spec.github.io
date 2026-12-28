@@ -149,33 +149,34 @@ function bear(root,coarse){
   node.children.at(-1).material.specular.set(0x17152c);
   return node;
 }
-function wheel(batch,side,x,z,r,w,base,coarse){
+function wheel(batch,side,x,z,r,w,base,coarse,hubScale=1){
   const {rod,loop,add}=batch;
   // 圆角胎肩，中间双排防滑槽。
   const profile=coarse?[[.003,-.47],[.89,-.47],[1,-.3],[1,.3],[.89,.47],[.003,.47]]:[[.003,-.48],[.81,-.5],[.92,-.465],[.984,-.385],[1,-.30],[1,-.205],[.973,-.195],[.973,-.15],[1,-.14],[1,.14],[.973,.15],[.973,.195],[1,.205],[1,.30],[.984,.385],[.92,.465],[.81,.5],[.003,.48]];
   add(new T.LatheGeometry(profile.map(([a,b])=>new T.Vector2(r*a,w*b)),coarse?16:30),tire,x,r,z,0,0,half);
   const out=x+side*w*.498;
   if(!coarse)loop(black,out,r,z,r*.72,.018,0,half,0,24);
-  rod(base,out+side*.012,r,z,r*.594,.038,0,0,half,30);
+  rod(base,out+side*.012,r,z,r*.594*hubScale,.038,0,0,half,30);
   rod(ink,out+side*.03,r,z,r*.475,.03,0,0,half,30);
   if(!coarse)loop(silver,out+side*.042,r,z,r*.437,.017,0,half,0,24);
   if(!coarse)for(let i=0;i<3;i++)batch.box(silver,out+side*.044,r,z,.015,.033,r*.88,0,i*PI/3);
-  rod(gold,out+side*.05,r,z,r*.24,.06,0,0,half,6);
+  rod(gold,out+side*.05,r,z,r*.24*hubScale,.06,0,0,half,6);
 }
-function makeKart({color=0x7654eb,number=7,lowDetail=false}={}) {
+function makeKart({color=0x7654eb,number=7,lowDetail=false,accent,hubColor,hubScale=1,wing,decor}={}) {
+  const trim=accent===undefined?cream:accent,hub=hubColor===undefined?color:hubColor;
   const root=new T.Group(), a=meshBatch(root,0,0,0,lowDetail), {box,orb,rod,loop}=a;
   const low=new T.Color(color).multiplyScalar(.46);
   const front=[],wheels=[];
   for(const side of [-1,1]){
-    if(lowDetail)wheel(a,side,side*.796,.764,.352,.452,color,true);
+    if(lowDetail)wheel(a,side,side*.796,.764,.352,.452,hub,true,hubScale);
     else {
       const back=meshBatch(root,side*.796,.352,.764);
-      wheel(back,side,0,0,.352,.452,color,false);
+      wheel(back,side,0,0,.352,.452,hub,false,hubScale);
       const backWheel=back.finish();backWheel.children[0].position.y=-.352;
       wheels.push(backWheel);
     }
     const wheelNode=meshBatch(root,side*.821,.311,-.761,lowDetail);
-    wheel(wheelNode,side,0,0,.311,.355,color,lowDetail);
+    wheel(wheelNode,side,0,0,.311,.355,hub,lowDetail,hubScale);
     const frontWheel=wheelNode.finish();
     frontWheel.children[0].position.y=-.311;frontWheel.rotation.order='YXZ';front.push(frontWheel);wheels.push(frontWheel);
     rod(silver,side*.635,.303,-.758,.064,.41,0,0,half);
@@ -196,7 +197,7 @@ function makeKart({color=0x7654eb,number=7,lowDetail=false}={}) {
   for(const s of [-1,1]){
     box(ink,.711*s,.208,-.026,.478,.144,1.01,.07);
     box(color,.703*s,.393,-.004,.46,.353,.978,.148,-.07);
-    box(cream,.912*s,.403,-.04,.05,.109,.74,.024,.22);
+    box(trim,.912*s,.403,-.04,.05,.109,.74,.024,.22);
     box(gold,.933*s,.335,-.02,.036,.035,.63,.016,.22);
     for(let j=0;j<3;j++)box(ink,.738*s,.573,.239-j*.096,.231,.03,.052,.014,-.04);
   }
@@ -208,7 +209,7 @@ function makeKart({color=0x7654eb,number=7,lowDetail=false}={}) {
   for(let j=-2;j<=2;j++)box(dark,j*.122,.26,-1.36,.025,.108,.02,.008,0,0,-.18);
   // 车头圆拱。贴纸和条纹沿相同曲面排布。
   const hood=(x,t,r)=>[x,.402+r*Math.cos(t),-.885-r*Math.sin(t)];
-  const stripes=[[-.388,-.136,color],[-.136,.136,cream],[.136,.388,color]];
+  const stripes=[[-.388,-.136,color],[-.136,.136,trim],[.136,.388,color]];
   for(const [left,right,c] of stripes)
     a.add(patch(1,18,(u,v)=>hood(left+(right-left)*u,-1.09+v*2.89,.437)),c,0,0,0);
   for(let s of [-1,1]){
@@ -260,15 +261,39 @@ function makeKart({color=0x7654eb,number=7,lowDetail=false}={}) {
   for(let i=-2;i<=2;i++)box(white,i*.056,.497,1.257,.027,[.064,.159,.109,.132,.064][i+2],.022,.01);
   box(low,0,.869,.967,1.556,.095,.343,.046,-.151);
   box(color,0,.919,.972,1.579,.072,.378,.035,-.151);
-  box(cream,0,.956,.975,.255,.012,.347,.005,-.151);
+  box(trim,0,.956,.975,.255,.012,.347,.005,-.151);
   for(let s of [-1,1]){
     box(color,s*.764,.939,.968,.091,.227,.456,.043,-.083);
     box(cream,s*.815,.954,.97,.015,.057,.261,.006,.18);
     box(cream,s*.631,.959,.994,.044,.013,.27,.006,-.15,s*.28);
     box(gold,s*.568,.959,.994,.046,.014,.27,.006,-.15,s*.28);
   }
+  if(wing==='petal')for(const s of [-1,1]){
+    orb(trim,s*.72,1.06,.97,.30,.10,.42,0,0,s*.5,16);
+    orb(color,s*.45,1.10,1.02,.22,.08,.34,0,0,s*-.4,16);
+  }
+  if(wing==='double'){
+    box(ink,0,1.13,.99,1.30,.05,.30,.02,-.15);
+    box(trim,0,1.17,.99,1.34,.05,.32,.02,-.15);
+    for(const s of [-1,1])box(ink,s*.5,1.02,.97,.07,.22,.10,.02);
+  }
+  if(decor==='flame')for(const s of [-1,1])for(let j=0;j<3;j++)
+    box(j%2?0xffb616:0xff5a1e,s*.945,.40+j*.05,-.42+j*.30,.02,.09,.34-j*.07,.01,.25,0,s*-.35);
+  if(decor==='stars')for(const s of [-1,1])for(let j=0;j<4;j++)
+    box(0xffdf6b,s*.94,.34+(j%2)*.22,-.55+j*.34,.02,.11,.11,.01,0,0,.78);
   a.finish();
   const head=bear(root,lowDetail);
+  if(decor==='crown'){
+    const crown=new T.Group();crown.position.set(0,2.02,-.02);crown.rotation.z=.14;root.add(crown);
+    const bandMesh=new T.Mesh(new T.CylinderGeometry(.30,.34,.20,18,1,true),new T.MeshLambertMaterial({color:0xffc21e,side:T.DoubleSide}));
+    crown.add(bandMesh);
+    for(let i=0;i<6;i++){
+      const a=i/6*Math.PI*2,spike=new T.Mesh(new T.ConeGeometry(.085,.30,6),bandMesh.material);
+      spike.position.set(Math.cos(a)*.30,.22,Math.sin(a)*.30);crown.add(spike);
+      const gem=new T.Mesh(new T.SphereGeometry(.045,8,8),new T.MeshLambertMaterial({color:i%2?0xff4a6b:0x51d8ff}));
+      gem.position.set(Math.cos(a)*.335,0,Math.sin(a)*.335);crown.add(gem);
+    }
+  }
   let last=0,turn=0;
   root.userData.drive=function(time,steer=0,speed=0,greet=0){
     const bounce=Math.sin(time*3.1)*.013+Math.min(1,speed*.04)*Math.sin(time*16.8)*.012;
