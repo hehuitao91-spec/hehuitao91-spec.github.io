@@ -437,6 +437,31 @@ document.addEventListener('change',e=>{
   }
   if(el.id==='bookselect'){chooseBook(el.value);wordbook()}
 });
+// 首页大厅拖动旋转：只在小熊/车画面区（#greet）上拖，按钮不受影响；
+// 拖过阈值后抑制随后那次 click，避免拖完误触发打招呼。
+let heroDrag=null,heroDraggedAt=-1e9;
+const greetBtn=$('#greet');
+greetBtn.addEventListener('pointerdown',e=>{
+  if(s||panel.open||heroDrag)return;
+  heroDrag={id:e.pointerId,x:e.clientX,y:e.clientY,time:performance.now(),moved:0};
+  try{greetBtn.setPointerCapture(e.pointerId)}catch{}
+  scene?.dragStart?.();
+});
+greetBtn.addEventListener('pointermove',e=>{
+  if(!heroDrag||e.pointerId!==heroDrag.id)return;
+  const now=performance.now(),dx=e.clientX-heroDrag.x,dy=e.clientY-heroDrag.y;
+  heroDrag.moved+=Math.abs(dx)+Math.abs(dy);
+  heroDrag.x=e.clientX;heroDrag.y=e.clientY;
+  scene?.dragMove?.(dx,dy,now-heroDrag.time);heroDrag.time=now;
+  if(heroDrag.moved>8)scene?.render(t,0,state.reduce);
+});
+const endHeroDrag=e=>{
+  if(!heroDrag||e.pointerId!==heroDrag.id)return;
+  if(heroDrag.moved>8)heroDraggedAt=performance.now();
+  heroDrag=null;scene?.dragEnd?.(state.reduce);
+};
+greetBtn.addEventListener('pointerup',endHeroDrag);
+greetBtn.addEventListener('pointercancel',endHeroDrag);
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,id=b.dataset.id;
@@ -447,6 +472,7 @@ document.addEventListener('click',e=>{
       if(a==='go'&&parent!==window&&e.isTrusted)parent.postMessage({type:'tingye-racing-start'},hostOrigin);
       begin(a);break;
     case 'greet':{
+      if(performance.now()-heroDraggedAt<350)break;
       scene?.greet(t);
       const heart=$('.love');
       heart.classList.remove('fly');void heart.offsetWidth;heart.classList.add('fly');

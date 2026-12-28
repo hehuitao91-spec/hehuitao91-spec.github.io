@@ -710,6 +710,7 @@ window.KartScene=function(canvas,track,initialTheme='christmas',initialCar=null)
     locate(gateBeam,track.at(gate.z,0,4.35));
   }
   let race=null,zoom=0,take=0,screen={w:0,h:0},greetAt=-100,lighting;
+  const drag=window.KartDrag?KartDrag.create():{yaw:0,pitch:0,start(){},move(){},end(){},tick(){},reset(){}};
   const kits=new Map();
   let theme,winter,kit,player,course=null;
   let carStyle=initialCar||{id:'default',color:0x7654eb};
@@ -739,11 +740,11 @@ window.KartScene=function(canvas,track,initialTheme='christmas',initialCar=null)
     player.base.add(stars);stars.visible=false;
     stars.position.y=0;
     gallery.add(kit.display,player.base);
-    greetAt=-100;lighting=undefined;
+    greetAt=-100;lighting=undefined;drag.reset();
   }
   function setCar(style){
     if(!style||style.id===carStyle.id)return;
-    carStyle=style;
+    carStyle=style;drag.reset();
     if(!race&&theme)setSeason(theme);
   }
   setSeason(initialTheme);
@@ -786,6 +787,7 @@ window.KartScene=function(canvas,track,initialTheme='christmas',initialCar=null)
     renderer.setDrawingBufferSize(w,h,ratio);camera.aspect=w/h;
   }
   function mount(s){
+    drag.reset();
     race=s;pieces.clear();fx.clear();zoom=take=0;
     sampleTime=sampleFrames=0;
     if(compact){compact=false;sizeDirty=true}
@@ -832,11 +834,12 @@ window.KartScene=function(canvas,track,initialTheme='christmas',initialCar=null)
       const cx=(area.left+area.width*.5)/screen.w,cy=(area.top+area.height*.5)/screen.h;
       const sway=reduce?0:Math.sin(t*.64),hello=Math.min(1,Math.max(0,t-greetAt));
       const wave=reduce?0:Math.sin(PI*hello);
-      player.base.position.set(0,0,0);player.base.rotation.set(0,winter?2.296+.061*sway:2.56+.041*sway,0);
+      drag.tick(dt,reduce);
+      player.base.position.set(0,0,0);player.base.rotation.set(0,(winter?2.296+.061*sway:2.56+.041*sway)+drag.yaw,0);
       player.body.rotation.set(0,0,0);player.body.position.y=0;stars.visible=false;
       player.body.userData.drive(reduce?0:t,-.18,0,wave);
       const distance=6.9;
-      camera.position.set(0,2.88,distance);
+      camera.position.set(0,2.88-drag.pitch*2.4,distance);
       if(winter){
         backdrop(screen.w,screen.h,night);
         kit.flurry(t,reduce,renderer.getPixelRatio(),screen.w,screen.h);
@@ -931,6 +934,7 @@ window.KartScene=function(canvas,track,initialTheme='christmas',initialCar=null)
     course.updateScenery?.(camera,scene.fog);
     renderer.render(scene,camera);
   }
-  return {mount,render,setSeason,setCar,greet:time=>{greetAt=time},hit:(s,side)=>fx.hit(s,side)};
+  return {mount,render,setSeason,setCar,greet:time=>{greetAt=time},hit:(s,side)=>fx.hit(s,side),
+    dragStart:()=>drag.start(),dragMove:(dx,dy,dtMs)=>drag.move(dx,dy,dtMs),dragEnd:reduce=>drag.end(reduce),dragReset:()=>drag.reset()};
 };
 })();

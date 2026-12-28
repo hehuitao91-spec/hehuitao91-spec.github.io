@@ -30,7 +30,8 @@ nav button:hover,.profile:hover{color:var(--p)}
 #artwork,#greet{position:absolute;left:var(--cx);top:var(--cy);transform:translate(-50%,-50%);width:var(--hero);aspect-ratio:600/560}
 #artwork{pointer-events:none}
 #artwork>svg{width:100%;height:100%;overflow:visible}
-#greet{width:calc(var(--hero)*.74);border-radius:48%}
+#greet{width:calc(var(--hero)*.74);border-radius:48%;touch-action:none;cursor:grab}
+#greet:active{cursor:grabbing}
 .love{position:absolute;left:56%;top:10%;font-size:calc(var(--hero)*.085);opacity:0;color:#ff739d}
 .fly{animation:heart 1.14s ease-out}
 .glints,.noteFloat{transform-box:fill-box;transform-origin:center}
