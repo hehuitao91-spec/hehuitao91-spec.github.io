@@ -716,3 +716,15 @@ nav{gap:clamp(16px,2.4vw,44px)}
   .homefoot{bottom:2.2vh}
 }
 @media(max-aspect-ratio:6/5) and (max-width:380px){h1{font-size:3.05em}}
+
+/* 竖屏首页分区预留：标题区锚顶栏下方、词书与开始/设置锚今日学习上方，
+   不再随 hero 中心漂移，矮屏也不压顶栏/底部。hero 缩小居中于两区之间。 */
+@media(max-aspect-ratio:6/5){
+  #home{--cy:47%;--hero:min(86vw,37vh)}
+  .intro{top:calc(max(env(safe-area-inset-top),1.7vh) + 56px);bottom:auto}
+  .choices{top:auto;bottom:calc(10.6vh + env(safe-area-inset-bottom) * .56 + 58px)}
+}
+@media(max-aspect-ratio:6/5) and (max-height:540px){
+  /* 此高度 homefoot 已隐藏，只为底部导航预留 */
+  .choices{bottom:calc(2vh + 64px)}
+}

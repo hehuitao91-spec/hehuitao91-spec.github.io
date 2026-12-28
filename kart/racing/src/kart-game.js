@@ -1,7 +1,8 @@
 (function(){
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
-const K=KartRace,W=KartWords,A=KartAudio,G=KartGarage,track=K.road();
+const K=KartRace,W=KartWords,A=KartAudio,G=KartGarage;
+let track=null; // 当前主题的独立赛道，state 读入后按 season 建立
 const panel=$('#panel'),content=$('#content');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const symbols={
@@ -65,6 +66,7 @@ const seasons={
 try{Object.assign(state,JSON.parse(localStorage.getItem(storeKey))||{})}catch{}
 if(!Object.hasOwn(seasons,state.season))state.season='christmas';
 G.normalize(state);
+track=K.road(state.season);
 // 旧版已有存档的词书也保留。只有初次体验、尚未选书或开赛时才推荐对应主题词书。
 if(state.bookChosen===undefined)state.bookChosen=!!state.history.length||state.id!==seasons[state.season].book;
 const winter=()=>state.season==='christmas',route=()=>seasons[state.season];
@@ -80,7 +82,8 @@ function switchSeason(id){
   if(s||panel.open||id===state.season||!Object.hasOwn(seasons,id))return;
   state.season=id;
   if(!state.bookChosen)state.id=route().book;
-  scene?.setSeason(state.season);
+  track=K.road(state.season);buildMap();
+  scene?.setSeason(state.season,track);
   showSeason();refresh();save();
   scene?.greet(t);scene?.render(t,0,state.reduce);
 }
@@ -636,18 +639,24 @@ document.addEventListener('visibilitychange',()=>{
   else{A.idle(true);cancelSpeech()}
 });
 window.addEventListener('pagehide',cancelSpeech);
-const map=$('#map').getContext('2d'),outline=new Path2D();
+const map=$('#map').getContext('2d');
 const xy=d=>{const p=track.at(d);return [p.x*.775/track.scale+53,p.z*.775/track.scale+285]};
-for(let d=0;d<track.length;d+=3)outline.lineTo(...xy(d));
-outline.closePath();
 const mapBase=document.createElement('canvas');
 mapBase.width=map.canvas.width;mapBase.height=map.canvas.height;
-const base=mapBase.getContext('2d');
-base.lineJoin='round';
-for(const [width,color] of [[22,'#261850b5'],[10,'#faffff']]){
-  base.lineWidth=width;base.strokeStyle=color;base.stroke(outline);
+let rampDots=[];
+function buildMap(){
+  const outline=new Path2D();
+  for(let d=0;d<track.length;d+=3)outline.lineTo(...xy(d));
+  outline.closePath();
+  const base=mapBase.getContext('2d');
+  base.clearRect(0,0,mapBase.width,mapBase.height);
+  base.lineJoin='round';
+  for(const [width,color] of [[22,'#261850b5'],[10,'#faffff']]){
+    base.lineWidth=width;base.strokeStyle=color;base.stroke(outline);
+  }
+  rampDots=track.ramps.map(r=>({d:r.d,point:xy(r.d)}));
 }
-const rampDots=track.ramps.map(r=>({d:r.d,point:xy(r.d)}));
+buildMap();
 map.lineJoin='round';map.strokeStyle='#faffff';
 let lastHud=0;
 function hud(){

@@ -208,6 +208,19 @@ function buildRoad(scene,track,theme='christmas'){
     band(dir*17,dir*20,-.84,-3,cfg.bands[2]);
     band(dir*20,dir*20,-3,-11,cfg.bands[3]);
   }
+  if(theme==='normal'){
+    // 海边桥段：路面高程超过 3.2 米处立桥墩入海，墩顶横梁托住路面。
+    const pierMat=lit(0xe8e2f5),capMat=lit(cfg.arch);
+    for(let d=18;d<length;d+=36){
+      const c=at(d);if(c.y<3.2)continue;
+      const g=locate(new T.Group(),c);scene.add(g);
+      for(const side of [-1,1]){
+        const pier=mesh(g,new T.CylinderGeometry(1.05,1.3,c.y+2.6,10),pierMat,side*5.4,-(c.y+2.6)/2+.4,0);
+        pier.castShadow=true;
+      }
+      const cap=mesh(g,cube,capMat,0,-.55,0);cap.scale.set(14.6,.7,1.6);
+    }
+  }
   const checker=texture(1024,128,(c,w,h)=>{
     for(let i=0;i<32;i++)for(let j=0;j<4;j++){
       c.fillStyle=(i+j)%2?'#fffaf2':'#23365f';
@@ -333,8 +346,18 @@ function world(scene,track,theme,mobile){
   const placements=new Map(),transform=new T.Object3D();
   let seed=2027,landmarks=true;
   const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+  // 固定地标按旧赛道坐标摆放，新赛道形状下先量与中心线距离，太近就跳过防压路。
+  const centerline=[];
+  for(let d=0;d<track.length;d+=10){const q=track.at(d);centerline.push([q.x,q.z]);}
+  const clearOfRoad=(x,z,clear)=>centerline.every(([cx,cz])=>(cx-x)**2+(cz-z)**2>clear*clear);
   function add(source,x,y,z,scale=1,a=0){
-    if(landmarks){x*=track.scale;z*=track.scale}
+    if(landmarks){
+      x*=track.scale;z*=track.scale;
+      if(source!=='balloon'){
+        const clear=Array.isArray(scale)?20+Math.max(...scale)*.55:26;
+        if(!clearOfRoad(x,z,clear))return false;
+      }
+    }
     const name=typeof source==='string'?source:null;
     const m=name?(mobile?transform:props[name].clone()):source;
     m.position.set(x,y,z);m.rotation.y=a;
@@ -354,11 +377,13 @@ function world(scene,track,theme,mobile){
       if(!data.has(key))data.set(key,[]);
       data.get(key).push(m);
     }
+    return true;
   }
   const stone=new T.IcosahedronGeometry(1,1);
   function hill(x,z,s,y=-4){
-    add(new T.Mesh(stone,lit(cfg.hill[0])),x,y,z,[s*1.09,s*.42,s*.88]);
-    add(new T.Mesh(stone,lit(cfg.hill[1])),x,y+s*.08,z,[s,s*.42,s*.82]);
+    const ok=add(new T.Mesh(stone,lit(cfg.hill[0])),x,y,z,[s*1.09,s*.42,s*.88]);
+    if(ok)add(new T.Mesh(stone,lit(cfg.hill[1])),x,y+s*.08,z,[s,s*.42,s*.82]);
+    return ok;
   }
   const peaks=cfg.peaks;
   for(let i=0;i<44;i++){
@@ -366,9 +391,10 @@ function world(scene,track,theme,mobile){
     add(new T.Mesh(stone,lit(peaks[i%4])),x,-13,z,[s,27+rand()*52,s*.94],a);
   }
   for(const [x,z,s] of [[-69,-58,19],[78,-67,21],[138,-217,26],[269,-102,22],[53,-184,18],[167,118,27],[331,51,23],[-44,-225,37],[228,-341,31],[-54,52,28]]){
-    hill(x,z,s);
-    add('palm',x+5,-4+s*.44,z+4,1.6,rand()*TAU);
-    add('pine',x-4,-4+s*.44,z-4,1.5,rand()*TAU);
+    if(hill(x,z,s)){
+      add('palm',x+5,-4+s*.44,z+4,1.6,rand()*TAU);
+      add('pine',x-4,-4+s*.44,z-4,1.5,rand()*TAU);
+    }
   }
   for(const [x,z,s] of [[136,-217,1.25],[331,52,1.5]])add('light',x,4.88,z,s);
   for(const [x,z] of [[-26,-46],[-37,-70],[46,-37],[146,-126],[8,-230],[264,24],[194,128],[287,-181],[-35,18]]){
@@ -404,7 +430,7 @@ function world(scene,track,theme,mobile){
         if(winter)put('pine',13.7,1.03+rand()*.42);
         else put('rock',11,1.2+rand()*.32);
       }
-      if(side===-1&&d%24===0&&((f>.16&&f<.26)||(f>.48&&f<.55)||(f>.7&&f<.84)))put('house',12.7,1,1.1+rand()*.44);
+      if(theme==='sakura'?d%24===0&&d>40:side===-1&&d%24===0&&((f>.16&&f<.26)||(f>.48&&f<.55)||(f>.7&&f<.84)))put('house',12.7,1,1.1+rand()*.44);
       if(d%198===72&&d>135&&side===1)put('windmill',13.4,1.2,-.8);
     }
   }
@@ -489,7 +515,7 @@ function makeItems(parent){
   for(let i=0;i<5;i++)mesh(cone,new T.CylinderGeometry(.38-i*.075,.455-i*.075,.237,12),i%2?white:orange,0,.28+i*.236);
   return {coin,cone,pad};
 }
-function effects(scene,track,camera){
+function effects(scene,getTrack,camera){
   const sparkle=texture(128,128,c=>{
     const form=new Path2D('M64 3 Q72 54 119 64 Q72 74 64 125 Q56 74 9 64 Q56 54 64 3Z');
     c.shadowColor='#ffffffd0';c.shadowBlur=8;c.fillStyle='white';c.fill(form);
@@ -498,7 +524,7 @@ function effects(scene,track,camera){
   const parts=new T.InstancedMesh(plane,mat,96),arr=[],dummy=new T.Object3D(),color=new T.Color();
   parts.frustumCulled=false;parts.count=0;scene.add(parts);
   function spawn(s,x,h,d,c){
-    const pos=track.at(s.d+d,s.x+x,h);
+    const pos=getTrack().at(s.d+d,s.x+x,h);
     arr.push({p:new V(pos.x,pos.y,pos.z),v:new V((Math.random()-.5)*8,Math.random()*6+1,(Math.random()-.5)*8),c,
       t:.3+Math.random()*.19,size:.1+Math.random()*.195});
   }
@@ -522,7 +548,8 @@ function effects(scene,track,camera){
     }
   };
 }
-window.KartScene=function(canvas,track,initialTheme='christmas',initialCar=null){
+window.KartScene=function(canvas,initialTrack,initialTheme='christmas',initialCar=null){
+  let track=initialTrack; // 每主题独立赛道，setSeason 时换入
   const mobile=window.navigator?.maxTouchPoints>0||!!window.matchMedia?.('(any-pointer:coarse)').matches;
   const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(54,1,.1,540);
@@ -536,9 +563,8 @@ window.KartScene=function(canvas,track,initialTheme='christmas',initialCar=null)
   sun.shadow.normalBias=.025;sun.shadow.bias=-.00024;sun.shadow.camera.updateProjectionMatrix();
   scene.fog=new T.FogExp2(0xb0edfc,mobile?.0071:.0062);
   const skyAt=sky(scene);
-  const jumpLights=buildSleighJumps(scene,track);
 
-  const fx=effects(scene,track,camera),templates=makeItems(scene),pieces=new T.Group();scene.add(pieces);
+  const fx=effects(scene,()=>track,camera),templates=makeItems(scene),pieces=new T.Group();scene.add(pieces);
   const shadow=texture(128,128,c=>{
     const g=c.createRadialGradient(64,64,10,64,64,64);g.addColorStop(0,'#0b152eeb');g.addColorStop(.65,'#15213aba');g.addColorStop(1,'#18283d00');
     c.fillStyle=g;c.fillRect(0,0,128,128);
@@ -582,11 +608,12 @@ window.KartScene=function(canvas,track,initialTheme='christmas',initialCar=null)
         fan.rotation.x=-PI*.5;fan.scale.set(winter?1.04:.72,2.74,1);
       }
     }
+    const jumpLights=buildSleighJumps(group,track);
     const scenery=world(group,track,theme,mobile);
     const archLights=buildRoad(group,track,theme);
     const snow=winter?TingyeWinter.flakes(group,true,mobile):null;
     const trail=makeSleighTrail(group,track,winter);
-    return {group,bots,driver,...scenery,archLights,snow,trail};
+    return {group,bots,driver,...scenery,archLights,snow,trail,jumpLights};
   }
   const stars=new T.Group();stars.visible=false;
   const starTex=texture(128,128,c=>{
@@ -715,9 +742,10 @@ window.KartScene=function(canvas,track,initialTheme='christmas',initialCar=null)
   let theme,winter,kit,player,course=null;
   let carStyle=initialCar||{id:'default',color:0x7654eb};
   const kitKey=()=>winter?'christmas':theme+'|'+carStyle.id;
-  function setSeason(next){
+  function setSeason(next,nextTrack){
     if(typeof next==='boolean')next=next?'christmas':'normal';
     if(!THEMES[next])next='christmas';
+    if(nextTrack)track=nextTrack;
     if(race||theme===next&&kit&&kitKey()===kit.key)return;
     if(kit){
       gallery.remove(kit.display,kit.player.base);
@@ -929,7 +957,7 @@ window.KartScene=function(canvas,track,initialTheme='christmas',initialCar=null)
     player.fairyLights?.(reduce?0:t,night,canvas.height);
     villageLights(reduce?0:t,night,canvas.height);
     snow?.(t,reduce,renderer.getPixelRatio(),screen.w,screen.h);
-    jumpLights(t,night,reduce);
+    course.jumpLights(t,night,reduce);
     archLights(reduce?0:t,night,canvas.height);
     course.updateScenery?.(camera,scene.fog);
     renderer.render(scene,camera);

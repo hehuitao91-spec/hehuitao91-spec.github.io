@@ -4,10 +4,54 @@
 const T=root.THREE, V=T.Vector3, R=root.Run;
 const clamp=(n,l,h)=>Math.max(l,Math.min(h,n));
 const mix=(n,t,k)=>n+(t-n)*k;
-function road(){
-  const points=[[0,0,0],[0,0,-42],[12,.3,-80],[65,2,-113],[96,3,-164],[85,4,-202],[45,5,-234],[43,6,-279],[91,7,-314],[161,6,-307],[220,3,-260],[224,1,-197],[195,0,-140],[210,0,-90],[279,1,-48],[303,2,2],[276,3,56],[213,3,80],[165,3,55],[130,4,17],[82,3,13],[54,1,52],[9,0,48]];
-  const scale=1.43;
-  const curve=new T.CatmullRomCurve3(points.map(([x,y,z])=>new V(x*scale,y,z*scale)),true);
+// 六个主题各一条独立赛道形状。控制点为 [x,高程y,z]，xz 按 scale 放大，
+// 非圣诞赛道自动缩放至与圣诞雪湾相同的单圈长度，单圈时长大致相当。
+// 调弯急缓改对应主题的控制点；ramps 为 [里程,助跑,高度]，落在缓弯段。
+function gridTrack(corners,inset=40){
+  // 小镇街道：直角弯用切角三点圆滑，半径约 19 米，长直道细分防外鼓。
+  const pts=[];
+  for(let i=0;i<corners.length;i++){
+    const [x,y,z]=corners[i],prev=corners[(i+corners.length-1)%corners.length],next=corners[(i+1)%corners.length];
+    const d1=Math.hypot(x-prev[0],z-prev[2]),d2=Math.hypot(next[0]-x,next[2]-z);
+    const i1=Math.min(inset,d1*.42),i2=Math.min(inset,d2*.42);
+    const a=[x+(prev[0]-x)/d1*i1,y,z+(prev[2]-z)/d1*i1];
+    const b=[x+(next[0]-x)/d2*i2,y,z+(next[2]-z)/d2*i2];
+    pts.push(a,[(a[0]+b[0])/2+(x-(a[0]+b[0])/2)*.38,y,(a[2]+b[2])/2+(z-(a[2]+b[2])/2)*.38],b);
+    const remain=d2-i2-inset;
+    if(remain>70){const n=Math.floor(remain/60);
+      for(let j=1;j<=n;j++){const f=(i2+remain*j/(n+1))/d2;pts.push([x+(next[0]-x)*f,y,z+(next[2]-z)*f]);}}
+  }
+  return pts;
+}
+const TRACKS={
+  // 晴空海岸：海边大弯道，东侧高架桥段（高程 9 米，桥墩在 kart-scene）。
+  normal:{points:[[0,0,0],[0,0,-62],[16,0,-116],[44,1,-148],[92,2,-182],[150,2,-172],[198,3,-192],[252,5,-156],[288,8,-98],[296,9,-28],[282,9,38],[240,6,80],[196,3,72],[160,2,92],[118,2,76],[88,2,98],[48,1,76],[18,0,38]],
+    ramps:[[180,15,3.05],[560,16,3.6],[940,17,4.1],[1320,15,3.46],[1700,17,4.32]]},
+  // 圣诞雪湾：原赛道不变，雪地起伏坡+冰面弯，雪橇保留。
+  christmas:{fixedScale:1.43,points:[[0,0,0],[0,0,-42],[12,.3,-80],[65,2,-113],[96,3,-164],[85,4,-202],[45,5,-234],[43,6,-279],[91,7,-314],[161,6,-307],[220,3,-260],[224,1,-197],[195,0,-140],[210,0,-90],[279,1,-48],[303,2,2],[276,3,56],[213,3,80],[165,3,55],[130,4,17],[82,3,13],[54,1,52],[9,0,48]],
+    ramps:[[74,15,3.05],[455,16,3.75],[750,17,4.1],[1118,15,3.46],[1488,17,4.32]]},
+  // 樱花小镇：街道直角弯，近乎平地。
+  sakura:{points:gridTrack([[0,0,0],[0,0,-150],[110,0,-150],[110,1,-50],[230,1,-50],[230,2,-190],[320,2,-190],[320,1,40],[210,1,40],[210,0,105],[90,0,105],[90,0,0]]),
+    ramps:[[150,15,3.05],[560,16,3.6],[880,17,4.1],[1240,15,3.46],[1630,17,4.32]]},
+  // 沙漠绿洲：沙丘上下坡（高程 2–13 米起伏），南侧绕绿洲凹口。
+  desert:{points:[[0,2,0],[-20,6,-58],[2,11,-112],[-16,13,-164],[30,8,-212],[22,11,-262],[78,6,-292],[140,10,-282],[196,5,-300],[248,11,-270],[274,6,-220],[252,2,-184],[284,5,-136],[306,10,-82],[276,6,-30],[222,2,10],[170,6,-6],[130,9,30],[76,5,54],[30,2,40]],
+    ramps:[[230,15,3.05],[610,16,3.6],[1010,17,4.1],[1390,15,3.46],[1730,17,4.32]]},
+  // 星空夜市：西侧连续 S 弯，东侧发卡弯。
+  night:{points:[[10,0,16],[8,0,-34],[16,0,-84],[-8,0,-132],[18,1,-182],[-4,1,-232],[24,2,-280],[6,2,-324],[62,3,-350],[138,3,-342],[192,2,-296],[164,2,-248],[212,1,-204],[180,1,-156],[228,0,-112],[272,0,-146],[322,0,-120],[330,0,-62],[296,0,-6],[248,0,24],[190,0,30],[140,0,52],[84,0,44],[52,0,62],[24,0,48]],
+    ramps:[[180,15,3.05],[560,16,3.6],[1080,17,4.1],[1400,15,3.46],[1710,17,4.32]]},
+  // 秋日枫林：盘山弯，连续同向弯爬升至 16 米再下降。
+  maple:{points:[[22,0,66],[10,0,8],[8,2,-52],[24,5,-100],[70,8,-120],[122,11,-106],[142,14,-56],[108,16,-10],[132,15,38],[188,13,52],[238,10,24],[250,7,-32],[222,5,-84],[258,3,-132],[308,1,-156],[324,0,-216],[288,0,-270],[218,1,-304],[146,2,-300],[96,3,-262],[110,4,-210],[52,5,-166],[-6,3,-124],[-40,1,-72],[-58,0,-24],[-52,0,44],[-16,0,78]],
+    ramps:[[150,15,3.05],[750,16,3.6],[1130,17,4.1],[1510,15,3.46],[1730,17,4.32]]}
+};
+const LAP_LENGTH=1868;
+function road(theme='christmas'){
+  const def=TRACKS[theme]||TRACKS.christmas;
+  const points=def.points;
+  let scale=def.fixedScale||1.43;
+  const build=s=>{const c=new T.CatmullRomCurve3(points.map(([x,y,z])=>new V(x*s,y,z*s)),true);
+    c.arcLengthDivisions=4000;return c};
+  let curve=build(scale);
+  if(!def.fixedScale){scale*=LAP_LENGTH/curve.getLength();curve=build(scale);}
   curve.arcLengthDivisions=4000;
   const length=curve.getLength(),N=Math.ceil(length*2),step=length/N;
   const a=curve.getSpacedPoints(N);
@@ -27,8 +71,7 @@ function road(){
     return diff(frames[wrap(i+10)].yaw-frames[wrap(i-10)].yaw)/(20*step);
   }
   // 起跳点沿线路的弧长固定，弯道和坡高用于物理、镜头和路面网格。
-  const ramps=[[74,15,3.05],[455,16,3.75],[750,17,4.1],[1118,15,3.46],[1488,17,4.32]]
-    .map(([d,run,height],id)=>({id,d,run,height}));
+  const ramps=def.ramps.map(([d,run,height],id)=>({id,d,run,height}));
   const rampAt=d=>{const m=(d%length+length)%length;return ramps.find(r=>m>=r.d-r.run&&m<=r.d)};
   const rise=d=>{
     const r=rampAt(d);
@@ -36,7 +79,8 @@ function road(){
     const f=((d%length+length)%length-r.d+r.run)/r.run;
     return r.height*f*f*(1.62-.62*f);
   };
-  return {at,length,turn,width:7.6,finish:length+14,scale,ramps,rise,rampAt};
+  return {at,length,turn,width:7.6,finish:length+14,scale,ramps,rise,rampAt,
+    theme:TRACKS[theme]?theme:'christmas',points};
 }
 // 多圈比赛：赛道画面仍是一圈，终点和起跳点按圈数展开。
 function lapped(road,laps){
@@ -69,23 +113,36 @@ function questions(words,pool,mode,art){
 }
 // 为所有题量留出起跳前的准备时间与落地后的操控距离。
 // 在原有知识门里程附近寻找一组互不挤占的平地位置。
+// 出题段（出题点到门共 approach 米）优先缓弯/缓坡，门牌不被弯道遮挡：
+// 曲率/坡度超限部分计入排门代价，急弯段只在实在排不下时才用。
+const gateTurnLimit=.02;
 function spaceGates(track,level){
   const {finish,ramps}=track,step=2,minGap=90;
-  const allowed=[];
-  for(let d=120;d<finish-78;d+=step){
-    if(ramps.every(r=>d<r.d-r.run-28||d>r.d+129))allowed.push(d);
+  const penalty=d=>{
+    let excess=0,peak=0,n=0;
+    for(let x=d-approach;x<=d;x+=4){
+      const e=Math.max(0,Math.abs(track.turn(x))-gateTurnLimit)
+        +Math.max(0,Math.abs(track.at(x).slope)-.085)*.5;
+      excess+=e;peak=Math.max(peak,e);n++;
+    }
+    return (peak*2+excess/n)*6e6;
+  };
+  const allowed=[],pens=[];
+  for(let d=150;d<finish-78;d+=step){
+    if(ramps.every(r=>d<r.d-r.run-28||d>r.d+95)){allowed.push(d);pens.push(penalty(d));}
   }
   const choices=[],factor=finish/level.finishZ;
   let prev=[];
   for(const gate of level.gates){
     const target=gate.z*factor,links=[],row=[];
     let best=Infinity,back=-1,k=0;
-    for(const d of allowed){
+    for(let i=0;i<allowed.length;i++){
+      const d=allowed[i];
       while(k<allowed.length&&allowed[k]<=d-minGap){
         if(prev[k]<best){best=prev[k];back=k}
         k++;
       }
-      row.push((prev.length?best:0)+(d-target)**2);
+      row.push((prev.length?best:0)+(d-target)**2+pens[i]);
       links.push(back);
     }
     choices.push(links);prev=row;
@@ -446,5 +503,5 @@ function resume(s,score){
   }else{s.speed*=.65;s.safe=.6}
   R.Stages.advance(s);
 }
-root.KartRace={road,start,tick,nitro,questions,answer,resume,shuffle,passScore,passed,jetDuration,laneCenters,laneOf,approach,driveAnswer};
+root.KartRace={road,start,tick,nitro,questions,answer,resume,shuffle,passScore,passed,jetDuration,laneCenters,laneOf,approach,driveAnswer,gateTurnLimit,trackIds:Object.keys(TRACKS)};
 })(globalThis);
