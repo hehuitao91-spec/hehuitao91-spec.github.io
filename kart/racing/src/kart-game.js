@@ -99,7 +99,6 @@ window.addEventListener('kart-audio-status',e=>{
 });
 let panelPressed=false;
 function show(type,title,html){
-  if(type!=='garage')stopGaragePreview();
   panelPressed=false;$('#toast').hidden=true;
   view=type;panel.dataset.view=type;
   $('#title').innerHTML=title;content.innerHTML=html;
@@ -110,7 +109,6 @@ function show(type,title,html){
   close.hidden=type==='question'||type==='feedback';
 }
 function shut(){
-  stopGaragePreview();
   panel.close();view='';document.body.append($('#toast'));$('#toast').hidden=true;
 }
 function speak(text,manual=false){
@@ -215,24 +213,19 @@ function history(){
   <h3>最近比赛</h3>${state.history.map(r=>`<div class="record"><div>${esc(r.title)}<small>${esc(r.date)}${Object.hasOwn(seasons,r.season)?' · '+seasons[r.season].name:''}</small></div><span>第 ${r.rank} 名</span><b>${r.correct} / ${r.n} 词</b></div>`).join('')||'<div class="empty">完成比赛后，记录会保存在此设备上。</div>'}
   <div class="row">${btn('review','错词复习','secondary')}${toReview.length?btn('due','复习到期词','primary'):btn('go','开始比赛','primary')}</div>`);
 }
-let pendingBuy='',previewCar='';
-function stopGaragePreview(){window.KartGarage3D?.destroy()}
-function previewStyle(){return G.styleOf(previewCar||state.car)}
-function mountGaragePreview(){
-  const stage=$('#garageStage');
-  if(!stage)return;
-  const ok=window.KartGarage3D?.mount(stage,previewStyle(),{reduce:state.reduce,accent:route().color});
-  stage.classList.toggle('live',!!ok);
+let pendingBuy='';
+function carArtHtml(car){
+  const url=window.KartGarage3D?.cached(car.id);
+  const inner=url?`<img src="${url}" alt="${car.name} 3D 预览">`:carArt(car);
+  return `<div class="carArt" data-car-art="${car.id}" style="background:${car.css}22">${inner}</div>`;
 }
-function setPreview(id){
-  previewCar=G.byId(id).id;
-  const car=G.byId(previewCar),stage=$('#garageStage');
-  if(stage){
-    stage.querySelector('.garageStageName').innerHTML=`<b>${car.name}</b><small>${car.desc}</small>`;
-    stage.querySelector('.garageFallback').innerHTML=carArt(car);
-    if(stage.classList.contains('live'))window.KartGarage3D?.setCar(previewStyle());
-  }
-  for(const card of $$('.carCard'))card.classList.toggle('previewing',card.dataset.preview===previewCar);
+function fillCarArt(){
+  window.KartGarage3D?.snapshots(
+    G.CARS.map(car=>({id:car.id,style:G.styleOf(car.id),accent:car.css})),
+    (id,url)=>{
+      const box=document.querySelector(`[data-car-art="${id}"]`);
+      if(box&&view==='garage')box.innerHTML=`<img src="${url}" alt="${G.byId(id).name} 3D 预览">`;
+    });
 }
 function carArt(car){
   const crown=car.decor==='crown'?'<path d="M52 14l4 7 6-9 6 9 4-7 2 12H50z" fill="#ffc21e"/>':'';
@@ -246,29 +239,20 @@ function carArt(car){
   <circle cx="86" cy="64" r="9" fill="#222638"/><circle cx="86" cy="64" r="4" fill="${car.css}"/></svg>`;
 }
 function garage(){
-  if(!G.CARS.some(c=>c.id===previewCar))previewCar=state.car;
-  const preview=G.byId(previewCar);
   const cards=G.CARS.map(car=>{
     const owned=state.garage.includes(car.id),using=state.car===car.id;
     const label=using?'使用中':owned?'换上这辆':pendingBuy===car.id?`确认购买 ${car.price} 星币`:`${car.price} 星币购买`;
-    return `<div class="carCard${using?' using':''}${car.id===previewCar?' previewing':''}" data-preview="${car.id}" role="button" aria-label="预览${car.name}">${carArt(car)}<b>${car.name}</b><small>${car.desc}</small>
+    return `<div class="carCard${using?' using':''}">${carArtHtml(car)}<b>${car.name}</b><small>${car.desc}</small>
       <button data-a="car" data-id="${car.id}" ${using?'disabled':''}>${label}</button></div>`;
   }).join('');
-  stopGaragePreview();
   show('garage',icon('star')+'卡丁车车库',`
     <p class="wallet">星币余额 <b>${state.coins}</b> 枚<small>捡星币和答对单词都能赚，圣诞雪湾仍开雪橇</small></p>
-    <div class="garageStage" id="garageStage">
-      <div class="garageFallback">${carArt(preview)}</div>
-      <span class="garageStageName"><b>${preview.name}</b><small>${preview.desc}</small></span>
-      <span class="garageHint">点卡片看车 · 拖动旋转</span>
-    </div>
     <div class="carGrid">${cards}</div>
     <div class="row sticky">${btn('close','回首页','secondary')}${btn('go','开始比赛','primary')}</div>`);
-  mountGaragePreview();
+  fillCarArt();
 }
 function chooseCar(id){
   const car=G.byId(id);
-  previewCar=car.id;
   if(state.garage.includes(car.id)){
     G.equip(state,car.id);pendingBuy='';save();
     scene?.setCar(G.style(state));scene?.render(t,0,state.reduce);
@@ -454,8 +438,6 @@ document.addEventListener('change',e=>{
   if(el.id==='bookselect'){chooseBook(el.value);wordbook()}
 });
 document.addEventListener('click',e=>{
-  const card=e.target.closest('[data-preview]');
-  if(card&&!e.target.closest('button')){setPreview(card.dataset.preview);return}
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,id=b.dataset.id;
   A.unlock();
@@ -494,7 +476,7 @@ document.addEventListener('click',e=>{
       break;
     }
     case 'help':help();break;
-    case 'garage':pendingBuy='';previewCar=state.car;garage();break;
+    case 'garage':pendingBuy='';garage();break;
     case 'car':chooseCar(id);break;
     case 'turbo':ignite();break;
     case 'say':{
