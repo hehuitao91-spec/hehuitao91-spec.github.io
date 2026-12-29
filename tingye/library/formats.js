@@ -1,7 +1,7 @@
 /* Text, subtitle, vocabulary and local document readers. No external requests. */
 (function (root) {
   'use strict';
-  const docExt = ['txt','md','csv','tsv','srt','vtt','lrc','docx','pdf'];
+  const docExt = ['txt','md','csv','tsv','srt','vtt','lrc','docx','pdf','epub'];
   const soundExt = ['mp3','wav','m4a','ogg','oga','opus','aac','flac','webm','mp4'];
   const ext = name => name.split('.').pop().toLowerCase();
   const stem = name => name.replace(/\.[^.]+$/, '').trim();
@@ -190,15 +190,123 @@
     const paras=Array.from(doc.getElementsByTagNameNS('*','p'));
     return paras.map(p=>Array.from(p.getElementsByTagNameNS('*','*')).map(el=>el.localName==='t'?el.textContent:el.localName==='tab'?'\t':el.localName==='br'?'\n':'').join('')).join('\n');
   }
+
+  function epubBlocks(html){
+    let doc=new DOMParser().parseFromString(html,'application/xhtml+xml');
+    if(doc.querySelector('parsererror'))doc=new DOMParser().parseFromString(html,'text/html');
+    doc.querySelectorAll('script,style,svg,img,nav,header,footer').forEach(el=>el.remove());
+    const blocks=Array.from(doc.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,blockquote,pre,td,th,figcaption'))
+      .filter(el=>!el.querySelector('p,li,blockquote,pre,td,th'));
+    const texts=[];
+    for(const el of blocks){
+      const text=clean(el.textContent);
+      if(text&&text!==texts[texts.length-1])texts.push(text);
+    }
+    if(!texts.length){
+      for(const line of String(doc.body?.textContent||'').split(/\n+/)){
+        const text=clean(line);
+        if(text&&text!==texts[texts.length-1])texts.push(text);
+      }
+    }
+    const heading=clean(doc.querySelector('h1,h2')?.textContent||'');
+    return {heading,texts};
+  }
+  async function epub(file){
+    await script('vendor/jszip.min.js');
+    let zip;
+    try{zip=await JSZip.loadAsync(file)}catch{}
+    if(!zip)throw Error('无法打开该 EPUB，请确认文件完整且未加密。');
+    const xmlOf=async entry=>{
+      const text=await entry.async('string');
+      if(/<!DOCTYPE[^>]*\[|<!ENTITY/i.test(text))throw Error('EPUB 结构不完整。');
+      const doc=new DOMParser().parseFromString(text,'application/xml');
+      if(doc.querySelector('parsererror'))throw Error('EPUB 结构不完整。');
+      return doc;
+    };
+    const container=zip.file('META-INF/container.xml');
+    if(!container)throw Error('这不是标准的 EPUB 文件，请检查后重试。');
+    const opfPath=(await xmlOf(container)).getElementsByTagNameNS('*','rootfile')[0]?.getAttribute('full-path');
+    const opfEntry=opfPath&&zip.file(opfPath);
+    if(!opfEntry)throw Error('EPUB 目录损坏，找不到书籍内容。');
+    const opf=await xmlOf(opfEntry);
+    const base=opfPath.includes('/')?opfPath.slice(0,opfPath.lastIndexOf('/')+1):'';
+    const resolve=href=>{
+      let path=String(href||'').split('#')[0];
+      try{path=decodeURIComponent(path)}catch{}
+      const parts=(base+path).split('/'),out=[];
+      for(const part of parts){
+        if(part==='..')out.pop();
+        else if(part&&part!=='.')out.push(part);
+      }
+      return out.join('/');
+    };
+    const items=new Map();
+    for(const item of opf.getElementsByTagNameNS('*','item')){
+      items.set(item.getAttribute('id'),{href:item.getAttribute('href')||'',
+        type:item.getAttribute('media-type')||'',props:item.getAttribute('properties')||''});
+    }
+    const bookTitle=clean(opf.getElementsByTagNameNS('*','title')[0]?.textContent||'').slice(0,120);
+    // Chapter names from the EPUB3 nav document or the EPUB2 NCX, when present.
+    const names=new Map();
+    for(const item of items.values()){
+      const entry=zip.file(resolve(item.href));
+      if(!entry)continue;
+      try{
+        if(/\bnav\b/.test(item.props)){
+          const doc=new DOMParser().parseFromString(await entry.async('string'),'text/html');
+          for(const a of doc.querySelectorAll('a[href]')){
+            const key=resolve(a.getAttribute('href')),name=clean(a.textContent);
+            if(name&&!names.has(key))names.set(key,name.slice(0,110));
+          }
+        }else if(item.type==='application/x-dtbncx+xml'){
+          const doc=await xmlOf(entry);
+          for(const point of doc.getElementsByTagNameNS('*','navPoint')){
+            const name=clean(point.getElementsByTagNameNS('*','text')[0]?.textContent||'');
+            const src=point.getElementsByTagNameNS('*','content')[0]?.getAttribute('src');
+            const key=src&&resolve(src);
+            if(name&&key&&!names.has(key))names.set(key,name.slice(0,110));
+          }
+        }
+      }catch{/* A broken table of contents should not block the book itself. */}
+    }
+    const spine=opf.getElementsByTagNameNS('*','spine')[0];
+    const refs=spine?Array.from(spine.getElementsByTagNameNS('*','itemref')):[];
+    if(!refs.length)throw Error('EPUB 里没有可读的章节。');
+    if(refs.length>1000)throw Error('这本书章节太多，请分册导入。');
+    const chapters=[];let bytes=0,totalLines=0;
+    for(const ref of refs){
+      if(ref.getAttribute('linear')==='no')continue;
+      const item=items.get(ref.getAttribute('idref'));
+      if(!item||!/xhtml|html/.test(item.type)||/\bnav\b/.test(item.props))continue;
+      const path=resolve(item.href),entry=zip.file(path);
+      if(!entry)continue;
+      bytes+=entry._data.uncompressedSize;
+      if(bytes>24000000)throw Error('这本书正文较大，请分册导入。');
+      const {heading,texts}=epubBlocks(await entry.async('string'));
+      if(!texts.length)continue;
+      const lines=plain(texts.join('\n'));
+      // Skip cover / title pages that carry no readable sentences.
+      if(lines.length<2&&texts.join(' ').length<80)continue;
+      totalLines+=lines.length;
+      if(totalLines>30000)throw Error('这本书太长，请分册导入。');
+      chapters.push({title:(names.get(path)||heading||'第 '+(chapters.length+1)+' 章').slice(0,110),lines});
+    }
+    if(!chapters.length)throw Error('没有读到正文。这本 EPUB 可能带 DRM 加密，请改用未加密的版本。');
+    return {title:bookTitle,chapters};
+  }
   async function read(file){
     const type=ext(file.name);
-    if(!docExt.includes(type))throw Error('暂不支持这种文档，请改用 TXT、DOCX 或 PDF。');
+    if(!docExt.includes(type))throw Error('暂不支持这种文档，请改用 TXT、DOCX、PDF 或 EPUB。');
     if(type==='pdf'){
       const book=await TingBook.scan(file);
       return book.pages.map(p=>p.rows.map(r=>r.text).join('\n')).join('\n');
     }
-    if(file.size>(type==='docx'?30:3)*1024*1024)throw Error('文档过大，请拆分后再试。');
+    if(file.size>(type==='epub'?50:type==='docx'?30:3)*1024*1024)throw Error('文档过大，请拆分后再试。');
     if(type==='docx')return docx(file);
+    if(type==='epub'){
+      const book=await epub(file);
+      return book.chapters.map(c=>c.title+'\n'+c.lines.map(l=>l.en+(l.zh?' | '+l.zh:'')).join('\n')).join('\n');
+    }
     const bytes=new Uint8Array(await file.arrayBuffer());
     if(bytes[0]===255&&bytes[1]===254)return new TextDecoder('utf-16le').decode(bytes);
     if(bytes[0]===254&&bytes[1]===255)return new TextDecoder('utf-16be').decode(bytes);
@@ -235,7 +343,7 @@
     for(const {en,zh} of dict){const k=en.toLowerCase();if(words.has(k)&&!found.has(k))found.set(k,{en,zh})}
     return [...found.values()].filter(w=>{if(seenZh.has(w.zh))return false;seenZh.add(w.zh);return true}).slice(0,500);
   }
-  const api={textRows:plain,docExt,soundExt,stem,ext,clock,stamp,parse,validate,normalize,read,group,timeline,locate,script,vocabulary};
+  const api={textRows:plain,docExt,soundExt,stem,ext,clock,stamp,parse,validate,normalize,read,epub,group,timeline,locate,script,vocabulary};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   else root.TingFormats=api;
 })(globalThis);

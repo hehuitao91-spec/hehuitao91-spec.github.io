@@ -9,11 +9,11 @@
   const MB=1048576, limit=100*MB;
   const types={'text/plain':'txt','text/markdown':'md','text/csv':'csv','text/tab-separated-values':'tsv',
     'application/x-subrip':'srt','text/vtt':'vtt','application/pdf':'pdf',
-    'application/vnd.openxmlformats-officedocument.wordprocessingml.document':'docx'};
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document':'docx','application/epub+zip':'epub'};
   const textTypes=['txt','csv','tsv','md','srt','vtt','lrc'];
   const web='链接返回了网页。请改用文件下载直链，或将有权使用的文件下载后选「选择文件」。';
   const blocked='未能读取链接。网站可能不允许跨站读取、需要跳转或网络不可用。可下载到本机后选「选择文件」。';
-  const unsupported='仅支持 PDF、DOCX、纯文本、字幕和词表的直链。请检查文件格式。';
+  const unsupported='仅支持 PDF、EPUB、DOCX、纯文本、字幕和词表的直链。请检查文件格式。';
   function address(input){
     const raw=String(input||'').trim();
     if(!raw)throw Error('先粘贴一个文件链接，或试用示例。');
@@ -41,6 +41,7 @@
     if(ext==='pdf'||mime==='application/pdf')throw Error('文件内容与 PDF 格式不符，请检查下载地址。');
     if(bytes[0]===80&&bytes[1]===75){
       if(ext==='docx'||types[mime]==='docx')return 'docx';
+      if(ext==='epub'||types[mime]==='epub')return 'epub';
       throw Error('压缩包请先保存在本机，再用「选择文件」导入听页备份。');
     }
     if(/(?:java|ecma)script|json|^image\/|^audio\/|^video\//i.test(mime)||/^(?:js|mjs|json|php|exe|css|html?|xml|docx|zip)$/i.test(ext)&&mime!=='text/plain')throw Error(unsupported);
@@ -86,7 +87,7 @@
       }
       const name=nameOf(url),blob=new Blob(chunks),bytes=new Uint8Array(await blob.slice(0,4096).arrayBuffer());
       const format=detect(name,mime,bytes);
-      if(format!=='pdf'&&size>(format==='docx'?30:3)*MB)throw Error('资料较大，请分篇导入。文本限 3 MB，Word 限 30 MB。');
+      if(format!=='pdf'&&size>(format==='epub'?50:format==='docx'?30:3)*MB)throw Error('资料较大，请分篇导入。文本限 3 MB，Word 限 30 MB，EPUB 限 50 MB。');
       const stem=(url.href===example?'The Tale of Peter Rabbit':name.replace(/\.[a-z0-9]{1,10}$/i,'').slice(0,115))||'链接资料';
       signal?.throwIfAborted();
       finished=true;

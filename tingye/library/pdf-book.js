@@ -6,7 +6,7 @@
   'use strict';
   const MAX_ROWS=360, block=262144;
   const tick=()=>new Promise(resolve=>setTimeout(resolve,0));
-  const label=(a,b)=>a===b?'第 '+a+' 页':'第 '+a+'–'+b+' 页';
+  const label=(a,b,unit='页')=>a===b?'第 '+a+' '+unit:'第 '+a+'–'+b+' '+unit;
   const title=text=>{
     const clean=String(text||'').trim().replace(/\s+/g,' ');
     const m=clean.match(/^(\d{1,4})(?:[\s、,，&+–—~-]+(\d{1,4}))?$/);

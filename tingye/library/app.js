@@ -53,7 +53,7 @@
   }
   function chapter(l){
     const selected=l.id===current?.id;
-    return `<button data-id="${esc(l.id)}" class="chapter item${selected?' selected':''}" aria-current="${selected}" title="${esc(l.title)}"><span class="itemName"><b>${esc(l.title)}</b><small>${B.label(l.book.from,l.book.to)} · ${label(l)}</small></span>${selected?icon('AudioLines'):''}</button>`;
+    return `<button data-id="${esc(l.id)}" class="chapter item${selected?' selected':''}" aria-current="${selected}" title="${esc(l.title)}"><span class="itemName"><b>${esc(l.title)}</b><small>${B.label(l.book.from,l.book.to,l.book.unit)} · ${label(l)}</small></span>${selected?icon('AudioLines'):''}</button>`;
   }
   function folder(list,q){
     const b=list[0].book,show=q||openBooks.has(b.id);
@@ -80,7 +80,7 @@
     nav.hidden=!b;
     if(!b){nav.innerHTML='';return}
     const list=parts(b.id),pos=list.findIndex(l=>l.id===current.id);
-    const opt=list.map((l,i)=>`<option value="${i}" ${i===pos?'selected':''}>${esc(l.title)} · ${B.label(l.book.from,l.book.to)}</option>`).join('');
+    const opt=list.map((l,i)=>`<option value="${i}" ${i===pos?'selected':''}>${esc(l.title)} · ${B.label(l.book.from,l.book.to,l.book.unit)}</option>`).join('');
     nav.innerHTML=`<button id="prevPart" class="link" ${pos<=0?'disabled':''}>${icon('ChevronLeft')}上一节</button><label>${icon('ListMusic')}<span>目录　${pos+1} / ${list.length}</span>${icon('ChevronDown')}<select id="jumpPart" aria-label="跳转章节">${opt}</select></label><button id="nextPart" class="link" ${pos>=list.length-1?'disabled':''}>下一节${icon('ChevronRight')}</button>`;
     $('#prevPart').onclick=()=>select(list[pos-1].id);
     $('#nextPart').onclick=()=>select(list[pos+1].id);
@@ -159,7 +159,7 @@
     bookNav();
     $('#lessonTitle').textContent=$('#lessonTitle').title=current.title;
     $('#lessonTitle').classList.toggle('long',current.title.length>26||/[\u3400-\u9fff]/.test(current.title)&&current.title.length>12);
-    $('#translationTitle').textContent=current.book?B.label(current.book.from,current.book.to)+' · '+current.book.title:current.subtitle||(current.audioName?current.audioName:current.lines.some(l=>l.zh)?'中英对照':'英文课文');
+    $('#translationTitle').textContent=current.book?B.label(current.book.from,current.book.to,current.book.unit)+' · '+current.book.title:current.subtitle||(current.audioName?current.audioName:current.lines.some(l=>l.zh)?'中英对照':'英文课文');
     $('#edit').innerHTML=icon(current.demo?'Copy':'PencilLine')+`<span>${current.demo?'复制并编辑':'编辑资料'}</span>`;
     $('#voiceType').innerHTML=icon(blob?'AudioLines':'Volume2')+(blob?'本地录音':'本机朗读');
     $('#count').textContent=label(current);

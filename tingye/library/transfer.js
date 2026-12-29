@@ -70,7 +70,7 @@ window.TingTransfer=function({$, $$,icon,esc,notify,sheet,player,current,items,a
       <button id="dropzone"><span class="uploadMark">${icon('FileUp')}</span><b>点击选择文件，或拖到这里</b><span>可以只选课文、只选录音，或一起选</span></button>
       <div class="types">
         <div>${icon('FileText')}<b>课文</b><span>TXT、Word (.docx)、MD</span></div>
-        <div>${icon('BookOpenText')}<b>PDF</b><span>文字版自动分课，扫描版可在本机识别</span></div>
+        <div>${icon('BookOpenText')}<b>电子书</b><span>PDF 自动分课，EPUB 按章节导入，扫描 PDF 可识别</span></div>
         <div>${icon('Captions')}<b>字幕</b><span>SRT、VTT、LRC，支持时间码</span></div>
         <div>${icon('Headphones')}<b>录音</b><span>MP3、M4A、WAV 等，单段不超过 150 MB</span></div>
         <div>${icon('BookMarked')}<b>词表</b><span>CSV、TSV，前两列为英文和中文</span></div>
@@ -83,7 +83,7 @@ window.TingTransfer=function({$, $$,icon,esc,notify,sheet,player,current,items,a
       <p class="helpText">可只粘贴英文，也可用竖线分隔中英文，或英文一行、译文一行。下一步可以添加录音。</p>`;
     const link=`<div class="pasteHead"><label for="linkURL">文件直链或课文链接</label><button class="link" id="clearURL">清空</button></div>
       <input id="linkURL" type="url" inputmode="url" class="field" spellcheck="false" autocomplete="off" autocapitalize="none" maxlength="4096" placeholder="粘贴以 https:// 开头的链接" value="${esc(linkValue)}" aria-describedby="linkHint">
-      <p class="helpText" id="linkHint">支持 PDF、DOCX、文本、字幕和词表直链（最大 100 MB）。YouZack 单课链接可关联本机课文，首次使用请选已有资料或导入正文。</p>
+      <p class="helpText" id="linkHint">支持 PDF、EPUB、DOCX、文本、字幕和词表直链（最大 100 MB）。YouZack 单课链接可关联本机课文，首次使用请选已有资料或导入正文。</p>
       <section id="pagePanel" hidden aria-label="网页课文"></section>
       <div class="linkDemos"><button id="tryOffline" aria-pressed="false">${icon('BookOpenText')}<span><b>森林学校</b><small>离线模拟 · PDF 3 课</small></span>${icon('ChevronRight')}</button>
       <button id="tryLive" aria-pressed="false">${icon('Globe')}<span><b>彼得兔的故事</b><small>在线示例 · 英文 TXT</small></span>${icon('ChevronRight')}</button></div>
@@ -192,11 +192,11 @@ window.TingTransfer=function({$, $$,icon,esc,notify,sheet,player,current,items,a
       return Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');
     }catch{return ''}
   }
-  function fromParts(file,bookTitle,sections,total,sound,key='',prior=null){
+  function fromParts(file,bookTitle,sections,total,sound,key='',prior=null,opts={}){
     const id=prior?.id||S.id();
     const result=sections.map((v,i)=>({
-      ...empty(),title:v.title,lines:v.lines,type:'pdf',fromFile:file.name,
-      book:{id,title:bookTitle,order:i,from:v.from,to:v.to,total,...(key?{sourceKey:key}:{})},
+      ...empty(),title:v.title,lines:v.lines,type:opts.type||'pdf',fromFile:file.name,
+      book:{id,title:bookTitle,order:i,from:v.from,to:v.to,total,...(opts.unit?{unit:opts.unit}:{}),...(key?{sourceKey:key}:{})},
       sound:sections.length===1?sound:null
     }));
     if(sound&&sections.length>1)result.push({...empty(),title:F.stem(sound.name).slice(0,109)+' · 录音',type:'audio',sound});
@@ -252,6 +252,29 @@ window.TingTransfer=function({$, $$,icon,esc,notify,sheet,player,current,items,a
       picker.start(doc,result,sound,!!replace);
     }
   }
+  async function epubInput(pair){
+    const {doc,sound}=pair;
+    if(doc.size>50*1024*1024)throw Error('EPUB 超过 50 MB，请分册导入。');
+    const book=await operation('正在读取 EPUB',doc.name,'BookOpenText',async({progress})=>{
+      progress(1,2,'正在解析章节…');
+      const result=await F.epub(doc);
+      progress(2,2,'已读到 '+result.chapters.length+' 章');
+      return result;
+    });
+    const bookTitle=(book.title||F.stem(doc.name)).slice(0,120);
+    const sections=[];
+    book.chapters.forEach((chapter,index)=>{
+      const chunks=[];
+      for(let i=0;i<chapter.lines.length;i+=360)chunks.push(chapter.lines.slice(i,i+360));
+      chunks.forEach((lines,i)=>sections.push({
+        title:chunks.length>1?chapter.title+'（'+(i+1)+'/'+chunks.length+'）':chapter.title,
+        lines,from:index+1,to:index+1}));
+    });
+    if(sections.length===1){
+      return [{...empty(),title:bookTitle,lines:sections[0].lines,type:'epub',sound,fromFile:doc.name}];
+    }
+    return fromParts(doc,bookTitle,sections,book.chapters.length,sound,'',null,{type:'epub',unit:'章'});
+  }
   function drop(files){
     if(locked||stage!=='source')return;
     run(()=>receive(files),'正在读取本地文件…');
@@ -267,6 +290,8 @@ window.TingTransfer=function({$, $$,icon,esc,notify,sheet,player,current,items,a
               const result=await pdfInput(pair,pairs.length>1);
               if(!result)return;
               entries.push(...result);
+            }else if(pair.doc&&F.ext(pair.doc.name)==='epub'){
+              entries.push(...await epubInput(pair));
             }else entries.push(await readPair(pair));
           }catch(e){if(e.name==='AbortError')throw e;throw Error((pair.doc?.name||'录音')+'　'+e.message)}
         }
@@ -320,6 +345,12 @@ window.TingTransfer=function({$, $$,icon,esc,notify,sheet,player,current,items,a
     $('#docFile').onchange=e=>{
       const doc=e.target.files[0];if(!doc)return;
       run(async()=>{
+        if(F.ext(doc.name)==='epub'){
+          const parts=await epubInput({doc,sound:d.sound});
+          const lines=parts.flatMap(v=>v.lines);
+          if(lines.length>2500)throw Error('这本 EPUB 较长，请从「导入资料」整本按章节导入。');
+          Object.assign(d,{lines,raw:'',type:'epub',fromFile:doc.name,manual:false,byLine:false});preview();return;
+        }
         const next=F.ext(doc.name)==='pdf'?(await pdfInput({doc,sound:d.sound},false,d))?.[0]:await readPair({doc,sound:d.sound});
         if(!next)return;
         Object.assign(d,{lines:next.lines,raw:next.raw,type:next.type,fromFile:doc.name,manual:false,byLine:false});preview();
@@ -484,6 +515,7 @@ window.TingTransfer=function({$, $$,icon,esc,notify,sheet,player,current,items,a
           source.order>=0&&source.from>0&&source.from<=source.to&&source.to<=source.total){
           if(!newBooks.has(source.id))newBooks.set(source.id,S.id());
           book={id:newBooks.get(source.id),title:source.title.slice(0,120),order:source.order,from:source.from,to:source.to,total:source.total};
+          if(source.unit==='章')book.unit='章';
           if(typeof source.sourceKey==='string'&&/^[a-f0-9]{64}$/.test(source.sourceKey))book.sourceKey=source.sourceKey;
         }
         const courseKey=TingPageText.validKey(data.courseKey)?data.courseKey:'';
