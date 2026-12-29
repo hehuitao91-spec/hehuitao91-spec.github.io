@@ -1,0 +1,42 @@
+/* Welcome-page navigation and the compact, example-only lesson player. */
+#homeLink:hover,#backHome:hover{color:var(--p)}
+#backHome{gap:5px}
+#backHome .icon{width:16px;height:16px}
+@media(max-width:700px){#backHome{display:none}}
+html[data-preview] .crumb,html[data-preview] .land .ty-bear,html[data-preview] #manage,
+html[data-preview] #privacy,html[data-preview] #backHome,html[data-preview] .brandline{display:none}
+html[data-preview] .layout main,html[data-preview] #catalog{overscroll-behavior:auto}
+html[data-preview] .content{padding-top:18px}
+html[data-preview] .land{height:142px}
+html[data-preview] .controls{min-height:65px;padding-block:9px}
+html[data-preview] .keys #play{width:42px;height:42px}
+html[data-preview] .topbar{padding-inline:13px 19px}
+html[data-preview] .topbar .primary{min-height:36px;padding:9px 12px}
+html[data-preview] .brand{font-size:20px}
+html[data-preview] .brand img{width:28px;height:28px;border-radius:8px}
+html[data-preview] #catalog h3:first-child{margin-top:5px}
+html[data-preview] .item>.icon{display:none}
+html[data-preview] #catalog{padding-inline:10px}
+@media(min-width:881px){
+  html[data-preview]{--bar:62px;--rail:clamp(224px,24vw,260px)}
+  html[data-preview] .content{padding-inline:21px}
+  html[data-preview] .sideTop{padding:18px 16px 10px}
+  html[data-preview] .sideTitle{margin-bottom:10px}
+  html[data-preview] .sideTitle h2{font-size:16px}
+  html[data-preview] .brandgroup{gap:11px}
+}
+@media(max-width:560px){
+  html[data-preview] .topbar{padding-inline:5px 10px}
+  html[data-preview] .content{padding:10px 9px 20px}
+  html[data-preview] .land{height:118px}
+  html[data-preview] .controls{padding:5px 12px 10px}
+  html[data-preview] #lessonTitle{font-size:22px}
+  html[data-preview] .heroText{padding-left:14px}
+}
+@media(max-width:350px){
+  html[data-preview] body{min-width:0}
+  html[data-preview] #lessonTitle{font-size:20px}
+  html[data-preview] .keys{gap:0}
+  html[data-preview] .options{gap:4px}
+  html[data-preview] .rate select{width:64px}
+}

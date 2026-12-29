@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: blob: data:; script-src 'self' file: 'wasm-unsafe-eval'; style-src 'self' file: 'unsafe-inline'; connect-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'self' file:; worker-src 'self' file: blob:">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f8f8fd">
+<script src="site/theme.js"></script>
+<script src="site/links.js"></script>
+<link rel="stylesheet" href="site/bear.css">
+<script defer src="site/bear.js"></script>
+<title>听页 Tingye · 把听懂的英语说出来</title>
+<meta name="description" content="用自己的英语资料练习逐句精听、听写和互译，复习本课生词，带着陪练指令练习真实对话。">
+<link rel="icon" href="site/assets/logo.svg">
+<link rel="stylesheet" href="site/site.css">
+<script defer src="site/site.js"></script>
+<link rel="stylesheet" href="site/theme.css">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="听页">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<script defer src="site/sw-register.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M7 5Q7 3 9 4L20 11Q21 12 20 13L9 20Q7 21 7 19Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+</svg>
+<header id="bar"><div class="barinner">
+<a class="logo" href="#home"><img src="site/assets/logo.svg" alt="">听页 <b>Tingye</b></a>
+<nav id="nav" aria-label="首页导航"><a href="#experience">在线体验</a><a href="#guide">学习流程</a><a href="#speak">口语陪练</a><a href="#review">学习复盘</a></nav>
+<div class="actions"><div id="looks" role="group" aria-label="切换主题">
+<button type="button" data-theme="D" title="日光"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>日光</button>
+<button type="button" data-theme="A" title="夜幕"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.6 14a9 9 0 0 1-10.7-11 9 9 0 1 0 10.7 11Z"/></svg>夜幕</button>
+</div><a class="btn black" href="learn.html">进入学习 <svg><use href="#arrow"/></svg></a><button id="hamb" aria-label="展开导航" aria-expanded="false" aria-controls="nav"><i></i><i></i></button></div>
+</div></header>
+<aside id="rail" aria-label="页面导航"></aside>
+<main>
+<section id="home" data-nav="首页">
+<div class="intro">
+<h1>把听懂的英语，<span>说出来<svg viewBox="0 0 205 19" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15Q85 -3 200 10Q94 5 32 17" fill="#b29bff" stroke="#b29bff" stroke-width="3"/></svg></span></h1>
+<p>从逐句精听、听写互译到 AI 口语陪练，<br class="mobile">把每一课变成真实对话。</p>
+<div class="introbuttons"><a class="btn purple" href="learn.html">进入学习 <svg><use href="#arrow"/></svg></a>
+<a class="btn ghost" href="learn.html?import=1">导入资料</a></div>
+</div>
+<div class="stage" id="experience" data-nav="在线体验">
+<button type="button" class="ty-bear" id="mascot" aria-label="和听页打卡小熊打招呼"></button>
+<div class="decor" aria-hidden="true">
+<div class="floating bubble"><img alt="" src="site/assets/chat.svg"></div>
+<svg class="marks" viewBox="0 0 50 50"><path d="M7 24 11 6M19 30 37 13M26 41 44 36" stroke-width="5" stroke-linecap="round" stroke="#9578f6"/></svg>
+</div>
+<div class="shell"><iframe src="learn.html?preview=1" id="app" title="听页在线体验，点击句子试听原创课文" allow="autoplay"></iframe></div>
+<div class="caption"><span>在线体验 · 3 篇原创示例</span><a href="learn.html"><svg><use href="#expand"/></svg>进入学习空间</a></div>
+</div>
+</section>
+<section id="guide" class="section" data-nav="学习流程">
+<div class="title"><small>01 / 学习流程</small><h2>学完一课，接下来怎么练？</h2><p>在手机或电脑上，跟着「公园野餐」练一遍。</p></div>
+<div class="workflow wrap">
+<div class="steps">
+<button aria-pressed="true"><b>01</b><span>听清每一句<em>点一句就从这里听。关掉翻译，调慢语速，听不清的地方开「单句循环」。</em></span></button>
+<button aria-pressed="false"><b>02</b><span>试着默写下来<em>在「听写」里反复播放一句话，写下你听到的英文，按回车核对。</em></span></button>
+<button aria-pressed="false"><b>03</b><span>换个方向翻译<em>先看中文，自己说一遍英文。再打开参考译文，找出刚才卡住的地方。</em></span></button>
+<button aria-pressed="false"><b>04</b><span>复习本课单词<em>在「单词」里看本课生词和释义，优先用你导入的中英词对。</em></span></button>
+</div>
+<div class="mobilePreview">
+<div class="device"><img loading="lazy" id="screen" src="site/assets/listen.jpg" width="390" height="800" alt="手机逐句精听界面"></div>
+<div class="example"><small>LESSON 01</small><div id="sample">It’s a sunny<br>day.</div><p id="hint">今天阳光明媚。</p><button class="textlink" id="stepAction" data-mode="read">试试精听 <svg><use href="#arrow"/></svg></button></div>
+</div>
+</div></section>
+<section id="speak" class="section wash" data-nav="口语陪练">
+<div class="title"><small>02 / AI 口语陪练</small><h2>每天 20 分钟，把课文聊成生活</h2><p>把下面的指令发给 AI 助手，打开语音对话，试着约朋友周末去野餐。</p></div>
+<div class="wrap speaking">
+<div class="routine"><div class="clockrow"><b>3 分钟</b><span>用今天的小事热身</span></div>
+<div class="clockrow"><b>12 分钟</b><span>换一个场景，和 AI 一问一答</span></div>
+<div class="clockrow"><b>5 分钟</b><span>挑出三句不自然的表达，重新说一遍</span></div>
+<div class="prompt"><p id="talkPrompt">我刚学完一篇关于野餐的英语短文。请带我练 20 分钟口语。先热身 3 分钟，再用 12 分钟扮演我的同学，和我商量周末去哪儿、带什么食物。一次只问一个问题，等我回答。最后用 5 分钟帮我改进三句话，让我重新说一遍。</p><button class="textlink" data-copy="talkPrompt"><svg><use href="#copy"/></svg>复制陪练指令</button></div></div>
+<div class="audioCard"><div class="row"><strong>口语对话示例</strong><span>公园野餐 · 本机朗读</span></div>
+<div class="conversation" lang="en"><p>What shall we bring for our picnic?</p><p>I can bring <del>two bread</del> and some apples.</p><p>Try saying <b>two slices of bread</b>.<br>I can bring two slices of bread and some apples.</p></div>
+<div class="audioPlayer"><button aria-label="播放口语示例" id="hear"><svg><use href="#play"/></svg></button><div id="wave" aria-hidden="true"></div><span id="elapsed">共 3 句</span></div></div>
+</div>
+</section>
+<section id="review" class="section" data-nav="学习复盘">
+<div class="title"><small>03 / 学习复盘</small><h2>明天练什么？看看今天卡在哪</h2></div>
+<div class="wrap pairs">
+<article><div class="paperArt"><div class="sheet"><strong>Unit 1 · am / is / are</strong><p>1. She <s>are</s> <b>is</b> a student.</p><p>2. They <b>are</b> at home.</p><p>3. I <b>am</b> ready.</p><em>主语是 she 时，用 is。</em></div><div class="mini">✓</div></div>
+<h3>把错题变成下一组练习</h3><p>把听写或互译中做错的句子整理出来，和下面的指令一起发给 AI 助手，针对容易出错的地方加练。</p>
+<p hidden id="reviewPrompt">请对照我上传的学习记录，区分错题和未答题，找出反复出错的知识点，换场景出 20 道综合练习。一次只出一题，等我回答后再评分并解释。结束时总结掌握情况，给出下一步复习计划。</p>
+<button class="textlink" data-copy="reviewPrompt"><svg><use href="#copy"/></svg>复制强化训练指令</button></article>
+<article><div class="noteArt"><div class="sheet"><strong>口语复盘 <span>· 野餐</span></strong><p>我的表达　 two bread</p><p>自然表达　 <b>two slices of bread</b></p><p>下次试试　 换一种食物练习</p></div><svg class="gem" viewBox="0 0 60 72"><path fill="#7553d2" d="M37 2 54 30 45 66 23 70 5 48 11 24Z"/><path fill="#bd9aff" d="M37 2 23 37 11 24Z"/><path fill="#5235ad" d="M23 37 45 66 54 30Z"/><path fill="#9f77ff" d="M23 37 23 70 45 66Z"/></svg></div>
+<h3>用 Obsidian 留下口语笔记</h3><p>练完让 AI 整理对话、生词和纠错建议。有本地写入权限时可以保存到笔记库，也可以把笔记存成 Markdown 文件再导入。</p><a class="textlink" href="#review" id="downloadNote" download="听页-口语复盘示例.md"><svg><use href="#down"/></svg>下载笔记示例</a></article>
+</div>
+</section>
+<section id="faq" class="section wash" data-nav="常见问题">
+<div class="title"><small>使用指南</small><h2>常见问题</h2></div>
+<div class="faq wrap">
+<details><summary>手机和电脑都能直接练吗？</summary><p>可以。点击「进入学习」打开自己的资料库，也可以先在「在线体验」里试听。手机上点左上角的目录按钮切换课文。</p></details>
+<details><summary>怎么导入资料、切换主题？</summary><p>点击「<a class="importHere" href="learn.html?import=1">导入资料</a>」，可以选文件、粘贴文本或链接。资料和学习进度保存在当前浏览器，换设备前请导出备份。日光和夜幕主题可以在右上角切换。</p></details>
+<details><summary>如何开始一次 AI 口语练习？</summary><p>去「口语陪练」复制指令，发给你常用的 AI 助手。练其他课时，可以换个场景，附上自己写的例句，再开启语音对话。</p></details>
+</div>
+<a class="btn purple" href="learn.html">进入学习 <svg><use href="#arrow"/></svg></a>
+</section>
+</main>
+<template id="noteText"># 听页 · 口语复盘
+
+## 公园野餐
+
+**今天的问题**　What shall we bring for our picnic?
+
+| 我的表达 | 更自然的表达 |
+| --- | --- |
+| I can bring two bread and some apples. | I can bring two slices of bread and some apples. |
+
+bread 表示面包时通常不可数。想说两片面包，用 two slices of bread。
+
+## 下次练习
+
+- [ ] 不看参考句，重新回答今天的问题。
+- [ ] 换成两瓶水和三块蛋糕，邀请朋友一起去野餐。
+</template>
+<footer><div class="wrap"><a href="#home" class="logo"><img src="site/assets/logo.svg" alt="">听页 <b>Tingye</b></a><span>© 2026 听页</span><a href="#home">回到顶部 ↑</a></div></footer>
+<dialog id="copyBox" aria-label="复制到 AI 助手"><form method="dialog"><h3>复制到 AI 助手</h3><textarea aria-label="指令内容" readonly rows="7"></textarea><button class="btn black">关闭</button></form></dialog>
+<div id="toast" role="status"></div>
+</body></html>
