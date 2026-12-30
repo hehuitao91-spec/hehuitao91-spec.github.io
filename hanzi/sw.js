@@ -36,14 +36,11 @@ self.addEventListener('fetch', event => {
   const isCdnData = url.hostname === 'cdn.jsdelivr.net' && url.pathname.includes('hanzi-writer-data');
   if (url.origin !== self.location.origin && !isCdnData) return;
   if (req.mode === 'navigate') {
-    // 非首页导航（如直接打开 sw.js）放行网络，绝不写入首页缓存防污染
-    const scopePath = new URL(self.registration.scope).pathname;
-    if (url.pathname !== scopePath && url.pathname !== scopePath + 'index.html') return;
     // 导航缓存优先（后台更新），离线冷启动不白屏
     event.respondWith(
       caches.match('index.html').then(cached => {
         const network = fetch(req).then(res => {
-          if (res && res.ok && (res.headers.get('content-type') || '').includes('text/html')) {
+          if (res && res.ok) {
             const copy = res.clone();
             caches.open(CACHE).then(c => c.put('index.html', copy));
           }
