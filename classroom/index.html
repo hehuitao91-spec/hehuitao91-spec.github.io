@@ -129,6 +129,14 @@ function newState(){return {step:0,stars:0,quizRight:0,quizIdx:0,boardIdx:0,askI
 /* ---------- voice: AI clips first, TTS fallback ---------- */
 var audioEl=new Audio();audioEl.preload="auto";
 var lastWho="lily",lastText="",lastEl=null,paused=false,usingAudio=false;
+var voiceSeq=0,pendingDone=null,advanceTimer=null;
+function clearAdvance(){if(advanceTimer){clearTimeout(advanceTimer);advanceTimer=null;}}
+function finishVoice(seq){
+  if(seq!==voiceSeq)return; /* superseded by a newer speak/skip/stop */
+  if(lastEl)lastEl.classList.remove("speaking");
+  var cb=pendingDone;pendingDone=null;
+  if(cb){clearAdvance();advanceTimer=setTimeout(function(){advanceTimer=null;cb();},400);}
+}
 var loadedWeeks={};
 function loadWeekAudio(week,cb){
   if(loadedWeeks[week]||(window.CLASS_AUDIO&&week===0)){cb&&cb();return;}
@@ -147,7 +155,8 @@ function clipUrl(who,text){
   return URL.createObjectURL(new Blob([bytes],{type:"audio/mpeg"}));
 }
 function pickVoice(){try{var vs=speechSynthesis.getVoices();for(var i=0;i<vs.length;i++){if(/^en[-_]/i.test(vs[i].lang)&&/female|samantha|zira|aria|jenny/i.test(vs[i].name))return vs[i];}for(var j=0;j<vs.length;j++){if(/^en[-_]/i.test(vs[j].lang))return vs[j];}}catch(e){}return null;}
-function speak(who,text,el){
+function speak(who,text,el,onDone){
+  var seq=++voiceSeq;clearAdvance();pendingDone=onDone||null;
   lastWho=who;lastText=text;
   if(lastEl)lastEl.classList.remove("speaking");
   lastEl=el||null;
@@ -159,35 +168,39 @@ function speak(who,text,el){
     try{speechSynthesis.cancel();}catch(e){}
     audioEl.src=url;
     audioEl.playbackRate=parseFloat(document.getElementById("rateSel").value)||0.9;
-    audioEl.onended=function(){if(lastEl)lastEl.classList.remove("speaking");URL.revokeObjectURL(url);};
+    audioEl.onended=function(){URL.revokeObjectURL(url);finishVoice(seq);};
+    audioEl.onerror=function(){URL.revokeObjectURL(url);if(seq===voiceSeq){usingAudio=false;ttsSpeak(text,seq);}};
     var p=audioEl.play();
-    if(p&&p.catch)p.catch(function(){ttsSpeak(text);});
+    if(p&&p.catch)p.catch(function(){if(seq===voiceSeq){usingAudio=false;ttsSpeak(text,seq);}});
     return;
   }
-  usingAudio=false;ttsSpeak(text);
+  usingAudio=false;ttsSpeak(text,seq);
 }
-function ttsSpeak(text){
-  if(!("speechSynthesis" in window))return;
+function ttsSpeak(text,seq){
+  if(seq===undefined)seq=voiceSeq;
+  if(!("speechSynthesis" in window)){finishVoice(seq);return;}
   try{
     var wasBusy=speechSynthesis.speaking||speechSynthesis.pending;
     if(wasBusy)speechSynthesis.cancel();
     setTimeout(function(){
+      if(seq!==voiceSeq)return;
       var u=new SpeechSynthesisUtterance(text);
       u.lang="en-US";u.rate=parseFloat(document.getElementById("rateSel").value)||0.9;
       var v=pickVoice();if(v)u.voice=v;
-      u.onend=function(){if(lastEl)lastEl.classList.remove("speaking");};
-      u.onerror=function(){if(lastEl)lastEl.classList.remove("speaking");};
+      u.onend=function(){finishVoice(seq);};
+      u.onerror=function(){finishVoice(seq);};
       speechSynthesis.speak(u);
     },wasBusy?180:30);
-  }catch(e){}
+  }catch(e){finishVoice(seq);}
 }
-function stopVoice(){try{audioEl.pause();}catch(e){}try{speechSynthesis.cancel();}catch(e){}if(lastEl)lastEl.classList.remove("speaking");}
+function stopVoice(){voiceSeq++;clearAdvance();pendingDone=null;paused=false;try{audioEl.pause();}catch(e){}try{speechSynthesis.cancel();}catch(e){}if(lastEl)lastEl.classList.remove("speaking");var bp=document.getElementById("btnPause");if(bp)bp.textContent="暂停朗读";}
 document.getElementById("btnPause").onclick=function(){
   if(paused){if(usingAudio)audioEl.play();else try{speechSynthesis.resume();}catch(e){}paused=false;this.textContent="暂停朗读";}
   else{if(usingAudio)audioEl.pause();else try{speechSynthesis.pause();}catch(e){}paused=true;this.textContent="继续朗读";}
 };
-document.getElementById("btnReplay").onclick=function(){if(lastText)speak(lastWho,lastText,lastEl);};
-document.getElementById("btnSkip").onclick=function(){stopVoice();};
+document.getElementById("btnReplay").onclick=function(){if(lastText)speak(lastWho,lastText,lastEl,pendingDone);};
+document.getElementById("btnSkip").onclick=function(){var cb=pendingDone;stopVoice();if(cb)cb();};
+document.getElementById("rateSel").onchange=function(){if(usingAudio)audioEl.playbackRate=parseFloat(this.value)||0.9;};
 /* ---------- helpers ---------- */
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
 function bubble(who,name,en,cn){
@@ -198,7 +211,7 @@ function nextBtn(label,testid){return '<div class="row"><button class="btn" data
 function addStars(n){state.stars+=n;refreshStarBox(state.stars);}
 var TOTAL_STEPS=8;
 function setProgress(){document.getElementById("progBar").style.width=Math.round(state.step/(TOTAL_STEPS-1)*100)+"%";}
-function go(step){state.step=step;setProgress();window.scrollTo(0,0);RENDER[step]();}
+function go(step){stopVoice();state.step=step;setProgress();window.scrollTo(0,0);RENDER[step]();}
 /* ---------- home ---------- */
 var WEEK_NAMES={1:"第 1 周 · 开口说自己",2:"第 2 周 · 生活场景",3:"第 3 周 · 谈感受和计划",4:"第 4 周 · 进阶表达"};
 function nextLesson(){
@@ -264,7 +277,7 @@ function(){ /* cover */
   +(r&&r.stars?'<p class="note">你上次得了 ★ '+r.stars+'，这次争取更多。</p>':"")
   +nextBtn("开始上课","start")+"</div>";
   bindBack();
-  document.getElementById("btnNext").onclick=function(){speak("lily",L.coverEn,stage.querySelector("[data-speak]"));setTimeout(function(){go(1);},700);};
+  document.getElementById("btnNext").onclick=function(){var b=this;b.disabled=true;b.textContent="老师介绍中…";speak("lily",L.coverEn,stage.querySelector("[data-speak]"),function(){go(1);});};
 },
 function(){ /* intro */
   stage.innerHTML=backBtn()+'<div class="card"><span class="step-tag">老师讲解</span>'
