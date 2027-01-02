@@ -14,7 +14,8 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#fff6e8;color:#5b3a29;
  background-image:radial-gradient(circle at 88% -40px,#ffd98e 0 90px,transparent 91px),linear-gradient(#ffe9c4,#fff6e8 340px)}
-.wrap{max-width:640px;margin:0 auto;padding:18px 18px 120px}
+.wrap{max-width:640px;margin:0 auto;padding:18px 18px 36px}
+body.in-lesson .wrap{padding-bottom:104px}
 header{display:flex;align-items:center;gap:18px;padding:14px 2px 8px}
 .logo{width:150px;height:150px;flex:0 0 150px;border-radius:38% 62% 55% 45%/48% 42% 58% 52%;overflow:hidden;border:6px solid #fff;box-shadow:0 12px 28px #e5b47e}
 .logo img{width:100%;height:100%;object-fit:cover;display:block}
@@ -60,10 +61,11 @@ h1{font-family:"STKaiti","KaiTi","Kaiti SC",serif;font-size:34px;margin:0;color:
 .opt.wrong{border-color:#d9534f;background:#fdeeee;box-shadow:0 4px 0 #f3c1bf}
 .explain{background:#fff;border-radius:18px;padding:14px 16px;margin-top:14px;line-height:1.6;display:none;box-shadow:0 4px 0 #f3d3a7}
 .explain.show{display:block}
-.controls{position:fixed;left:0;right:0;bottom:0;background:rgba(255,246,232,.96);border-top:2px solid #f3ddba;padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:10}
-.controls-in{max-width:640px;margin:0 auto;display:flex;gap:10px;align-items:center}
-.cbtn{flex:1;border:0;background:#fff;border-radius:999px;padding:13px 4px;font-size:15px;font-weight:800;color:#8a4b2a;cursor:pointer;min-height:50px;font-family:inherit;box-shadow:0 4px 0 #ecc894}
-select.cbtn{flex:0 0 92px}
+.controls{display:none;position:fixed;left:0;right:0;bottom:0;padding:8px 14px calc(10px + env(safe-area-inset-bottom));z-index:10;pointer-events:none}
+body.in-lesson .controls{display:block}
+.controls-in{max-width:520px;margin:0 auto;display:flex;gap:6px;align-items:center;background:rgba(255,251,243,.94);border:2px solid #f3ddba;border-radius:999px;padding:6px;box-shadow:0 8px 24px rgba(190,120,60,.22);pointer-events:auto}
+.cbtn{flex:1;border:0;background:#fff;border-radius:999px;padding:8px 2px;font-size:14px;font-weight:800;color:#8a4b2a;cursor:pointer;min-height:40px;font-family:inherit;box-shadow:0 3px 0 #ecc894;white-space:nowrap}
+select.cbtn{flex:0 0 78px;text-align:center}
 .note{font-size:13px;color:#96755c;line-height:1.65;margin-top:18px}
 .big-stars{font-size:42px;letter-spacing:6px;color:#f39c2c;text-align:center;margin:16px 0}
 .goal{background:#ffe9c4;border-radius:20px;padding:16px 18px;line-height:1.7;margin-top:16px;box-shadow:0 4px 0 #f3d3a7}
@@ -96,13 +98,14 @@ audio{width:100%;margin-top:14px}
 }
 /* iPad landscape: left teacher column, right course/lesson column */
 @media(min-width:900px) and (orientation:landscape){
- .wrap{max-width:1180px;display:grid;grid-template-columns:350px 1fr;column-gap:44px;padding:26px 34px 130px;align-items:start}
+ .wrap{max-width:1180px;display:grid;grid-template-columns:350px 1fr;column-gap:44px;padding:26px 34px 40px;align-items:start}
  header{flex-direction:column;align-items:center;text-align:center;position:sticky;top:26px;background:linear-gradient(#ffe9c4,#fff3df);border-radius:44px;padding:34px 24px 28px}
  .logo{width:240px;height:240px;flex-basis:240px}
  .progress{grid-column:1}
  main{grid-column:2;grid-row:1/span 3;min-width:0}
  .note{grid-column:2}
- .controls-in{max-width:900px}
+ body.in-lesson .wrap{padding-bottom:112px}
+ .controls-in{max-width:560px}
  .teacher{flex-direction:row;align-items:center;text-align:left;gap:26px}
  .teacher .avatar{width:210px;height:210px}
  .teacher .bubble{flex:1;margin-top:0;max-width:none}
@@ -120,11 +123,11 @@ audio{width:100%;margin-top:14px}
 <p class="note">学习记录和星星只存在这台设备的浏览器里，换设备或清浏览器数据不会同步。老师和同学是 AI 神经语音，第一次进课要联网加载本周围语音，加载过后断网也能上。语音识别能不能用取决于浏览器（Chrome / Edge 最好，iPhone 上可能没有），没有识别时用自评按钮一样能完成。</p>
 </div>
 <div class="controls"><div class="controls-in">
-<button class="cbtn" id="btnPause" data-testid="pause">暂停朗读</button>
-<button class="cbtn" id="btnReplay" data-testid="replay">重听本句</button>
-<button class="cbtn" id="btnSkip" data-testid="skip-tts">跳过朗读</button>
+<button class="cbtn" id="btnPause" data-testid="pause">⏸ 暂停</button>
+<button class="cbtn" id="btnReplay" data-testid="replay">↻ 重听</button>
+<button class="cbtn" id="btnSkip" data-testid="skip-tts">⏭ 跳过</button>
 <select class="cbtn" id="rateSel" data-testid="rate" aria-label="语速">
-<option value="0.75">慢速</option><option value="0.9" selected>正常</option><option value="1.05">稍快</option>
+<option value="0.75">语速·慢</option><option value="0.9" selected>语速·正常</option><option value="1.05">语速·快</option>
 </select>
 </div></div>
 <script>
@@ -182,7 +185,7 @@ function speak(who,text,el,onDone){
   if(lastEl)lastEl.classList.remove("speaking");
   lastEl=el||null;
   if(lastEl)lastEl.classList.add("speaking");
-  paused=false;document.getElementById("btnPause").textContent="暂停朗读";
+  paused=false;document.getElementById("btnPause").textContent="⏸ 暂停";
   var url=clipUrl(who,text);
   if(url){
     usingAudio=true;
@@ -214,10 +217,10 @@ function ttsSpeak(text,seq){
     },wasBusy?180:30);
   }catch(e){finishVoice(seq);}
 }
-function stopVoice(){voiceSeq++;clearAdvance();pendingDone=null;paused=false;try{audioEl.pause();}catch(e){}try{speechSynthesis.cancel();}catch(e){}if(lastEl)lastEl.classList.remove("speaking");var bp=document.getElementById("btnPause");if(bp)bp.textContent="暂停朗读";}
+function stopVoice(){voiceSeq++;clearAdvance();pendingDone=null;paused=false;try{audioEl.pause();}catch(e){}try{speechSynthesis.cancel();}catch(e){}if(lastEl)lastEl.classList.remove("speaking");var bp=document.getElementById("btnPause");if(bp)bp.textContent="⏸ 暂停";}
 document.getElementById("btnPause").onclick=function(){
-  if(paused){if(usingAudio)audioEl.play();else try{speechSynthesis.resume();}catch(e){}paused=false;this.textContent="暂停朗读";}
-  else{if(usingAudio)audioEl.pause();else try{speechSynthesis.pause();}catch(e){}paused=true;this.textContent="继续朗读";}
+  if(paused){if(usingAudio)audioEl.play();else try{speechSynthesis.resume();}catch(e){}paused=false;this.textContent="⏸ 暂停";}
+  else{if(usingAudio)audioEl.pause();else try{speechSynthesis.pause();}catch(e){}paused=true;this.textContent="▶ 继续";}
 };
 document.getElementById("btnReplay").onclick=function(){if(lastText)speak(lastWho,lastText,lastEl,pendingDone);};
 document.getElementById("btnSkip").onclick=function(){var cb=pendingDone;stopVoice();if(cb)cb();};
@@ -240,7 +243,7 @@ function nextLesson(){
   return null;
 }
 function renderHome(){
-  L=null;stopVoice();
+  L=null;stopVoice();document.body.classList.remove("in-lesson");
   document.getElementById("pageTitle").textContent="互动课堂";
   document.getElementById("pageSub").innerHTML="和 Lily 老师一起开口说英语<br>4 周 28 节 · 每天约 15 分钟";
   document.getElementById("progBar").style.width="0%";
@@ -278,6 +281,7 @@ function renderHome(){
   window.scrollTo(0,0);
 }
 function startLesson(id){
+  document.body.classList.add("in-lesson");
   L=LESSONS.filter(function(l){return l.id===id;})[0];
   state=newState();
   store.lastLesson=id;saveStore();
