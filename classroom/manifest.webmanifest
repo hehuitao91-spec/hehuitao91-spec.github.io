@@ -1,1 +1,1 @@
-{"name": "互动课堂", "short_name": "互动课堂", "start_url": "./", "display": "standalone", "background_color": "#eef6f7", "theme_color": "#0e7c86", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml"}]}
+{"background_color":"#eef6f7","display":"standalone","icons":[{"sizes":"180x180","src":"apple-touch-icon.png","type":"image/png"}],"name":"互动课堂","short_name":"互动课堂","start_url":"./","theme_color":"#0e7c86"}

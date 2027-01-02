@@ -1,5 +1,5 @@
-var CACHE = "classroom-v1";
-var CORE = ["./", "./index.html", "./icon.svg", "./manifest.webmanifest"];
+var CACHE = "classroom-v2";
+var CORE = ["./", "./index.html", "./apple-touch-icon.png", "./manifest.webmanifest"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
 });
