@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>互动课堂 · 打招呼交朋友</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="互动课堂">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#0e7c86">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEf0lEQVR4nO3dXWjNcRzH8XO0C1m2ssk25GlX5CFqNU8ZrpRyQS7ZneVaUXOlZhfc4Mq1XFBLcSmzDHEjVlOUQpuNG3sIIbmg0zjnc87Z+f++v9//4f26c2L9+u697++/tU2+obcvB5SyIPQBEF/EAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkh1oQ9QwtS5M6GPEEbj2fOhj/CPfHx+7VNmmygWk0rCx0ETZYStJGQcZFGlUIkEeyCljOqFmlWYOChjvoJMzPe1QhYR+bxivG4OyojO5wz9xUEZrnibpKc4KMMtP/Pky+eQfMTB2rDgYarmcVCGHevZ2sZBGdZMJ8wzByTDOFgbftjNmc0BiTggWcXBneKT0bTZHJCIA5JJHNwp/lnMnM0BiTggEQekOP5QU+I8H5+48ujpk3djkzOzTfWLti5v6ens2LF6ZehzRUUcUd19/ebotZs/f/3688exqemxqenbo68uHTpwbNvmsGeLKA1xtJ678OX7j+LXT3ftPLN3V/Vvp/vGrYGRl8Wvb2lrGerpVv/q4tCjQhlz9d97kPQ4eOaIavTjp5Kvj0/PfP76zfNh3CIOQ/l86BNEQxxRbVi2tOTrbQ2LGxcu9HwYt4gjqlN7dtQt+H+M+Xyud//uIOdxKA0PpGF1rVtz/8Txyw+fPn77fnJ2trm+fuvy1pPbOzpXrQh9tKiIw4GNrcuuHj4Y+hTuca1AIg5IxAGJZ46oegbuXH82Uvz6vva1A8eO+j+PQ2wOSMQBiTggEQck4oCU5s9W+geH+weHQ58iwdgckIgDEnFAIg5IxAEpzZ+trGta0t68pPq//2J84sPMrN15EifNcRzZtN7JjyZkFtcKJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IOUbevucv1H+14QgGs+ed/sG2RyQiAOSSRzO9xsqspg5mwMScUCyioObxSejabM5IBEHJMM4uFn8sJszmwOSbRwsD2umEzbfHPRhx3q2Pq4V+rDgYao8c0DyFAfLwy0/8/S3OejDFW+T9Hqt0Ed0Pmdo8p1gFfGtYjXw/6EV5oGUFTJfQSYW7LMV+qheqFmFuVbm4oopI+yHUPg4CqikICZrNUZxFGS2kpg0URDHOMow7SZu75vg+PL5X5RRjDhyOcoQiIMypDT/YvyKyKK87G4Oyqgoo3FQRjWyGAdlVClzcVBG9TL0QEoW85WVzUEZNchEHJRRm/THQRk1S3kclBFFah9IySK6dG4OynAihXFQhitpi4MyHErPMwdZOJeSzUEZFtIQB2UYSXwclGEn2XFQhqmkPpCShQeJ3ByU4Ufy4qAMbxL2E2/wKXmbA94QByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckH4DqCfqqaQ91CAAAAAASUVORK5CYII=">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#eef6f7;color:#173a3f}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 110px}
+header{display:flex;align-items:center;gap:10px;padding:6px 2px 10px}
+.logo{width:42px;height:42px;border-radius:12px;background:#0e7c86;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+h1{font-size:19px;margin:0}
+.sub{font-size:12px;color:#5b7a7f;margin-top:2px}
+.stars{margin-left:auto;background:#fff;border:1px solid #d7e8ea;border-radius:999px;padding:6px 12px;font-weight:700;color:#e8a100}
+.progress{height:8px;background:#d9e9eb;border-radius:99px;overflow:hidden;margin:4px 0 14px}
+.progress i{display:block;height:100%;width:0;background:#0e7c86;border-radius:99px;transition:width .4s}
+.card{background:#fff;border:1px solid #dbe9eb;border-radius:20px;padding:20px;box-shadow:0 4px 18px rgba(14,80,90,.06)}
+.step-tag{display:inline-block;background:#e3f2f3;color:#0e7c86;font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;margin-bottom:12px}
+.teacher{display:flex;gap:12px;align-items:flex-start}
+.avatar{flex:0 0 64px;width:64px;height:64px;border-radius:50%;overflow:hidden;background:#dff0f2}
+.bubble{flex:1;background:#f2f9fa;border:1px solid #dcebee;border-radius:16px;padding:14px 16px}
+.name{font-weight:800;font-size:14px;color:#0e7c86;margin-bottom:6px}
+.en{font-size:21px;line-height:1.45;font-weight:700}
+.cn{font-size:15px;color:#5b7a7f;margin-top:6px;line-height:1.5}
+.speaking{outline:3px solid #ffd166;outline-offset:3px;border-radius:8px}
+.board{background:#123f46;color:#eaf6f7;border-radius:16px;padding:18px;margin-top:16px}
+.board h3{margin:0 0 12px;font-size:15px;color:#9fd8dd}
+.board-line{padding:10px 12px;border-radius:10px;margin:8px 0;background:rgba(255,255,255,.06);opacity:.18;transition:opacity .3s}
+.board-line.on{opacity:1;background:rgba(255,255,255,.12)}
+.board-line .en{font-size:19px}
+.board-line .cn{color:#b9d6da}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:14px;padding:13px 20px;font-size:16px;font-weight:700;cursor:pointer;background:#0e7c86;color:#fff;min-height:50px}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:#fff;color:#0e7c86;border:2px solid #0e7c86}
+.btn.soft{background:#e3f2f3;color:#0b5f67}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.row .btn{flex:1}
+.frame{background:#fff8e6;border:2px dashed #e8c766;border-radius:14px;padding:14px 16px;margin-top:14px;font-size:19px;font-weight:700;line-height:1.5}
+.hint{background:#f2f9fa;border-radius:12px;padding:12px 14px;margin-top:12px;font-size:15px;line-height:1.6;display:none}
+.hint.show{display:block}
+.chat{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+.msg{display:flex;gap:10px;align-items:flex-start;opacity:.25;transition:opacity .3s}
+.msg.on{opacity:1}
+.msg .avatar{flex-basis:48px;width:48px;height:48px}
+.msg .bubble{padding:11px 14px}
+.msg .en{font-size:18px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d7e8ea;border-radius:14px;padding:14px 16px;font-size:17px;font-weight:600;margin:10px 0;cursor:pointer;color:#173a3f}
+.opt.right{border-color:#2e9e5b;background:#e9f7ee}
+.opt.wrong{border-color:#d9534f;background:#fdeeee}
+.explain{background:#f2f9fa;border-radius:12px;padding:12px 14px;margin-top:12px;line-height:1.6;display:none}
+.explain.show{display:block}
+.controls{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid #dbe9eb;padding:10px 12px calc(10px + env(safe-area-inset-bottom));z-index:10}
+.controls-in{max-width:760px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.cbtn{flex:1;border:1px solid #cfe2e5;background:#fff;border-radius:12px;padding:10px 4px;font-size:14px;font-weight:700;color:#0b5f67;cursor:pointer;min-height:46px}
+select.cbtn{flex:0 0 86px}
+.note{font-size:13px;color:#5b7a7f;line-height:1.6;margin-top:14px}
+.big-stars{font-size:40px;letter-spacing:6px;color:#e8a100;text-align:center;margin:14px 0}
+.goal{background:#e3f2f3;border-radius:14px;padding:14px 16px;line-height:1.7;margin-top:14px}
+.rec-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#d9534f;margin-right:6px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+audio{width:100%;margin-top:14px}
+@media(min-width:700px){.en{font-size:23px}.card{padding:28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="logo">Hi</div>
+<div><h1>互动课堂 · 打招呼交朋友</h1><div class="sub">英语口语第 1 课 · 约 15 分钟</div></div>
+<div class="stars" id="starBox">★ 0</div>
+</header>
+<div class="progress"><i id="progBar"></i></div>
+<main id="stage"></main>
+<p class="note">学习记录和星星只存在这台设备的浏览器里，换设备或清浏览器数据不会同步。语音识别能不能用取决于浏览器（Chrome / Edge 最好，iPhone 上可能没有），没有识别时用自评按钮一样能完成。</p>
+</div>
+<div class="controls"><div class="controls-in">
+<button class="cbtn" id="btnPause" data-testid="pause">暂停朗读</button>
+<button class="cbtn" id="btnReplay" data-testid="replay">重听本句</button>
+<button class="cbtn" id="btnSkip" data-testid="skip-tts">跳过朗读</button>
+<select class="cbtn" id="rateSel" data-testid="rate" aria-label="语速">
+<option value="0.75">慢速</option><option value="0.9" selected>正常</option><option value="1.05">稍快</option>
+</select>
+</div></div>
+<script>
+"use strict";
+var LS_KEY="classroomLesson1";
+var state={step:0,stars:0,quizRight:0,quizIdx:0,boardIdx:0,askIdx:0,repeatIdx:0,chatIdx:0,hintLevel:0,recorded:false,finished:false};
+try{var saved=JSON.parse(localStorage.getItem(LS_KEY)||"null");if(saved&&saved.bestStars)state.bestStars=saved.bestStars;}catch(e){}
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify({bestStars:Math.max(state.bestStars||0,state.stars),lastStars:state.stars,quizRight:state.quizRight,finished:state.finished,date:new Date().toISOString()}));}catch(e){}}
+function addStars(n){state.stars+=n;document.getElementById("starBox").textContent="★ "+state.stars;}
+var TOTAL_STEPS=8;
+function setProgress(){document.getElementById("progBar").style.width=Math.round(state.step/(TOTAL_STEPS-1)*100)+"%";}
+/* ---------- TTS ---------- */
+var lastSpoken="",lastEl=null,ttsPaused=false;
+function pickVoice(){try{var vs=speechSynthesis.getVoices();for(var i=0;i<vs.length;i++){if(/^en[-_]/i.test(vs[i].lang)&&/female|samantha|zira|aria|jenny/i.test(vs[i].name))return vs[i];}for(var j=0;j<vs.length;j++){if(/^en[-_]/i.test(vs[j].lang))return vs[j];}}catch(e){}return null;}
+function speak(text,el){
+  lastSpoken=text;
+  if(lastEl)lastEl.classList.remove("speaking");
+  lastEl=el||null;
+  if(lastEl)lastEl.classList.add("speaking");
+  if(!("speechSynthesis" in window))return;
+  try{
+    var wasBusy=speechSynthesis.speaking||speechSynthesis.pending;
+    if(wasBusy)speechSynthesis.cancel();
+    ttsPaused=false;document.getElementById("btnPause").textContent="暂停朗读";
+    setTimeout(function(){
+      var u=new SpeechSynthesisUtterance(text);
+      u.lang="en-US";u.rate=parseFloat(document.getElementById("rateSel").value)||0.9;
+      var v=pickVoice();if(v)u.voice=v;
+      u.onend=function(){if(lastEl)lastEl.classList.remove("speaking");};
+      u.onerror=function(){if(lastEl)lastEl.classList.remove("speaking");};
+      speechSynthesis.speak(u);
+    },wasBusy?180:30);
+  }catch(e){}
+}
+document.getElementById("btnPause").onclick=function(){
+  if(!("speechSynthesis" in window))return;
+  if(ttsPaused){speechSynthesis.resume();ttsPaused=false;this.textContent="暂停朗读";}
+  else{speechSynthesis.pause();ttsPaused=true;this.textContent="继续朗读";}
+};
+document.getElementById("btnReplay").onclick=function(){if(lastSpoken)speak(lastSpoken,lastEl);};
+document.getElementById("btnSkip").onclick=function(){try{speechSynthesis.cancel();}catch(e){}if(lastEl)lastEl.classList.remove("speaking");};
+/* ---------- avatars (inline SVG) ---------- */
+function avatarSVG(skin,hair,shirt,longHair){
+  var hairPath=longHair?'<path d="M14 58 V30 a18 18 0 0 1 36 0 V58 h-8 V34 a10 10 0 0 0 -20 0 V58 Z" fill="'+hair+'"/>':'<path d="M15 32 a17 15 0 0 1 34 0 l-2 -6 a15 12 0 0 0 -30 0 Z" fill="'+hair+'"/>';
+  return '<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true"><rect width="64" height="64" fill="#dff0f2"/><circle cx="32" cy="30" r="15" fill="'+skin+'"/>'+hairPath+'<circle cx="26" cy="30" r="2" fill="#333"/><circle cx="38" cy="30" r="2" fill="#333"/><path d="M26 38 q6 5 12 0" stroke="#b5654d" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M12 64 q4 -14 20 -14 t20 14 Z" fill="'+shirt+'"/></svg>';
+}
+var AV={lily:avatarSVG("#ffd9b8","#6b4226","#0e7c86",true),mia:avatarSVG("#ffe3c2","#222","#e87ea1",true),tom:avatarSVG("#ffd9b8","#333","#4a7fc9",false)};
+function teacherBubble(en,cn){
+  return '<div class="teacher"><div class="avatar">'+AV.lily+'</div><div class="bubble"><div class="name">Teacher Lily</div><div class="en" data-speak="'+en.replace(/"/g,"&quot;")+'">'+en+'</div><div class="cn">'+cn+'</div></div></div>';
+}
+var stage=document.getElementById("stage");
+function go(step){state.step=step;setProgress();window.scrollTo(0,0);RENDER[step]();}
+function nextBtn(label,testid){return '<div class="row"><button class="btn" data-testid="'+(testid||"next")+'" id="btnNext">'+label+'</button></div>';}
+/* ---------- content ---------- */
+var BOARD=[
+ {en:"Hello! My name is Lily.",cn:"你好！我叫 Lily。（说名字）"},
+ {en:"I am twenty-eight years old.",cn:"我 28 岁。（说年龄）"},
+ {en:"I am an English teacher.",cn:"我是一名英语老师。（你说年级：I am in Grade Six.）"},
+ {en:"I like singing and drawing.",cn:"我喜欢唱歌和画画。（说爱好）"},
+ {en:"Nice to meet you!",cn:"很高兴认识你！（交朋友的收尾句）"}
+];
+var ASKS=[
+ {q:"What's your name?",qcn:"你叫什么名字？大声说出来。",frame:"My name is ______ .",hint1:"先说 My name is，再说你的名字。",demo:"My name is Jack."},
+ {q:"How old are you?",qcn:"你几岁了？",frame:"I am ______ years old.",hint1:"年龄用数字说，比如 twelve 是 12。",demo:"I am twelve years old."},
+ {q:"Which grade are you in?",qcn:"你上几年级？",frame:"I am in Grade ______ .",hint1:"六年级是 Grade Six。",demo:"I am in Grade Six."},
+ {q:"What do you like?",qcn:"你喜欢什么？",frame:"I like ______ .",hint1:"可以说 football（足球）、drawing（画画）、reading（读书）。",demo:"I like playing football."}
+];
+var REPEATS=[
+ {en:"Hello! My name is Jack.",cn:"你好！我叫 Jack。"},
+ {en:"I am twelve years old.",cn:"我 12 岁。"},
+ {en:"I am in Grade Six.",cn:"我上六年级。"},
+ {en:"I like playing football.",cn:"我喜欢踢足球。"},
+ {en:"Nice to meet you!",cn:"很高兴认识你！"}
+];
+var CHAT=[
+ {who:"mia",name:"Mia（爱提问的同学）",en:"Teacher, how do I say my age?",cn:"老师，我怎么说我的年龄呀？"},
+ {who:"lily",name:"Teacher Lily",en:"Say: I am twelve years old.",cn:"这样说：I am twelve years old.（我 12 岁）"},
+ {who:"tom",name:"Tom（同学）",en:"I is twelve years old!",cn:"Tom 说错了，你听出来了吗？"},
+ {who:"lily",name:"Teacher Lily",en:"Good try, Tom! Say: I am, not I is.",cn:"说得接近了 Tom！要用 I am，不能说 I is。I 后面永远跟 am。"},
+ {who:"tom",name:"Tom（同学）",en:"I am twelve years old. Nice to meet you!",cn:"我 12 岁。很高兴认识你！"},
+ {who:"mia",name:"Mia（爱提问的同学）",en:"Nice to meet you too, Tom!",cn:"我也很高兴认识你，Tom！别人说 Nice to meet you，你就回加 too。"}
+];
+var QUIZ=[
+ {q:"别人问 What's your name? 你应该回答：",opts:["My name is Jack.","I am twelve.","I like football."],ans:0,why:"问名字，回答 My name is + 名字。"},
+ {q:"「我 12 岁」正确的说法是：",opts:["I is twelve years old.","I am twelve years old.","My twelve years old."],ans:1,why:"I 后面跟 am，刚才 Tom 就错在这里。"},
+ {q:"「我上六年级」是：",opts:["I am in Grade Six.","I am Grade Six years.","My grade is six old."],ans:0,why:"年级的说法是 I am in Grade + 数字。"},
+ {q:"别人对你说 Nice to meet you! 你回：",opts:["Nice to meet you too!","What's your name?","Goodbye!"],ans:0,why:"回一句加 too，表示「我也一样」。"},
+ {q:"「我喜欢画画」是：",opts:["I like drawing.","I am drawing years.","My name is drawing."],ans:0,why:"说爱好用 I like + 喜欢做的事。"}
+];
+/* ---------- scenes ---------- */
+var RENDER=[
+function(){ /* 0 cover */
+  stage.innerHTML='<div class="card"><span class="step-tag">第 1 课 · 口语</span>'
+  +teacherBubble("Hello! Welcome to our English class.","你好！欢迎来到我们的英语课堂。")
+  +'<div class="goal"><b>今天的目标：</b>下课时，你能不看稿说出 5 句自我介绍——名字、年龄、年级、爱好、很高兴认识你。</div>'
+  +(state.bestStars?'<p class="note">你上次得了 ★ '+state.bestStars+'，这次争取更多。</p>':"")
+  +nextBtn("开始上课","start")+"</div>";
+  document.getElementById("btnNext").onclick=function(){speak("Hello! Welcome to our English class.",stage.querySelector("[data-speak]"));setTimeout(function(){go(1);},600);};
+},
+function(){ /* 1 intro narrate */
+  stage.innerHTML='<div class="card"><span class="step-tag">老师讲解</span>'
+  +teacherBubble("Today we make new friends in English.","今天我们用英语交新朋友。先听老师介绍自己，仔细听她说了哪 5 件事。")
+  +'<div class="row"><button class="btn soft" data-testid="listen-intro" id="btnListen">听老师介绍</button></div>'
+  +nextBtn("听完了，看白板")+"</div>";
+  var el=stage.querySelector("[data-speak]");
+  speak("Today we make new friends in English.",el);
+  document.getElementById("btnListen").onclick=function(){speak("Hello! My name is Lily. I am twenty-eight years old. I am an English teacher. I like singing and drawing. Nice to meet you!",el);};
+  document.getElementById("btnNext").onclick=function(){go(2);};
+},
+function(){ /* 2 whiteboard */
+  state.boardIdx=0;
+  var lines=BOARD.map(function(b,i){return '<div class="board-line" id="bl'+i+'"><div class="en">'+b.en+'</div><div class="cn">'+b.cn+'</div></div>';}).join("");
+  stage.innerHTML='<div class="card"><span class="step-tag">白板 · 自我介绍 5 句</span>'
+  +teacherBubble("Look at the board. Five sentences.","看白板，一共 5 句。点「下一句」，一句一句来。")
+  +'<div class="board"><h3>自我介绍 = 名字 + 年龄 + 年级 + 爱好 + 很高兴认识你</h3>'+lines+'</div>'
+  +'<div class="row"><button class="btn soft" data-testid="board-next" id="btnBoard">下一句</button></div>'
+  +'<div id="boardDone"></div></div>';
+  speak("Look at the board. Five sentences.",stage.querySelector("[data-speak]"));
+  document.getElementById("btnBoard").onclick=function(){
+    if(state.boardIdx<BOARD.length){
+      var el=document.getElementById("bl"+state.boardIdx);
+      el.classList.add("on");speak(BOARD[state.boardIdx].en,el.querySelector(".en"));
+      state.boardIdx++;
+      if(state.boardIdx>=BOARD.length){
+        this.textContent="白板看完了";
+        document.getElementById("boardDone").innerHTML=nextBtn("老师来问我","next");
+        document.getElementById("btnNext").onclick=function(){go(3);};
+      }
+    }
+  };
+},
+function(){ /* 3 ask */
+  state.askIdx=0;renderAsk();
+},
+function(){ /* 4 repeat */
+  state.repeatIdx=0;renderRepeat();
+},
+function(){ /* 5 classmates */
+  state.chatIdx=0;
+  var msgs=CHAT.map(function(m,i){
+    return '<div class="msg" id="msg'+i+'"><div class="avatar">'+AV[m.who]+'</div><div class="bubble"><div class="name">'+m.name+'</div><div class="en">'+m.en+'</div><div class="cn">'+m.cn+'</div></div></div>';
+  }).join("");
+  stage.innerHTML='<div class="card"><span class="step-tag">同学小讨论</span><div class="chat">'+msgs+'</div>'
+  +'<div class="row"><button class="btn soft" data-testid="chat-next" id="btnChat">下一句</button></div><div id="chatDone"></div></div>';
+  document.getElementById("btnChat").onclick=function(){
+    if(state.chatIdx<CHAT.length){
+      var el=document.getElementById("msg"+state.chatIdx);
+      el.classList.add("on");speak(CHAT[state.chatIdx].en,el.querySelector(".en"));
+      state.chatIdx++;
+      if(state.chatIdx>=CHAT.length){
+        this.textContent="讨论结束";addStars(1);
+        document.getElementById("chatDone").innerHTML=nextBtn("开始随堂测验","next");
+        document.getElementById("btnNext").onclick=function(){go(6);};
+      }
+    }
+  };
+},
+function(){ /* 6 quiz */
+  state.quizIdx=0;state.quizRight=0;renderQuiz();
+},
+function(){ /* 7 challenge + settle (step index 7) */
+  var frames=REPEATS.map(function(r){return '<div class="board-line on"><div class="en">'+r.en.replace("Jack","______").replace("playing football","______")+'</div><div class="cn">'+r.cn+'</div></div>';}).join("");
+  stage.innerHTML='<div class="card"><span class="step-tag">自我介绍挑战</span>'
+  +teacherBubble("Now it is your turn. Tell us about you!","现在轮到你了！把 5 句连起来说一遍，名字和爱好换成你自己的。录下来听听，这是你今天的基准录音。")
+  +'<div class="board"><h3>5 句框架（空格换成你的）</h3>'+frames+'</div>'
+  +'<div class="row"><button class="btn" data-testid="record" id="btnRec">开始录音</button>'
+  +'<button class="btn ghost" data-testid="challenge-done" id="btnDone">我说完了</button></div>'
+  +'<div id="recArea"></div>'
+  +'<p class="note">录音只存在这台设备上播放，不上传。浏览器要问麦克风权限，点允许；不录音也可以，点「我说完了」一样过关。</p></div>';
+  speak("Now it is your turn. Tell us about you!",stage.querySelector("[data-speak]"));
+  setupRecorder();
+  document.getElementById("btnDone").onclick=function(){
+    if(!state.finished){addStars(state.recorded?3:2);state.finished=true;save();}
+    renderSettle();
+  };
+}
+];
+function renderAsk(){
+  var a=ASKS[state.askIdx];state.hintLevel=0;
+  stage.innerHTML='<div class="card"><span class="step-tag">老师提问 '+(state.askIdx+1)+' / '+ASKS.length+'</span>'
+  +teacherBubble(a.q,a.qcn)
+  +'<div class="frame">'+a.frame+'</div>'
+  +'<div class="hint" id="hintBox"></div>'
+  +'<div class="row"><button class="btn soft" data-testid="hint" id="btnHint">给我提示</button>'
+  +'<button class="btn soft" data-testid="demo" id="btnDemo">听示范</button></div>'
+  +'<div class="row"><button class="btn" data-testid="ask-done" id="btnSaid">我说完了</button></div></div>';
+  speak(a.q,stage.querySelector("[data-speak]"));
+  document.getElementById("btnHint").onclick=function(){
+    state.hintLevel++;
+    var box=document.getElementById("hintBox");box.classList.add("show");
+    if(state.hintLevel===1)box.textContent="提示："+a.hint1;
+    else if(state.hintLevel===2)box.textContent="句式框架："+a.frame+" 把空格换成你的信息，大声读出来。";
+    else{box.textContent="示范句："+a.demo+" 照着这个样子，换成你自己的说。";speak(a.demo,null);}
+  };
+  document.getElementById("btnDemo").onclick=function(){speak(a.demo,null);};
+  document.getElementById("btnSaid").onclick=function(){
+    addStars(state.hintLevel>=3?1:2);
+    state.askIdx++;
+    if(state.askIdx<ASKS.length)renderAsk();else go(4);
+  };
+}
+function renderRepeat(){
+  var r=REPEATS[state.repeatIdx];
+  var hasRec=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
+  stage.innerHTML='<div class="card"><span class="step-tag">跟读 '+(state.repeatIdx+1)+' / '+REPEATS.length+'</span>'
+  +teacherBubble(r.en,r.cn+"先听，再跟着大声读。")
+  +'<div class="row"><button class="btn soft" data-testid="repeat-listen" id="btnListen">听一遍</button>'
+  +(hasRec?'<button class="btn soft" data-testid="repeat-recog" id="btnRecog">我来读（识别打分）</button>':"")
+  +'</div><div class="hint" id="recogBox"></div>'
+  +'<p class="note">'+(hasRec?"识别打分只是参考，读得像不像以耳朵听为准。":"这个浏览器没有语音识别（iPhone 上常见），读完自己评：")+'</p>'
+  +'<div class="row"><button class="btn" data-testid="self-good" id="btnGood">读得不错</button>'
+  +'<button class="btn ghost" data-testid="self-again" id="btnAgain">再练一次</button></div></div>';
+  var el=stage.querySelector("[data-speak]");
+  speak(r.en,el);
+  document.getElementById("btnListen").onclick=function(){speak(r.en,el);};
+  var recogBtn=document.getElementById("btnRecog");
+  if(recogBtn)recogBtn.onclick=function(){
+    var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    var box=document.getElementById("recogBox");box.classList.add("show");box.textContent="正在听，请读……";
+    try{
+      var rec=new SR();rec.lang="en-US";rec.interimResults=false;
+      rec.onresult=function(ev){
+        var said=ev.results[0][0].transcript;
+        var score=similarity(said,r.en);
+        box.textContent="识别到："+said+"（相似度约 "+score+"%）"+(score>=70?"读得很好！":"再听一遍，慢慢读。");
+        if(score>=70)addStars(1);
+      };
+      rec.onerror=function(){box.textContent="识别没成功，没关系，读完用下面按钮自评。";};
+      rec.start();
+    }catch(e){box.textContent="识别用不了，读完用下面按钮自评。";}
+  };
+  document.getElementById("btnGood").onclick=function(){addStars(1);advanceRepeat();};
+  document.getElementById("btnAgain").onclick=function(){speak(r.en,el);};
+}
+function advanceRepeat(){state.repeatIdx++;if(state.repeatIdx<REPEATS.length)renderRepeat();else go(5);}
+function similarity(a,b){
+  function words(s){return s.toLowerCase().replace(/[^a-z ]/g,"").split(/\s+/).filter(Boolean);}
+  var wa=words(a),wb=words(b),hit=0;
+  wb.forEach(function(w){if(wa.indexOf(w)>=0)hit++;});
+  return wb.length?Math.round(hit/wb.length*100):0;
+}
+function renderQuiz(){
+  var q=QUIZ[state.quizIdx];
+  var opts=q.opts.map(function(o,i){return '<button class="opt" data-testid="opt'+i+'" data-i="'+i+'">'+o+'</button>';}).join("");
+  stage.innerHTML='<div class="card"><span class="step-tag">随堂测验 '+(state.quizIdx+1)+' / '+QUIZ.length+'</span>'
+  +'<div class="en" style="font-size:19px">'+q.q+'</div>'+opts
+  +'<div class="explain" id="explainBox"></div><div id="quizNext"></div></div>';
+  var answered=false;
+  stage.querySelectorAll(".opt").forEach(function(btn){
+    btn.onclick=function(){
+      if(answered)return;answered=true;
+      var i=parseInt(btn.getAttribute("data-i"),10);
+      var right=i===q.ans;
+      if(right){state.quizRight++;addStars(1);btn.classList.add("right");}
+      else{btn.classList.add("wrong");stage.querySelector('[data-i="'+q.ans+'"]').classList.add("right");}
+      var box=document.getElementById("explainBox");box.classList.add("show");
+      box.textContent=(right?"答对了！":"这题选错了。")+q.why;
+      speak(q.opts[q.ans],null);
+      document.getElementById("quizNext").innerHTML=nextBtn(state.quizIdx<QUIZ.length-1?"下一题":"测验完成","quiz-next");
+      document.getElementById("btnNext").onclick=function(){
+        state.quizIdx++;
+        if(state.quizIdx<QUIZ.length)renderQuiz();else go(7);
+      };
+    };
+  });
+}
+var mediaRec=null,recChunks=[];
+function setupRecorder(){
+  var btn=document.getElementById("btnRec"),area=document.getElementById("recArea");
+  btn.onclick=function(){
+    if(mediaRec&&mediaRec.state==="recording"){mediaRec.stop();return;}
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==="undefined"){
+      area.innerHTML='<div class="hint show">这个浏览器不支持录音，没关系：大声说完 5 句，点「我说完了」过关。</div>';return;
+    }
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+      recChunks=[];mediaRec=new MediaRecorder(stream);
+      mediaRec.ondataavailable=function(e){if(e.data.size)recChunks.push(e.data);};
+      mediaRec.onstop=function(){
+        stream.getTracks().forEach(function(t){t.stop();});
+        btn.innerHTML="重新录音";state.recorded=true;
+        var blob=new Blob(recChunks,{type:mediaRec.mimeType||"audio/mp4"});
+        var url=URL.createObjectURL(blob);
+        area.innerHTML='<p class="note">录好了，点播放听听自己说的：</p><audio controls src="'+url+'" data-testid="playback"></audio>';
+      };
+      mediaRec.start();
+      btn.innerHTML='<span class="rec-dot"></span>录音中，点这里停止';
+      area.innerHTML='<p class="note">正在录，说你的 5 句自我介绍……</p>';
+    }).catch(function(){
+      area.innerHTML='<div class="hint show">麦克风没打开（可能点了不允许，或浏览器不支持）。没关系：大声说完 5 句，点「我说完了」过关；想录音可以刷新页面再允许麦克风。</div>';
+    });
+  };
+}
+function renderSettle(){
+  setProgress();
+  var msg=state.quizRight>=4?"测验答对 "+state.quizRight+" / 5，学得很扎实！":"测验答对 "+state.quizRight+" / 5，错的题记住讲解，下次就对了。";
+  stage.innerHTML='<div class="card"><span class="step-tag">下课小结</span>'
+  +teacherBubble("Great job today! See you next time.","今天做得很好！下次见。")
+  +'<div class="big-stars">★ '+state.stars+'</div>'
+  +'<div class="goal"><b>今天学会了：</b>自我介绍 5 句——名字、年龄、年级、爱好、Nice to meet you。<br>'+msg+'<br><b>今日一句带走：</b>Nice to meet you!（很高兴认识你）<br><b>下一课预告：</b>介绍我的家人。</div>'
+  +'<div class="row"><button class="btn ghost" data-testid="restart" id="btnRestart">再上一遍</button></div>'
+  +'<p class="note">星星和成绩已存在这台设备浏览器里，换设备不互通。</p></div>';
+  speak("Great job today! See you next time.",stage.querySelector("[data-speak]"));
+  save();
+  document.getElementById("btnRestart").onclick=function(){
+    state.stars=0;state.finished=false;state.recorded=false;addStars(0);go(0);
+  };
+}
+if("speechSynthesis" in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices();};}
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
+  navigator.serviceWorker.register("sw.js").catch(function(){});
+}
+go(0);
+</script>
+</body>
+</html>

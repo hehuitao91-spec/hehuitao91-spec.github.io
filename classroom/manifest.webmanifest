@@ -1,0 +1,1 @@
+{"name": "互动课堂", "short_name": "互动课堂", "start_url": "./", "display": "standalone", "background_color": "#eef6f7", "theme_color": "#0e7c86", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml"}]}
