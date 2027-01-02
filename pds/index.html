@@ -196,8 +196,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="数学pds">
 <meta name="format-detection" content="telephone=no">
-<meta name="description" content="数学公式学习平台 2.20.12-ios9：分步解析、公式闪卡、互动测验、错题复习、家长学习报告，支持离线使用。">
-<title>数学公式学习平台 2.20.12-ios9 · 小学到高中</title>
+<meta name="description" content="数学公式学习平台 2.20.13-ios9：分步解析、公式闪卡、互动测验、错题复习、家长学习报告，支持离线使用。">
+<title>数学公式学习平台 2.20.13-ios9 · 小学到高中</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -1114,6 +1114,20 @@ header .ic:active,.daily .ic:active{background:rgba(0,0,0,.28)}
   .f.fxrow>b,.f.fxrow.lg>b{flex:1 1 auto}
   .nogap .f.fxrow>span.formula{margin-right:14px}
 }
+/* 第一批：掌握度 / 今日复习 / 错因 */
+.tierbar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line);margin:8px 0}
+.tierbar i{display:block;height:100%}
+.tierchips{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut)}
+.tierchips i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.grow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 10px;border-radius:12px;border:1px solid transparent;color:var(--ink);font-size:13px;background:none}
+.grow span:first-child{width:52px;flex:none;font-weight:600}
+.grow .zs{flex:1}
+.grow b{flex:none;color:var(--mut);font-weight:600}
+.grow.on{border-color:var(--pri);background:var(--pri-soft)}
+@media (hover:hover){.grow:hover{border-color:var(--pri)}}
+.whybtn{text-align:center;margin:2px 0 8px;padding:9px 12px;font-size:14px}
+#dt .item em{flex:none;text-align:right}
+.whychip{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--pri-soft);color:var(--pri);margin-left:6px;vertical-align:1px}
 </style>
 </head>
 <body>
@@ -1140,7 +1154,7 @@ header .ic:active,.daily .ic:active{background:rgba(0,0,0,.28)}
     <div id="ls"></div>
     <div class="off-foot">
       <button id="ins" style="display:none">安装到桌面</button>
-      <div class="offline-tip">离线可用 · 进度存本机 · v2.20.12-ios9</div>
+      <div class="offline-tip">离线可用 · 进度存本机 · v2.20.13-ios9</div>
     </div>
   </section>
   <section class="detail" id="dt"></section>
@@ -5483,7 +5497,7 @@ var __values = (this && this.__values) || function(o) {
         if (d.c != null && !Array.isArray(d.c))
             return false;
         try {
-            for (var _b = __values(['d', 'h', 'w', 'bg', 'dq', 'ty', 'tyg']), _c = _b.next(); !_c.done; _c = _b.next()) {
+            for (var _b = __values(['d', 'h', 'w', 'bg', 'dq', 'ty', 'tyg', 'rv']), _c = _b.next(); !_c.done; _c = _b.next()) {
                 var k = _c.value;
                 if (d[k] != null && (typeof d[k] !== 'object' || Array.isArray(d[k])))
                     return false;
@@ -5539,7 +5553,7 @@ var __values = (this && this.__values) || function(o) {
         }
     } }
     function curUser() { return USERS.list.find(function (x) { return x.id === USERS.cur; }) || USERS.list[0]; }
-    function resetView() { st = stageOf(P.g) || "小学"; cur = null; q = ""; $("#q").value = ""; if (location.hash)
+    function resetView() { seedReview(); st = stageOf(P.g) || "小学"; cur = null; q = ""; $("#q").value = ""; if (location.hash)
         location.hash = ""; render(); daily(); }
     var stages = ["小学", "初中", "高中"];
     var dayNo = function () { var d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
@@ -5753,16 +5767,17 @@ var __values = (this && this.__values) || function(o) {
             var e = P.w[k] || {};
             var nk = k.indexOf('|') >= 0 ? k : ((e.tid || '') + '|' + (e.q || k));
             if (nk !== k) changed = 1;
+            if (!e.why) { e.why = e.judge ? 'concept' : (e.strict ? 'read' : 'other'); changed = 1; }
             if (!out[nk] || (e.n || 0) > (out[nk].n || 0)) out[nk] = e;
         });
         if (changed) { P.w = out; save(); }
     }
-    function wa(Q) {
+    function wa(Q, ua) {
         P.w = P.w || {};
         var k = wkey(Q), old = P.w[k] || P.w[Q.q] || { n: 0 };
         if (P.w[Q.q] && k !== Q.q) delete P.w[Q.q];
         var now = Date.now();
-        P.w[k] = { q: Q.q, o: Q.o, a: Array.isArray(Q.a) ? Q.a[0] : Q.a, alt: Q.alt || null, strict: Q.strict || 0, f: Q.f, judge: Q.judge || 0, ex: Q.ex || '', fig: Q.fig || '', d: Q.d || 2, n: (old.n || 0) + 1, tid: Q.tid, t: now, due: now + 864e5, okStreak: 0 };
+        P.w[k] = { q: Q.q, o: Q.o, a: Array.isArray(Q.a) ? Q.a[0] : Q.a, alt: Q.alt || null, strict: Q.strict || 0, f: Q.f, judge: Q.judge || 0, why: whyOf(Q, ua), calc: Q.calc ? 1 : 0, word: Q.word ? 1 : 0, ex: Q.ex || '', fig: Q.fig || '', d: Q.d || 2, n: (old.n || 0) + 1, tid: Q.tid, t: now, due: now + 864e5, okStreak: 0 };
         var keys = Object.keys(P.w);
         if (keys.length >= 10) P.w10 = 1;
         if (keys.length > 200) {
@@ -5807,6 +5822,8 @@ var __values = (this && this.__values) || function(o) {
             x.n++;
             if (ok)
                 x.c++;
+            x.t = Date.now();
+            rvTouch(tid, ok);
         }
         P.ty = P.ty || {};
         var y = P.ty[ty] = P.ty[ty] || { n: 0, c: 0 };
@@ -6039,12 +6056,12 @@ var __values = (this && this.__values) || function(o) {
         ck(1);
     }
     else
-        wa(dq); save(); daily(); toast(ok ? '✓ 每日一题答对了！' : '✗ 正确答案：' + ansText(dq)); }
+        wa(dq, i); save(); daily(); toast(ok ? '✓ 每日一题答对了！' : '✗ 正确答案：' + ansText(dq)); }
     var GBS = { '小学': ['一年级', '二年级', '三年级', '四年级', '五年级', '六年级'], '初中': ['七年级', '八年级', '九年级'], '高中': ['高一', '高二', '高三'] };
     function daily() {
         if (!P.g && !P.skipg) {
             window.__dq = null;
-            $('#dy').innerHTML = '<b>先选一个年级</b><div class="fd">每日公式和每日一题会匹配你的年级</div><div class="hgp">' + (GBS[st] || GBS['小学']).map(function (g) { return '<button data-g="' + g + '">' + g + '</button>'; }).join('') + '</div><p><span>想看其他学段？先点上面的「初中 / 高中」</span><button class="ic" data-sk="1">先随便看看</button></p>';
+            $('#dy').innerHTML = '<b>先选一个年级</b><div class="fd">每日公式和每日一题会匹配你的年级</div><div class="hgp">' + (GBS[st] || GBS['小学']).map(function (g) { return '<button data-g="' + g + '">' + g + '</button>'; }).join('') + '</div><p><span>想看其他学段？先点上面的「初中 / 高中」</span><button class="ic" data-sk="1">先随便看看</button></p>' + rvRowHTML();
             return;
         }
         var G = homeGrade();
@@ -6066,7 +6083,7 @@ var __values = (this && this.__values) || function(o) {
             else
                 dqa = "<p style='font-size:14px'>".concat(esc(dq.q), "</p>").concat(figHTML(dq)) + dq.o.map(function (o, i) { return "<button class='opt' data-dqa='".concat(i, "'>").concat(dq.judge ? '' : "ABCD"[i] + '. ').concat(esc(o), "</button>"); }).join('') + "<p style='font-size:12px;opacity:.9'>\u7B54\u5BF9\u8BA1\u5165\u7B54\u9898\u7EDF\u8BA1\u4E0E\u6253\u5361</p>";
         }
-        $('#dy').innerHTML = "<b>\u4ECA\u65E5\u516C\u5F0F \u00B7 ".concat(G).concat(P.g ? '' : ' · 默认', "</b><div class=\"fd\">").concat(esc(x[1][0]), "\uFF1A").concat(fx(x[1][1]), "</div><p><span>\u8FDE\u7EED ").concat(streak(), " \u5929 \u00B7 \u7D2F\u8BA1 ").concat((P.c || []).length, " \u5929</span><button class='ic").concat(done ? " done" : "", "' id='ck'>").concat(done ? '✓ 今日已打卡' : '今日打卡', "</button></p>").concat(dq ? "<div class='dqb'><details class='dqd'".concat(window.__dqOpen ? ' open' : '', "><summary><span>\u6BCF\u65E5\u4E00\u9898 \u00B7 ").concat(G, "</span><em>").concat(rec != null ? (rec.ok ? '✓ 已答对' : '✓ 已完成') : '点击作答', "</em></summary>").concat(dqa, "</details></div>") : '');
+        $('#dy').innerHTML = "<b>\u4ECA\u65E5\u516C\u5F0F \u00B7 ".concat(G).concat(P.g ? '' : ' · 默认', "</b><div class=\"fd\">").concat(esc(x[1][0]), "\uFF1A").concat(fx(x[1][1]), "</div><p><span>\u8FDE\u7EED ").concat(streak(), " \u5929 \u00B7 \u7D2F\u8BA1 ").concat((P.c || []).length, " \u5929</span><button class='ic").concat(done ? " done" : "", "' id='ck'>").concat(done ? '✓ 今日已打卡' : '今日打卡', "</button></p>").concat(dq ? "<div class='dqb'><details class='dqd'".concat(window.__dqOpen ? ' open' : '', "><summary><span>\u6BCF\u65E5\u4E00\u9898 \u00B7 ").concat(G, "</span><em>").concat(rec != null ? (rec.ok ? '✓ 已答对' : '✓ 已完成') : '点击作答', "</em></summary>").concat(dqa, "</details></div>") : '') + rvRowHTML();
     }
     function bodyHTML(q, attr, pre) {
         pre = pre || '';
@@ -6139,7 +6156,7 @@ var __values = (this && this.__values) || function(o) {
         if (!t) {
             var f = D.find(function (x) { return x[1] === st; });
             var total = D.length, mastered = D.filter(function (x) { return P[x[0]] && P[x[0]].m; }).length, answered = Object.values(P.h || {}).reduce(function (a, x) { return a + (x.n || 0); }, 0), accuracy = (function () { var n = 0, c = 0; Object.values(P.h || {}).forEach(function (x) { n += x.n || 0; c += x.c || 0; }); return n ? Math.round(c / n * 100) + "%" : "—"; })();
-            $("#dt").innerHTML = '<div class="card"><h2>欢迎回来 👋</h2><p style="margin:6px 0 0;color:var(--mut)">今天也来进步一点点。从' + (window.innerWidth >= 760 ? '左侧' : '列表') + '选择知识点，复习公式并完成练习。</p><div class="hero-stats"><div class="hero-stat"><b>' + mastered + '/' + total + '</b><small>已掌握知识点</small></div><div class="hero-stat"><b>' + answered + '</b><small>累计答题</small></div><div class="hero-stat"><b>' + accuracy + '</b><small>答题正确率</small></div></div><div class="quick-actions"><button data-rp="1">📊 学习报告</button><button data-go="cards">🃏 公式闪卡</button><button data-go="quiz">✏️ 开始测验</button><button data-go="wrong">📒 复习错题</button></div></div>' + '<div class="card"><b>离线使用</b><p style="margin:6px 0 0;color:var(--mut)">' + offMsg() + '</p><div class="offline-tip" style="margin-top:10px">已内置 ' + D.reduce(function (n, t) { return n + 1 + (X[t[0]] || []).length; }, 0) + ' 道题 · 无需联网</div><button class="main" data-rp="1" style="margin-top:12px">学习报告与成就徽章</button></div>';
+            $("#dt").innerHTML = '<div class="card"><h2>欢迎回来 👋</h2><p style="margin:6px 0 0;color:var(--mut)">今天也来进步一点点。从' + (window.innerWidth >= 760 ? '左侧' : '列表') + '选择知识点，复习公式并完成练习。</p><div class="hero-stats"><div class="hero-stat"><b>' + mastered + '/' + total + '</b><small>已掌握知识点</small></div><div class="hero-stat"><b>' + answered + '</b><small>累计答题</small></div><div class="hero-stat"><b>' + accuracy + '</b><small>答题正确率</small></div></div><div class="quick-actions"><button data-go="review">🔁 今日复习（' + dueTopics().length + '）</button><button data-rp="1">📊 学习报告</button><button data-go="cards">🃏 公式闪卡</button><button data-go="quiz">✏️ 开始测验</button><button data-go="wrong">📒 复习错题</button></div></div>' + '<div class="card"><b>离线使用</b><p style="margin:6px 0 0;color:var(--mut)">' + offMsg() + '</p><div class="offline-tip" style="margin-top:10px">已内置 ' + D.reduce(function (n, t) { return n + 1 + (X[t[0]] || []).length; }, 0) + ' 道题 · 无需联网</div><button class="main" data-rp="1" style="margin-top:12px">学习报告与成就徽章</button></div>';
             syncInstall();
             return;
         }
@@ -6179,6 +6196,7 @@ var __values = (this && this.__values) || function(o) {
     function checkDetail(i) {
         var q = CQ;
         var ok;
+        var ua = q.f === 2 ? $('#dt #dfi').value : i;
         if (q.f === 2) {
             var el = $('#dt #dfi');
             ok = sameText(el.value, q.a, q);
@@ -6203,9 +6221,10 @@ var __values = (this && this.__values) || function(o) {
             }
         }
         else
-            wa(q);
+            wa(q, ua);
         $('#mg').innerHTML = (ok ? '✓ 回答正确！' : '✗ 回答错误。') + '<div class="exl">' + expOf(Object.assign({}, q, { tid: cur })) + '</div>';
         $('#mg').style.color = ok ? 'var(--ok)' : 'var(--bad)';
+        daily();
     }
     /* ============ 测验中心 ============ */
     function numQ(g) {
@@ -6589,6 +6608,12 @@ var __values = (this && this.__values) || function(o) {
                 } }, 300);
                 return this.show();
             }
+            if (k === 'rv' || k.indexOf('why:') === 0) { var poolQ = [];
+            if (k === 'rv') { dueTopics().slice(0, 10).forEach(function (t) { var a = [t[6]].concat(X[t[0]] || []); poolQ.push(Object.assign(sh(a[Math.floor(Math.random() * a.length)]), { tid: t[0] })); }); this.m = ['rv', '今日复习', '', 0, 0, '']; }
+            else { var why = k.slice(4), G = P.g || homeGrade(); poolQ = shuf(Object.values(P.w || {}).filter(function (z) { var t = D.find(function (y) { return y[0] === z.tid; }); return (z.why || 'other') === why && (!t || t[2] === G); })).slice(0, 10).map(function (z) { return { q: z.q, o: z.o, a: z.a, alt: z.alt || null, strict: z.strict || 0, f: z.f || 1, judge: z.judge || 0, ex: z.ex || '', fig: z.fig || '', d: z.d || 2, tid: z.tid }; }); this.m = [k, '按错因练 · ' + (WHY_NAMES[why] || '其他'), '', 0, 0, G]; }
+            this.qs = poolQ; this.i = 0; this.s = 0; this.w = []; this.nm = 0;
+            if (!this.qs.length) { toast(k === 'rv' ? '今日复习已清账' : '这类错题暂时没有'); return k === 'rv' ? renderReview() : this.home(); }
+            this._resume = undefined; return this.show(); }
             var m = k === 'wr' ? ['wr', '错题练习', '', 0, 0, ''] : MODES.find(function (x) { return x[0] === k; });
             this.m = m;
             this.i = 0;
@@ -6603,7 +6628,7 @@ var __values = (this && this.__values) || function(o) {
             this._resume = undefined;
             this.show();
         },
-        wrong: function () { var G = P.g || homeGrade(); var w = Object.values(P.w || {}).filter(function (x) { var t = D.find(function (y) { return y[0] === x.tid; }); return !t || t[2] === G; }); $('#dt').innerHTML = "<a class='back' href='#'>\u2190 \u8FD4\u56DE\u5217\u8868</a><div class='card'><h2>\u9519\u9898\u672C \u00B7 ".concat(G, "</h2><p style='margin:4px 0 0;color:var(--mut)'>\u53EA\u663E\u793A <b>").concat(G, "</b> \u7684\u9519\u9898\uFF0C\u6362\u5E74\u7EA7\u81EA\u52A8\u5207\u6362\u3002答错的题会自动收录，按 1 天、3 天间隔到期复习，连续答对 2 次后移出（最多保留 200 题）；答对同时会把对应知识点标记为已掌握。</p></div>") + (w.length ? "<div class='card'>".concat(w.map(function (x) { return "<div class='f'><span>".concat(esc(x.q), "\uFF08\u9519 ").concat(x.n, " \u6B21\uFF09</span><b>").concat(esc(ansText(x)), "</b></div><div class='exl'>").concat(expOf(x), "</div>"); }).join(''), "</div><button class='main' data-z='wr'>\u7EC3\u4E60\u9519\u9898\uFF08\u6700\u591A 10 \u9898\uFF09</button><button class='opt' id='wc' style='text-align:center;margin-top:10px'>\u6E05\u7A7A\u9519\u9898\u672C</button>") : "<div class='card' style='text-align:center'>".concat(G, " \u6682\u65F6\u6CA1\u6709\u9519\u9898\uFF0C\u7EE7\u7EED\u4FDD\u6301\uFF01</div>")); },
+        wrong: function () { var G = P.g || homeGrade(); var w = Object.values(P.w || {}).filter(function (x) { var t = D.find(function (y) { return y[0] === x.tid; }); return !t || t[2] === G; }); $('#dt').innerHTML = "<a class='back' href='#'>\u2190 \u8FD4\u56DE\u5217\u8868</a><div class='card'><h2>\u9519\u9898\u672C \u00B7 ".concat(G, "</h2><p style='margin:4px 0 0;color:var(--mut)'>\u53EA\u663E\u793A <b>").concat(G, "</b> \u7684\u9519\u9898\uFF0C\u6362\u5E74\u7EA7\u81EA\u52A8\u5207\u6362\u3002答错的题会自动收录，按 1 天、3 天间隔到期复习，连续答对 2 次后移出（最多保留 200 题）；答对同时会把对应知识点标记为已掌握。</p></div>") + (w.length ? "<div class='card'>".concat(w.map(function (x) { return "<div class='f'><span>".concat(esc(x.q), "\uFF08\u9519 ").concat(x.n, " \u6B21\uFF09<span class='whychip'>").concat(WHY_NAMES[x.why || 'other'], "</span></span><b>").concat(esc(ansText(x)), "</b></div><div class='exl'>").concat(expOf(x), "</div>"); }).join(''), "</div><button class='main' data-z='wr'>\u7EC3\u4E60\u9519\u9898\uFF08\u6700\u591A 10 \u9898\uFF09</button><button class='opt' id='wc' style='text-align:center;margin-top:10px'>\u6E05\u7A7A\u9519\u9898\u672C</button>") : "<div class='card' style='text-align:center'>".concat(G, " \u6682\u65F6\u6CA1\u6709\u9519\u9898\uFF0C\u7EE7\u7EED\u4FDD\u6301\uFF01</div>")); },
         show: function () { var x = this.qs[this.i]; this.L = 0; $('#dt').innerHTML = "<a class='back' href='#'>\u2190 \u8FD4\u56DE\u5217\u8868</a><div class='card'><div class='foot' style='text-align:left'>".concat(this.m[1], " \u00B7 ").concat(this.m[0] === 'rush' ? "\u23F1 <b id='zrs'>60</b> \u79D2 \u00B7 \u5DF2\u7B54\u5BF9 ".concat(this.s) : "\u7B2C ".concat(this.i + 1, " / ").concat(this.qs.length, " \u9898"), " \u00B7 ").concat(qtype(x), "</div><div class='zs'><i style='width:").concat(this.i * 100 / this.qs.length, "%'></i></div>").concat(this.m[3] && this.i === 0 ? "<div style='font-size:12px;color:var(--mut);margin:8px 0 0'>\u672C\u4E13\u9879\u7531\u7A0B\u5E8F\u968F\u673A\u51FA\u9898\uFF0C\u4E0D\u7ED1\u5B9A\u5177\u4F53\u77E5\u8BC6\u70B9\uFF0C\u4E0D\u8BA1\u5165\u638C\u63E1\u8FDB\u5EA6</div>" : '', "<div class='zq' style='font-size:").concat(x.q.length > 14 ? 19 : 26, "px'>").concat(esc(x.q), "</div>").concat(figHTML(x), "<div class='").concat(x.f === 2 ? '' : 'zg', "'>").concat(bodyHTML(x, 'data-za', 'z'), "</div><div class='msg' id='zm' role='status' aria-live='polite'></div></div>"); window.scrollTo(0, 0); },
         ans: function (i) { if (this.L)
             return; this.L = 1; var x = this.qs[this.i], ok = i === x.a; addStat(x.tid, ok, qtOf(x)); document.querySelectorAll('#dt .opt[data-za]').forEach(function (o, j) { if (j === x.a)
@@ -6621,7 +6646,7 @@ var __values = (this && this.__values) || function(o) {
         else {
             this.w.push(x);
             if (x.tid)
-                wa(x);
+                wa(x, i);
         } $('#zm').style.color = ok ? 'var(--ok)' : 'var(--bad)'; $('#zm').innerHTML = "".concat(ok ? '✓ 答对了！' : '✗ 回答错误。', "<div class='exl'>").concat(expOf(x), "</div><button class='main' id='zn' style='margin-top:10px'>").concat(this.i < this.qs.length - 1 ? '下一题' : '查看成绩', "</button>"); },
         submitFill: function () { if (this.L)
             return; var x = this.qs[this.i], el = $('#zfi'), ok = sameText(el.value, x.a, x); addStat(x.tid, ok, qtOf(x)); this.L = 1; el.classList.add(ok ? 'ok' : 'bad'); el.disabled = true; $('#zfs').disabled = true; if (ok) {
@@ -6636,7 +6661,7 @@ var __values = (this && this.__values) || function(o) {
         else {
             this.w.push(x);
             if (x.tid)
-                wa(x);
+                wa(x, el.value);
         } $('#zm').style.color = ok ? 'var(--ok)' : 'var(--bad)'; $('#zm').innerHTML = "".concat(ok ? '✓ 答对了！' : '✗ 回答错误。', "<div class='exl'>").concat(expOf(x), "</div><button class='main' id='zn' style='margin-top:10px'>").concat(this.i < this.qs.length - 1 ? '下一题' : '查看成绩', "</button>"); },
         next: function () { this.i++; if (this.m[0].slice(0, 4) === 'big|' && this.i < this.qs.length) {
             P.mx = { k: this.m[0], i: this.i, s: this.s, qs: this.qs, w: this.w, nm: this.nm };
@@ -6646,12 +6671,140 @@ var __values = (this && this.__values) || function(o) {
             clearInterval(this.tm);
             this.tm = null;
         } this.L = 1; this.qs = this.qs.slice(0, an); this.i = an - 1; this.end(); },
-        end: function () { var s = this.s, k = this.m[0], n = this.qs.length, r = s / n >= .9 ? 3 : s / n >= .7 ? 2 : s / n >= .5 ? 1 : 0; P.z = P.z || {}; if (k !== 'wr' && (P.z[k] == null || s > P.z[k]))
-            P.z[k] = s; if (k !== 'wr' && s === n)
+        end: function () { var s = this.s, k = this.m[0], n = this.qs.length, r = s / n >= .9 ? 3 : s / n >= .7 ? 2 : s / n >= .5 ? 1 : 0; P.z = P.z || {}; if (k !== 'wr' && k !== 'rv' && k.indexOf('why:') !== 0 && (P.z[k] == null || s > P.z[k]))
+            P.z[k] = s; if (k !== 'wr' && k !== 'rv' && k.indexOf('why:') !== 0 && s === n)
             P.pf = 1; if (k.slice(0, 4) === 'big|' && s / n >= .9)
             P.mxd = 1; if (k.slice(0, 4) === 'big|')
             delete P.mx; ck(1); save(); checkBadges(); daily(); $('#dt').innerHTML = "<a class='back' href='#'>\u2190 \u8FD4\u56DE\u5217\u8868</a><div class='card' style='text-align:center'><div class='foot'>".concat(this.m[1], "</div><div style='font-size:44px;font-weight:800;color:var(--pri)'>").concat(s, " / ").concat(n, "</div><div style='font-size:28px'>").concat('★'.repeat(r) + '☆'.repeat(3 - r), "</div><p>").concat(r == 3 ? '太棒了！' : r == 2 ? '很不错，继续加油！' : '再练一练，你会更好！', "</p>").concat(this.nm ? "<p style='margin-top:4px;color:var(--ok);font-weight:600'>\u672C\u6B21\u81EA\u52A8\u638C\u63E1 ".concat(this.nm, " \u4E2A\u77E5\u8BC6\u70B9</p>") : '').concat(this.m[0] === 'rush' ? "<p style='margin-top:4px'>60 \u79D2\u5171\u7B54 ".concat(n, " \u9898\uFF0C\u7B54\u5BF9 ").concat(s, " \u9898</p>") : '', "</div>").concat(this.w.length ? "<div class='card'><b>\u9519\u9898\u56DE\u987E</b>".concat(this.w.map(function (x) { return "<div class='f'><span>".concat(esc(x.q), "</span><b>").concat(esc(ansText(x)), "</b></div><div class='exl'>").concat(expOf(x), "</div>"); }).join(''), "</div>") : '', "<button class='main' data-z='").concat(k, "'>\u518D\u6D4B\u4E00\u6B21</button><button class='opt' id='zh' style='text-align:center;margin-top:10px'>\u8FD4\u56DE\u6D4B\u9A8C\u4E2D\u5FC3</button>"); }
     };
+    /* ============ 第一批：掌握度报告 / 今日复习队列 / 错因标签 ============ */
+var RV_LV=[1,3,7,15,30];
+var WHY_NAMES={calc:'计算错',concept:'概念错',read:'审题错',other:'其他'};
+function rvToday(){return dayNo()}
+function seedReview(){
+  if(P._rv1){if(!P.rv)P.rv={};return}
+  P.rv=P.rv||{};
+  var td=rvToday();
+  var learned=D.filter(function(t){return (P[t[0]]&&P[t[0]].m)||(P.h&&P.h[t[0]]&&P.h[t[0]].n>0)});
+  learned.forEach(function(t,i){
+    if(!P.rv[t[0]])P.rv[t[0]]={lv:(P[t[0]]&&P[t[0]].m)?2:0,due:td+1+(i%7),last:td};
+  });
+  P._rv1=1;save();
+}
+function rvTouch(tid,ok){
+  if(!tid)return;
+  P.rv=P.rv||{};
+  var td=rvToday(),e=P.rv[tid];
+  if(!e){P.rv[tid]={lv:0,due:td+1,last:td};return}
+  if(ok){
+    if(e.due<=td){e.lv=Math.min((e.lv||0)+1,RV_LV.length-1);e.due=td+RV_LV[e.lv];e.last=td}
+  }else{
+    e.lv=Math.max(0,(e.lv||0)-1);e.due=td+1;e.last=td;
+  }
+}
+function dueTopics(){
+  var td=rvToday();
+  return D.filter(function(t){var e=P.rv&&P.rv[t[0]];return e&&e.due<=td})
+    .sort(function(a,b){return (P.rv[a[0]].due-P.rv[b[0]].due)||(GRADE_ORDER[a[2]]-GRADE_ORDER[b[2]])});
+}
+function tierOf(t){
+  var id=t[0],h=P.h&&P.h[id],m=P[id]&&P[id].m,e=P.rv&&P.rv[id];
+  if(e&&e.due<=rvToday()&&(m||(h&&h.n>0)))return 'due';
+  if(m)return 'ok';
+  if(h&&h.n>0)return 'ing';
+  return 'new';
+}
+function numOf(s){
+  if(s==null)return null;
+  s=String(s).trim();
+  var m=s.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/);
+  if(m)return parseFloat(m[1])/parseFloat(m[2]);
+  m=s.match(/-?\d+(?:\.\d+)?/);
+  return m?parseFloat(m[0]):null;
+}
+function closeNum(a,b){
+  if(a==null||b==null)return false;
+  if(b===0)return Math.abs(a)<=2;
+  return Math.abs(a-b)/Math.abs(b)<=0.25;
+}
+function whyOf(Q,ua){
+  try{
+    if(Q.judge)return 'concept';
+    if(Q.strict)return 'read';
+    var trap=/不正确|错误的是|不属于|不是/.test(Q.q||'');
+    if(Q.f===2){
+      var u=stripUnit(normTxt(ua==null?'':ua)),c=stripUnit(normTxt(ansText(Q)));
+      var un=numOf(u[0]),cn=numOf(c[0]);
+      if(un!=null&&cn!=null&&Math.abs(un-cn)<1e-9&&(u[1]||c[1])&&u[1]!==c[1])return 'read';
+      if(Q.calc)return 'calc';
+      if(closeNum(un,cn))return 'calc';
+      if(trap)return 'read';
+      return 'other';
+    }
+    if(ua!=null&&Q.o&&Q.o[ua]!=null){
+      var uo=stripUnit(normTxt(Q.o[ua])),co=stripUnit(normTxt(Q.o[Q.a]==null?'':Q.o[Q.a]));
+      var un2=numOf(uo[0]),cn2=numOf(co[0]);
+      if(un2!=null&&cn2!=null&&Math.abs(un2-cn2)<1e-9&&(uo[1]||co[1])&&uo[1]!==co[1])return 'read';
+      if(closeNum(un2,cn2))return 'calc';
+    }
+    if(trap)return 'read';
+    return 'concept';
+  }catch(e){return 'other'}
+}
+function rvRowHTML(){
+  var n=dueTopics().length;
+  return '<p><span>'+(n?('🔁 今日复习到期 '+n+' 个知识点'):'🔁 今日复习已清账')+'</span><button class="ic" data-go="review">'+(n?'去复习':'查看')+'</button></p>';
+}
+function renderReview(){
+  var due=dueTopics(),td=rvToday();
+  var head='<a class="back" href="#">← 返回列表</a><div class="card"><h2>今日复习</h2><p style="margin:4px 0 0;color:var(--mut)">学过的知识点按 1、3、7、15、30 天间隔到期复习；答对升档拉长间隔，答错降档明天再来。</p></div>';
+  if(!due.length){
+    var next=null;
+    Object.keys(P.rv||{}).forEach(function(k){var e=P.rv[k];if(e&&e.due>td&&(!next||e.due<next))next=e.due});
+    $('#dt').innerHTML=head+'<div class="card" style="text-align:center"><div class="em-ic" style="font-size:34px;line-height:1.2">✅</div><b>今日复习已清账</b><p style="color:var(--mut)">'+(next?('下一次到期：'+(next-td)+' 天后'):'先去学几个知识点，答对后会自动排进复习队列。')+'</p><button class="main" data-go="quiz">去做测验</button></div>';
+    return;
+  }
+  var rows=due.slice(0,30).map(function(t){
+    var over=td-P.rv[t[0]].due;
+    return '<button class="item" data-id="'+t[0]+'"><span class="g">'+t[2]+'</span><span class="t">'+esc(t[3])+'</span><em style="color:var(--bad)">'+(over>0?('逾期 '+over+' 天'):'今天到期')+'</em></button>';
+  }).join('');
+  $('#dt').innerHTML=head+'<div class="card"><b>到期 '+due.length+' 个知识点</b><p style="margin:4px 0 10px;color:var(--mut);font-size:13px">每轮最多练 10 个，每个知识点抽 1 题。</p><button class="main" data-z="rv">开始复习（'+Math.min(10,due.length)+' 题）</button></div>'+rows+(due.length>30?'<p class="foot">还有 '+(due.length-30)+' 个，练完这轮再来</p>':'');
+}
+function masteryHTML(G){
+  var ts=D.filter(function(t){return t[2]===G});
+  var c={new:0,ing:0,ok:0,due:0};
+  ts.forEach(function(t){c[tierOf(t)]++});
+  var total=Math.max(ts.length,1);
+  function seg(n,color){return n?'<i style="width:'+(n/total*100)+'%;background:'+color+'"></i>':''}
+  var stage=stageOf(G)||'小学';
+  var grades=(GBS[stage]||[]).map(function(g){
+    var gt=D.filter(function(t){return t[2]===g});
+    var m=gt.filter(function(t){return P[t[0]]&&P[t[0]].m}).length;
+    var dn=gt.filter(function(t){return tierOf(t)==='due'}).length;
+    return '<button class="grow'+(g===G?' on':'')+'" data-rg="'+g+'"><span>'+g+'</span><span class="zs"><i style="width:'+(gt.length?m/gt.length*100:0)+'%"></i></span><b>'+m+'/'+gt.length+(dn?' · 到期'+dn:'')+'</b></button>';
+  }).join('');
+  var dueAll=dueTopics().length;
+  return '<div class="card"><b style="display:block;margin-bottom:4px">掌握度 · '+G+'</b>'
+    +'<div class="tierbar">'+seg(c.ok,'var(--ok)')+seg(c.due,'#e8a13a')+seg(c.ing,'var(--pri)')+seg(c.new,'var(--line)')+'</div>'
+    +'<div class="tierchips"><span><i style="background:var(--ok)"></i>已掌握 '+c.ok+'</span><span><i style="background:#e8a13a"></i>待复习 '+c.due+'</span><span><i style="background:var(--pri)"></i>在学 '+c.ing+'</span><span><i style="background:var(--line)"></i>未学 '+c.new+'</span></div>'
+    +'<p style="margin:6px 0 0;color:var(--mut);font-size:12px">待复习=复习到期；已掌握=已标记且未到期；在学=答过题还没掌握。</p>'
+    +(dueAll?'<button class="main" data-go="review" style="margin-top:10px">今日复习到期共 '+dueAll+' 个，去复习</button>':'')
+    +'<b style="display:block;margin:14px 0 4px">'+stage+'各年级进度</b>'+grades
+    +'<p style="margin:6px 0 0;color:var(--mut);font-size:12px">点年级可切换报告范围。</p></div>';
+}
+function whyHTML(G){
+  var list=Object.values(P.w||{}).filter(function(z){var t=D.find(function(y){return y[0]===z.tid});return !t||t[2]===G});
+  if(!list.length)return '<div class="card"><b style="display:block;margin-bottom:4px">错因分布 · '+G+'</b><p style="color:var(--mut);margin:4px 0 0">这个年级暂时没有错题，答错后会自动分类统计。</p></div>';
+  var c={calc:0,concept:0,read:0,other:0};
+  list.forEach(function(z){var k=z.why||'other';c[k]=(c[k]||0)+1});
+  var rows=['calc','concept','read','other'].map(function(k){
+    return '<div class="brow"><span>'+WHY_NAMES[k]+'</span><div class="zs"><i style="width:'+(c[k]/list.length*100)+'%"></i></div><b>'+c[k]+' 题</b></div>'
+      +(c[k]?'<button class="opt whybtn" data-z="why:'+k+'">按「'+WHY_NAMES[k]+'」练（'+Math.min(10,c[k])+' 题）</button>':'');
+  }).join('');
+  return '<div class="card"><b style="display:block;margin-bottom:4px">错因分布 · '+G+'</b>'+rows
+    +'<p style="margin:8px 0 0;color:var(--mut);font-size:12px">计算错=数值接近的运算失误；概念错=判断/概念选项选错；审题错=单位、否定条件、格式要求没看清；拿不准的归其他。</p></div>';
+}
+
     /* ============ 学习报告 / 备份 ============ */
     function pct(c, n) { return n ? Math.round(c / n * 100) : null; }
     function bar(label, n, c) { var r = pct(c, n); return '<div class="brow"><span>' + label + '</span><div class="zs"><i style="width:' + (r || 0) + '%"></i></div><b>' + (r == null ? '—' : r + '%<small>' + c + '/' + n + '</small>') + '</b></div>'; }
@@ -6688,7 +6841,8 @@ var __values = (this && this.__values) || function(o) {
             }
         }
         var ty = (P.tyg && P.tyg[G]) || {};
-        var weak = D.filter(function (t) { return t[2] === G; }).map(function (t) { return ({ t: t, x: h[t[0]] }); }).filter(function (y) { return y.x && y.x.n >= 3 && y.x.c / y.x.n < 0.7; }).sort(function (a, b) { return a.x.c / a.x.n - b.x.c / b.x.n; }).slice(0, 5);
+        var wcnt = {}; Object.values(P.w || {}).forEach(function (e) { if (e.tid) wcnt[e.tid] = (wcnt[e.tid] || 0) + (e.n || 1); });
+        var weak = D.filter(function (t) { return t[2] === G; }).map(function (t) { return ({ t: t, x: h[t[0]], w: wcnt[t[0]] || 0 }); }).filter(function (y) { return y.w > 0 || (y.x && y.x.n >= 3 && y.x.c / y.x.n < 0.7); }).sort(function (a, b) { return (b.w - a.w) || ((a.x ? a.x.c / Math.max(a.x.n, 1) : 1) - (b.x ? b.x.c / Math.max(b.x.n, 1) : 1)); }).slice(0, 8);
         var days = __spreadArray([], __read(Array(7)), false).map(function (_, i) { var d = new Date(); d.setDate(d.getDate() - (6 - i)); var k = ymd(d); return { k: k, n: (P.d || {})[k] || 0 }; });
         var dm = Math.max.apply(Math, __spreadArray([1], __read(days.map(function (x) { return x.n; })), false));
         var names = { ch: '选择题', jd: '判断题', fl: '填空题', ca: '计算题', wo: '应用题' };
@@ -6702,9 +6856,10 @@ var __values = (this && this.__values) || function(o) {
             + '<div><b>' + wn + ' / ' + gt + '</b><small>已掌握</small></div>'
             + '<div><b>' + streak() + ' 天</b><small>连续打卡</small></div></div>'
             + '<div style="margin-top:10px;font-size:12px;color:var(--mut)">最近 7 天共答题 ' + days.reduce(function (a, b) { return a + b.n; }, 0) + ' 道（全站）</div></div>'
+            + masteryHTML(G) + whyHTML(G)
             + (none ? '<div class="card empty"><div class="em-ic">📈</div><b>' + G + '还没有答题记录</b><p>做完第一道题后，这里会显示每日趋势和各题型正确率。</p><button class="main" data-go="quiz">去做一道测验</button></div>' : '' + '<div class="card"><b style="display:block;margin-bottom:4px">最近 7 天</b><div class="days">' + days.map(function (x, i) { return '<div class="day' + (i === 6 ? ' today' : '') + '"><i style="height:' + Math.round(x.n / dm * 46) + 'px"></i><small>' + (x.n || '') + '</small><span>' + (i === 6 ? '今天' : x.k.slice(5)) + '</span></div>'; }).join('') + '</div></div>'
                 + '<div class="card"><b style="display:block;margin-bottom:4px">各题型正确率 · ' + G + '</b>' + Object.keys(names).map(function (k) { return bar(names[k], (ty[k] || {}).n, (ty[k] || {}).c || 0); }).join('') + '</div>')
-            + '<div class="card"><b style="display:block;margin-bottom:4px">薄弱知识点（建议优先复习）</b>' + (weak.length ? weak.map(function (y) { return '<button class="item" data-id="' + y.t[0] + '"><span class="g">' + y.t[2] + '</span><span class="t">' + y.t[3] + '</span><em style="background:var(--bad);border-radius:8px">' + Math.round(y.x.c / y.x.n * 100) + '%</em></button>'; }).join('') : '<p style="color:var(--mut);margin:4px 0 0">' + (none ? '每个知识点答满 3 题后，会在这里列出需要加强的内容。' : '暂无薄弱知识点，继续保持') + '</p>') + '</div>'
+            + '<div class="card"><b style="display:block;margin-bottom:4px">薄弱知识点（建议优先复习）</b>' + (weak.length ? weak.map(function (y) { return '<button class="item" data-id="' + y.t[0] + '"><span class="g">' + y.t[2] + '</span><span class="t">' + y.t[3] + '</span><em style="color:var(--bad)">' + (y.w ? '错 ' + y.w + ' 次' : '') + (y.x && y.x.n ? (y.w ? ' · ' : '') + '正确率 ' + Math.round(y.x.c / y.x.n * 100) + '%' : '') + '</em></button>'; }).join('') : '<p style="color:var(--mut);margin:4px 0 0">' + (none ? '每个知识点答满 3 题后，会在这里列出需要加强的内容。' : '暂无薄弱知识点，继续保持') + '</p>') + '</div>'
             + '<div class="card"><b style="display:block;margin-bottom:8px">成就徽章</b><div class="bgs">' + BADGES.map(function (b) { return '<div class="bg' + (P.bg && P.bg[b[0]] ? ' on' : '') + '"><b>' + b[1] + '</b>' + b[2] + '<small>' + (P.bg && P.bg[b[0]] ? '已获得' : b[3]) + '</small></div>'; }).join('') + '</div></div>'
             + '<div class="card"><b style="display:block">进度备份</b><p style="margin:4px 0 0;color:var(--mut);font-size:13px">iPad 上选不了备份文件时，用粘贴恢复：先导出并拷贝备份文本，再粘贴到下面恢复。</p><button class="main" id="exp" style="margin-top:10px">导出进度备份</button><button class="opt" id="imp" style="text-align:center;margin-top:10px">从文件恢复进度</button><input type="file" id="imf" accept=".json,application/json" hidden><textarea class="pastebox" id="impt" placeholder="把备份文本粘贴到这里" autocomplete="off"></textarea><button class="opt" id="imp2" style="text-align:center;margin-top:10px">粘贴备份文本恢复</button></div>';
     }
@@ -6721,7 +6876,7 @@ var __values = (this && this.__values) || function(o) {
     }
     /* ============ 路由与事件 ============ */
     function route() { if (!document.body.classList.contains('d'))
-        window.__ls = window.scrollY; var h = location.hash.slice(1); var t = D.find(function (x) { return x[0] === h; }), zz = h === 'quiz' || h === 'wrong' || h === 'report' || h === 'cards' || h === 'students'; cur = t ? h : null; if (window.Z && Z.tm) {
+        window.__ls = window.scrollY; var h = location.hash.slice(1); var t = D.find(function (x) { return x[0] === h; }), zz = h === 'quiz' || h === 'wrong' || h === 'report' || h === 'cards' || h === 'students' || h === 'review'; cur = t ? h : null; if (window.Z && Z.tm) {
         clearInterval(Z.tm);
         Z.tm = null;
     } if (t) {
@@ -6730,7 +6885,8 @@ var __values = (this && this.__values) || function(o) {
     } document.body.classList.toggle('d', !!t || zz); render(); if (h === 'quiz')
         Z.home(); if (h === 'wrong')
         Z.wrong(); if (h === 'report')
-        renderReport(); if (h === 'cards')
+        renderReport(); if (h === 'review')
+        renderReview(); if (h === 'cards')
         renderCards(); if (h === 'students')
         renderStudents(); if (t || zz)
         window.scrollTo(0, 0);
@@ -6829,6 +6985,9 @@ var __values = (this && this.__values) || function(o) {
         if (b.dataset.dqa != null) {
             answerDaily(+b.dataset.dqa);
             return;
+        }
+        if (b.dataset.rg) {
+            P.g = b.dataset.rg; save(); st = stageOf(P.g); render(); daily(); renderReport(); return;
         }
         if (b.dataset.cv) {
             P.cv = b.dataset.cv;
@@ -6935,6 +7094,7 @@ var __values = (this && this.__values) || function(o) {
         else if (b.id === "mk") {
             P[cur] = P[cur] || {};
             P[cur].m = !P[cur].m;
+            if (P[cur].m) { P.rv = P.rv || {}; if (!P.rv[cur]) P.rv[cur] = { lv: 1, due: rvToday() + 3, last: rvToday() }; }
             if (P[cur].m) {
                 ck(1);
                 toast('已标记掌握');
@@ -7024,6 +7184,7 @@ var __values = (this && this.__values) || function(o) {
             try { localStorage.setItem('mp_bak_' + USERS.cur, JSON.stringify(P)); } catch (_) { }
             P = d;
             migrateWrong();
+            seedReview();
             save();
             daily();
             route();
@@ -7050,6 +7211,7 @@ var __values = (this && this.__values) || function(o) {
         save();
     }
     migrateWrong();
+    seedReview();
     daily();
     route();
     syncMeta();
