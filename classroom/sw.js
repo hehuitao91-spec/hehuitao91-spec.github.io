@@ -1,4 +1,4 @@
-var CACHE = "classroom-v8";
+var CACHE = "classroom-v9";
 var CORE = ["./", "./index.html", "./apple-touch-icon.png", "./manifest.webmanifest"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));

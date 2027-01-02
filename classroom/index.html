@@ -135,6 +135,19 @@ body.in-lesson .bubble{margin-top:-14px;padding:14px 18px}
  body.in-lesson .stars{margin-top:10px}
  body.in-lesson .teacher .avatar{width:150px;height:150px}
 }
+
+/* sticky primary action bar above controls */
+.action-bar{display:none;position:fixed;left:0;right:0;bottom:calc(70px + env(safe-area-inset-bottom));padding:0 14px;z-index:11;pointer-events:none}
+body.in-lesson .action-bar.has{display:block}
+.action-bar-in{max-width:520px;margin:0 auto;pointer-events:auto}
+.action-bar .row{margin:0}
+.action-bar .btn{min-height:56px;font-size:17px}
+body.in-lesson .wrap{padding-bottom:200px}
+@media(min-width:900px) and (orientation:landscape){
+ .action-bar{left:374px}
+ .action-bar-in{max-width:560px}
+ body.in-lesson .wrap{padding-bottom:200px}
+}
 </style>
 </head>
 <body>
@@ -147,6 +160,7 @@ body.in-lesson .bubble{margin-top:-14px;padding:14px 18px}
 <main id="stage"></main>
 <p class="note">学习记录和星星只存在这台设备的浏览器里，换设备或清浏览器数据不会同步。老师和同学是 AI 神经语音，第一次进课要联网加载本周围语音，加载过后断网也能上。语音识别能不能用取决于浏览器（Chrome / Edge 最好，iPhone 上可能没有），没有识别时用自评按钮一样能完成。</p>
 </div>
+<div class="action-bar" id="actionBar"><div class="action-bar-in" id="actionBarIn"></div></div>
 <div class="controls"><div class="controls-in">
 <button class="cbtn" id="btnPause" data-testid="pause">⏸ 暂停</button>
 <button class="cbtn" id="btnReplay" data-testid="replay">↻ 重听</button>
@@ -256,6 +270,24 @@ function bubble(who,name,en,cn){
   return '<div class="teacher"><div class="avatar"><img src="'+AVATARS[who]+'" alt="'+name+'"></div><div class="bubble"><div class="name">'+name+'</div><div class="en" data-speak="1">'+esc(en)+'</div><div class="cn">'+esc(cn)+'</div></div></div>';
 }
 function teacherBubble(en,cn){return bubble("lily","Teacher Lily",en,cn);}
+
+/* move primary advance button into fixed action bar above controls */
+var actionBar=document.getElementById("actionBar"),actionIn=document.getElementById("actionBarIn");
+var PRIMARY_IDS=["btnNext","btnBoard","btnChat","btnSaid","btnGood","btnDone","btnNextLesson"];
+function syncActionBar(){
+  if(!document.body.classList.contains("in-lesson")){actionIn.innerHTML="";actionBar.classList.remove("has");return;}
+  var found=null;
+  for(var i=0;i<PRIMARY_IDS.length;i++){var el=stage.querySelector("#"+PRIMARY_IDS[i]);if(el){found=el;break;}}
+  var cur=null;for(var j=0;j<PRIMARY_IDS.length;j++){var ce=actionIn.querySelector("#"+PRIMARY_IDS[j]);if(ce){cur=ce;break;}}
+  if(cur&&(!found||(cur.id==="btnNext"&&(found.id==="btnBoard"||found.id==="btnChat")&&(found.disabled||/看完了|讨论结束/.test(found.textContent))))){actionBar.classList.add("has");return;}
+  if(!found){actionIn.innerHTML="";actionBar.classList.remove("has");return;}
+  var row=found.closest?found.closest(".row"):null;
+  if(!row)row=found;
+  if(row.parentNode!==actionIn){actionIn.innerHTML="";actionIn.appendChild(row);}
+  actionBar.classList.add("has");
+}
+new MutationObserver(function(){syncActionBar();}).observe(stage,{childList:true,subtree:true});
+new MutationObserver(function(){syncActionBar();}).observe(document.body,{attributes:true,attributeFilter:["class"]});
 function nextBtn(label,testid){return '<div class="row"><button class="btn" data-testid="'+(testid||"next")+'" id="btnNext">'+label+'</button></div>';}
 function addStars(n){state.stars+=n;refreshStarBox(state.stars);}
 var TOTAL_STEPS=8;
