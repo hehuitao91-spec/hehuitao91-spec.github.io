@@ -88,12 +88,30 @@ audio{width:100%;margin-top:14px}
 .continue-card .d{font-size:14px;color:#96755c;margin-top:5px;line-height:1.55}
 .continue-card .btn{margin-top:14px;min-width:210px}
 .back-btn{background:#fff;border:0;color:#8a4b2a;font-weight:800;font-size:15px;cursor:pointer;padding:9px 16px;border-radius:999px;font-family:inherit;box-shadow:0 4px 0 #ecc894;margin-bottom:14px}
+/* lesson page: compact title bar, home keeps big hero */
+body.in-lesson .wrap{padding-top:10px;padding-bottom:124px}
+body.in-lesson header{gap:12px;padding:4px 2px 2px}
+body.in-lesson .logo{width:54px;height:54px;flex:0 0 54px;border-width:3px;box-shadow:0 6px 14px #e5b47e}
+body.in-lesson h1{font-size:21px;line-height:1.25}
+body.in-lesson .sub{font-size:13px;margin-top:2px}
+body.in-lesson header>div{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;column-gap:10px}
+body.in-lesson h1{flex:1;min-width:0}
+body.in-lesson .sub{order:3;width:100%}
+body.in-lesson .stars{order:2;margin-top:0;padding:4px 11px;font-size:14px}
+body.in-lesson .progress{margin:8px 0 12px}
+body.in-lesson .back-btn{margin-bottom:10px;padding:7px 14px;font-size:14px}
+body.in-lesson .step-tag{margin-bottom:12px}
+body.in-lesson .teacher .avatar{width:124px;height:124px;border-width:5px}
+body.in-lesson .bubble{margin-top:-14px;padding:14px 18px}
 /* iPad portrait */
 @media(min-width:700px){
  .wrap{max-width:760px}
  .logo{width:190px;height:190px;flex-basis:190px}
  h1{font-size:40px}.en{font-size:23px}
  .teacher .avatar{width:220px;height:220px}
+ body.in-lesson .logo{width:60px;height:60px;flex-basis:60px}
+ body.in-lesson h1{font-size:24px}
+ body.in-lesson .teacher .avatar{width:150px;height:150px}
  .lesson-grid{grid-template-columns:1fr}
 }
 /* iPad landscape: left teacher column, right course/lesson column */
@@ -109,6 +127,13 @@ audio{width:100%;margin-top:14px}
  .teacher{flex-direction:row;align-items:center;text-align:left;gap:26px}
  .teacher .avatar{width:210px;height:210px}
  .teacher .bubble{flex:1;margin-top:0;max-width:none}
+ body.in-lesson .wrap{grid-template-columns:280px 1fr;padding-bottom:124px}
+ body.in-lesson header{padding:24px 20px 20px}
+ body.in-lesson .logo{width:96px;height:96px;flex-basis:96px}
+ body.in-lesson h1{font-size:24px}
+ body.in-lesson header>div{display:block}
+ body.in-lesson .stars{margin-top:10px}
+ body.in-lesson .teacher .avatar{width:150px;height:150px}
 }
 </style>
 </head>
@@ -285,7 +310,7 @@ function startLesson(id){
   L=LESSONS.filter(function(l){return l.id===id;})[0];
   state=newState();
   store.lastLesson=id;saveStore();
-  document.getElementById("pageTitle").textContent="互动课堂 · "+L.title;
+  document.getElementById("pageTitle").textContent=L.title;
   document.getElementById("pageSub").textContent=L.day+" · 英语口语 · 约 15 分钟";
   refreshStarBox(0);
   loadWeekAudio(L.week,function(){go(0);});
