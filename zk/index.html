@@ -11,8 +11,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="数学zk">
 <meta name="format-detection" content="telephone=no">
-<meta name="description" content="数学公式学习平台 2.21.17：分步解析、公式闪卡、互动测验、错题复习、家长学习报告，支持离线使用。">
-<title>数学公式学习平台 2.21.17 · 小学到高中</title>
+<meta name="description" content="数学公式学习平台 2.21.18：分步解析、公式闪卡、互动测验、错题复习、家长学习报告，支持离线使用。">
+<title>数学公式学习平台 2.21.18 · 小学到高中</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -1249,6 +1249,65 @@ input[type=search]{font-size:calc(17px*var(--fss))}
 .ig-read{font-size:calc(14.5px*var(--fss))}
 .ig-row label{font-size:calc(13.5px*var(--fss))}
 .ig-row .ig-val{font-size:calc(13.5px*var(--fss))}
+/* ===== 首页压缩：年级归学生档案（首页无学段卡/年级胶囊）+ 搜索/收藏一行 + 仪表盘/今日任务紧凑 + 临时筛选 ===== */
+#qrow{display:flex;gap:8px;margin-bottom:6px}
+#qrow #q{flex:1 1 0%;min-width:0;width:auto;min-height:calc(40px*var(--fss));margin:0;padding:7px 14px;border-radius:13px;font-size:calc(15px*var(--fss))}
+#qrow #favEntry{flex:none;width:auto;min-height:calc(40px*var(--fss));margin:0;padding:0 13px;border-radius:13px;font-size:calc(14px*var(--fss));white-space:nowrap}
+.nogap #qrow>*+*{margin-left:8px}
+.daily{padding:9px 12px;margin-bottom:8px}
+.hero{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.hero .ring{width:72px;height:72px;flex:none}
+.hero .hero-r{flex:1 1 132px;min-width:0}
+.nogap .hero .hero-r{margin-left:12px}
+.hero .lab{font-size:calc(15px*var(--fss));font-weight:700;letter-spacing:0;color:var(--ink);line-height:1.3}
+.hero .lab .dueN{font-size:calc(21px*var(--fss));font-weight:800;color:var(--pri-deep)}
+.hero .desc{font-size:calc(12.5px*var(--fss));color:var(--mut);margin-top:2px;line-height:1.4}
+.hero .hbtn{flex:none;margin:0 0 0 auto;padding:8px 13px;min-height:calc(36px*var(--fss));font-size:calc(13.5px*var(--fss));white-space:nowrap}
+:root[data-theme="dark"] .hero .hbtn,:root:not([data-theme="light"]) .hero .hbtn{background:#2563eb;color:#fff}
+.quick4{gap:8px;margin-top:8px}
+.quick4 button{padding:5px 2px;border-radius:14px}
+.quick4 .qn{font-size:calc(15.5px*var(--fss));line-height:1.2}
+.quick4 .qt{font-size:calc(11.5px*var(--fss));margin-top:1px;line-height:1.25}
+.nogrid .quick4{display:flex}
+.nogrid .quick4 button{flex:1 1 0%;min-width:0;margin-left:8px}
+.nogrid .quick4 button:first-child{margin-left:0}
+.daily-sep{margin:8px 0 0}
+.taskcard{padding:7px 12px 2px;margin:8px 0 6px;border-radius:16px}
+.taskhead{gap:8px;margin-bottom:2px}
+.taskhead b{font-size:calc(15px*var(--fss))}
+.taskhead .stars{font-size:calc(12px*var(--fss));padding:2px 9px}
+.taskrow{gap:8px;padding:4px;min-height:calc(33px*var(--fss))}
+.taskrow .ck2{width:22px;height:22px;font-size:calc(12px*var(--fss))}
+.taskrow .tl{flex:none}
+.taskrow .tl b{display:inline;font-size:calc(14px*var(--fss));white-space:nowrap}
+.taskrow .tsub{flex:1 1 0%;min-width:0;text-align:right;font-size:calc(12.5px*var(--fss));color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.taskrow .go{font-size:calc(15px*var(--fss))}
+.taskall{padding:5px 4px 6px;font-size:calc(12.5px*var(--fss))}
+html[data-fs="xl"] .taskrow .tsub{white-space:normal}
+.daily .fd{display:inline;margin-left:8px;font-size:calc(15.5px*var(--fss));line-height:1.4}
+.daily p{margin-top:4px}
+.daily #ck{min-height:calc(32px*var(--fss));padding:5px 12px}
+.dqb{margin-top:4px}
+.dqd summary{min-height:calc(32px*var(--fss))}
+#fltrow{display:flex;align-items:center;gap:8px;margin:0 2px 4px}
+#fltt{flex:1 1 0%;min-width:0;font-size:calc(13px*var(--fss));font-weight:700;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fltBtn{flex:none;min-height:calc(30px*var(--fss));padding:5px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--pri-deep);font-size:calc(13px*var(--fss));font-weight:700;white-space:nowrap}
+#fltBtn.flt-on{background:var(--pri-deep);color:#fff;border-color:transparent}
+:root[data-theme="dark"] #fltBtn.flt-on,:root:not([data-theme="light"]) #fltBtn.flt-on{background:var(--pri);color:#0b1220}
+.nogap #fltrow>*+*{margin-left:8px}
+.gchips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 2px}
+.gchip{min-height:calc(36px*var(--fss));padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:calc(13.5px*var(--fss));font-weight:600}
+.gchip.on{background:var(--pri-deep);color:#fff;border-color:transparent}
+:root[data-theme="dark"] .gchip.on,:root:not([data-theme="light"]) .gchip.on{background:var(--pri);color:#0b1220}
+.nogap .gchips>*{margin:0 7px 7px 0}
+.fltdlg{max-height:calc(100vh - 32px);overflow-y:auto}
+.fltdlg h4{margin:12px 0 0;font-size:calc(13px*var(--fss));color:var(--mut)}
+.fltdlg .fltnote{margin:0 0 4px}
+.fltdlg .main{margin-top:14px}
+#gradeCard .gchips{margin-top:10px}
+.ghead{margin:12px 2px 6px}
+.thead{margin:8px 2px 5px}
+@media (hover:hover){#qrow #favEntry:hover,#fltBtn:hover,.gchip:not(.on):hover{border-color:var(--pri)}}
 </style>
 </head>
 <body>
@@ -1268,14 +1327,13 @@ input[type=search]{font-size:calc(17px*var(--fss))}
 
 <main class="wrap" id="main">
   <section class="list">
-    <div class="tabs" id="tabs"></div>
-    <div class="gp" id="gdiv"></div>
-    <input type="search" id="q" placeholder="搜索公式或知识点，如：圆、导数">
+    <div id="qrow"><input type="search" id="q" placeholder="搜索公式或知识点，如：圆、导数"><button id="favEntry" type="button">⭐ 收藏（0）</button></div>
     <div class="daily" id="dy"></div>
+    <div id="fltrow"><span id="fltt">知识点</span><button id="fltBtn" type="button">筛选 ▾</button></div>
     <div id="ls"></div>
     <div class="off-foot">
       <button id="ins" style="display:none">安装到桌面</button>
-      <div class="offline-tip">离线可用 · 进度存本机 · v2.21.17</div>
+      <div class="offline-tip">离线可用 · 进度存本机 · v2.21.18</div>
     </div>
   </section>
   <section class="detail" id="dt"></section>
@@ -2197,16 +2255,16 @@ function tabs(){const cs=stageOf(P.g)||st;$("#tabs").innerHTML=stages.map(s=>{co
 function gradeRow(){const GSS=[['小学',['一年级','二年级','三年级','四年级','五年级','六年级']],['初中',['七年级','八年级','九年级']],['高中',['高一','高二','高三']]];
 /* 只显示当前学段的年级，避免 13 个胶囊在手机上堆成三行 */
 const sg=stageOf(P.g)||st;const list=(GSS.find(x=>x[0]===sg)||GSS[0])[1];
-$("#gdiv").innerHTML=list.map(g=>'<button class="gs'+(g===P.g?' on':'')+'" data-g="'+g+'" aria-pressed="'+(g===P.g)+'">'+g+'</button>').join("")+'<button class="gs'+(!P.g?' on':'')+'" data-g="" aria-pressed="'+(!P.g)+'">不限年级</button>';}
+$("#gdiv").innerHTML=list.map(g=>'<button class="gs'+(g===P.g?' on':'')+'" data-g="'+g+'" aria-pressed="'+(g===P.g)+'">'+g+'</button>').join("")+'<button class="gs'+(!P.g?' on':'')+'" data-g="" aria-pressed="'+(!P.g)+'">不限年级</button>';var gd=$("#gdiv"),gon=gd.querySelector(".gs.on");if(gon)gd.scrollLeft=Math.max(0,gon.offsetLeft-(gd.clientWidth-gon.offsetWidth)/2);}
 var TIER_META={new:['未学','154,167,180','#8a97a5'],ing:['在学','47,125,225','#2f7de1'],ok:['已掌握','34,160,107','#22a06b'],due:['待复习','232,161,58','#c97e1a']};
 function tierDot(t){return '<span class="tdot" style="background:'+TIER_META[tierOf(t)][2]+'"></span>'}
 function tierTag(t){var m=TIER_META[tierOf(t)];return '<span class="ttag" style="background:rgba('+m[1]+',.16);color:'+m[2]+'">'+m[0]+'</span>'}
 function itemAcc(t){var h=P.h&&P.h[t[0]];return h&&h.n?Math.round(h.c/h.n*100)+'%':'—'}
 function heroHTML(G){var ts=D.filter(function(t){return t[2]===G});var m=ts.filter(function(t){return P[t[0]]&&P[t[0]].m}).length;var pc=ts.length?Math.round(m/ts.length*100):0;var due=dueTopics().length;var wn=Object.keys(P.w||{}).length;var off=(314*(1-pc/100)).toFixed(1);
-return '<div class="hero"><svg class="ring" width="112" height="112" viewBox="0 0 118 118" aria-hidden="true"><circle cx="59" cy="59" r="50" fill="none" style="stroke:var(--line)" stroke-width="13"/><circle cx="59" cy="59" r="50" fill="none" style="stroke:var(--pri)" stroke-width="13" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="'+off+'" transform="rotate(-90 59 59)"/><text x="59" y="58" text-anchor="middle" font-size="26" font-weight="800" style="fill:var(--ink)">'+pc+'%</text><text x="59" y="78" text-anchor="middle" font-size="11.5" style="fill:var(--mut)">'+G+'掌握度</text></svg>'
-+'<div class="hero-r"><div class="lab">今日复习到期</div><div class="big">'+due+' <small>个知识点</small></div><div class="desc">已掌握 '+m+' / '+ts.length+' · 连续学习 '+streak()+' 天</div><button class="hbtn" data-go="review">'+(due?'开始今日复习 →':'今日已清账，查看复习')+'</button></div></div>'
+return '<div class="hero"><svg class="ring" width="72" height="72" viewBox="0 0 118 118" aria-hidden="true"><circle cx="59" cy="59" r="50" fill="none" style="stroke:var(--line)" stroke-width="13"/><circle cx="59" cy="59" r="50" fill="none" style="stroke:var(--pri)" stroke-width="13" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="'+off+'" transform="rotate(-90 59 59)"/><text x="59" y="56" text-anchor="middle" font-size="32" font-weight="800" style="fill:var(--ink)">'+pc+'%</text><text x="59" y="80" text-anchor="middle" font-size="16" style="fill:var(--mut)">掌握度</text></svg>'
++'<div class="hero-r"><div class="lab">今日复习到期 <b class="dueN">'+due+'</b> 个</div><div class="desc">已掌握 '+m+' / '+ts.length+' · 连续 '+streak()+' 天</div></div><button class="hbtn" data-go="review" aria-label="'+(due?'开始今日复习':'今日已清账，查看复习')+'">'+(due?'开始复习 →':'已清账 ✓')+'</button></div>'
 +'<div class="quick4"><button data-go="review"><span class="qn">'+due+'</span><span class="qt">今日复习</span></button><button data-rp="1"><span class="qn">📊</span><span class="qt">学习报告</span></button><button data-go="cards"><span class="qn">🃏</span><span class="qt">公式闪卡</span></button><button data-go="wrong"><span class="qn">'+wn+'</span><span class="qt">错题本</span></button></div><div class="daily-sep"></div>'}
-function list(){const k=q.trim();const a=D.filter(t=>(k?(t[3]+t[4].map(f=>f[0]+f[1]).join("")).includes(k):(P.g?t[2]===P.g:t[1]===st)));
+function list(){const k=q.trim();const a=D.filter(t=>(k?(t[3]+t[4].map(f=>f[0]+f[1]).join("")).includes(k):fltMatch(t)));
 let last='',lt='',h='';a.forEach(t=>{if(!k&&t[2]!==last){last=t[2];lt='';const n=a.filter(x=>x[2]===t[2]).length;h+='<div class="ghead">'+t[2]+'<span>'+n+' 个知识点</span></div>'}if(!k&&t[7]&&t[7]!==lt){lt=t[7];h+='<div class="thead">'+t[2]+lt+'</div>'}h+='<button class="item'+(t[0]===cur?' on':'')+'" data-id="'+t[0]+'"'+(t[0]===cur?' aria-current="true"':'')+'>'+tierDot(t)+(k?'<span class="g">'+t[2]+'</span>':'')+'<span class="tt"><b>'+t[3]+'</b><span class="fm2">'+esc(t[4][0]?t[4][0][0]+'：'+t[4][0][1]:'')+'</span></span>'+tierTag(t)+'<span class="pc">'+itemAcc(t)+'</span></button>'});
 $("#ls").innerHTML=a.length?h:'<p class="foot">没有找到相关内容</p>';}
 function homeGrade(){if(P.g&&GRADE_ORDER[P.g])return P.g;/* 未选年级时跟随当前学段取代表年级，避免在「高中」页看到三年级内容 */const m={'小学':'三年级','初中':'七年级','高中':'高一'};return m[st]||'三年级'}
@@ -2216,7 +2274,7 @@ function dailyQ(G){G=G||homeGrade();
   const ts=D.filter(t=>t[2]===G);const all=[];ts.forEach(t=>(X[t[0]]||[]).forEach(z=>{const n=sh(z);n.tid=t[0];all.push(n)}));if(!all.length)return null;const seed=dayNo();return all[seed%all.length]}
 function answerDaily(i){const dq=window.__dq;if(!dq)return;window.__dqOpen=1;const ok=dq.f===2?sameText(i,dq.a,dq):i===dq.a,t=ymd(new Date())+'|'+homeGrade();P.dq=P.dq||{};P.dq[t]={ok:ok?1:0};addStat(dq.tid,ok,'ch');if(ok){wd(dq.q,dq.tid);const mt=markM(dq.tid);if(mt)toast('已掌握：'+mt[3]);ck(1)}else wa(dq,i);save();daily();toast(ok?'✓ 每日一题答对了！':'✗ 正确答案：'+ansText(dq))}
 const GBS={'小学':['一年级','二年级','三年级','四年级','五年级','六年级'],'初中':['七年级','八年级','九年级'],'高中':['高一','高二','高三']};
-function daily(){if(!P.g&&!P.skipg){window.__dq=null;$('#dy').innerHTML='<b>先选一个年级</b><div class="fd">每日公式和每日一题会匹配你的年级</div><div class="hgp">'+(GBS[st]||GBS['小学']).map(g=>'<button data-g="'+g+'">'+g+'</button>').join('')+'</div><p><span>想看其他学段？先点上面的「初中 / 高中」</span><button class="ic" data-sk="1">先随便看看</button></p>'+rvRowHTML()+taskHTML(homeGrade());return}
+function daily(){if(!P.g&&!P.skipg){window.__dq=null;$('#dy').innerHTML='<b>先选一个年级</b><div class="fd">年级在学生档案里设置，每日公式和每日一题会匹配你的年级</div><p><span>点顶栏「学生」选择年级</span><button class="ic" id="dyStu">去选年级</button><button class="ic" data-sk="1">先随便看看</button></p>'+rvRowHTML()+taskHTML(homeGrade());return}
 const G=homeGrade();
 /* 今日公式：按年级选 */
 const all=[];D.filter(t=>t[2]===G).forEach(t=>t[4].forEach(f=>all.push([t[3],f])));
@@ -2652,7 +2710,7 @@ function taskSync(){
 }
 function taskRow(done,title,sub,attrs){
   return '<button class="taskrow'+(done?' done':'')+'" '+attrs+'><span class="ck2">'+(done?'✓':'')+'</span>'
-    +'<span class="tl"><b>'+title+'</b><span>'+sub+'</span></span><span class="go">›</span></button>';
+    +'<span class="tl"><b>'+title+'</b></span><span class="tsub">'+sub+'</span><span class="go">›</span></button>';
 }
 function taskHTML(G){
   var st=taskSync();
@@ -2660,17 +2718,17 @@ function taskHTML(G){
   var h='<div class="taskcard"><div class="taskhead"><b>🎯 今日任务 '+n+' / 4</b>'
     +'<span class="stars">⭐ 累计 '+(P.stars||0)+' 星</span></div>';
   h+=taskRow(st.isNew,'新学 1 个知识点',
-    st.isNew?(st.allMastered?st.G+'已全部学完':'今天已学完一个')
-      :(st.nextNew?('建议：'+st.nextNew[3]+'，完成小测或标记掌握'):'进入知识点完成小测'),
+    st.isNew?(st.allMastered?st.G+'已学完':'已学完')
+      :(st.nextNew?st.nextNew[3]:'选一个知识点'),
     st.nextNew?('data-id="'+st.nextNew[0]+'"'):'data-go="review"');
   h+=taskRow(st.isRev,'今日复习清账',
-    st.isRev?'到期复习已清账':('还剩 '+st.due+' 个到期知识点'),
+    st.isRev?'已清账':('还剩 '+st.due+' 个'),
     'data-go="review"');
   h+=taskRow(st.isErr,'错题清账',
-    st.isErr?'已完成一轮错题重练或错题本为空':(st.G+'错题还剩 '+st.wrong+' 条，练一轮即可'),
+    st.isErr?'已清账':('还剩 '+st.wrong+' 条'),
     'data-go="wrong"');
   h+=taskRow(st.isDq,'每日一题',
-    st.isDq?'今天已答过':'就在下方，答一题即可',
+    st.isDq?'已答过':'在下方答一题',
     'data-taskdq="1"');
   if(n===4)h+='<div class="taskall">⭐ 今日任务全部完成，明天继续！连续学习 '+streak()+' 天</div>';
   h+='</div>';
@@ -3100,10 +3158,11 @@ function favEntrySync(){
   var b=document.querySelector('#favEntry');
   if(!b){
     b=document.createElement('button');b.id='favEntry';b.type='button';
-    b.onclick=function(){location.hash='fav'};
     q.parentNode.insertBefore(b,q.nextSibling);
   }
-  b.innerHTML='⭐ 我的收藏（'+favList().length+'）<span>点知识点里公式旁的 ☆ 收藏；速查公式用上方搜索框</span><em>›</em>';
+  b.onclick=function(){location.hash='fav'};
+  b.setAttribute('aria-label','我的收藏，共 '+favList().length+' 条公式');
+  b.innerHTML='⭐ 收藏（'+favList().length+'）';
 }
 function renderFav(){
   var head='<a class="back" href="#">← 返回列表</a><div class="card"><h2>⭐ 我的收藏</h2>'
@@ -3152,9 +3211,9 @@ function hlTxt(s,k){
   if(!ek)return e;
   return e.split(ek).join('<mark>'+ek+'</mark>');
 }
-function list(){
+function list(){ fltSync();
   var k=q.trim();
-  var a=D.filter(function(t){return k?(t[3]+t[4].map(function(f){return f[0]+f[1]}).join('')).indexOf(k)>=0:(P.g?t[2]===P.g:t[1]===st)});
+  var a=D.filter(function(t){return k?(t[3]+t[4].map(function(f){return f[0]+f[1]}).join('')).indexOf(k)>=0:fltMatch(t)});
   var last='',lt='',h='';
   if(k)h+='<div class="ghead">速查结果<span>'+a.length+' 个知识点</span></div>';
   a.forEach(function(t){
@@ -3438,6 +3497,124 @@ document.addEventListener('click',function(e){
 });
 favEntrySync();
 
+/* ---- 年级归学生档案 + 首页临时筛选（筛选不持久化，刷新回档案年级） ---- */
+var ALL_GRADES = ['一年级', '二年级', '三年级', '四年级', '五年级', '六年级', '七年级', '八年级', '九年级', '高一', '高二', '高三'];
+var FLT = null; /* null=跟随档案年级；{s:学段} / {g:年级} / {all:1} 为临时筛选 */
+function gradeSync() {
+  var u = curUser(); if (!u) return;
+  var changed = false;
+  if (u.g == null) { u.g = P.g || ''; changed = true; } /* 旧档案迁移：沿用当前选中年级 */
+  else if (P.g !== u.g) { P.g = u.g; changed = true; } /* 档案年级为准（切换学生/刷新） */
+  if (P.g) st = stageOf(P.g) || st;
+  if (changed) save();
+}
+function gradeAdopt() { var u = curUser(); if (u) u.g = P.g || ''; }
+function setProfileGrade(g) {
+  var u = curUser(); if (u) u.g = g;
+  P.g = g;
+  if (g) { delete P.skipg; st = stageOf(g) || st; } else P.skipg = 1;
+  FLT = null;
+  save(); render(); daily();
+  if (location.hash === '#students') renderStudents();
+  toast(g ? ('年级已设为 ' + g) : '年级已设为不限年级');
+}
+function fltMatch(t) {
+  if (FLT) {
+    if (FLT.all) return true;
+    if (FLT.g) return t[2] === FLT.g;
+    if (FLT.s) return t[1] === FLT.s;
+  }
+  return P.g ? t[2] === P.g : t[1] === st;
+}
+function fltSync() {
+  var b = document.querySelector('#fltBtn'), t = document.querySelector('#fltt');
+  if (b) {
+    b.textContent = (FLT ? ('筛选 · ' + (FLT.all ? '不限年级' : (FLT.g || FLT.s))) : '筛选') + ' ▾';
+    b.className = FLT ? 'flt-on' : '';
+    b.setAttribute('aria-label', FLT ? '当前临时筛选，点击更改或恢复跟随我的年级' : '筛选知识点（临时浏览，不改档案年级）');
+  }
+  if (t) t.textContent = FLT ? '知识点（临时筛选）' : ('知识点 · ' + (P.g || st));
+}
+function gchipHTML(attrs, label, on) {
+  return '<button type="button" class="gchip' + (on ? ' on' : '') + '" ' + attrs + ' aria-pressed="' + !!on + '">' + label + '</button>';
+}
+function openFilter() {
+  var prev = document.activeElement, w = document.createElement('div');
+  w.className = 'dlg-bg';
+  var h = '<div class="dlg fltdlg" role="dialog" aria-modal="true" aria-labelledby="flth"><h3 id="flth">筛选知识点</h3>'
+    + '<p class="fltnote">临时浏览，不改变学生档案年级（当前 ' + (P.g || '不限年级') + '）。刷新后自动恢复跟随档案年级。</p>'
+    + '<div class="gchips">' + gchipHTML('data-flt="follow"', '跟随我的年级' + (P.g ? '（' + P.g + '）' : ''), !FLT) + '</div>'
+    + '<h4>按学段</h4><div class="gchips">'
+    + stages.map(function (s) { return gchipHTML('data-flts="' + s + '"', s, FLT && FLT.s === s); }).join('')
+    + '</div><h4>按年级</h4><div class="gchips">'
+    + ALL_GRADES.map(function (g) { return gchipHTML('data-fltg="' + g + '"', g, FLT && FLT.g === g); }).join('')
+    + gchipHTML('data-flt="all"', '不限年级', FLT && FLT.all)
+    + '</div><button type="button" class="main" data-fltclose="1">完成</button></div>';
+  w.innerHTML = h;
+  var done = function () {
+    w.parentNode && w.parentNode.removeChild(w);
+    document.removeEventListener('keydown', kd, true);
+    if (prev && prev.focus) try { prev.focus(); } catch (e) { }
+  };
+  var kd = function (e) { if (e.key === 'Escape') { e.preventDefault(); done(); } };
+  w.addEventListener('click', function (e) {
+    var b = e.target;
+    while (b && b !== w && !(b.getAttribute && (b.getAttribute('data-flt') || b.getAttribute('data-flts') || b.getAttribute('data-fltg') || b.getAttribute('data-fltclose')))) b = b.parentNode;
+    if (!b || b === w) { if (e.target === w) done(); return; }
+    if (b.getAttribute('data-fltclose')) { done(); return; }
+    if (b.getAttribute('data-flt') === 'follow') FLT = null;
+    else if (b.getAttribute('data-flt') === 'all') FLT = { all: 1 };
+    else if (b.getAttribute('data-flts')) FLT = { s: b.getAttribute('data-flts') };
+    else if (b.getAttribute('data-fltg')) FLT = { g: b.getAttribute('data-fltg') };
+    q = ''; var qi = document.querySelector('#q'); if (qi) qi.value = '';
+    done(); list();
+  });
+  document.addEventListener('keydown', kd, true);
+  document.body.appendChild(w);
+  var c = w.querySelector('[data-fltclose]'); if (c) c.focus();
+}
+function gradeCardHTML() {
+  var u = curUser(), cur = P.g || '';
+  return '<div class="card" id="gradeCard"><h2>年级</h2>'
+    + '<p style="margin:6px 0 0;color:var(--mut)">「' + esc(u ? u.name : '学生') + '」的年级，按学生保存。首页知识点、掌握度、今日任务与每日公式都按这个年级；临时看其他年级用首页列表上方的「筛选」。</p>'
+    + '<div class="gchips">'
+    + ALL_GRADES.map(function (g) { return gchipHTML('data-pg="' + g + '"', g, cur === g); }).join('')
+    + gchipHTML('data-pg=""', '不限年级', !cur)
+    + '</div></div>';
+}
+/* 首页不再显示学段卡/年级胶囊：原渲染函数置空（markM/render 仍会调用） */
+tabs = function () { };
+gradeRow = function () { };
+var _resetView0 = resetView;
+resetView = function () { FLT = null; gradeSync(); _resetView0(); };
+var _renderStudents0 = renderStudents;
+renderStudents = function () {
+  _renderStudents0();
+  var dt = document.querySelector('#dt'); if (!dt) return;
+  var cards = dt.querySelectorAll('.card'), i, c, sp, u, g;
+  for (i = 0; i < USERS.list.length; i++) {
+    c = cards[i + 1]; if (!c) break;
+    u = USERS.list[i];
+    g = (u.id === USERS.cur ? (P.g || u.g) : u.g) || '未设置';
+    sp = c.querySelectorAll('.f span');
+    if (sp.length) sp[sp.length - 1].textContent += ' · 年级 ' + g;
+  }
+  if (cards[0]) {
+    var d = document.createElement('div');
+    d.innerHTML = gradeCardHTML();
+    cards[0].parentNode.insertBefore(d.firstChild, cards[0].nextSibling);
+  }
+};
+document.addEventListener('click', function (e) {
+  var b = e.target;
+  while (b && b !== document && !(b.getAttribute && (b.id === 'fltBtn' || b.id === 'dyStu' || b.getAttribute('data-pg') != null))) b = b.parentNode;
+  if (!b || b === document) return;
+  if (b.id === 'fltBtn') openFilter();
+  else if (b.id === 'dyStu') location.hash = 'students';
+  else if (b.getAttribute('data-pg') != null) setProfileGrade(b.getAttribute('data-pg'));
+});
+gradeSync();
+
 /* ============ 学习报告 / 备份 ============ */
 function pct(c,n){return n?Math.round(c/n*100):null}
 function bar(label,n,c){const r=pct(c,n);return '<div class="brow"><span>'+label+'</span><div class="zs"><i style="width:'+(r||0)+'%"></i></div><b>'+(r==null?'—':r+'%<small>'+c+'/'+n+'</small>')+'</b></div>'}
@@ -3503,7 +3680,7 @@ if(b.dataset.rp){if(location.hash==='#report')renderReport();else location.hash=
 if(b.id==='exp'){expData();return}
 if(b.id==='imp'){$('#imf').click();return}
 if(b.id==='imp2'){const ta=$('#impt');importBackupText(ta?ta.value:'');return}
-if('g' in b.dataset){P.g=b.dataset.g||'';if(!P.g)P.skipg=1;save();
+if('g' in b.dataset){P.g=b.dataset.g||'';gradeAdopt();if(!P.g)P.skipg=1;save();
 if(P.g)st=stageOf(P.g);
 if(location.hash==='#cards')renderCards();
 else if(location.hash==='#quiz')Z.home();
@@ -3558,6 +3735,7 @@ function importBackupText(txt){
     if(!ok)return;
     try{localStorage.setItem('mp_bak_'+USERS.cur,JSON.stringify(P))}catch(_){}
     P=d;
+    gradeAdopt();
     migrateWrong();seedReview();
     save();daily();route();toast('进度已恢复（原进度已留存副本）');
   });
