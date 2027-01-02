@@ -11,8 +11,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="数学zk">
 <meta name="format-detection" content="telephone=no">
-<meta name="description" content="数学公式学习平台 2.21.15：分步解析、公式闪卡、互动测验、错题复习、家长学习报告，支持离线使用。">
-<title>数学公式学习平台 2.21.15 · 小学到高中</title>
+<meta name="description" content="数学公式学习平台 2.21.16：分步解析、公式闪卡、互动测验、错题复习、家长学习报告，支持离线使用。">
+<title>数学公式学习平台 2.21.16 · 小学到高中</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -1020,6 +1020,48 @@ box-shadow:0 8px 24px rgba(0,0,0,.35)}
 :root:not([data-theme="light"]) .g{background:rgba(56,189,248,.18);color:#7dd3fc}
 :root:not([data-theme="light"]) .item .pc{color:#eaf2ff}
 }
+/* 第二批：每日任务闭环 + 交互图形 */
+.taskcard{border:1px solid var(--line);border-radius:18px;padding:14px 14px 8px;margin:16px 0 4px;background:var(--bg)}
+.taskhead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.taskhead b{font-size:16px;flex:1}
+.taskhead .stars{font-size:13px;font-weight:800;color:var(--pri-deep);background:var(--pri-soft);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.taskrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 8px;border:1px solid transparent;border-top:1px solid var(--line);background:none;color:var(--ink);font-size:14px}
+.taskrow:first-of-type{border-top:none}
+.taskrow .ck2{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;background:var(--card)}
+.taskrow.done .ck2{background:var(--ok);border-color:var(--ok)}
+.taskrow .tl{flex:1;min-width:0}
+.taskrow .tl b{display:block;font-size:14.5px}
+.taskrow .tl span{display:block;font-size:12.5px;color:var(--mut);margin-top:1px}
+.taskrow .go{flex:none;color:var(--mut);font-size:16px}
+.taskrow.done .tl b{color:var(--mut)}
+@media (hover:hover){.taskrow:hover{border-color:var(--pri);border-radius:12px}}
+.taskall{font-size:13px;font-weight:700;color:var(--ok);padding:6px 8px 8px}
+.igcard{margin-top:12px}
+.igcard h3{margin:0 0 2px;font-size:16px}
+.igguide{font-size:13px;color:var(--mut);margin:0 0 8px}
+.ig-stage{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:6px}
+.ig-svg{display:block;width:100%;height:auto;touch-action:none}
+.ig-svg text{fill:var(--ink);font-size:13px;font-weight:600}
+.ig-svg .mut{fill:var(--mut);font-weight:500;font-size:11.5px}
+.ig-svg .ax{stroke:var(--mut);stroke-width:1.4}
+.ig-svg .gr{stroke:var(--line);stroke-width:1}
+.ig-svg .cv{stroke:var(--pri);fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.ig-svg .cv2{stroke:var(--bad);fill:none;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.ig-svg .dash{stroke:var(--mut);fill:none;stroke-width:1.4;stroke-dasharray:5 4}
+.ig-svg .shp{stroke:var(--pri);stroke-width:2.6;fill:var(--pri);fill-opacity:.16;stroke-linejoin:round}
+.ig-svg .shp2{stroke:var(--bad);stroke-width:2.2;fill:var(--bad);fill-opacity:.13;stroke-linejoin:round}
+.ig-svg .shp3{stroke:var(--ok);stroke-width:2.2;fill:var(--ok);fill-opacity:.15;stroke-linejoin:round}
+.ig-svg .seg-on{fill:var(--pri);stroke:var(--card);stroke-width:1.4}
+.ig-svg .seg-off{fill:var(--pri-soft);stroke:var(--card);stroke-width:1.4}
+.ig-svg .pt{fill:var(--card);stroke:var(--pri);stroke-width:3;cursor:grab;touch-action:none}
+.ig-svg .dot{fill:var(--bad);stroke:var(--card);stroke-width:1.6}
+.ig-read{font-size:14.5px;font-weight:700;line-height:1.65;margin:10px 2px 2px;word-break:break-word}
+.ig-ctl{margin-top:6px}
+.ig-row{display:flex;align-items:center;gap:10px;padding:4px 0}
+.ig-row label{flex:none;width:86px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.ig-row .ig-val{flex:none;width:64px;text-align:right;font-size:13.5px;font-weight:800;color:var(--pri-deep);font-variant-numeric:tabular-nums}
+.ig-range{flex:1;min-width:0;height:40px;touch-action:none;accent-color:var(--pri);margin:0}
+@media (max-width:420px){.ig-row label{width:72px}.ig-row .ig-val{width:54px}}
 </style>
 </head>
 <body>
@@ -1046,7 +1088,7 @@ box-shadow:0 8px 24px rgba(0,0,0,.35)}
     <div id="ls"></div>
     <div class="off-foot">
       <button id="ins" style="display:none">安装到桌面</button>
-      <div class="offline-tip">离线可用 · 进度存本机 · v2.21.15</div>
+      <div class="offline-tip">离线可用 · 进度存本机 · v2.21.16</div>
     </div>
   </section>
   <section class="detail" id="dt"></section>
@@ -1714,7 +1756,7 @@ function safeParse(k,fb){let r=null;try{r=localStorage.getItem(k)}catch(e){}
   try{return JSON.parse(r)}catch(e){try{localStorage.setItem('mp_corrupt_'+k+'_'+Date.now(),r)}catch(x){}window.__corrupt=1;return fb}}
 function validBackup(d){if(!d||typeof d!=='object'||Array.isArray(d))return false;
   if(d.c!=null&&!Array.isArray(d.c))return false;
-  for(const k of['d','h','w','bg','dq','ty','tyg','rv']){if(d[k]!=null&&(typeof d[k]!=='object'||Array.isArray(d[k])))return false}
+  for(const k of['d','h','w','bg','dq','ty','tyg','rv','task','starLog']){if(d[k]!=null&&(typeof d[k]!=='object'||Array.isArray(d[k])))return false}
   if(d.q!=null&&typeof d.q!=='number')return false;return true}
 let P={},st="小学",cur=null,q="",CQ=null;
 /* ============ 多学生档案 ============ */
@@ -1987,7 +2029,7 @@ function dailyQ(G){G=G||homeGrade();
   const ts=D.filter(t=>t[2]===G);const all=[];ts.forEach(t=>(X[t[0]]||[]).forEach(z=>{const n=sh(z);n.tid=t[0];all.push(n)}));if(!all.length)return null;const seed=dayNo();return all[seed%all.length]}
 function answerDaily(i){const dq=window.__dq;if(!dq)return;window.__dqOpen=1;const ok=dq.f===2?sameText(i,dq.a,dq):i===dq.a,t=ymd(new Date())+'|'+homeGrade();P.dq=P.dq||{};P.dq[t]={ok:ok?1:0};addStat(dq.tid,ok,'ch');if(ok){wd(dq.q,dq.tid);const mt=markM(dq.tid);if(mt)toast('已掌握：'+mt[3]);ck(1)}else wa(dq,i);save();daily();toast(ok?'✓ 每日一题答对了！':'✗ 正确答案：'+ansText(dq))}
 const GBS={'小学':['一年级','二年级','三年级','四年级','五年级','六年级'],'初中':['七年级','八年级','九年级'],'高中':['高一','高二','高三']};
-function daily(){if(!P.g&&!P.skipg){window.__dq=null;$('#dy').innerHTML='<b>先选一个年级</b><div class="fd">每日公式和每日一题会匹配你的年级</div><div class="hgp">'+(GBS[st]||GBS['小学']).map(g=>'<button data-g="'+g+'">'+g+'</button>').join('')+'</div><p><span>想看其他学段？先点上面的「初中 / 高中」</span><button class="ic" data-sk="1">先随便看看</button></p>'+rvRowHTML();return}
+function daily(){if(!P.g&&!P.skipg){window.__dq=null;$('#dy').innerHTML='<b>先选一个年级</b><div class="fd">每日公式和每日一题会匹配你的年级</div><div class="hgp">'+(GBS[st]||GBS['小学']).map(g=>'<button data-g="'+g+'">'+g+'</button>').join('')+'</div><p><span>想看其他学段？先点上面的「初中 / 高中」</span><button class="ic" data-sk="1">先随便看看</button></p>'+rvRowHTML()+taskHTML(homeGrade());return}
 const G=homeGrade();
 /* 今日公式：按年级选 */
 const all=[];D.filter(t=>t[2]===G).forEach(t=>t[4].forEach(f=>all.push([t[3],f])));
@@ -1998,7 +2040,7 @@ let dqa='';
 if(dq){if(rec!=null)dqa=`<p>✓ 今日一题已完成${rec.ok?'，答对啦！':'，错了也没关系，明天继续。'}</p><p style='font-size:14px;opacity:.95'>${esc(dq.q)}　<b>${esc(ansText(dq))}</b></p><div class='exl'>${expOf(dq)}</div>`;
 else if(dq.f===2)dqa=`<p style='font-size:14px'>${esc(dq.q)}</p>${figHTML(dq)}<div class="fillrow"><input class="fillin" id="dyfi" placeholder="输入答案，如 12 或 1/2" autocomplete="off"><button class="main" id="dyfs" style="width:auto;padding:12px 18px;flex:none">提交</button></div><p style='font-size:12px;opacity:.9'>答对计入答题统计与打卡</p>`;
 else dqa=`<p style='font-size:14px'>${esc(dq.q)}</p>`+figHTML(dq)+dq.o.map((o,i)=>`<button class='opt' data-dqa='${i}'>${dq.judge?'':"ABCD"[i]+'. '}${esc(o)}</button>`).join('')+`<p style='font-size:12px;opacity:.9'>答对计入答题统计与打卡</p>`}
-$('#dy').innerHTML=heroHTML(G)+`<b>今日公式 · ${G}${P.g?'':' · 默认'}</b><div class="fd">${esc(x[1][0])}：${fx(x[1][1])}</div><p><span>连续 ${streak()} 天 · 累计 ${(P.c||[]).length} 天</span><button class='ic${done?" done":""}' id='ck'>${done?'✓ 今日已打卡':'今日打卡'}</button></p>${dq?`<div class='dqb'><details class='dqd'${window.__dqOpen?' open':''}><summary><span>每日一题 · ${G}</span><em>${rec!=null?(rec.ok?'✓ 已答对':'✓ 已完成'):'点击作答'}</em></summary>${dqa}</details></div>`:''}`;}
+$('#dy').innerHTML=heroHTML(G)+taskHTML(G)+`<b>今日公式 · ${G}${P.g?'':' · 默认'}</b><div class="fd">${esc(x[1][0])}：${fx(x[1][1])}</div><p><span>连续 ${streak()} 天 · 累计 ${(P.c||[]).length} 天</span><button class='ic${done?" done":""}' id='ck'>${done?'✓ 今日已打卡':'今日打卡'}</button></p>${dq?`<div class='dqb'><details class='dqd'${window.__dqOpen?' open':''}><summary><span>每日一题 · ${G}</span><em>${rec!=null?(rec.ok?'✓ 已答对':'✓ 已完成'):'点击作答'}</em></summary>${dqa}</details></div>`:''}`;}
 function bodyHTML(q,attr,pre){
   pre=pre||'';
   if(q.f===2)return '<div class="fillrow"><input class="fillin" id="'+pre+'fi" placeholder="输入答案，如 12 或 0.6" autocomplete="off"><button class="main" id="'+pre+'fs" style="width:auto;padding:12px 18px;flex:none">提交</button></div>';
@@ -2025,11 +2067,11 @@ function openLook(){const prev=document.activeElement,w=document.createElement("
 function offMsg(){return window.__swok?"已缓存到本机：断网也能打开并做题，学习进度保存在本机。可在浏览器菜单选择「添加到主屏幕」，像 App 一样使用。":"全部公式与题库都内置在本页，学习进度保存在本机。通过网址打开一次后会自动缓存供离线使用，之后可选择「添加到主屏幕」。"}
 function detail(){const t=D.find(x=>x[0]===cur);if(!t){const f=D.find(x=>x[1]===st);const total=D.length,mastered=D.filter(x=>P[x[0]]&&P[x[0]].m).length,answered=Object.values(P.h||{}).reduce((a,x)=>a+(x.n||0),0),accuracy=(()=>{let n=0,c=0;Object.values(P.h||{}).forEach(x=>{n+=x.n||0;c+=x.c||0});return n?Math.round(c/n*100)+"%":"—"})();$("#dt").innerHTML='<div class="card"><h2>欢迎回来 👋</h2><p style="margin:6px 0 0;color:var(--mut)">今天也来进步一点点。从'+(window.innerWidth>=760?'左侧':'列表')+'选择知识点，复习公式并完成练习。</p><div class="hero-stats"><div class="hero-stat"><b>'+mastered+'/'+total+'</b><small>已掌握知识点</small></div><div class="hero-stat"><b>'+answered+'</b><small>累计答题</small></div><div class="hero-stat"><b>'+accuracy+'</b><small>答题正确率</small></div></div><div class="quick-actions"><button data-go="review">🔁 今日复习（'+dueTopics().length+'）</button><button data-rp="1">📊 学习报告</button><button data-go="cards">🃏 公式闪卡</button><button data-go="quiz">✏️ 开始测验</button><button data-go="wrong">📒 复习错题</button></div></div>'+'<div class="card"><b>离线使用</b><p style="margin:6px 0 0;color:var(--mut)">'+offMsg()+'</p><div class="offline-tip" style="margin-top:10px">已内置 '+D.reduce((n,t)=>n+1+(X[t[0]]||[]).length,0)+' 道题 · 无需联网</div><button class="main" data-rp="1" style="margin-top:12px">学习报告与成就徽章</button></div>';syncInstall();return;}
 const p=P[t[0]]||{},q=CQ;
-$("#dt").innerHTML='<a class="back" href="#">← 返回列表</a><div class="card"><span class="g">'+t[1]+' · '+t[2]+(t[7]||'')+'</span><h2>'+t[3]+'</h2>'+t[4].map(fRow).join("")+'</div><div class="tip"><b>提示</b>　'+t[5]+'</div><div class="card" style="margin-top:12px"><span class="qtype">'+qtype(q)+'</span><b style="display:block">小测一题</b><span style="font-size:12px;color:var(--mut)">答对即自动标记本知识点已掌握</span><p style="margin:6px 0 0">'+esc(q.q)+'</p>'+figHTML(q)+bodyHTML(q,'data-i','d')+'<div class="msg" id="mg" role="status" aria-live="polite"></div><button class="opt" id="nq" style="text-align:center">换一题（共 '+(1+(X[t[0]]||[]).length)+' 题）</button></div><button class="main'+(p.m?' done':'')+'" id="mk">'+(p.m?'✓ 已掌握（点击取消）':'标记为已掌握')+'</button>';}
+$("#dt").innerHTML='<a class="back" href="#">← 返回列表</a><div class="card"><span class="g">'+t[1]+' · '+t[2]+(t[7]||'')+'</span><h2>'+t[3]+'</h2>'+t[4].map(fRow).join("")+'</div><div class="tip"><b>提示</b>　'+t[5]+'</div>'+igHTML(t[0])+'<div class="card" style="margin-top:12px"><span class="qtype">'+qtype(q)+'</span><b style="display:block">小测一题</b><span style="font-size:12px;color:var(--mut)">答对即自动标记本知识点已掌握</span><p style="margin:6px 0 0">'+esc(q.q)+'</p>'+figHTML(q)+bodyHTML(q,'data-i','d')+'<div class="msg" id="mg" role="status" aria-live="polite"></div><button class="opt" id="nq" style="text-align:center">换一题（共 '+(1+(X[t[0]]||[]).length)+' 题）</button></div><button class="main'+(p.m?' done':'')+'" id="mk">'+(p.m?'✓ 已掌握（点击取消）':'标记为已掌握')+'</button>';}
 /* 答对题自动把所属知识点标记为已掌握 */
 function markM(id){const t=D.find(x=>x[0]===id);if(!t)return null;
   P[id]=P[id]||{};if(P[id].m)return null;
-  P[id].m=1;ck(1);save();checkBadges();stats();tabs();
+  P[id].m=1;taskMark('new');ck(1);save();checkBadges();stats();tabs();
   const it=document.querySelector('.item[data-id="'+id+'"]');
   if(it&&!it.querySelector('em')){const e=document.createElement('em');e.textContent='✓';it.appendChild(e)}
   return t}
@@ -2038,7 +2080,7 @@ function markBtn(){const b=$('#mk');if(!b)return;const m=P[cur]&&P[cur].m;
 function checkDetail(i){const q=CQ;let ok;const ua=q.f===2?$('#dt #dfi').value:i;
   if(q.f===2){const el=$('#dt #dfi');ok=sameText(el.value,q.a,q);el.classList.add(ok?'ok':'bad');el.disabled=true;$('#dt #dfs').disabled=true;}
   else{ok=i===q.a;document.querySelectorAll('#dt .opt[data-i]').forEach((o,j)=>{o.classList.remove('ok','bad');if(j===q.a)o.classList.add('ok');else if(j===i)o.classList.add('bad')});}
-  addStat(q.tid||cur,ok,qtOf(q));
+  addStat(q.tid||cur,ok,qtOf(q));taskNewCheck(cur);
   if(ok){wd(q.q,q.tid||cur);const mt=markM(q.tid||cur);if(mt){markBtn();toast('已掌握：'+mt[3])}}
   else wa(q,ua);
   $('#mg').innerHTML=(ok?'✓ 回答正确！':'✗ 回答错误。')+'<div class="exl">'+expOf(Object.assign({},q,{tid:cur}))+'</div>';
@@ -2221,7 +2263,7 @@ ans(i){if(this.L)return;this.L=1;const x=this.qs[this.i],ok=i===x.a;addStat(x.ti
 submitFill(){if(this.L)return;const x=this.qs[this.i],el=$('#zfi'),ok=sameText(el.value,x.a,x);addStat(x.tid,ok,qtOf(x));this.L=1;el.classList.add(ok?'ok':'bad');el.disabled=true;$('#zfs').disabled=true;if(ok){this.s++;wd(x.q,x.tid);const mt=x.tid&&markM(x.tid);if(mt){this.nm=(this.nm||0)+1;toast('已掌握：'+mt[3])}}else{this.w.push(x);if(x.tid)wa(x,el.value)}$('#zm').style.color=ok?'var(--ok)':'var(--bad)';$('#zm').innerHTML=`${ok?'✓ 答对了！':'✗ 回答错误。'}<div class='exl'>${expOf(x)}</div><button class='main' id='zn' style='margin-top:10px'>${this.i<this.qs.length-1?'下一题':'查看成绩'}</button>`},
 next(){this.i++;if(this.m[0].slice(0,4)==='big|'&&this.i<this.qs.length){P.mx={k:this.m[0],i:this.i,s:this.s,qs:this.qs,w:this.w,nm:this.nm};save()}this.i<this.qs.length?this.show():this.end()},
 rushEnd(){const an=Math.max(this.i+(this.L?1:0),1);if(this.tm){clearInterval(this.tm);this.tm=null}this.L=1;this.qs=this.qs.slice(0,an);this.i=an-1;this.end()},
-end(){const s=this.s,k=this.m[0],n=this.qs.length,r=s/n>=.9?3:s/n>=.7?2:s/n>=.5?1:0;P.z=P.z||{};if(k!=='wr'&&k!=='rv'&&k.indexOf('why:')!==0&&(P.z[k]==null||s>P.z[k]))P.z[k]=s;if(k!=='wr'&&k!=='rv'&&k.indexOf('why:')!==0&&s===n)P.pf=1;if(k.slice(0,4)==='big|'&&s/n>=.9)P.mxd=1;if(k.slice(0,4)==='big|')delete P.mx;ck(1);save();checkBadges();daily();$('#dt').innerHTML=`<a class='back' href='#'>← 返回列表</a><div class='card' style='text-align:center'><div class='foot'>${this.m[1]}</div><div style='font-size:44px;font-weight:800;color:var(--pri)'>${s} / ${n}</div><div style='font-size:28px'>${'★'.repeat(r)+'☆'.repeat(3-r)}</div><p>${r==3?'太棒了！':r==2?'很不错，继续加油！':'再练一练，你会更好！'}</p>${this.nm?`<p style='margin-top:4px;color:var(--ok);font-weight:600'>本次自动掌握 ${this.nm} 个知识点</p>`:''}${this.m[0]==='rush'?`<p style='margin-top:4px'>60 秒共答 ${n} 题，答对 ${s} 题</p>`:''}</div>${this.w.length?`<div class='card'><b>错题回顾</b>${this.w.map(x=>`<div class='f'><span>${esc(x.q)}</span><b>${esc(ansText(x))}</b></div>${figHTML(x)}<div class='exl'>${expOf(x)}</div>`).join('')}</div>`:''}<button class='main' data-z='${k}'>再测一次</button><button class='opt' id='zh' style='text-align:center;margin-top:10px'>返回测验中心</button>`}
+end(){const s=this.s,k=this.m[0],n=this.qs.length,r=s/n>=.9?3:s/n>=.7?2:s/n>=.5?1:0;P.z=P.z||{};if(k!=='wr'&&k!=='rv'&&k.indexOf('why:')!==0&&(P.z[k]==null||s>P.z[k]))P.z[k]=s;if(k!=='wr'&&k!=='rv'&&k.indexOf('why:')!==0&&s===n)P.pf=1;if(k.slice(0,4)==='big|'&&s/n>=.9)P.mxd=1;if(k.slice(0,4)==='big|')delete P.mx;if(k==='wr'||k.indexOf('why:')===0)taskMark('err');ck(1);save();checkBadges();daily();$('#dt').innerHTML=`<a class='back' href='#'>← 返回列表</a><div class='card' style='text-align:center'><div class='foot'>${this.m[1]}</div><div style='font-size:44px;font-weight:800;color:var(--pri)'>${s} / ${n}</div><div style='font-size:28px'>${'★'.repeat(r)+'☆'.repeat(3-r)}</div><p>${r==3?'太棒了！':r==2?'很不错，继续加油！':'再练一练，你会更好！'}</p>${this.nm?`<p style='margin-top:4px;color:var(--ok);font-weight:600'>本次自动掌握 ${this.nm} 个知识点</p>`:''}${this.m[0]==='rush'?`<p style='margin-top:4px'>60 秒共答 ${n} 题，答对 ${s} 题</p>`:''}</div>${this.w.length?`<div class='card'><b>错题回顾</b>${this.w.map(x=>`<div class='f'><span>${esc(x.q)}</span><b>${esc(ansText(x))}</b></div>${figHTML(x)}<div class='exl'>${expOf(x)}</div>`).join('')}</div>`:''}<button class='main' data-z='${k}'>再测一次</button><button class='opt' id='zh' style='text-align:center;margin-top:10px'>返回测验中心</button>`}
 };
 
 /* ============ 第一批：掌握度报告 / 今日复习队列 / 错因标签 ============ */
@@ -2352,6 +2394,498 @@ function whyHTML(G){
     +'<p style="margin:8px 0 0;color:var(--mut);font-size:12px">计算错=数值接近的运算失误；概念错=判断/概念选项选错；审题错=单位、否定条件、格式要求没看清；拿不准的归其他。</p></div>';
 }
 
+/* ============ 第二批：每日任务闭环 + 交互图形（纯探索不计分） ============ */
+/* ---- 每日任务：P.task={date,done:{new,rev,err,dq}}，P.stars 累计星，P.starLog 防同日重复发 ---- */
+function taskToday(){return ymd(new Date())}
+function taskEnsure(){
+  var t=taskToday();
+  if(!P.task||P.task.date!==t)P.task={date:t,done:{}};
+  if(!P.task.done)P.task.done={};
+  return P.task;
+}
+function taskMark(k){
+  var tk=taskEnsure();
+  if(!tk.done[k]){tk.done[k]=1;save()}
+  taskSync();
+}
+function taskNewCheck(id){
+  if(id&&!(P[id]&&P[id].m))taskMark('new');
+}
+function taskWrongCount(G){
+  return Object.keys(P.w||{}).filter(function(key){
+    var e=P.w[key];if(!e)return false;
+    var t=D.filter(function(y){return y[0]===e.tid})[0];
+    return !t||t[2]===G;
+  }).length;
+}
+function taskState(G){
+  G=G||homeGrade();
+  var tk=taskEnsure(),done=tk.done;
+  var gradeTopics=D.filter(function(t){return t[2]===G});
+  var nextNew=null,i,t;
+  for(i=0;i<gradeTopics.length;i++){t=gradeTopics[i];if(!(P[t[0]]&&P[t[0]].m)){nextNew=t;break}}
+  var allMastered=gradeTopics.length>0&&!nextNew;
+  /* 追认：今天已完成过小测（h.t 为今天）也算新学一项，避免先学后开任务卡不认账 */
+  var learnedToday=false,todayStart=new Date();todayStart.setHours(0,0,0,0);
+  var h=P.h||{};
+  for(var id in h){if(h[id]&&h[id].t&&h[id].t>=todayStart.getTime()){learnedToday=true;break}}
+  var due=dueTopics().length;
+  var wrong=taskWrongCount(G);
+  var dqDone=false,prefix=taskToday()+'|';
+  var dq=P.dq||{};
+  for(var k in dq){if(k.indexOf(prefix)===0){dqDone=true;break}}
+  return {
+    G:G,nextNew:nextNew,allMastered:allMastered,due:due,wrong:wrong,
+    isNew:!!done['new']||allMastered||learnedToday,
+    isRev:!!done.rev||due===0,
+    isErr:!!done.err||wrong===0,
+    isDq:!!done.dq||dqDone
+  };
+}
+function taskSync(){
+  var tk=taskEnsure(),st=taskState();
+  var changed=false;
+  if(st.isNew&&!tk.done['new']){tk.done['new']=1;changed=true}
+  if(st.isRev&&!tk.done.rev){tk.done.rev=1;changed=true}
+  if(st.isErr&&!tk.done.err){tk.done.err=1;changed=true}
+  if(st.isDq&&!tk.done.dq){tk.done.dq=1;changed=true}
+  var all=st.isNew&&st.isRev&&st.isErr&&st.isDq;
+  if(all){
+    P.starLog=P.starLog||{};
+    if(!P.starLog[tk.date]){
+      P.starLog[tk.date]=1;
+      P.stars=(P.stars||0)+1;
+      changed=true;
+      ck(1);
+      if(typeof setTimeout==='function')setTimeout(function(){toast('⭐ 今日任务全部完成，+1 星（累计 '+(P.stars||0)+' 星）')},500);
+    }
+  }
+  if(changed)save();
+  return st;
+}
+function taskRow(done,title,sub,attrs){
+  return '<button class="taskrow'+(done?' done':'')+'" '+attrs+'><span class="ck2">'+(done?'✓':'')+'</span>'
+    +'<span class="tl"><b>'+title+'</b><span>'+sub+'</span></span><span class="go">›</span></button>';
+}
+function taskHTML(G){
+  var st=taskSync();
+  var n=(st.isNew?1:0)+(st.isRev?1:0)+(st.isErr?1:0)+(st.isDq?1:0);
+  var h='<div class="taskcard"><div class="taskhead"><b>🎯 今日任务 '+n+' / 4</b>'
+    +'<span class="stars">⭐ 累计 '+(P.stars||0)+' 星</span></div>';
+  h+=taskRow(st.isNew,'新学 1 个知识点',
+    st.isNew?(st.allMastered?st.G+'已全部学完':'今天已学完一个')
+      :(st.nextNew?('建议：'+st.nextNew[3]+'，完成小测或标记掌握'):'进入知识点完成小测'),
+    st.nextNew?('data-id="'+st.nextNew[0]+'"'):'data-go="review"');
+  h+=taskRow(st.isRev,'今日复习清账',
+    st.isRev?'到期复习已清账':('还剩 '+st.due+' 个到期知识点'),
+    'data-go="review"');
+  h+=taskRow(st.isErr,'错题清账',
+    st.isErr?'已完成一轮错题重练或错题本为空':(st.G+'错题还剩 '+st.wrong+' 条，练一轮即可'),
+    'data-go="wrong"');
+  h+=taskRow(st.isDq,'每日一题',
+    st.isDq?'今天已答过':'就在下方，答一题即可',
+    'data-taskdq="1"');
+  if(n===4)h+='<div class="taskall">⭐ 今日任务全部完成，明天继续！连续学习 '+streak()+' 天</div>';
+  h+='</div>';
+  return h;
+}
+document.addEventListener('click',function(e){
+  var b=e.target;
+  while(b&&b!==document&&!(b.getAttribute&&b.getAttribute('data-taskdq')))b=b.parentNode;
+  if(!b||b===document)return;
+  var d=document.querySelector('.dqd');
+  if(d){d.open=true;if(d.scrollIntoView)d.scrollIntoView({behavior:'smooth',block:'center'})}
+});
+/* ---- 交互图形通用组件：SVG + 滑杆 / 拖点，事件委托，详情重渲染不丢 ---- */
+function igF(n,d){
+  if(d==null)d=2;
+  var s=Number(n).toFixed(d);
+  if(s.indexOf('.')>=0)s=s.replace(/0+$/,'').replace(/\.$/,'');
+  return s==='-0'?'0':s;
+}
+function igClamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function igCoord(x0,x1,y0,y1){
+  var L=38,R=308,T=14,B=176;
+  return {
+    X:function(x){return L+(x-x0)/(x1-x0)*(R-L)},
+    Y:function(y){return B-(y-y0)/(y1-y0)*(B-T)},
+    axes:function(){
+      var s='',gx,gy;
+      for(gx=Math.ceil(x0);gx<=Math.floor(x1);gx++){if(gx===0)continue;s+='<line class="gr" x1="'+this.X(gx)+'" y1="'+T+'" x2="'+this.X(gx)+'" y2="'+B+'"/>'}
+      for(gy=Math.ceil(y0);gy<=Math.floor(y1);gy++){if(gy===0)continue;s+='<line class="gr" x1="'+L+'" y1="'+this.Y(gy)+'" x2="'+R+'" y2="'+this.Y(gy)+'"/>'}
+      if(y0<0&&y1>0)s+='<line class="ax" x1="'+L+'" y1="'+this.Y(0)+'" x2="'+R+'" y2="'+this.Y(0)+'"/><text class="mut" x="'+(R-2)+'" y="'+(this.Y(0)-5)+'" text-anchor="end">x</text>';
+      if(x0<0&&x1>0)s+='<line class="ax" x1="'+this.X(0)+'" y1="'+T+'" x2="'+this.X(0)+'" y2="'+B+'"/><text class="mut" x="'+(this.X(0)+5)+'" y="'+(T+10)+'">y</text>';
+      s+='<text class="mut" x="'+L+'" y="194">'+igF(x0,1)+'</text><text class="mut" x="'+R+'" y="194" text-anchor="end">'+igF(x1,1)+'</text>';
+      return s;
+    },
+    path:function(fn,cls,step){
+      step=step||0.08;
+      var s='',pen=false,x,y,px,py;
+      for(x=x0;x<=x1+1e-9;x+=step){
+        y=fn(x);
+        if(y==null||!isFinite(y)||y<y0-0.6||y>y1+0.6){pen=false;continue}
+        px=igF(this.X(x),1);py=igF(this.Y(igClamp(y,y0,y1)),1);
+        s+=(pen?'L':'M')+px+' '+py+' ';
+        pen=true;
+      }
+      return '<path class="'+(cls||'cv')+'" d="'+s+'"/>';
+    },
+    line:function(xa,ya,xb,yb,cls){
+      return '<line class="'+(cls||'cv2')+'" x1="'+igF(this.X(xa),1)+'" y1="'+igF(this.Y(ya),1)+'" x2="'+igF(this.X(xb),1)+'" y2="'+igF(this.Y(yb),1)+'"/>';
+    },
+    dot:function(x,y,cls,r){
+      return '<circle class="'+(cls||'dot')+'" cx="'+igF(this.X(x),1)+'" cy="'+igF(this.Y(y),1)+'" r="'+(r||5)+'"/>';
+    },
+    text:function(x,y,str,anchor){
+      return '<text x="'+igF(this.X(x),1)+'" y="'+igF(this.Y(y),1)+'"'+(anchor?' text-anchor="'+anchor+'"':'')+'>'+str+'</text>';
+    }
+  };
+}
+function igSvg(inner){
+  return '<svg class="ig-svg" viewBox="0 0 320 200" role="img" aria-label="交互图形">'+inner+'</svg>';
+}
+function igEq(coef,name){
+  if(coef===0)return '';
+  var a=Math.abs(coef);
+  if(!name)return (coef<0?'−':'+')+igF(a);
+  return (coef<0?'−':'+')+(a===1?name:igF(a)+name);
+}
+var IG={
+p6:{guide:'拖一拖：拉动圆上的点或滑杆改半径 r，看周长和面积谁长得更快（π 取 3.14）。',
+ params:[{k:'r',label:'半径 r',min:1,max:6,step:0.5,val:3,unit:' cm'}],
+ drag:function(pt,v){v.r=igClamp(Math.round(Math.sqrt(Math.pow(pt.x-110,2)+Math.pow(pt.y-100,2))/13*2)/2,1,6)},
+ draw:function(v){
+  var R=v.r*13,hx=110+R*0.707,hy=100-R*0.707;
+  var s='<circle class="shp" cx="110" cy="100" r="'+R+'"/>'
+   +'<line class="cv2" x1="110" y1="100" x2="'+igF(hx,1)+'" y2="'+igF(hy,1)+'"/>'
+   +'<circle class="dot" cx="110" cy="100" r="4"/>'
+   +'<circle class="pt" data-drag="1" cx="'+igF(hx,1)+'" cy="'+igF(hy,1)+'" r="11"/>'
+   +'<text x="205" y="82">r = '+igF(v.r)+' cm</text>'
+   +'<text x="205" y="106">d = '+igF(2*v.r)+' cm</text>';
+  return {svg:igSvg(s),read:'周长 C = 2πr = 2×3.14×'+igF(v.r)+' = '+igF(2*3.14*v.r)+' cm；面积 S = πr² = 3.14×'+igF(v.r*v.r)+' = '+igF(3.14*v.r*v.r)+' cm²。半径翻倍，周长翻倍，面积变 4 倍。'};
+ }},
+p1:{guide:'拖一拖：拉动右下角的点改长和宽，看周长与面积怎样变。',
+ params:[{k:'a',label:'长 a',min:2,max:10,step:1,val:6,unit:' cm'},{k:'b',label:'宽 b',min:1,max:8,step:1,val:4,unit:' cm'}],
+ drag:function(pt,v){v.a=igClamp(Math.round((pt.x-50)/22),2,10);v.b=igClamp(Math.round((pt.y-26)/18),1,8)},
+ draw:function(v){
+  var x=50,y=26,w=v.a*22,h=v.b*18,s='',i;
+  for(i=1;i<v.a;i++)s+='<line class="gr" x1="'+(x+i*22)+'" y1="'+y+'" x2="'+(x+i*22)+'" y2="'+(y+h)+'"/>';
+  for(i=1;i<v.b;i++)s+='<line class="gr" x1="'+x+'" y1="'+(y+i*18)+'" x2="'+(x+w)+'" y2="'+(y+i*18)+'"/>';
+  s+='<rect class="shp" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"/>'
+   +'<text x="'+(x+w/2)+'" y="'+(y+h+20)+'" text-anchor="middle">a = '+v.a+' cm</text>'
+   +'<text x="'+(x-8)+'" y="'+(y+h/2)+'" text-anchor="end">b='+v.b+'</text>'
+   +'<circle class="pt" data-drag="1" cx="'+(x+w)+'" cy="'+(y+h)+'" r="11"/>';
+  return {svg:igSvg(s),read:'周长 C = 2(a+b) = 2×('+v.a+'+'+v.b+') = '+2*(v.a+v.b)+' cm；面积 S = a×b = '+v.a+'×'+v.b+' = '+(v.a*v.b)+' cm²（正好是 '+(v.a*v.b)+' 个 1 cm² 小方格）。'};
+ }},
+r15:{guide:'拖一拖：左右拉动顶点，底和高不变时面积变不变？再改底和高看看。',
+ params:[{k:'a',label:'底 a',min:4,max:12,step:1,val:8,unit:' cm'},{k:'h',label:'高 h',min:2,max:8,step:1,val:5,unit:' cm'},{k:'off',label:'顶点位置',min:0,max:12,step:0.5,val:3,unit:' cm'}],
+ drag:function(pt,v){v.off=igClamp(Math.round((pt.x-40)/20*2)/2,0,12);v.h=igClamp(Math.round((168-pt.y)/16),2,8)},
+ draw:function(v){
+  var x0=40,x1=40+v.a*20,yb=168,ax=40+v.off*20,ay=168-v.h*16;
+  var s='<polygon class="shp" points="'+x0+','+yb+' '+x1+','+yb+' '+ax+','+ay+'"/>'
+   +'<line class="dash" x1="'+ax+'" y1="'+ay+'" x2="'+ax+'" y2="'+yb+'"/>'
+   +'<text x="'+((x0+x1)/2)+'" y="190" text-anchor="middle">底 a = '+v.a+' cm</text>'
+   +'<text x="'+(ax+8)+'" y="'+((ay+yb)/2)+'">h = '+v.h+' cm</text>'
+   +'<circle class="pt" data-drag="1" cx="'+ax+'" cy="'+ay+'" r="11"/>';
+  return {svg:igSvg(s),read:'面积 S = a×h÷2 = '+v.a+'×'+v.h+'÷2 = '+igF(v.a*v.h/2)+' cm²。顶点左右移动只改变形状，底和高不变，面积不变。'};
+ }},
+p4:{guide:'拖一拖：改上底、下底和高；把上底拖到 0，它就变成三角形了。',
+ params:[{k:'a',label:'上底 a',min:0,max:8,step:1,val:4,unit:' cm'},{k:'b',label:'下底 b',min:4,max:12,step:1,val:9,unit:' cm'},{k:'h',label:'高 h',min:2,max:8,step:1,val:5,unit:' cm'}],
+ draw:function(v){
+  var yb=168,yt=168-v.h*16,cx=160;
+  var bx0=cx-v.b*11,bx1=cx+v.b*11,tx0=cx-v.a*11,tx1=cx+v.a*11;
+  var s='<polygon class="shp" points="'+bx0+','+yb+' '+bx1+','+yb+' '+tx1+','+yt+' '+tx0+','+yt+'"/>'
+   +'<line class="dash" x1="'+tx1+'" y1="'+yt+'" x2="'+tx1+'" y2="'+yb+'"/>'
+   +'<text x="'+cx+'" y="'+(yt-8)+'" text-anchor="middle">a = '+v.a+' cm</text>'
+   +'<text x="'+cx+'" y="190" text-anchor="middle">b = '+v.b+' cm</text>'
+   +'<text x="'+(tx1+8)+'" y="'+((yt+yb)/2)+'">h='+v.h+'</text>';
+  return {svg:igSvg(s),read:'面积 S = (a+b)×h÷2 = ('+v.a+'+'+v.b+')×'+v.h+'÷2 = '+igF((v.a+v.b)*v.h/2)+' cm²。'+(v.a===0?'上底为 0 时就是三角形，公式变成 b×h÷2。':'两个一样的梯形能拼成平行四边形，所以要 ÷2。')};
+ }},
+r19:{guide:'拖一拖：改分子和分母，看涂色部分占整体的几分之几。',
+ params:[{k:'n',label:'分子',min:1,max:12,step:1,val:3,unit:''},{k:'d',label:'分母',min:2,max:12,step:1,val:4,unit:''}],
+ draw:function(v){
+  var wholes=Math.ceil(v.n/v.d),s='',w,i,left=v.n;
+  var bw=252,bx=28,seg=bw/v.d;
+  var bh=wholes>2?20:34,stepY=wholes>2?30:52,y0=wholes>2?24:42;
+  for(w=0;w<wholes;w++){
+    var y=y0+w*stepY;
+    for(i=0;i<v.d;i++){
+      s+='<rect class="'+(left>0?'seg-on':'seg-off')+'" x="'+igF(bx+i*seg,1)+'" y="'+y+'" width="'+igF(seg,1)+'" height="'+bh+'"/>';
+      if(left>0)left--;
+    }
+    s+='<text class="mut" x="'+(bx+bw+6)+'" y="'+(y+bh/2+4)+'">1</text>';
+  }
+  if(wholes<=2)s+='<text x="160" y="'+(y0+wholes*stepY+22)+'" text-anchor="middle">平均分成 '+v.d+' 份，涂了 '+v.n+' 份</text>';
+  var g=igGcd(v.n,v.d);
+  return {svg:igSvg(s),read:'涂色是 '+v.n+'/'+v.d+(g>1?(' = '+(v.n/g)+'/'+(v.d/g)):'')+'，化成小数是 '+igF(v.n/v.d,3)+'，也就是 '+igF(v.n/v.d*100,1)+'%。分母表示平均分成的份数，分子表示取的份数。'};
+ }},
+r24:{guide:'拖一拖：改比值 k 和 x，看正比例 y = kx 的图像怎样变陡变缓。',
+ params:[{k:'k',label:'比值 k',min:0.5,max:3,step:0.5,val:1.5,unit:''},{k:'x',label:'x',min:0,max:6,step:0.5,val:2,unit:''}],
+ draw:function(v){
+  var ymax=Math.max(6,Math.ceil(v.k*6));
+  var c=igCoord(0,6,0,ymax),y=v.k*v.x;
+  var s=c.axes()+c.path(function(x){return v.k*x},'cv',0.1)
+   +c.line(v.x,0,v.x,y,'dash')+c.line(0,y,v.x,y,'dash')+c.dot(v.x,y)
+   +c.text(v.x+0.15,y+ymax*0.05,'('+igF(v.x)+', '+igF(y)+')');
+  return {svg:igSvg(s),read:'y = '+igF(v.k)+'x：x = '+igF(v.x)+' 时 y = '+igF(y)+'，比值 y÷x = '+igF(v.k)+' 始终不变。k 越大，图像越陡；x 扩大几倍，y 也扩大几倍。'};
+ }},
+m4:{guide:'拖一拖：改 k 看倾斜方向和陡缓，改 b 看图像上下平移。',
+ params:[{k:'k',label:'斜率 k',min:-3,max:3,step:0.5,val:1,unit:''},{k:'b',label:'截距 b',min:-4,max:4,step:1,val:1,unit:''}],
+ draw:function(v){
+  var c=igCoord(-5,5,-6,6);
+  var s=c.axes()+c.path(function(x){return v.k*x+v.b},'cv',0.1)+c.dot(0,v.b);
+  if(v.k!==0)s+=c.dot(-v.b/v.k,0,'dot');
+  var eq='y = '+(v.k===0?igF(v.b):((v.k===1?'x':v.k===-1?'−x':igF(v.k)+'x')+igEq(v.b,'')));
+  return {svg:igSvg(s),read:eq+'。'+(v.k>0?'k > 0，y 随 x 增大而增大（上升）':v.k<0?'k < 0，y 随 x 增大而减小（下降）':'k = 0 不是一次函数，图像是水平线')+'；与 y 轴交于 (0, '+igF(v.b)+')'+(v.k!==0?('，与 x 轴交于 ('+igF(-v.b/v.k)+', 0)'):'')+'。'};
+ }},
+m6:{guide:'拖一拖：改 a 看开口方向和宽窄，改 b、c 看顶点和对称轴怎样移动。',
+ params:[{k:'a',label:'a',min:-2,max:2,step:0.5,val:1,unit:''},{k:'b',label:'b',min:-4,max:4,step:1,val:-2,unit:''},{k:'c',label:'c',min:-4,max:4,step:1,val:-3,unit:''}],
+ draw:function(v){
+  var co=igCoord(-5,5,-8,8);
+  var s=co.axes()+co.path(function(x){return v.a*x*x+v.b*x+v.c},'cv',0.05);
+  var read;
+  if(v.a===0){
+    read='a = 0 时不是二次函数，图像退化成直线 y = '+igF(v.b)+'x'+igEq(v.c,'')+'。把 a 拖离 0 看抛物线。';
+  }else{
+    var vx=-v.b/(2*v.a),vy=v.a*vx*vx+v.b*vx+v.c,disc=v.b*v.b-4*v.a*v.c;
+    s+=co.line(vx,-8,vx,8,'dash')+co.dot(vx,vy)+co.dot(0,v.c,'dot');
+    read='y = '+(v.a===1?'':v.a===-1?'−':igF(v.a))+'x²'+igEq(v.b,'x')+igEq(v.c,'')+'。开口'+(v.a>0?'向上':'向下')+'，对称轴 x = '+igF(vx)+'，顶点 ('+igF(vx)+', '+igF(vy)+')，最'+(v.a>0?'小':'大')+'值 '+igF(vy)+'；判别式 Δ = '+igF(disc)+'，'+(disc>0?'与 x 轴有两个交点':disc===0?'与 x 轴只有一个交点':'与 x 轴没有交点')+'。';
+  }
+  return {svg:igSvg(s),read:read};
+ }},
+m3:{guide:'拖一拖：拉动直角顶点改两条直角边，看斜边和 a²、b²、c² 三条面积条的关系。',
+ params:[{k:'a',label:'直角边 a',min:2,max:10,step:1,val:3,unit:''},{k:'b',label:'直角边 b',min:2,max:10,step:1,val:4,unit:''}],
+ drag:function(pt,v){v.a=igClamp(Math.round((pt.x-66)/11),2,10);v.b=igClamp(Math.round((142-pt.y)/11),2,10)},
+ draw:function(v){
+  var u=11,ox=66,oy=142;
+  var Ax=ox+v.a*u,Ay=oy,Bx=ox,By=oy-v.b*u;
+  var c2=v.a*v.a+v.b*v.b,c=Math.sqrt(c2),maxV=Math.max(c2,25);
+  function bar(y,val,cls,label){
+    return '<rect class="'+cls+'" x="216" y="'+y+'" width="'+igF(val/maxV*62,1)+'" height="20"/>'
+     +'<text x="210" y="'+(y+15)+'" text-anchor="end">'+label+'</text>'
+     +'<text x="'+igF(222+val/maxV*62,1)+'" y="'+(y+15)+'">'+val+'</text>';
+  }
+  var s='<polygon class="shp" points="'+ox+','+oy+' '+Ax+','+Ay+' '+Bx+','+By+'"/>'
+   +'<path class="ax" fill="none" d="M'+(ox+13)+' '+oy+' L'+(ox+13)+' '+(oy-13)+' L'+ox+' '+(oy-13)+'"/>'
+   +'<text x="'+((ox+Ax)/2)+'" y="'+(oy+20)+'" text-anchor="middle">a = '+v.a+'</text>'
+   +'<text x="'+(ox-8)+'" y="'+((oy+By)/2)+'" text-anchor="end">b='+v.b+'</text>'
+   +'<text x="'+((Ax+Bx)/2+14)+'" y="'+((Ay+By)/2)+'">c</text>'
+   +bar(36,v.a*v.a,'shp3','a²')+bar(72,v.b*v.b,'shp2','b²')+bar(108,c2,'shp','c²')
+   +'<circle class="pt" data-drag="1" cx="'+Ax+'" cy="'+By+'" r="11"/>';
+  return {svg:igSvg(s),read:'c² = a² + b² = '+v.a+'² + '+v.b+'² = '+(v.a*v.a)+' + '+(v.b*v.b)+' = '+c2+'，所以斜边 c = '+igF(c)+'。看右边：a² 条 + b² 条的长度，正好等于 c² 条。'};
+ }},
+r38:{guide:'拖一拖：改 k 的正负和大小，看双曲线落在哪两个象限、离坐标轴多远。',
+ params:[{k:'k',label:'k',min:-12,max:12,step:1,val:6,unit:''}],
+ draw:function(v){
+  var c=igCoord(-6,6,-6,6);
+  var s=c.axes();
+  if(v.k!==0){
+    s+=c.path(function(x){if(Math.abs(x)<0.18)return null;return v.k/x},'cv',0.05);
+    s+=c.dot(2,v.k/2)+c.text(2.2,v.k/2+0.5,'(2, '+igF(v.k/2)+')');
+  }
+  return {svg:igSvg(s),read:v.k===0?'k = 0 不是反比例函数。把 k 拖离 0 看双曲线。':('y = '+v.k+'/x，xy = '+v.k+' 始终不变。k '+(v.k>0?' > 0，图像在一、三象限':' < 0，图像在二、四象限')+'；|k| 越大，图像离坐标轴越远。x = 2 时 y = '+igF(v.k/2)+'。')};
+ }},
+r40:{guide:'拖一拖：拉动圆上的点改圆心角，看弧长、弦长和扇形面积怎样变。',
+ params:[{k:'th',label:'圆心角 θ',min:30,max:330,step:10,val:90,unit:'°'},{k:'R',label:'半径 R',min:2,max:6,step:1,val:4,unit:' cm'}],
+ drag:function(pt,v){
+  var ang=Math.atan2(100-pt.y,pt.x-150)*180/Math.PI;
+  if(ang<0)ang+=360;
+  v.th=igClamp(Math.round(ang/10)*10,30,330);
+ },
+ draw:function(v){
+  var cx=150,cy=100,R=72,rad=v.th*Math.PI/180;
+  var x1=cx+R,y1=cy,x2=cx+R*Math.cos(rad),y2=cy-R*Math.sin(rad);
+  var large=v.th>180?1:0;
+  var s='<circle class="shp" cx="'+cx+'" cy="'+cy+'" r="'+R+'"/>'
+   +'<path class="shp2" d="M'+cx+' '+cy+' L'+x1+' '+y1+' A'+R+' '+R+' 0 '+large+' 0 '+igF(x2,1)+' '+igF(y2,1)+' Z"/>'
+   +'<line class="cv2" x1="'+x1+'" y1="'+y1+'" x2="'+igF(x2,1)+'" y2="'+igF(y2,1)+'"/>'
+   +'<circle class="dot" cx="'+cx+'" cy="'+cy+'" r="4"/>'
+   +'<text x="'+(cx+10)+'" y="'+(cy-8)+'">θ = '+v.th+'°</text>'
+   +'<circle class="pt" data-drag="1" cx="'+igF(x2,1)+'" cy="'+igF(y2,1)+'" r="11"/>';
+  var arc=v.th*Math.PI*v.R/180,sector=v.th*Math.PI*v.R*v.R/360,chord=2*v.R*Math.sin(rad/2);
+  return {svg:igSvg(s),read:'R = '+v.R+' cm，θ = '+v.th+'°：弧长 l = θπR/180 = '+igF(arc)+' cm；扇形面积 = θπR²/360 = '+igF(sector)+' cm²；弦长 = '+igF(chord)+' cm；同弧所对圆周角是圆心角的一半 = '+igF(v.th/2)+'°。'};
+ }},
+r44:{guide:'拖一拖：A 管高低，ω 管疏密（周期），φ 管左右平移。',
+ params:[{k:'A',label:'振幅 A',min:0.5,max:3,step:0.5,val:2,unit:''},{k:'w',label:'ω',min:0.5,max:3,step:0.5,val:1,unit:''},{k:'phi',label:'φ',min:-3.12,max:3.12,step:0.52,val:0,unit:''}],
+ draw:function(v){
+  var c=igCoord(-6.28,6.28,-3.5,3.5);
+  var s=c.axes()+c.path(function(x){return v.A*Math.sin(v.w*x+v.phi)},'cv',0.06)
+   +c.line(-6.28,v.A,6.28,v.A,'dash')+c.line(-6.28,-v.A,6.28,-v.A,'dash');
+  return {svg:igSvg(s),read:'y = '+igF(v.A)+'sin('+(v.w===1?'':igF(v.w))+'x'+(v.phi?igEq(v.phi,''):'')+')。最大值 '+igF(v.A)+'，最小值 −'+igF(v.A)+'；周期 T = 2π/ω = '+igF(2*Math.PI/v.w)+'。ω 越大图像越密，φ 让图像左右平移。'};
+ }},
+r55:{guide:'拖一拖：改底数 a，看指数函数与对数函数关于直线 y = x 对称。',
+ params:[{k:'a',label:'底数 a',min:0.2,max:3,step:0.1,val:2,unit:''}],
+ draw:function(v){
+  var c=igCoord(-3,4,-3,4);
+  var s=c.axes()+c.line(-3,-3,4,4,'dash');
+  var read;
+  if(Math.abs(v.a-1)<0.05){
+    read='a = 1 时 y = 1ˣ 是常数，也没有对数函数。把 a 拖离 1 看看。';
+    s+=c.path(function(){return 1},'cv',0.1);
+  }else{
+    s+=c.path(function(x){return Math.pow(v.a,x)},'cv',0.06);
+    s+=c.path(function(x){if(x<=0.03)return null;return Math.log(x)/Math.log(v.a)},'cv2',0.06);
+    s+=c.dot(0,1)+c.dot(1,0,'dot');
+    read='蓝：y = '+igF(v.a,1)+'ˣ，过 (0, 1)，'+(v.a>1?'递增':'递减')+'；红：y = log'+igF(v.a,1)+' x，过 (1, 0)，与指数函数关于 y = x 对称。a > 1 时都递增，0 < a < 1 时都递减。';
+  }
+  return {svg:igSvg(s),read:read};
+ }},
+n101:{guide:'拖一拖：改底数 a，看对数函数 y = logₐx 的增减和它与指数函数的关系。',
+ params:[{k:'a',label:'底数 a',min:0.2,max:3,step:0.1,val:2,unit:''}],
+ draw:function(v){
+  var c=igCoord(-3,4,-3,4);
+  var s=c.axes()+c.line(-3,-3,4,4,'dash');
+  var read;
+  if(Math.abs(v.a-1)<0.05){
+    read='a = 1 时没有对数函数。把 a 拖离 1 看看。';
+  }else{
+    s+=c.path(function(x){if(x<=0.03)return null;return Math.log(x)/Math.log(v.a)},'cv',0.06);
+    s+=c.path(function(x){return Math.pow(v.a,x)},'cv2',0.06);
+    s+=c.dot(1,0)+c.dot(v.a,1,'dot');
+    read='蓝：y = log'+igF(v.a,1)+' x，定义域 x > 0，过 (1, 0) 和 ('+igF(v.a,1)+', 1)，'+(v.a>1?'递增':'递减')+'；红：y = '+igF(v.a,1)+'ˣ 是它的反函数，关于 y = x 对称。';
+  }
+  return {svg:igSvg(s),read:read};
+ }},
+h8:{guide:'拖一拖：沿曲线拉动切点，看切线斜率（导数）怎样随位置变化。',
+ params:[{k:'x0',label:'切点 x₀',min:-2,max:2,step:0.25,val:1,unit:''}],
+ drag:function(pt,v){
+  v.x0=igClamp(Math.round(((pt.x-38)/(308-38)*4.8-2.4)*4)/4,-2,2);
+ },
+ draw:function(v){
+  var c=igCoord(-2.4,2.4,-4.5,4.5);
+  var f=function(x){return x*x*x-3*x};
+  var y0=f(v.x0),slope=3*v.x0*v.x0-3;
+  var s=c.axes()+c.path(f,'cv',0.05)
+   +c.line(-2.4,y0+slope*(-2.4-v.x0),2.4,y0+slope*(2.4-v.x0),'cv2')
+   +'<circle class="pt" data-drag="1" cx="'+igF(c.X(v.x0),1)+'" cy="'+igF(c.Y(y0),1)+'" r="11"/>';
+  return {svg:igSvg(s),read:'f(x) = x³ − 3x，f′(x) = 3x² − 3。切点 x₀ = '+igF(v.x0)+' 处 f(x₀) = '+igF(y0)+'，切线斜率 f′(x₀) = '+igF(slope)+'，切线方程 y = '+igF(slope)+'(x − ('+igF(v.x0)+')) + ('+igF(y0)+')。斜率为正函数在涨，为负在跌，为 0 是极值点附近。'};
+ }},
+h1:{guide:'拖一拖：改 a、b，看算术平均 (a+b)/2 总是不小于几何平均 √ab。',
+ params:[{k:'a',label:'a',min:1,max:10,step:1,val:4,unit:''},{k:'b',label:'b',min:1,max:10,step:1,val:9,unit:''}],
+ draw:function(v){
+  var am=(v.a+v.b)/2,gm=Math.sqrt(v.a*v.b),maxV=10;
+  function bar(y,val,cls,label){
+    return '<rect class="'+cls+'" x="96" y="'+y+'" width="'+igF(val/maxV*190,1)+'" height="30"/>'
+     +'<text x="88" y="'+(y+20)+'" text-anchor="end">'+label+'</text>'
+     +'<text x="'+igF(102+val/maxV*190,1)+'" y="'+(y+20)+'">'+igF(val)+'</text>';
+  }
+  var s=bar(48,am,'shp','(a+b)/2')+bar(108,gm,'shp2','√ab');
+  return {svg:igSvg(s),read:'a = '+v.a+'，b = '+v.b+'：(a+b)/2 = '+igF(am)+'，√ab = √'+(v.a*v.b)+' = '+igF(gm)+'。'+(v.a===v.b?'a = b 时两边相等，这就是取等条件。':'算术平均更大；把 a、b 拖成相等时两条一样长。')};
+ }},
+q3:{guide:'拖一拖：改指数 α，看幂函数 y = x^α 的形状、奇偶性和增减性。',
+ params:[{k:'al',label:'指数 α',min:-2,max:3,step:0.5,val:2,unit:''}],
+ draw:function(v){
+  var c=igCoord(-3,3,-4,6);
+  var s=c.axes()+c.path(function(x){
+    if(x<0&&Math.abs(v.al-Math.round(v.al))>0.01)return null;
+    if(x===0&&v.al<=0)return null;
+    return Math.pow(x,v.al);
+  },'cv',0.05);
+  if(v.al>0)s+=c.dot(1,1);
+  var kind=v.al===0?'y = 1（x ≠ 0）':v.al>0?'在 x > 0 上递增，过 (1, 1)':'在 x > 0 上递减，x 越接近 0 函数值越大';
+  var parity=(Math.abs(v.al-Math.round(v.al))<0.01)?(Math.round(v.al)%2===0?'偶函数，关于 y 轴对称':'奇函数，关于原点对称'):'α 不是整数时只画 x ≥ 0 的部分';
+  return {svg:igSvg(s),read:'y = x^'+igF(v.al)+'。'+kind+'；'+parity+'。α = 1/2 就是 √x，α = −1 就是 1/x。'};
+ }}
+};
+function igGcd(a,b){while(b){var t=a%b;a=b;b=t}return a}
+function igVals(box){
+  var v={},sliders=box.querySelectorAll('.ig-range'),i;
+  for(i=0;i<sliders.length;i++)v[sliders[i].getAttribute('data-k')]=parseFloat(sliders[i].value);
+  return v;
+}
+function igRender(box){
+  var id=box.getAttribute('data-ig'),cfg=IG[id];
+  if(!cfg)return;
+  var v=igVals(box),out=cfg.draw(v);
+  var stage=box.querySelector('.ig-stage'),oldPt=stage.querySelector('.pt');
+  stage.innerHTML=out.svg;
+  /* 保留拖点节点本身：重绘换掉它会让触摸/pointer 捕获目标脱离文档，后续 move 收不到 */
+  var newPt=stage.querySelector('.pt');
+  if(oldPt&&newPt&&oldPt!==newPt){
+    oldPt.setAttribute('cx',newPt.getAttribute('cx'));
+    oldPt.setAttribute('cy',newPt.getAttribute('cy'));
+    newPt.parentNode.replaceChild(oldPt,newPt);
+  }
+  box.querySelector('.ig-read').textContent=out.read;
+  var i,p,lab;
+  for(i=0;i<cfg.params.length;i++){
+    p=cfg.params[i];
+    lab=box.querySelector('[data-v="'+p.k+'"]');
+    if(lab)lab.textContent=igF(v[p.k],p.step<0.1?2:p.step<1?1:0)+(p.unit||'');
+  }
+}
+function igHTML(id){
+  var cfg=IG[id];
+  if(!cfg)return '';
+  var v={},i,p;
+  for(i=0;i<cfg.params.length;i++)v[cfg.params[i].k]=cfg.params[i].val;
+  var out=cfg.draw(v);
+  var h='<div class="card igcard" data-ig="'+id+'"><h3>🖐 交互图形 · 拖一拖</h3>'
+   +'<p class="igguide">'+cfg.guide+'</p>'
+   +'<div class="ig-stage">'+out.svg+'</div>'
+   +'<div class="ig-read">'+out.read+'</div><div class="ig-ctl">';
+  for(i=0;i<cfg.params.length;i++){
+    p=cfg.params[i];
+    h+='<div class="ig-row"><label>'+p.label+'</label>'
+     +'<input class="ig-range" type="range" data-k="'+p.k+'" min="'+p.min+'" max="'+p.max+'" step="'+p.step+'" value="'+p.val+'" aria-label="'+p.label+'">'
+     +'<span class="ig-val" data-v="'+p.k+'">'+igF(p.val,p.step<0.1?2:p.step<1?1:0)+(p.unit||'')+'</span></div>';
+  }
+  h+='</div></div>';
+  return h;
+}
+function igBoxOf(el){
+  while(el&&el!==document&&!(el.getAttribute&&el.getAttribute('data-ig')))el=el.parentNode;
+  return (el&&el!==document)?el:null;
+}
+document.addEventListener('input',function(e){
+  if(e.target&&e.target.className==='ig-range'){var box=igBoxOf(e.target);if(box)igRender(box)}
+});
+document.addEventListener('change',function(e){
+  if(e.target&&e.target.className==='ig-range'){var box=igBoxOf(e.target);if(box)igRender(box)}
+});
+var igDragBox=null;
+function igPoint(e,box){
+  var svg=box.querySelector('.ig-svg'),r=svg.getBoundingClientRect();
+  var cx=(e.touches&&e.touches[0])?e.touches[0].clientX:e.clientX;
+  var cy=(e.touches&&e.touches[0])?e.touches[0].clientY:e.clientY;
+  return {x:(cx-r.left)/r.width*320,y:(cy-r.top)/r.height*200};
+}
+function igDragStart(e){
+  var t=e.target;
+  if(!t||!t.getAttribute||!t.getAttribute('data-drag'))return;
+  var box=igBoxOf(t);
+  if(!box)return;
+  igDragBox=box;
+  if(e.preventDefault)e.preventDefault();
+  igDragMove(e);
+}
+function igDragMove(e){
+  if(!igDragBox)return;
+  var cfg=IG[igDragBox.getAttribute('data-ig')];
+  if(!cfg||!cfg.drag)return;
+  if(e.preventDefault)e.preventDefault();
+  var v=igVals(igDragBox);
+  cfg.drag(igPoint(e,igDragBox),v);
+  var sliders=igDragBox.querySelectorAll('.ig-range'),i,k;
+  for(i=0;i<sliders.length;i++){
+    k=sliders[i].getAttribute('data-k');
+    if(v[k]!=null)sliders[i].value=v[k];
+  }
+  igRender(igDragBox);
+}
+function igDragEnd(){igDragBox=null}
+/* pointer 与 touch/mouse 全注册：新浏览器走 pointer，老 iOS 走 touch；重复触发按位置赋值，幂等 */
+document.addEventListener('pointerdown',igDragStart);
+document.addEventListener('pointermove',igDragMove);
+document.addEventListener('pointerup',igDragEnd);
+document.addEventListener('pointercancel',igDragEnd);
+document.addEventListener('touchstart',igDragStart);
+document.addEventListener('touchmove',igDragMove);
+document.addEventListener('touchend',igDragEnd);
+document.addEventListener('mousedown',igDragStart);
+document.addEventListener('mousemove',igDragMove);
+document.addEventListener('mouseup',igDragEnd);
+
 /* ============ 学习报告 / 备份 ============ */
 function pct(c,n){return n?Math.round(c/n*100):null}
 function bar(label,n,c){const r=pct(c,n);return '<div class="brow"><span>'+label+'</span><div class="zs"><i style="width:'+(r||0)+'%"></i></div><b>'+(r==null?'—':r+'%<small>'+c+'/'+n+'</small>')+'</b></div>'}
@@ -2431,7 +2965,7 @@ if(b.id==='zh'){Z.home();return}
 if(b.dataset.s){if(location.hash==='#quiz')location.hash='';st=b.dataset.s;P.g='';q="";$("#q").value="";cur=null;render();daily();}
 else if(b.dataset.id){location.hash=b.dataset.id;}
 else if(b.classList.contains("opt")&&b.dataset.i!=null){checkDetail(+b.dataset.i);}
-else if(b.id==="mk"){P[cur]=P[cur]||{};P[cur].m=!P[cur].m;if(P[cur].m){P.rv=P.rv||{};if(!P.rv[cur])P.rv[cur]={lv:1,due:rvToday()+3,last:rvToday()}}if(P[cur].m){ck(1);toast('已标记掌握')}save();checkBadges();render();daily();}
+else if(b.id==="mk"){P[cur]=P[cur]||{};P[cur].m=!P[cur].m;if(P[cur].m){P.rv=P.rv||{};if(!P.rv[cur])P.rv[cur]={lv:1,due:rvToday()+3,last:rvToday()}}if(P[cur].m){taskMark('new');ck(1);toast('已标记掌握')}save();checkBadges();render();daily();}
 else if(b.id==="rs"){resetProgress()}
 else if(b.id==="th"){openLook()}});
 $("#q").addEventListener("input",e=>{q=e.target.value;list();});
